@@ -1,437 +1,330 @@
-<!--
-====================================================================
-욱컴퍼니 수익형 웹사이트 5호 기획 메모 — 프리랜서 3.3% 원천징수·종합소득세 환급 계산기
-작성: 2026-12-17 (뮤즈) / 배포 예정 경로: https://uk-margin-calc.pages.dev/freelancer
-====================================================================
-[목적] 1호 마진, 2호 부가세, 3호 연봉 실수령액에 이은 5호. 3.3%를 떼고 받는
-프리랜서·인적용역 사업소득자가 5월 종합소득세 신고에서 환급받을지 추가 납부할지
-추정하는 정적 HTML/JS 단일 파일. DB/로그인 없음, 입력값 서버 전송 없음.
-
-[기준값 검증 — 2026-12-17 웹 검색, 법령·국세청 고시 인용 출처 교차 확인]
-- 원천징수 3.3% = 소득세 3%(소득세법 제129조 제1항 제3호, 원천징수대상 사업소득)
-  + 개인지방소득세 소득세액의 10%(지방세법 제103조의13 제1항, 특별징수) = 지급액의 0.3%.
-  법령에 '3.3%'라는 단일 세율은 없음.
-- 종합소득세 기본세율 6~45% 8구간, 누진공제 126만/576만/1,544만/1,994만/2,594만/
-  3,594만/6,594만 원 (소득세법 제55조, 국세청 종합소득세 개요 공식 표 2023~2025년
-  귀속에서 직접 확인: nts.go.kr cntntsId=7667).
-- 지방소득세: 결정 소득세액의 10% (지방세법 제103조의3 등 개인지방소득세 표준세율).
-- 기본공제 1인당 150만 원 (소득세법 제50조, 국세청 안내 확인).
-- 표준세액공제 7만 원: 근로소득이 없는 거주자 등 (소득세법 제59조의4 제9항).
-  복수 출처(2차) 일치, 국세청 원문 직접 확인은 못 함 → 본문에 근거 조문 표기.
-- 자녀세액공제 1명 25만/2명 55만/3명 이상 55만+1명당 40만 원 (소득세법 제59조의2).
-  대상 연령은 귀속연도별 상향 중(2026년 귀속 9세 이상이라는 출처 있음)이라
-  입력 라벨은 "자녀세액공제 대상 자녀 수"로 표기하고 FAQ에 명시.
-- 단순경비율(인적용역 940***): 2025년 귀속 국세청고시 제2026-14호(2026.3.30 시행)
-  원문 표에서 확인 — 940909 기타자영업·컴퓨터프로그래머 64.1/49.7, 940926
-  소프트웨어프리랜서 64.4/50.2, 940903 재단사·학원강사 61.7/46.4, 940906 보험설계사
-  77.6/68.6, 940100 작가 58.7/42.2, 940600 자문·강의·지도·고문료 58.4/41.8,
-  940306 1인미디어콘텐츠창작자 64.1/49.7, 940912 방과후강사 69.3/57.0 (기본율/초과율).
-  고시 제4조: 인적용역은 수입 4천만 원 이하 기본율, 초과분 초과율.
-- 단순경비율 적용 대상: 인적용역 사업자는 직전 연도 수입금액 3,600만 원 미만
-  (소득세법 시행령 제143조·제208조, 경비율 판정은 '나'군 기준) + 당해 수입이
-  간편장부대상 기준(7,500만 원) 미만. 복수 출처 일치.
-
-[미확인 항목]
-- 2026년 귀속 단순경비율은 2027년 3월경 고시 예정이라 아직 미확인. 이 계산기는
-  최신 고시인 2025년 귀속 경비율로 어림 계산하며 본문에 그렇게 고지함.
-- 2026년 세제개편안의 원천징수 3%→2% 인하안은 국회 통과 전이라 미반영(미확정).
-- 기준경비율·장부 신고, 다른 소득(근로·기타 등) 합산, 가산세, 중간예납,
-  연금계좌·기부금 등 개별 세액공제는 미반영(기타 공제 직접 입력으로만 대응).
-
-[테스트 케이스 — 검산값 (2026-12-17 node 실행, 본인 기본공제만·표준세액공제 7만 적용)]
-케이스 1) 수입 3,000만 원, 940909(64.1%), 가족 1명, 자녀 0명
-  필요경비 19,230,000 / 소득금액 10,770,000 / 과세표준 9,270,000
-  산출세액 556,200(6%) / 결정세액 486,200 / 지방소득세 48,620 / 합계 534,820
-  기납부 990,000(90만+9만) → 예상 환급 455,180원
-  (경쟁 계산기 silsoocalc의 동일 조건 환급 455,180원과 일치 교차 확인)
-케이스 2) 수입 1,000만 원, 940903 학원강사(61.7%), 가족 1명, 자녀 0명
-  필요경비 6,170,000 / 소득금액 3,830,000 / 과세표준 2,330,000
-  산출세액 139,800 / 결정세액 69,800 / 지방소득세 6,980 / 합계 76,780
-  기납부 330,000 → 예상 환급 253,220원
-케이스 3) 수입 6,000만 원, 940909(4천만까지 64.1%·초과분 49.7%), 가족 1명, 자녀 0명
-  필요경비 35,580,000 / 소득금액 24,420,000 / 과세표준 22,920,000
-  산출세액 2,178,000(15%−누진공제 126만) / 결정세액 2,108,000
-  지방소득세 210,800 / 합계 2,318,800 / 기납부 1,980,000 → 추가 납부 338,800원
-====================================================================
--->
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>프리랜서 3.3% 환급 계산기 · 종합소득세 신고하면 얼마 돌려받을까?</title>
-<meta name="description" content="연 수입과 업종(단순경비율)을 넣으면 3.3% 원천징수로 미리 낸 세금과 5월 종합소득세 결정세액을 비교해 예상 환급액·추가 납부액을 계산합니다. 학원강사·보험설계사·개발자·작가 등 업종코드별 경비율 적용.">
-<style>
-  :root{--ink:#1a1d21;--sub:#5b6470;--line:#e3e7ec;--bg:#f6f8fa;--card:#fff;--accent:#0b6e4f;--accent-bg:#e7f4ee;--warn:#b45309;--warn-bg:#fdf3e3}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
-  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
-  h1{font-size:1.55rem;line-height:1.35;margin:12px 0 6px}
-  .lead{color:var(--sub);margin:0 0 20px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
-  .card h2{font-size:1.1rem;margin:0 0 14px}
-  label{display:block;font-size:.92rem;font-weight:600;margin:14px 0 6px}
-  label:first-of-type{margin-top:0}
-  .hint{font-size:.82rem;color:var(--sub);font-weight:400}
-  input[type=number],select{width:100%;padding:12px;font-size:1.05rem;border:1px solid var(--line);border-radius:10px;background:#fff}
-  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  @media(max-width:560px){.row{grid-template-columns:1fr}}
-  .check{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:.95rem}
-  .check input{width:18px;height:18px}
-  .result{background:var(--accent-bg);border:1px solid #bfe0d1;border-radius:14px;padding:20px;margin-bottom:16px;text-align:center}
-  .result.pay{background:var(--warn-bg);border-color:#f0d9ae}
-  .result .cap{font-size:.92rem;color:var(--sub)}
-  .result .net{font-size:2rem;font-weight:800;color:var(--accent);margin:4px 0}
-  .result.pay .net{color:var(--warn)}
-  .result .sub{font-size:.9rem;color:var(--sub)}
-  table{width:100%;border-collapse:collapse;font-size:.95rem}
-  th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right}
-  th:first-child,td:first-child{text-align:left}
-  thead th{border-bottom:2px solid var(--line);color:var(--sub);font-size:.85rem}
-  tr.total td{font-weight:800;border-top:2px solid var(--line)}
-  .note{font-size:.85rem;color:var(--sub)}
-  .warnbox{background:var(--warn-bg);border:1px solid #f0d9ae;border-radius:10px;padding:12px 14px;font-size:.88rem;margin-top:14px;display:none}
-  .links{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  @media(max-width:560px){.links{grid-template-columns:1fr}}
-  .links a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink)}
-  .links a b{display:block;margin-bottom:4px}
-  .links a span{font-size:.88rem;color:var(--sub)}
-  nav.top,nav.bottom{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.88rem}
-  nav.top{margin-bottom:8px}
-  nav.bottom{margin:20px 0 4px}
-  nav a{color:var(--accent);text-decoration:none;font-weight:600}
-  footer{font-size:.82rem;color:var(--sub);margin-top:24px}
-  ol,ul{padding-left:20px}
-  h3{font-size:1rem;margin:18px 0 6px}
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>프리랜서 3.3% 환급 계산기 — 종합소득세 신고하면 얼마 돌려받을까 | 욱컴퍼니</title>
+<meta name="description" content="연 수입과 업종(단순경비율)을 넣으면 3.3% 원천징수로 미리 낸 세금과 5월 종합소득세 결정세액을 비교해 예상 환급액·추가 납부액을 바로 계산합니다. 학원강사·보험설계사·개발자·작가 업종코드별 경비율, 가입 없이 무료, 입력값 미저장.">
+<link rel="canonical" href="https://uk-margin-calc.pages.dev/freelancer">
+<meta property="og:title" content="프리랜서 3.3% 환급 계산기 — 5월에 얼마 돌려받을까">
+<meta property="og:description" content="연 수입·업종만 넣으면 예상 환급액·추가 납부액, 수입 구간별 비교표까지 10초 만에.">
+<meta property="og:url" content="https://uk-margin-calc.pages.dev/freelancer"><meta property="og:type" content="website">
+<meta property="og:image" content="https://uk-margin-calc.pages.dev/og-default.png">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M7M55C7SWH"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-M7M55C7SWH');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1646680746582409" crossorigin="anonymous"></script>
+<style>:root{--g:#113c32;--g2:#0b2a22;--gold:#d9a441;--gold2:#f0dfb8;--cream:#faf7ef;--ink:#1d2622;--mut:#5c6a63;--line:#e6dfcd;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;font-family:Pretendard,-apple-system,"Malgun Gothic",sans-serif;background:var(--cream);color:var(--ink);line-height:1.55}
+a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(250,247,239,.97);border-bottom:2px solid var(--gold)}
+header .wrap{display:flex;align-items:center;gap:18px;padding:12px 18px;flex-wrap:wrap}.logo{font-weight:900;color:var(--g);text-decoration:none;font-size:20px}.logo small{display:block;font-size:12px;color:#8a6d2f;font-weight:700}
+nav{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap;font-weight:700;font-size:14.5px}nav a{text-decoration:none}nav a:hover{color:#8a6d2f}
+.hero{background:linear-gradient(150deg,var(--g),var(--g2));color:#fff;padding:40px 0 34px}.eyebrow{color:var(--gold2);font-weight:800;font-size:13px}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.18;margin:10px 0 12px}h1 em{color:var(--gold);font-style:normal}.hero p{color:#dce8e1;max-width:720px;margin:0}
+main{padding:6px 0 56px}h2{font-size:24px;color:var(--g);margin:38px 0 6px;border-left:5px solid var(--gold);padding-left:12px}h3{color:var(--g)}
+.sub{color:var(--mut);margin:0 0 16px}.crumb{font-size:13.5px;color:var(--mut);padding-top:16px}.crumb a{color:#8a6d2f;font-weight:700}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:16px;overflow-x:auto}
+.cols{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}@media(max-width:860px){.cols{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}th{color:var(--g);background:#fbf6e9}td.r,th.r{text-align:right}
+label{display:block;font-weight:750;font-size:14px;color:var(--g);margin:13px 0 5px}label small{color:var(--mut);font-weight:600}
+input[type=number],select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;font-size:16px;background:#fff}
+input[type=range]{width:100%;accent-color:var(--g);margin-top:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.btn{cursor:pointer;border:0;border-radius:999px;padding:11px 20px;font-weight:900;background:var(--g);color:#fff}.btn.gold{background:var(--gold);color:var(--g2)}.btn.ghost{background:#fff;color:var(--g);border:1.5px solid var(--g)}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.chips button,.chips a{cursor:pointer;border:1px solid var(--gold);background:#fff8e6;border-radius:999px;padding:6px 13px;font-weight:700;font-size:13.5px;text-decoration:none;color:var(--ink)}
+.preset{display:flex;gap:8px;flex-wrap:wrap}.preset button{cursor:pointer;border:1.5px solid var(--g);background:#fff;color:var(--g);border-radius:999px;padding:9px 15px;font-weight:850}.preset button.on{background:var(--g);color:#fff}
+.stickybar{position:sticky;top:66px;z-index:15;background:var(--g);color:#fff;border-radius:14px;padding:14px 18px;display:flex;gap:26px;flex-wrap:wrap;box-shadow:0 10px 24px rgba(0,0,0,.18);margin-top:16px}
+.stickybar b{color:var(--gold);font-size:22px;display:block;line-height:1.15}.stickybar span{font-size:12.5px;color:#dce8e1}
+.big{font-size:32px;font-weight:950;color:var(--g)}.neg{color:var(--red)!important}
+.tgl{display:flex;gap:8px;align-items:flex-start;font-weight:700;font-size:14.5px;margin-top:14px;color:var(--ink)}.tgl input{width:20px;height:20px;flex:0 0 20px}
+.note{background:#fff8e6;border:1px solid var(--gold);border-radius:12px;padding:14px 18px;font-size:14.5px;margin-top:14px}
+.warn{background:#fdf3e3;border:1px solid #f0d9ae;border-radius:12px;padding:12px 16px;font-size:14px;margin-top:14px;display:none}
+.chk{list-style:none;padding:0;margin:0}.chk li{padding:7px 0;border-bottom:1px dashed var(--line)}.chk li:before{content:"☐ ";color:#8a6d2f;font-weight:900}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:10px}summary{cursor:pointer;font-weight:800;color:var(--g)}
+.core{display:grid;grid-template-columns:repeat(auto-fit,minmax(198px,1fr));gap:13px}
+.card{background:#fff;border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:16px;padding:18px;text-decoration:none;display:block}.card:hover{border-color:var(--gold)}
+.card .tag{font-size:12px;font-weight:900;color:#8a6d2f}.card b{display:block;font-size:17px;color:var(--g);margin:6px 0}.card span{color:var(--mut);font-size:14px}
+.todo{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.todo a{padding:16px;border-radius:16px;text-decoration:none;background:#f6f1e7;color:var(--ink)}.todo a:first-child{background:var(--g);color:#fff}.todo small{font-weight:900;color:#8a6d2f}.todo a:first-child small{color:var(--gold2)}
+footer{background:var(--g2);color:#dce8e1;padding:30px 0;font-size:14px}footer a{color:var(--gold2)}
 </style>
-</head>
-<body>
-<div class="wrap">
-  <nav class="top" aria-label="계산기 메뉴">
-    <a href="/">마진 계산기</a>
-    <a href="/vat">부가세 계산기</a>
-    <a href="/salary">연봉 실수령액</a>
-    <a href="/guide-smartstore">스마트스토어 가이드</a>
-    <a href="/guide-coupang">쿠팡 가이드</a>
-    <a href="/guide-vat">부가세 가이드</a>
-    <a href="/guide-rocket">로켓그로스 가이드</a>
-    <a href="/guide-start">셀러 시작 가이드</a>
-  </nav>
-
-  <h1>프리랜서 3.3% 환급 계산기</h1>
-  <p class="lead">프리랜서 대가에서 떼는 3.3%는 최종 세금이 아니라 미리 낸 세금이에요. 다음 해 5월 종합소득세 신고에서 1년 소득으로 다시 계산해, 미리 낸 돈이 많으면 환급받고 적으면 더 냅니다. 연 수입과 업종을 넣으면 예상 환급액·추가 납부액을 바로 계산해 드려요. 입력값은 서버로 전송되지 않습니다.</p>
-
-  <div class="card">
-    <h2>내 수입 조건</h2>
-    <label>연 수입 (사업소득, 3.3% 떼기 전 금액) <span class="hint">1년 동안 받은 대가의 합계, 원 단위</span></label>
-    <input type="number" id="revenue" value="30000000" min="0" step="100000" inputmode="numeric">
-    <label>업종 (단순경비율) <span class="hint">2025년 귀속 국세청 고시 기준 · 2026년 귀속 경비율은 고시 전이라 미확인</span></label>
-    <select id="industry">
-      <option value="940909" selected>기타 인적용역·컴퓨터프로그래머 (940909) · 경비율 64.1%</option>
-      <option value="940926">소프트웨어 프리랜서 (940926) · 경비율 64.4%</option>
-      <option value="940903">학원강사·과외교습자·재단사 (940903) · 경비율 61.7%</option>
-      <option value="940912">방과후강사 (940912) · 경비율 69.3%</option>
-      <option value="940906">보험설계사 (940906) · 경비율 77.6%</option>
-      <option value="940100">작가 (940100) · 경비율 58.7%</option>
-      <option value="940600">자문·강의·지도·고문료 (940600) · 경비율 58.4%</option>
-      <option value="940306">1인 미디어 콘텐츠 창작자 (940306) · 경비율 64.1%</option>
-      <option value="custom">직접 입력 (내 업종코드 경비율)</option>
-    </select>
-    <div class="row" id="customRow" style="display:none">
-      <div>
-        <label>필요경비율 기본율 (%) <span class="hint">수입 4천만 원까지</span></label>
-        <input type="number" id="customBasic" value="64.1" min="0" max="100" step="0.1" inputmode="decimal">
-      </div>
-      <div>
-        <label>필요경비율 초과율 (%) <span class="hint">4천만 원 초과분 · 모르면 기본율과 같게</span></label>
-        <input type="number" id="customExcess" value="49.7" min="0" max="100" step="0.1" inputmode="decimal">
-      </div>
-    </div>
-    <div class="row">
-      <div>
-        <label>인적공제 대상 가족 수 <span class="hint">본인 포함, 1인당 150만 원 공제</span></label>
-        <input type="number" id="family" value="1" min="1" max="20" step="1" inputmode="numeric">
-      </div>
-      <div>
-        <label>자녀세액공제 대상 자녀 수 <span class="hint">1명 25만·2명 55만·3명부터 1명당 40만 원 추가</span></label>
-        <input type="number" id="children" value="0" min="0" max="10" step="1" inputmode="numeric">
-      </div>
-    </div>
-    <div class="row">
-      <div>
-        <label>그 밖의 소득공제 (원) <span class="hint">국민연금 보험료·노란우산공제 등 연간 합계</span></label>
-        <input type="number" id="otherDeduct" value="0" min="0" step="10000" inputmode="numeric">
-      </div>
-      <div>
-        <label>그 밖의 세액공제 (원) <span class="hint">연금계좌·기부금 세액공제 등 연간 합계</span></label>
-        <input type="number" id="otherCredit" value="0" min="0" step="10000" inputmode="numeric">
-      </div>
-    </div>
-    <div class="row">
-      <div>
-        <label>미리 낸 세금 직접 입력 (원) <span class="hint">비워 두면 수입의 3.3%로 자동 계산</span></label>
-        <input type="number" id="prepaid" value="" min="0" step="1000" inputmode="numeric" placeholder="자동: 수입 × 3.3%">
-      </div>
-      <div>
-        <label class="check" style="margin-top:34px"><input type="checkbox" id="standardCredit" checked> 표준세액공제 7만 원 적용</label>
-      </div>
-    </div>
-    <div class="warnbox" id="warnBox"></div>
-  </div>
-
-  <div class="result" id="resultBox">
-    <div class="cap" id="resultCap">예상 환급액</div>
-    <div class="net" id="resultNet">-</div>
-    <div class="sub" id="resultSub">-</div>
-  </div>
-
-  <div class="card">
-    <h2>계산 내역 (연 기준)</h2>
-    <table>
-      <thead><tr><th>항목</th><th>계산 기준</th><th>금액</th></tr></thead>
-      <tbody id="detailBody"></tbody>
-    </table>
-    <p class="note">단순경비율은 장부 없이 신고할 때 수입의 일정 비율을 필요경비로 인정받는 방식이에요. 인적용역(업종코드 940으로 시작)은 수입 4천만 원까지 기본율, 넘는 부분은 더 낮은 초과율을 적용합니다(국세청 경비율 고시 제4조). 실제 신고에서는 홈택스 안내문의 업종코드와 경비율이 기준이 됩니다.</p>
-  </div>
-
-  <div class="card">
-    <h2>수입 구간별 환급·추가 납부 비교표</h2>
-    <p class="note">위에서 정한 업종·가족·공제 조건을 그대로 적용한 표예요. 수입이 늘수록 환급이 줄다가 어느 지점부터 추가 납부로 바뀝니다.</p>
-    <table>
-      <thead><tr><th>연 수입</th><th>소득금액</th><th>결정세액(지방세 포함)</th><th>환급 / 추가 납부</th></tr></thead>
-      <tbody id="compareBody"></tbody>
-    </table>
-  </div>
-
-  <div class="card">
-    <h2>계산기 사용법</h2>
-    <ol>
-      <li><b>연 수입 넣기</b> — 1년 동안 3.3%를 떼고 받은 대가의 세전 합계를 넣으세요. 원천징수영수증이나 홈택스 지급명세서 조회에서 확인할 수 있어요.</li>
-      <li><b>업종 고르기</b> — 하는 일에 맞는 업종을 고르면 단순경비율이 자동 적용됩니다. 목록에 없으면 "직접 입력"을 골라 홈택스 경비율 조회에서 확인한 내 업종코드 경비율을 넣으세요.</li>
-      <li><b>가족·공제 넣기</b> — 인적공제 대상 가족 수(본인 포함)와 자녀세액공제 대상 자녀 수를 넣고, 국민연금 보험료처럼 따로 공제받는 금액이 있으면 그 밖의 소득공제에 더하세요.</li>
-      <li><b>결과 보기</b> — 미리 낸 3.3%와 결정세액의 차이만큼 환급받거나 더 냅니다. 일부 수입에서만 3.3%를 뗐다면 미리 낸 세금을 직접 입력하세요.</li>
-    </ol>
-
-    <h2 style="margin-top:24px">계산 기준</h2>
-    <h3>3.3%는 소득세 3% + 지방소득세 0.3%</h3>
-    <p>사업자나 법인이 프리랜서에게 대가를 줄 때는 소득세 3%를 원천징수하고(소득세법 제129조 제1항 제3호), 그 소득세액의 10%를 개인지방소득세로 함께 뗍니다(지방세법 제103조의13). 합치면 지급액의 3.3%예요. 이 돈은 최종 세금이 아니라 다음 해 5월 종합소득세 신고(소득세법 제70조, 5월 1일~31일)에서 기납부세액으로 정산됩니다.</p>
-    <h3>종합소득세는 이렇게 계산해요</h3>
-    <ul>
-      <li><b>소득금액</b> = 수입 − 필요경비. 장부가 없으면 필요경비는 수입 × 단순경비율로 정합니다. 인적용역은 수입 4천만 원까지 기본율, 초과분은 초과율을 써요.</li>
-      <li><b>과세표준</b> = 소득금액 − 인적공제(1인당 150만 원, 소득세법 제50조) − 그 밖의 소득공제.</li>
-      <li><b>산출세액</b> = 과세표준 × 기본세율 − 누진공제. 기본세율은 과세표준 1,400만 원 이하 6%, 5,000만 원 이하 15%, 8,800만 원 이하 24%, 1억 5천만 원 이하 35%, 3억 원 이하 38%, 5억 원 이하 40%, 10억 원 이하 42%, 그 초과 45%의 8구간입니다(소득세법 제55조).</li>
-      <li><b>결정세액</b> = 산출세액 − 세액공제(표준세액공제 7만 원, 자녀세액공제 등). 여기에 결정세액의 10%인 지방소득세가 붙어요.</li>
-      <li><b>환급·추가 납부</b> = 미리 낸 3.3% − 결정세액(지방소득세 포함). 양수면 환급, 음수면 그만큼 더 냅니다.</li>
-    </ul>
-    <h3>단순경비율을 쓸 수 있는 사람</h3>
-    <p>인적용역 프리랜서는 직전 연도 수입금액이 3,600만 원 미만이고 그해 수입이 간편장부대상 기준(7,500만 원) 미만이면 단순경비율로 신고할 수 있어요. 직전 연도 수입이 3,600만 원 이상이면 기준경비율이나 장부 신고가 필요해 이 계산기 결과와 실제 세금이 크게 달라질 수 있습니다. 경비율은 해마다 국세청 고시로 정해지는데, 이 계산기는 최신 고시인 2025년 귀속 경비율(국세청고시 제2026-14호)을 씁니다. 2026년 귀속 경비율은 아직 고시 전이라 미확인이며, 신고 전에 새 고시를 확인하세요.</p>
-    <h3>계산 예시</h3>
-    <p>연 수입 3,000만 원, 기타 인적용역(940909, 경비율 64.1%), 혼자 사는 프리랜서면 필요경비 1,923만 원을 뺀 소득금액이 1,077만 원, 본인 인적공제 150만 원을 빼면 과세표준 927만 원이에요. 산출세액은 6%인 556,200원, 표준세액공제 7만 원을 빼면 결정세액 486,200원에 지방소득세 48,620원이 붙어 합계 534,820원입니다. 미리 낸 3.3%는 99만 원이라 약 455,180원을 돌려받아요. 반대로 수입이 6,000만 원이면 결정세액 합계가 약 231만 8,800원으로 미리 낸 198만 원보다 많아 약 338,800원을 더 냅니다.</p>
-
-    <h2 style="margin-top:24px">자주 묻는 질문</h2>
-    <h3>3.3%를 뗐으면 세금은 끝난 것 아닌가요?</h3>
-    <p>아니에요. 3.3%는 미리 낸 돈이라 5월에 종합소득세 신고를 해야 정산이 끝납니다. 신고하지 않으면 환급받을 돈도 못 받고, 소득이 큰 경우 무신고 가산세가 붙을 수 있어요.</p>
-    <h3>수입이 얼마까지면 환급받고, 얼마부터 더 내나요?</h3>
-    <p>업종 경비율과 공제에 따라 달라요. 경비율 64.1%인 기타 인적용역에 본인 공제만 있으면 수입 약 5,320만 원 안팎에서 환급이 추가 납부로 바뀝니다. 위 비교표에서 내 조건의 전환 지점을 확인하세요.</p>
-    <h3>직장 다니면서 프리랜서 수입도 있으면요?</h3>
-    <p>근로소득과 사업소득을 합쳐 종합소득세로 신고해야 해서 이 계산기만으로는 부족해요. 합산하면 과세표준이 올라가 세율 구간이 높아질 수 있으니, 홈택스 모의계산이나 세무 상담으로 확인하세요.</p>
-    <h3>자녀가 있으면 얼마나 줄어요?</h3>
-    <p>인적공제 대상 가족 수에 자녀를 포함하는 것과 별도로, 자녀세액공제 대상 자녀 1명이면 25만 원, 2명이면 55만 원, 3명부터는 1명당 40만 원씩 산출세액에서 빼 줍니다(소득세법 제59조의2). 대상 연령은 귀속연도에 따라 단계적으로 오르고 있어 신고 연도 기준을 확인하세요.</p>
-    <h3>경비율이 내 업종과 다르면 어떻게 하나요?</h3>
-    <p>업종 선택에서 "직접 입력"을 골라 홈택스 경비율 조회나 5월 신고 안내문에 적힌 업종코드의 단순경비율을 넣으세요. 같은 일을 해도 계약 형태에 따라 업종코드가 달라질 수 있어요.</p>
-    <h3>환급금은 언제 들어오나요?</h3>
-    <p>5월 신고 후 보통 6월 말~7월 초에 신고서에 적은 계좌로 입금됩니다. 지방소득세 환급은 별도로 들어와요. 정확한 일정은 국세청 안내를 확인하세요.</p>
-  </div>
-
-  <div class="links">
-    <a href="/"><b>스마트스토어·쿠팡 마진 계산기</b><span>수수료·배송비를 넣고 셀러 순이익과 손익분기 판매가 계산</span></a>
-    <a href="/vat"><b>부가세·간이과세 비교 계산기</b><span>간이과세자와 일반과세자, 내 매출로는 어느 쪽이 유리할까</span></a>
-    <a href="/salary"><b>연봉 실수령액 계산기</b><span>2026년 4대보험·소득세를 빼고 월급 실수령액 계산</span></a>
-    <a href="/guide-vat"><b>부가세 가이드</b><span>사업자등록과 부가세 신고, 처음 셀러가 알아야 할 것</span></a>
-  </div>
-
-  <nav class="bottom" aria-label="하단 메뉴">
-    <a href="/">마진 계산기</a>
-    <a href="/vat">부가세 계산기</a>
-    <a href="/salary">연봉 실수령액</a>
-    <a href="/guide-smartstore">스마트스토어 가이드</a>
-    <a href="/guide-coupang">쿠팡 가이드</a>
-    <a href="/guide-vat">부가세 가이드</a>
-    <a href="/guide-rocket">로켓그로스 가이드</a>
-    <a href="/guide-start">셀러 시작 가이드</a>
-    <a href="/about">소개</a>
-    <a href="/privacy">개인정보처리방침</a>
-  </nav>
-
-  <footer>
-    <p>기준일 2026-12-17. 근거: 소득세법 제50조(기본공제 150만 원)·제55조(기본세율 6~45%)·제59조의2(자녀세액공제)·제59조의4(표준세액공제 7만 원)·제70조(신고기한)·제129조(사업소득 원천징수 3%), 지방세법 제103조의13(개인지방소득세 특별징수 10%), 국세청 종합소득세 세율 안내, 2025년 귀속 경비율 고시(국세청고시 제2026-14호, 2026.3.30 시행). 2026년 귀속 단순경비율은 고시 전이라 미확인으로, 최신 고시 값으로 어림 계산했어요.</p>
-    <p>이 계산기는 참고용 추정 도구이며 세무 자문이 아닙니다. 실제 세액은 업종코드, 장부·기준경비율 적용 여부, 다른 소득 합산, 각종 공제·감면과 가산세에 따라 달라질 수 있어요. 신고 전 홈택스 모의계산이나 세무 전문가 상담으로 확인하세요.</p>
-  </footer>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"욱컴퍼니 프리랜서 3.3% 환급 계산기","url":"https://uk-margin-calc.pages.dev/freelancer","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"연 수입과 업종 단순경비율을 넣으면 3.3% 원천징수 기납부세액과 종합소득세 결정세액을 비교해 예상 환급액·추가 납부액을 계산하는 무료 계산기"},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://uk-margin-calc.pages.dev/"},{"@type":"ListItem","position":2,"name":"프리랜서 3.3% 환급 계산기","item":"https://uk-margin-calc.pages.dev/freelancer"}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"3.3%를 뗐으면 세금은 끝난 것 아닌가요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 3.3%(소득세 3%+지방소득세 0.3%)는 미리 낸 돈이라 다음 해 5월 1일~31일 종합소득세 신고에서 기납부세액으로 정산해야 합니다. 신고하지 않으면 환급받을 돈도 못 받습니다."}},
+{"@type":"Question","name":"프리랜서 환급액은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"예상 환급액 = 미리 낸 3.3% − 결정세액(지방소득세 포함)입니다. 결정세액은 수입에서 단순경비율 필요경비와 인적공제(1인당 150만 원)를 빼고 기본세율 6~45%를 적용한 뒤 세액공제를 뺀 값입니다."}},
+{"@type":"Question","name":"단순경비율은 누구나 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"인적용역 프리랜서는 직전 연도 수입금액 3,600만 원 미만이고 그해 수입이 간편장부대상 기준 7,500만 원 미만일 때 단순경비율 신고가 가능합니다. 그 이상이면 기준경비율·장부 신고 대상이라 실제 세금이 달라질 수 있습니다."}},
+{"@type":"Question","name":"직장 다니면서 프리랜서 수입도 있으면요?","acceptedAnswer":{"@type":"Answer","text":"근로소득과 사업소득을 합쳐 종합소득세로 신고해야 해서 이 계산기만으로는 부족합니다. 합산하면 과세표준이 올라가 세율 구간이 높아질 수 있으니 홈택스 모의계산으로 확인하세요."}},
+{"@type":"Question","name":"입력한 수입이 서버에 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 모든 계산은 브라우저 안에서만 이뤄지며 입력값은 전송·저장되지 않습니다. 즐겨찾기와 최근 본 도구만 이 기기의 브라우저에 남습니다."}}]}]}
+</script></head><body>
+<header><div class="wrap"><a class="logo" href="/">욱컴퍼니<small>유쾌하게 돈 새는 구멍 막는 중</small></a>
+<nav><a href="/margin">마진 계산기</a><a href="/vat">부가세</a><a href="/salary">연봉 실수령액</a><a href="/freelancer">프리랜서 3.3%</a><a href="/text-counter">글자수세기</a><a href="/about">소개</a></nav></div></header>
+<section class="hero"><div class="wrap"><div class="eyebrow">프리랜서 세금 도구 · 가입 없이 무료 · 기준일 2026-12-17 · 입력 미저장</div>
+<h1>프리랜서 3.3% 환급 계산기 —<br>5월에 <em>얼마 돌려받을지</em> 먼저 보세요</h1>
+<p>3.3%는 최종 세금이 아니라 미리 낸 돈입니다. 연 수입과 업종만 넣으면 5월 종합소득세 결정세액과 비교해 예상 환급액·추가 납부액을 바로 보여줍니다.</p>
+<div class="chips" aria-label="자주 찾는 검색">
+<a href="#calc">3.3% 환급 계산</a><a href="#compare">수입별 환급표</a><a href="#rates">업종별 경비율</a><a href="#checklist">5월 신고 체크리스트</a><a href="#faq">자주 묻는 질문</a>
+</div></div></section>
+<main class="wrap">
+<p class="crumb"><a href="/">홈</a> › 프리랜서 3.3% 환급 계산기</p>
+<div class="stickybar" aria-live="polite">
+<div><span id="barCap">예상 환급액</span><b id="barDiff">-</b></div>
+<div><span>미리 낸 세금 3.3%</span><b id="barPrepaid">-</b></div>
+<div><span>결정세액(지방세 포함)</span><b id="barDecided">-</b></div>
+<div><span>수입 대비 실효세율</span><b id="barRate">-</b></div>
 </div>
 
+<div class="cols" id="calc">
+<section class="box" aria-label="입력">
+<h2 style="margin-top:0;border:0;padding:0;font-size:20px">1. 내 수입 조건 고르기</h2>
+<div class="preset" aria-label="수입 프리셋">
+<button type="button" data-preset="12000000">연 1,200만 원</button>
+<button type="button" data-preset="30000000" class="on">연 3,000만 원</button>
+<button type="button" data-preset="50000000">연 5,000만 원</button>
+<button type="button" data-preset="60000000">연 6,000만 원</button>
+</div>
+<label for="revenue">연 수입 (원) <small>3.3% 떼기 전 1년 합계</small></label>
+<input type="number" id="revenue" value="30000000" min="0" step="100000" inputmode="numeric">
+<input type="range" id="revenueRange" min="0" max="100000000" step="500000" value="30000000" aria-label="연 수입 슬라이더">
+<div class="chips"><button type="button" data-add="revenue:1000000">+100만</button><button type="button" data-add="revenue:10000000">+1,000만</button><button type="button" data-add="revenue:-1000000">−100만</button></div>
+<label for="industry">업종 (단순경비율) <small>2025년 귀속 국세청 고시 · 2026년 귀속은 고시 전이라 미확인</small></label>
+<select id="industry">
+<option value="940909" selected>기타 인적용역·컴퓨터프로그래머 (940909) · 64.1%</option>
+<option value="940926">소프트웨어 프리랜서 (940926) · 64.4%</option>
+<option value="940903">학원강사·과외교습자·재단사 (940903) · 61.7%</option>
+<option value="940912">방과후강사 (940912) · 69.3%</option>
+<option value="940906">보험설계사 (940906) · 77.6%</option>
+<option value="940100">작가 (940100) · 58.7%</option>
+<option value="940600">자문·강의·지도·고문료 (940600) · 58.4%</option>
+<option value="940306">1인 미디어 콘텐츠 창작자 (940306) · 64.1%</option>
+<option value="custom">직접 입력 (내 업종코드 경비율)</option>
+</select>
+<div class="grid2" id="customRow" style="display:none">
+<div><label for="customBasic">경비율 기본율 (%) <small>수입 4천만 원까지</small></label><input type="number" id="customBasic" value="64.1" min="0" max="100" step="0.1" inputmode="decimal"></div>
+<div><label for="customExcess">경비율 초과율 (%) <small>4천만 원 초과분</small></label><input type="number" id="customExcess" value="49.7" min="0" max="100" step="0.1" inputmode="decimal"></div>
+</div>
+<div class="grid2">
+<div><label for="family">인적공제 대상 가족 수 <small>본인 포함, 1인당 150만 원</small></label><input type="number" id="family" value="1" min="1" max="20" step="1" inputmode="numeric"></div>
+<div><label for="children">자녀세액공제 대상 자녀 수 <small>1명 25만·2명 55만·3명부터 +40만/명</small></label><input type="number" id="children" value="0" min="0" max="10" step="1" inputmode="numeric"></div>
+<div><label for="otherDeduct">그 밖의 소득공제 (원) <small>국민연금 보험료·노란우산 등</small></label><input type="number" id="otherDeduct" value="0" min="0" step="10000" inputmode="numeric"></div>
+<div><label for="otherCredit">그 밖의 세액공제 (원) <small>연금계좌·기부금 등</small></label><input type="number" id="otherCredit" value="0" min="0" step="10000" inputmode="numeric"></div>
+<div><label for="prepaid">미리 낸 세금 직접 입력 (원) <small>비우면 수입×3.3% 자동</small></label><input type="number" id="prepaid" value="" min="0" step="1000" inputmode="numeric" placeholder="자동: 수입 × 3.3%"></div>
+<div><label class="tgl" style="margin-top:34px"><input type="checkbox" id="standardCredit" checked><span>표준세액공제 7만 원 적용 <small>(근로소득 없는 경우 등)</small></span></label></div>
+</div>
+<div class="warn" id="warnBox"></div>
+<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:18px">
+<button type="button" class="btn gold" id="copyBtn">결과 복사하기</button>
+<button type="button" class="btn ghost" id="shareBtn">공유하기</button>
+<button type="button" class="btn ghost" id="favBtn">★ 즐겨찾기</button>
+</div>
+<p id="copyMsg" class="sub" style="margin-top:10px" aria-live="polite"></p>
+<p class="sub" style="font-size:13px">입력값은 서버로 전송·저장되지 않습니다. 즐겨찾기·최근 본 도구만 이 기기 브라우저(localStorage)에 남습니다.</p>
+</section>
+
+<section class="box" aria-label="결과">
+<h2 style="margin-top:0;border:0;padding:0;font-size:20px">2. 결과 — 답 먼저</h2>
+<p style="margin:4px 0"><span class="sub" id="rCap">예상 환급액 (5월 신고 시)</span><br><span class="big" id="rDiff">-</span></p>
+<table>
+<tr><th>항목</th><th>계산 기준</th><th class="r">금액</th></tr>
+<tbody id="detailBody"></tbody>
+</table>
+<h3>미리 낸 돈 vs 실제 세금</h3>
+<svg id="chart" viewBox="0 0 560 150" width="100%" role="img" aria-label="기납부세액과 결정세액 비교 막대 그래프"></svg>
+<div class="note" id="verdict"></div>
+</section>
+</div>
+
+<h2>딱 3개만 하면, 5월 정산이 쉬워져요</h2>
+<p class="sub">기한 순서대로 모았습니다. 지금 할 일부터 하나씩 눌러 확인하세요.</p>
+<div class="todo">
+<a href="#checklist"><small>지금</small><br><b>원천징수영수증 모으기</b><br>지급처별 세전 금액·떼인 세금 합계 확인</a>
+<a href="#rates"><small>신고 전</small><br><b>내 업종코드·경비율 확인</b><br>홈택스 신고도움 서비스에서 조회</a>
+<a href="/yearend-tax"><small>5월 1~31일</small><br><b>종합소득세 신고·정산</b><br>환급 계좌 등록까지 한 번에</a>
+</div>
+<p class="sub" style="font-size:13px;margin-top:10px">최근 본 도구: <span id="ukRecent">없음</span></p>
+
+<h2 id="compare">수입 구간별 환급·추가 납부 비교표</h2>
+<p class="sub">위 업종·가족·공제 조건을 그대로 적용했습니다. 수입이 늘수록 환급이 줄다가 어느 지점부터 추가 납부로 바뀝니다. 내 조건의 전환 지점은 <b id="breakeven">-</b> 부근입니다.</p>
+<div class="box" style="margin-top:0"><table>
+<tr><th>연 수입</th><th class="r">소득금액</th><th class="r">결정세액(지방세 포함)</th><th class="r">미리 낸 3.3%</th><th class="r">환급 / 추가 납부</th></tr>
+<tbody id="compareBody"></tbody>
+</table></div>
+
+<h2>건당 3.3% 떼면 실제로 얼마 들어올까</h2>
+<p class="sub">소득세 3%(10원 미만 절사) + 지방소득세는 소득세의 10%(10원 미만 절사)입니다. 계약 금액을 정할 때 역산 감각으로 쓰세요.</p>
+<div class="box" style="margin-top:0"><table>
+<tr><th>세전 금액</th><th class="r">소득세 3%</th><th class="r">지방소득세 0.3%</th><th class="r">실수령액</th></tr>
+<tr><td>100만 원</td><td class="r">30,000원</td><td class="r">3,000원</td><td class="r"><b>967,000원</b></td></tr>
+<tr><td>250만 원</td><td class="r">75,000원</td><td class="r">7,500원</td><td class="r"><b>2,417,500원</b></td></tr>
+<tr><td>500만 원</td><td class="r">150,000원</td><td class="r">15,000원</td><td class="r"><b>4,835,000원</b></td></tr>
+<tr><td>1,000만 원</td><td class="r">300,000원</td><td class="r">30,000원</td><td class="r"><b>9,670,000원</b></td></tr>
+</table></div>
+
+<h2 id="rates">업종별 단순경비율 (2025년 귀속 고시)</h2>
+<p class="sub">인적용역(940으로 시작)은 수입 4천만 원까지 기본율, 넘는 부분은 초과율을 적용합니다. 2026년 귀속 경비율은 고시 전이라 <b>미확인</b>이며, 이 계산기는 최신 고시 값으로 어림 계산합니다.</p>
+<div class="box" style="margin-top:0"><table>
+<tr><th>업종코드</th><th>업종</th><th class="r">기본율</th><th class="r">초과율</th></tr>
+<tr><td>940909</td><td>기타 인적용역·컴퓨터프로그래머</td><td class="r">64.1%</td><td class="r">49.7%</td></tr>
+<tr><td>940926</td><td>소프트웨어 프리랜서</td><td class="r">64.4%</td><td class="r">50.2%</td></tr>
+<tr><td>940903</td><td>학원강사·과외교습자·재단사</td><td class="r">61.7%</td><td class="r">46.4%</td></tr>
+<tr><td>940912</td><td>방과후강사</td><td class="r">69.3%</td><td class="r">57.0%</td></tr>
+<tr><td>940906</td><td>보험설계사</td><td class="r">77.6%</td><td class="r">68.6%</td></tr>
+<tr><td>940100</td><td>작가</td><td class="r">58.7%</td><td class="r">42.2%</td></tr>
+<tr><td>940600</td><td>자문·강의·지도·고문료</td><td class="r">58.4%</td><td class="r">41.8%</td></tr>
+<tr><td>940306</td><td>1인 미디어 콘텐츠 창작자</td><td class="r">64.1%</td><td class="r">49.7%</td></tr>
+</table></div>
+
+<h2>계산 기준 — 가정부터 밝힙니다</h2>
+<div class="box" style="margin-top:0">
+<p><b>가정:</b> 3.3% 사업소득만 있고 다른 소득(근로·기타 등)이 없으며, 단순경비율로 신고하고, 가산세·중간예납·개별 감면은 없다고 봅니다. 이 가정이 깨지면 실제 세액이 달라집니다.</p>
+<ul>
+<li><b>소득금액</b> = 수입 − 필요경비(수입 × 단순경비율, 4천만 원 초과분은 초과율)</li>
+<li><b>과세표준</b> = 소득금액 − 인적공제(1인당 150만 원, 소득세법 제50조) − 그 밖의 소득공제</li>
+<li><b>산출세액</b> = 과세표준 × 기본세율(1,400만 원 이하 6%, 5,000만 원 이하 15%, 8,800만 원 이하 24%, 1.5억 원 이하 35%, 3억 원 이하 38%, 5억 원 이하 40%, 10억 원 이하 42%, 초과 45%) − 누진공제 (소득세법 제55조)</li>
+<li><b>결정세액</b> = 산출세액 − 세액공제(표준 7만 원·자녀 등) + 지방소득세(결정세액의 10%)</li>
+<li><b>환급·추가 납부</b> = 미리 낸 3.3% − 결정세액 합계. 양수면 환급, 음수면 그만큼 더 냅니다.</li>
+</ul>
+<p><b>예시:</b> 연 수입 3,000만 원, 940909(64.1%), 본인 공제만 있으면 소득금액 1,077만 원, 과세표준 927만 원, 산출세액 556,200원에서 표준세액공제 7만 원을 빼 결정세액 486,200원+지방소득세 48,620원=534,820원. 미리 낸 99만 원과의 차이 <b>455,180원 환급</b>입니다. 수입 6,000만 원이면 결정세액 합계 2,318,800원이 미리 낸 198만 원보다 많아 <b>338,800원 추가 납부</b>입니다.</p>
+</div>
+
+<h2 id="checklist">5월 신고 전 체크리스트</h2>
+<div class="box" style="margin-top:0"><ul class="chk">
+<li>지급처별 원천징수영수증으로 세전 합계와 떼인 세금을 맞췄나요?</li>
+<li>홈택스 신고도움 서비스에서 내 업종코드와 경비율을 확인했나요?</li>
+<li>직전 연도 수입 3,600만 원 미만이라 단순경비율 대상인지 확인했나요?</li>
+<li>근로소득 등 다른 소득이 있으면 합산 신고 대상인지 확인했나요?</li>
+<li>국민연금 보험료·노란우산공제 등 소득공제 자료를 챙겼나요?</li>
+<li>환급받을 계좌를 신고서에 정확히 적었나요? (지방소득세 환급은 별도 입금)</li>
+</ul></div>
+
+<h2 id="faq">자주 묻는 질문</h2>
+<details><summary>3.3%를 뗐으면 세금은 끝난 것 아닌가요?</summary><p>아닙니다. 3.3%는 미리 낸 돈이라 다음 해 5월 1~31일 종합소득세 신고(소득세법 제70조)에서 정산이 끝납니다. 신고하지 않으면 환급받을 돈도 못 받고, 소득이 크면 무신고 가산세가 붙을 수 있습니다.</p></details>
+<details><summary>수입 얼마부터 환급이 추가 납부로 바뀌나요?</summary><p>업종 경비율과 공제에 따라 다릅니다. 위 비교표 위쪽에 내 조건의 전환 지점을 실시간으로 표시했습니다. 경비율 64.1%에 본인 공제만 있는 기본 조건에서는 연 수입 약 5,300만 원 안팎입니다.</p></details>
+<details><summary>직장 다니면서 프리랜서 수입도 있으면요?</summary><p>근로소득과 사업소득을 합쳐 신고해야 해서 이 계산기만으로는 부족합니다. 합산하면 세율 구간이 높아질 수 있으니 홈택스 모의계산이나 세무 상담으로 확인하세요.</p></details>
+<details><summary>자녀가 있으면 얼마나 줄어요?</summary><p>인적공제와 별도로 자녀세액공제 대상 1명 25만 원, 2명 55만 원, 3명부터 1명당 40만 원씩 산출세액에서 뺍니다(소득세법 제59조의2). 대상 연령은 귀속연도마다 단계적으로 오르고 있어 신고 연도 기준 확인이 필요합니다.</p></details>
+<details><summary>경비율이 내 업종과 다르면요?</summary><p>업종 선택에서 "직접 입력"을 골라 홈택스 경비율 조회나 신고 안내문의 업종코드 경비율을 넣으세요. 같은 일도 계약 형태에 따라 업종코드가 달라질 수 있습니다.</p></details>
+<details><summary>환급금은 언제 들어오나요?</summary><p>5월 신고 후 보통 6월 말~7월 초에 신고서 계좌로 입금되고, 지방소득세 환급은 별도로 들어옵니다. 정확한 일정은 국세청 안내를 확인하세요.</p></details>
+
+<h2>다음에 볼 도구</h2>
+<p class="sub">프리랜서 정산을 봤다면 연봉·부가세·글쓰기 도구도 이어서 확인하세요.</p>
+<div class="core">
+<a class="card" href="/salary"><span class="tag">월급 계산</span><b>연봉 실수령액 계산기</b><span>4대보험·소득세를 빼고 월 실수령액 계산</span></a>
+<a class="card" href="/vat"><span class="tag">사업자 전환</span><b>부가세·간이과세 비교</b><span>사업자등록하면 어느 쪽이 유리할까</span></a>
+<a class="card" href="/text-counter"><span class="tag">글쓰기</span><b>글자수세기</b><span>공백 포함·제외, 바이트 실시간 카운트</span></a>
+<a class="card" href="/margin"><span class="tag">셀러 도구</span><b>마진 계산기</b><span>스마트스토어·쿠팡 수수료 빼고 순이익</span></a>
+</div>
+<p class="note"><b>출처·기준일 2026-12-17:</b> 소득세법 제50조·제55조·제59조의2·제59조의4·제70조·제129조, 지방세법 제103조의13 (<a href="https://www.law.go.kr/법령/소득세법" target="_blank" rel="noopener">국가법령정보센터 소득세법</a>), <a href="https://www.nts.go.kr" target="_blank" rel="noopener">국세청</a> 종합소득세 안내, 2025년 귀속 경비율 고시(국세청고시 제2026-14호). 2026년 귀속 단순경비율은 고시 전이라 <b>미확인</b>으로 최신 고시 값으로 어림 계산했습니다. 원천징수 3% 인하 논의는 확정 전이라 반영하지 않았습니다(미확정). 이 계산기는 참고용 추정이며 세무 자문이 아닙니다. 신고 전 <a href="https://www.hometax.go.kr" target="_blank" rel="noopener">홈택스</a> 모의계산으로 확인하세요.</p>
+</main>
+<footer><div class="wrap"><b>욱컴퍼니</b> · 가입 없이 바로 쓰는 무료 계산기<br>
+<a href="/">홈</a> · <a href="/about">소개</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/links">링크 모음</a></div></footer>
 <script>
 (function(){
-  "use strict";
-  var $ = function(id){ return document.getElementById(id); };
-  var fmt = function(n){ return Math.round(n).toLocaleString("ko-KR") + "원"; };
-  var floor10 = function(x){ return Math.floor(x/10)*10; };
-
-  // 2025년 귀속 단순경비율 (국세청고시 제2026-14호) 기본율/초과율
-  var INDUSTRIES = {
-    "940909": {basic:64.1, excess:49.7},
-    "940926": {basic:64.4, excess:50.2},
-    "940903": {basic:61.7, excess:46.4},
-    "940912": {basic:69.3, excess:57.0},
-    "940906": {basic:77.6, excess:68.6},
-    "940100": {basic:58.7, excess:42.2},
-    "940600": {basic:58.4, excess:41.8},
-    "940306": {basic:64.1, excess:49.7}
-  };
-
-  function grossTax(base){
-    var brackets = [
-      [14000000,0.06,0],[50000000,0.15,1260000],[88000000,0.24,5760000],
-      [150000000,0.35,15440000],[300000000,0.38,19940000],[500000000,0.40,25940000],
-      [1000000000,0.42,35940000],[Infinity,0.45,65940000]
-    ];
-    for (var i=0;i<brackets.length;i++){
-      if (base <= brackets[i][0]) return {tax: Math.max(0, base*brackets[i][1] - brackets[i][2]), rate: brackets[i][1], deduct: brackets[i][2]};
-    }
-    return {tax:0, rate:0, deduct:0};
-  }
-  function childCredit(n){
-    if (n<=0) return 0;
-    if (n===1) return 250000;
-    return 550000 + (n-2)*400000;
-  }
-
-  // revenue: 연 수입, basic/excess: 경비율(%), family: 인적공제 대상 수(본인 포함),
-  // children: 자녀세액공제 대상 수, otherDeduct/otherCredit: 그 밖의 공제,
-  // standard: 표준세액공제 적용 여부, prepaidOverride: 기납부 직접 입력(없으면 null)
-  function calculate(revenue, basic, excess, family, children, otherDeduct, otherCredit, standard, prepaidOverride){
-    var expense = Math.min(revenue, 40000000) * basic/100
-                + Math.max(0, revenue - 40000000) * excess/100;
-    var incomeAmt = revenue - expense;
-    var personal = family * 1500000;
-    var taxBase = Math.max(0, incomeAmt - personal - otherDeduct);
-    var g = grossTax(taxBase);
-    var credits = childCredit(children) + (standard ? 70000 : 0) + otherCredit;
-    var decided = Math.max(0, g.tax - credits);
-    var localTax = floor10(decided * 0.1);
-    var totalDecided = decided + localTax;
-
-    var prepaidIncome = floor10(revenue * 0.03);
-    var prepaidLocal = floor10(prepaidIncome * 0.1);
-    var prepaidTotal = (prepaidOverride === null || prepaidOverride === undefined || isNaN(prepaidOverride))
-      ? prepaidIncome + prepaidLocal : prepaidOverride;
-
-    return {
-      revenue: revenue, expense: expense, incomeAmt: incomeAmt,
-      personal: personal, taxBase: taxBase,
-      gross: g.tax, rate: g.rate, rateDeduct: g.deduct,
-      childCredit: childCredit(children), standardCredit: standard ? 70000 : 0,
-      credits: credits, decided: decided, localTax: localTax, totalDecided: totalDecided,
-      prepaidIncome: prepaidIncome, prepaidLocal: prepaidLocal, prepaidTotal: prepaidTotal,
-      diff: prepaidTotal - totalDecided
-    };
-  }
-
-  function readInputs(){
-    var code = $("industry").value;
-    var basic, excess;
-    if (code === "custom"){
-      basic = parseFloat($("customBasic").value) || 0;
-      excess = parseFloat($("customExcess").value) || 0;
-    } else {
-      basic = INDUSTRIES[code].basic;
-      excess = INDUSTRIES[code].excess;
-    }
-    var prepaidRaw = $("prepaid").value;
-    return {
-      revenue: parseFloat($("revenue").value) || 0,
-      basic: basic, excess: excess,
-      family: Math.max(1, parseInt($("family").value,10) || 1),
-      children: Math.max(0, parseInt($("children").value,10) || 0),
-      otherDeduct: parseFloat($("otherDeduct").value) || 0,
-      otherCredit: parseFloat($("otherCredit").value) || 0,
-      standard: $("standardCredit").checked,
-      prepaid: prepaidRaw === "" ? null : (parseFloat(prepaidRaw) || 0)
-    };
-  }
-
-  function render(){
-    $("customRow").style.display = $("industry").value === "custom" ? "grid" : "none";
-    var inp = readInputs();
-    var r = calculate(inp.revenue, inp.basic, inp.excess, inp.family, inp.children,
-                      inp.otherDeduct, inp.otherCredit, inp.standard, inp.prepaid);
-
-    var box = $("resultBox");
-    if (r.diff >= 0){
-      box.className = "result";
-      $("resultCap").textContent = "예상 환급액 (5월 종합소득세 신고 시)";
-      $("resultNet").textContent = fmt(r.diff);
-    } else {
-      box.className = "result pay";
-      $("resultCap").textContent = "예상 추가 납부액 (5월 종합소득세 신고 시)";
-      $("resultNet").textContent = fmt(-r.diff);
-    }
-    $("resultSub").textContent = "미리 낸 세금 " + fmt(r.prepaidTotal) + " − 결정세액(지방소득세 포함) " + fmt(r.totalDecided)
-      + " · 수입 대비 결정세액 약 " + (inp.revenue > 0 ? (r.totalDecided/inp.revenue*100).toFixed(2) : "0") + "%";
-
-    var warn = $("warnBox");
-    if (inp.revenue >= 75000000){
-      warn.style.display = "block";
-      warn.textContent = "수입이 7,500만 원 이상이면 간편장부대상 기준을 넘어 단순경비율 신고가 어려울 수 있어요. 장부 신고나 기준경비율 적용 시 실제 세금이 이 계산과 크게 달라질 수 있으니 세무 상담을 권합니다.";
-    } else if (inp.revenue >= 36000000){
-      warn.style.display = "block";
-      warn.textContent = "단순경비율은 직전 연도 수입이 3,600만 원 미만일 때 쓸 수 있어요. 작년 수입이 3,600만 원 이상이었다면 기준경비율·장부 신고 대상이라 실제 세금이 달라질 수 있습니다.";
-    } else {
-      warn.style.display = "none";
-    }
-
-    var expenseNote = inp.revenue > 40000000
-      ? "4천만 원까지 " + inp.basic + "% + 초과분 " + inp.excess + "%"
-      : "수입 × " + inp.basic + "%";
-    var rows = [
-      ["연 수입 (사업소득)", "3.3% 떼기 전 합계", r.revenue],
-      ["필요경비 (단순경비율)", expenseNote, -r.expense],
-      ["소득금액", "수입 − 필요경비", r.incomeAmt],
-      ["인적공제", inp.family + "명 × 150만 원", -r.personal],
-      ["그 밖의 소득공제", "직접 입력", -inp.otherDeduct],
-      ["과세표준", "소득금액 − 소득공제", r.taxBase],
-      ["산출세액", "과세표준 × " + Math.round(r.rate*100) + "%" + (r.rateDeduct ? " − 누진공제 " + fmt(r.rateDeduct) : ""), r.gross],
-      ["세액공제", "표준 " + fmt(r.standardCredit) + " + 자녀 " + fmt(r.childCredit) + " + 그 밖 " + fmt(inp.otherCredit), -Math.min(r.credits, r.gross)],
-      ["결정세액 (소득세)", "산출세액 − 세액공제", r.decided],
-      ["지방소득세", "결정세액 × 10%", r.localTax],
-      ["결정세액 합계", "소득세 + 지방소득세", r.totalDecided],
-      ["미리 낸 세금 (기납부)", inp.prepaid === null
-        ? "소득세 3% " + fmt(r.prepaidIncome) + " + 지방소득세 " + fmt(r.prepaidLocal)
-        : "직접 입력", -r.prepaidTotal]
-    ];
-    var html = "";
-    rows.forEach(function(row){
-      var amt = row[2] < 0 ? "−" + fmt(-row[2]) : fmt(row[2] + 0);
-      html += "<tr><td>" + row[0] + "</td><td style='color:var(--sub);font-size:.85rem'>" + row[1] + "</td><td>" + amt + "</td></tr>";
-    });
-    html += "<tr class='total'><td>" + (r.diff >= 0 ? "예상 환급액" : "예상 추가 납부액") + "</td><td></td><td>" + fmt(Math.abs(r.diff)) + "</td></tr>";
-    $("detailBody").innerHTML = html;
-
-    var cmp = "";
-    [10000000,20000000,30000000,40000000,50000000,60000000,80000000].forEach(function(rev){
-      var cr = calculate(rev, inp.basic, inp.excess, inp.family, inp.children,
-                         inp.otherDeduct, inp.otherCredit, inp.standard, null);
-      var diffTxt = cr.diff >= 0 ? "환급 " + fmt(cr.diff) : "추가 납부 " + fmt(-cr.diff);
-      cmp += "<tr><td>" + (rev/10000).toLocaleString("ko-KR") + "만 원</td><td>" + fmt(cr.incomeAmt) + "</td><td>" + fmt(cr.totalDecided) + "</td><td><b>" + diffTxt + "</b></td></tr>";
-    });
-    $("compareBody").innerHTML = cmp;
-  }
-
-  ["revenue","industry","customBasic","customExcess","family","children","otherDeduct","otherCredit","prepaid","standardCredit"].forEach(function(id){
-    $(id).addEventListener("input", render);
-    $(id).addEventListener("change", render);
-  });
-  render();
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var fmt=function(n){return Math.round(n).toLocaleString("ko-KR")+"원"};
+var floor10=function(x){return Math.floor(x/10)*10};
+var INDUSTRIES={"940909":{basic:64.1,excess:49.7},"940926":{basic:64.4,excess:50.2},"940903":{basic:61.7,excess:46.4},"940912":{basic:69.3,excess:57.0},"940906":{basic:77.6,excess:68.6},"940100":{basic:58.7,excess:42.2},"940600":{basic:58.4,excess:41.8},"940306":{basic:64.1,excess:49.7}};
+function grossTax(base){
+ var b=[[14000000,0.06,0],[50000000,0.15,1260000],[88000000,0.24,5760000],[150000000,0.35,15440000],[300000000,0.38,19940000],[500000000,0.40,25940000],[1000000000,0.42,35940000],[Infinity,0.45,65940000]];
+ for(var i=0;i<b.length;i++){if(base<=b[i][0])return{tax:Math.max(0,base*b[i][1]-b[i][2]),rate:b[i][1],deduct:b[i][2]}}
+ return{tax:0,rate:0,deduct:0};
+}
+function childCredit(n){if(n<=0)return 0;if(n===1)return 250000;return 550000+(n-2)*400000}
+function calculate(revenue,basic,excess,family,children,otherDeduct,otherCredit,standard,prepaidOverride){
+ var expense=Math.min(revenue,40000000)*basic/100+Math.max(0,revenue-40000000)*excess/100;
+ var incomeAmt=revenue-expense,personal=family*1500000;
+ var taxBase=Math.max(0,incomeAmt-personal-otherDeduct);
+ var g=grossTax(taxBase);
+ var credits=childCredit(children)+(standard?70000:0)+otherCredit;
+ var decided=Math.max(0,g.tax-credits);
+ var localTax=floor10(decided*0.1),totalDecided=decided+localTax;
+ var prepaidIncome=floor10(revenue*0.03),prepaidLocal=floor10(prepaidIncome*0.1);
+ var prepaidTotal=(prepaidOverride===null||prepaidOverride===undefined||isNaN(prepaidOverride))?prepaidIncome+prepaidLocal:prepaidOverride;
+ return{revenue:revenue,expense:expense,incomeAmt:incomeAmt,personal:personal,taxBase:taxBase,gross:g.tax,rate:g.rate,rateDeduct:g.deduct,childCredit:childCredit(children),standardCredit:standard?70000:0,credits:credits,decided:decided,localTax:localTax,totalDecided:totalDecided,prepaidIncome:prepaidIncome,prepaidLocal:prepaidLocal,prepaidTotal:prepaidTotal,diff:prepaidTotal-totalDecided};
+}
+function readInputs(){
+ var code=$("industry").value,basic,excess;
+ if(code==="custom"){basic=parseFloat($("customBasic").value)||0;excess=parseFloat($("customExcess").value)||0}
+ else{basic=INDUSTRIES[code].basic;excess=INDUSTRIES[code].excess}
+ var raw=$("prepaid").value;
+ return{revenue:parseFloat($("revenue").value)||0,basic:basic,excess:excess,family:Math.max(1,parseInt($("family").value,10)||1),children:Math.max(0,parseInt($("children").value,10)||0),otherDeduct:parseFloat($("otherDeduct").value)||0,otherCredit:parseFloat($("otherCredit").value)||0,standard:$("standardCredit").checked,prepaid:raw===""?null:(parseFloat(raw)||0)};
+}
+function bar(y,label,val,max,color){
+ var w=max>0?Math.max(2,Math.abs(val)/max*290):2;
+ return '<text x="0" y="'+(y+15)+'" font-size="13">'+label+'</text><rect x="120" y="'+y+'" width="'+w+'" height="18" rx="4" fill="'+color+'"/><text x="'+(128+w)+'" y="'+(y+15)+'" font-size="12.5">'+fmt(val)+'</text>';
+}
+function render(){
+ $("customRow").style.display=$("industry").value==="custom"?"grid":"none";
+ var inp=readInputs();
+ if(document.activeElement!==$("revenueRange"))$("revenueRange").value=Math.min(inp.revenue,100000000);
+ document.querySelectorAll("[data-preset]").forEach(function(b){b.className=parseFloat(b.dataset.preset)===inp.revenue?"on":""});
+ var r=calculate(inp.revenue,inp.basic,inp.excess,inp.family,inp.children,inp.otherDeduct,inp.otherCredit,inp.standard,inp.prepaid);
+ var refund=r.diff>=0;
+ $("barCap").textContent=refund?"예상 환급액":"예상 추가 납부액";
+ $("barDiff").textContent=fmt(Math.abs(r.diff));$("barDiff").className=refund?"":"neg";
+ $("barPrepaid").textContent=fmt(r.prepaidTotal);
+ $("barDecided").textContent=fmt(r.totalDecided);
+ $("barRate").textContent=inp.revenue>0?(r.totalDecided/inp.revenue*100).toFixed(2)+"%":"0%";
+ $("rCap").textContent=refund?"예상 환급액 (5월 신고 시)":"예상 추가 납부액 (5월 신고 시)";
+ var rd=$("rDiff");rd.textContent=fmt(Math.abs(r.diff));rd.className="big"+(refund?"":" neg");
+ var warn=$("warnBox");
+ if(inp.revenue>=75000000){warn.style.display="block";warn.textContent="수입 7,500만 원 이상이면 간편장부대상 기준을 넘어 단순경비율 신고가 어려울 수 있습니다. 장부·기준경비율 적용 시 실제 세금이 크게 달라질 수 있으니 세무 상담을 권합니다."}
+ else if(inp.revenue>=36000000){warn.style.display="block";warn.textContent="단순경비율은 직전 연도 수입 3,600만 원 미만일 때 쓸 수 있습니다. 작년 수입이 3,600만 원 이상이었다면 기준경비율·장부 신고 대상이라 실제 세금이 달라질 수 있습니다."}
+ else warn.style.display="none";
+ var expenseNote=inp.revenue>40000000?"4천만 원까지 "+inp.basic+"% + 초과분 "+inp.excess+"%":"수입 × "+inp.basic+"%";
+ var rows=[
+  ["연 수입 (사업소득)","3.3% 떼기 전 합계",r.revenue],
+  ["필요경비 (단순경비율)",expenseNote,-r.expense],
+  ["소득금액","수입 − 필요경비",r.incomeAmt],
+  ["인적공제",inp.family+"명 × 150만 원",-r.personal],
+  ["그 밖의 소득공제","직접 입력",-inp.otherDeduct],
+  ["과세표준","소득금액 − 소득공제",r.taxBase],
+  ["산출세액","과세표준 × "+Math.round(r.rate*100)+"%"+(r.rateDeduct?" − 누진공제 "+fmt(r.rateDeduct):""),r.gross],
+  ["세액공제","표준 "+fmt(r.standardCredit)+" + 자녀 "+fmt(r.childCredit)+" + 그 밖 "+fmt(inp.otherCredit),-Math.min(r.credits,r.gross)],
+  ["결정세액 (소득세)","산출세액 − 세액공제",r.decided],
+  ["지방소득세","결정세액 × 10%",r.localTax],
+  ["결정세액 합계","소득세 + 지방소득세",r.totalDecided],
+  ["미리 낸 세금 (기납부)",inp.prepaid===null?"소득세 3% "+fmt(r.prepaidIncome)+" + 지방소득세 "+fmt(r.prepaidLocal):"직접 입력",-r.prepaidTotal]
+ ];
+ var html="";
+ rows.forEach(function(row){html+="<tr><td>"+row[0]+"</td><td style='color:var(--mut);font-size:13px'>"+row[1]+"</td><td class='r'>"+(row[2]<0?"−"+fmt(-row[2]):fmt(row[2]))+"</td></tr>"});
+ html+="<tr><td><b>"+(refund?"예상 환급액":"예상 추가 납부액")+"</b></td><td></td><td class='r'><b>"+fmt(Math.abs(r.diff))+"</b></td></tr>";
+ $("detailBody").innerHTML=html;
+ var max=Math.max(r.prepaidTotal,r.totalDecided,1);
+ $("chart").innerHTML=bar(10,"미리 낸 3.3%",r.prepaidTotal,max,"#113c32")+bar(52,"결정세액 합계",r.totalDecided,max,"#d9a441")+bar(94,refund?"돌려받을 돈":"더 낼 돈",Math.abs(r.diff),max,refund?"#1d7a4f":"#b42318");
+ $("verdict").innerHTML=refund?"<b>약 "+fmt(r.diff)+" 돌려받을 것으로 보입니다.</b> 5월 신고를 해야 입금되니 원천징수영수증과 환급 계좌를 미리 챙기세요.":"<b>약 "+fmt(-r.diff)+" 더 낼 것으로 보입니다.</b> 5월 납부액을 미리 떼어 두고, 공제 자료를 챙겨 결정세액을 줄일 수 있는지 확인하세요.";
+ var cmp="";
+ [10000000,20000000,30000000,40000000,50000000,60000000,80000000].forEach(function(rev){
+  var cr=calculate(rev,inp.basic,inp.excess,inp.family,inp.children,inp.otherDeduct,inp.otherCredit,inp.standard,null);
+  cmp+="<tr><td>"+(rev/10000).toLocaleString("ko-KR")+"만 원</td><td class='r'>"+fmt(cr.incomeAmt)+"</td><td class='r'>"+fmt(cr.totalDecided)+"</td><td class='r'>"+fmt(cr.prepaidTotal)+"</td><td class='r'><b>"+(cr.diff>=0?"환급 "+fmt(cr.diff):"추가 납부 "+fmt(-cr.diff))+"</b></td></tr>";
+ });
+ $("compareBody").innerHTML=cmp;
+ var lo=0,hi=200000000,found=false;
+ for(var i=0;i<50;i++){var mid=(lo+hi)/2;var mr=calculate(mid,inp.basic,inp.excess,inp.family,inp.children,inp.otherDeduct,inp.otherCredit,inp.standard,null);if(mr.diff>=0){lo=mid;found=true}else hi=mid}
+ $("breakeven").textContent=found?"연 수입 약 "+Math.round(lo/10000).toLocaleString("ko-KR")+"만 원":"전환 지점 없음(전 구간 추가 납부 가능)";
+ return{inp:inp,r:r};
+}
+["revenue","industry","customBasic","customExcess","family","children","otherDeduct","otherCredit","prepaid","standardCredit"].forEach(function(id){
+ $(id).addEventListener("input",render);$(id).addEventListener("change",render);
+});
+$("revenueRange").addEventListener("input",function(){$("revenue").value=this.value;render()});
+document.querySelectorAll("[data-preset]").forEach(function(b){b.addEventListener("click",function(){$("revenue").value=b.dataset.preset;render()})});
+document.querySelectorAll("[data-add]").forEach(function(b){b.addEventListener("click",function(){
+ var p=b.dataset.add.split(":"),el=$(p[0]);el.value=Math.max(0,(parseFloat(el.value)||0)+parseFloat(p[1]));render()})});
+$("copyBtn").addEventListener("click",function(){
+ var o=render(),r=o.r;
+ var text="[욱컴퍼니 프리랜서 3.3%] 연 수입 "+fmt(o.inp.revenue)+" · 미리 낸 세금 "+fmt(r.prepaidTotal)+" · 결정세액(지방세 포함) "+fmt(r.totalDecided)+" · "+(r.diff>=0?"예상 환급 "+fmt(r.diff):"예상 추가 납부 "+fmt(-r.diff))+" https://uk-margin-calc.pages.dev/freelancer";
+ function done(){$("copyMsg").textContent="복사했습니다: "+text}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done,function(){$("copyMsg").textContent=text});
+ else $("copyMsg").textContent=text;
+});
+$("shareBtn").addEventListener("click",function(){
+ if(navigator.share)navigator.share({title:document.title,url:location.href});
+ else if(navigator.clipboard){navigator.clipboard.writeText(location.href);$("copyMsg").textContent="링크를 복사했습니다."}
+});
+$("favBtn").addEventListener("click",function(){
+ try{var k="uk-fav",a=JSON.parse(localStorage.getItem(k)||"[]");if(a.indexOf(location.pathname)<0)a.push(location.pathname);localStorage.setItem(k,JSON.stringify(a));$("copyMsg").textContent="즐겨찾기에 넣었습니다."}catch(e){$("copyMsg").textContent="즐겨찾기를 저장할 수 없습니다."}
+});
+try{var k2="uk-recent",a2=JSON.parse(localStorage.getItem(k2)||"[]");var p2=location.pathname;if(a2[0]!==p2){a2=[p2].concat(a2.filter(function(x){return x!==p2})).slice(0,5);localStorage.setItem(k2,JSON.stringify(a2))}$("ukRecent").textContent=a2.join(" · ")}catch(e){}
+render();
 })();
 </script>
-</body>
-</html>
+</body></html>
