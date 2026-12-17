@@ -1,0 +1,168 @@
+<!--
+욱컴퍼니 웹사이트 신규 페이지 — 2027 새해 인사말 모음
+작성: 2026-12-17 / 배포 예정 경로: https://uk-margin-calc.pages.dev/newyear-greeting
+- 상황별(직장 상사/거래처/가족/친구) 각 6개 + 덕담·연하장 6개, 복사 버튼 JS.
+- 수치·사실 주장 없음(인사 문구 창작). 간지·띠 표기는 검증 부담으로 넣지 않음.
+- 이름 자리표시자 [이름] 등은 사용자가 바꿔 쓰도록 안내.
+-->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 새해 인사말 모음 — 직장 상사·거래처·가족·친구 상황별 복사 문구</title>
+<meta name="description" content="2027년 새해 인사말을 상황별로 모았습니다. 직장 상사, 거래처, 가족, 친구에게 보낼 문구 각 6개와 덕담·연하장 문구까지, 버튼 하나로 복사해 바로 보내세요. 예의는 지키되 딱딱하지 않은 톤으로 골랐습니다.">
+<link rel="canonical" href="https://uk-margin-calc.pages.dev/newyear-greeting">
+<meta property="og:title" content="2027 새해 인사말 모음 — 상황별 복사 문구">
+<meta property="og:description" content="상사·거래처·가족·친구 상황별 새해 인사말. 복사 버튼으로 바로 사용하세요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://uk-margin-calc.pages.dev/newyear-greeting">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"새해 인사말은 언제 보내는 게 좋나요?","acceptedAnswer":{"@type":"Answer","text":"12월 31일 저녁부터 1월 1일 오전 사이가 무난합니다. 거래처·상사에게는 업무 시간대를 피해 아침 일찍이나 전날 저녁에 보내는 경우가 많습니다."}},
+{"@type":"Question","name":"상사에게 보내는 새해 인사에 덕담을 넣어도 되나요?","acceptedAnswer":{"@type":"Answer","text":"건강과 가정의 평안을 기원하는 정중한 덕담은 무난합니다. 다만 지나치게 친근한 표현이나 농담은 관계를 고려해 조절하세요."}},
+{"@type":"Question","name":"문구를 그대로 복사해 써도 되나요?","acceptedAnswer":{"@type":"Answer","text":"네. 복사 버튼을 눌러 붙여넣은 뒤, 이름 등 자리표시자만 본인 상황에 맞게 바꾸면 됩니다."}}
+]}
+</script>
+<style>
+:root{--green:#113c32;--gold:#d9a441;--ink:#1a1d21;--sub:#5b6470;--line:#e3e7ec;--bg:#f6f8fa;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+nav.menu{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+nav.menu a{font-size:.85rem;color:var(--sub);text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px}
+nav.menu a.on{background:var(--green);color:#fff;border-color:var(--green);font-weight:700}
+.hero{background:var(--green);color:#fff;border-radius:16px;padding:24px 20px;margin:12px 0 16px;border-bottom:4px solid var(--gold)}
+.hero h1{font-size:1.5rem;line-height:1.35;margin:0 0 8px}
+.hero p{margin:0;color:#d8e6e0;font-size:.95rem}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.tabs a{font-size:.88rem;text-decoration:none;color:var(--green);border:1px solid var(--gold);background:#fdf6e7;border-radius:999px;padding:6px 14px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+.card h2{font-size:1.1rem;margin:0 0 6px;color:var(--green)}
+.card .desc{font-size:.88rem;color:var(--sub);margin:0 0 12px}
+.msg{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;background:#fff}
+.msg p{margin:0 0 10px;white-space:pre-line}
+.msg button{padding:8px 16px;border-radius:8px;border:1px solid var(--green);background:var(--green);color:#fff;font-size:.88rem;font-weight:700;cursor:pointer}
+.msg button.done{background:var(--gold);border-color:var(--gold);color:#3a2a05}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+details summary{font-weight:700;cursor:pointer}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.links{grid-template-columns:1fr}}
+.links a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink)}
+.links a b{display:block;margin-bottom:4px;color:var(--green)}
+.links a span{font-size:.88rem;color:var(--sub)}
+footer{font-size:.82rem;color:var(--sub);margin-top:24px}
+a{color:var(--green)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="menu">
+<a href="/">마진 계산기</a><a href="/vat">부가세 계산기</a><a href="/salary">연봉 실수령액</a><a href="/holiday-2027">2027 공휴일</a><a href="/direct-buy-tax">해외직구 관세</a><a href="/text-counter">글자수세기</a><a href="/newyear-greeting" class="on">새해 인사말</a>
+</nav>
+
+<div class="hero">
+<h1>2027 새해 인사말 모음</h1>
+<p>상황별로 골라 복사 버튼만 누르면 바로 보낼 수 있습니다. 예의는 지키되 너무 딱딱하지 않게, 유쾌함 한 스푼을 얹은 문구로 모았습니다. [이름] 같은 자리표시자는 본인 상황에 맞게 바꿔 주세요.</p>
+</div>
+
+<div class="tabs">
+<a href="#boss">직장 상사</a><a href="#partner">거래처</a><a href="#family">가족</a><a href="#friend">친구</a><a href="#card">덕담·연하장</a>
+</div>
+
+<div class="card" id="boss">
+<h2>직장 상사에게</h2>
+<p class="desc">정중함이 기본, 감사의 한 줄이 핵심입니다.</p>
+<div class="msg"><p>부장님, 새해 복 많이 받으십시오. 지난 한 해 부족한 저를 이끌어 주셔서 감사했습니다. 2027년에도 건강하시고, 하시는 일마다 좋은 결실 맺으시길 바랍니다.</p><button type="button">복사하기</button></div>
+<div class="msg"><p>팀장님, 2027년 새해가 밝았습니다. 작년 한 해 배운 게 참 많았습니다. 올해는 배운 만큼 결과로 보여드리겠습니다. 새해 복 많이 받으세요!</p><button type="button">복사하기</button></div>
+<div class="msg"><p>새해 인사드립니다. 늘 방향을 잡아 주시고 믿고 맡겨 주셔서 감사합니다. 2027년 한 해도 건강과 평안이 가득하시길 기원합니다.</p><button type="button">복사하기</button></div>
+<div class="msg"><p>과장님, 새해 복 많이 받으세요. 바쁜 와중에도 챙겨 주신 덕분에 한 해를 잘 마무리할 수 있었습니다. 올해도 잘 부탁드립니다. 가정에 웃음 가득한 한 해 되세요.</p><button type="button">복사하기</button></div>
+<div class="msg"><p>2027년 새해를 맞아 인사드립니다. 지난 한 해의 지도와 격려에 진심으로 감사드립니다. 새해에는 더 든든한 팀원이 되겠습니다. 건강 유의하시고 복 많이 받으십시오.</p><button type="button">복사하기</button></div>
+<div class="msg"><p>대표님, 새해 복 많이 받으십시오. 회사의 성장을 위해 애써 주신 한 해였습니다. 2027년에도 큰 도약 이루시길 응원하며, 저도 제 자리에서 최선을 다하겠습니다.</p><button type="button">복사하기</button></div>
+</div>
+
+<div class="card" id="partner">
+<h2>거래처·고객에게</h2>
+<p class="desc">신뢰와 감사를 전하고, 새해 협력을 부드럽게 예고합니다.</p>
+<div class="msg"><p>안녕하세요, [회사명] [이름]입니다. 지난 한 해 보내 주신 신뢰와 협력에 진심으로 감사드립니다. 2027년에도 변함없이 좋은 파트너로 함께하겠습니다. 새해 복 많이 받으세요.</p><button type="button">복사하기</button></div>
+<div class="msg"><p>새해 인사드립니다. 함께 일하며 배운 점이 많은 한 해였습니다. 올해도 서로에게 든든한 거래처가 되길 바랍니다. 귀사의 번창과 담당자님의 건강을 기원합니다.</p><button type="button">복사하기</button></div>
+<div class="msg"><p>2027년 새해가 밝았습니다. 작년 한 해 맡겨 주신 일, 믿어 주신 만큼 보답하려 노력했습니다. 새해에도 더 나은 품질과 응대로 찾아뵙겠습니다. 복 많이 받으세요!</p><button type="button">복사하기</button></div>
+<div class="msg"><p>안녕하십니까. 한 해 동안 아낌없는 성원을 보내 주셔서 감사합니다. 새해에는 귀사의 사업이 더욱 번창하시길 바라며, 저희도 그 길에 함께하겠습니다.</p><button type="button">복사하기</button></div>
+<div class="msg"><p>새해 복 많이 받으세요. 바쁘신 와중에도 늘 신속히 응대해 주셔서 감사했습니다. 2027년에도 좋은 인연 이어 가길 바랍니다. 건강하시고 하시는 일마다 순조로우시길 기원합니다.</p><button type="button">복사하기</button></div>
+<div class="msg"><p>고객님, 새해 인사드립니다. 지난 한 해 저희를 찾아 주셔서 감사했습니다. 2027년에도 만족하실 수 있는 서비스로 보답하겠습니다. 새해 복 많이 받으세요.</p><button type="button">복사하기</button></div>
+</div>
+
+<div class="card" id="family">
+<h2>가족에게</h2>
+<p class="desc">가까울수록 표현이 인색해지기 쉬운 법. 올해는 먼저 건네 보세요.</p>
+<div class="msg"><p>엄마, 아빠. 새해 복 많이 받으세요. 작년 한 해 건강히 계셔 주셔서 감사해요. 올해는 제가 더 자주 찾아뵐게요. 두 분 다 건강이 최고예요!</p><button type="button">복사하기</button></div>
+<div class="msg"><p>새해 복 많이 받아! 작년엔 각자 바빠서 얼굴 보기 힘들었는데, 올해는 가족 모임 자주 만들자. 건강하고 웃을 일 많은 한 해 보내자.</p><button type="button">복사하기</button></div>
+<div class="msg"><p>할머니, 새해 복 많이 받으세요. 올 한 해도 건강하시고 맛있는 거 많이 드세요. 조만간 찾아뵙고 세배드릴게요!</p><button type="button">복사하기</button></div>
+<div class="msg"><p>여보, 새해 복 많이 받아. 작년 한 해 우리 참 열심히 살았다. 올해는 조금 더 여유롭게, 더 많이 웃으면서 보내자. 늘 고마워.</p><button type="button">복사하기</button></div>
+<div class="msg"><p>형/누나, 새해 복 많이 받아. 티격태격해도 결국 제일 든든한 내 편인 거 알지? 올해 하려는 일 다 잘 풀리길 응원할게.</p><button type="button">복사하기</button></div>
+<div class="msg"><p>우리 가족 모두 새해 복 많이 받으세요! 2027년에는 아픈 사람 없이, 좋은 소식만 가득하길 바랍니다. 사랑합니다.</p><button type="button">복사하기</button></div>
+</div>
+
+<div class="card" id="friend">
+<h2>친구에게</h2>
+<p class="desc">가볍고 유쾌하게. 그래도 진심 한 줄은 꼭 넣어 보세요.</p>
+<div class="msg"><p>새해 복 많이 받아라! 작년엔 얼굴 보기 힘들었는데 올해는 핑계 대지 말고 자주 보자. 건강하고, 돈길만 걷자.</p><button type="button">복사하기</button></div>
+<div class="msg"><p>2027년이다! 올해 목표는 거창하게 말고, 아프지 말고, 적당히 벌고, 많이 웃기. 너도 나도 그렇게 살자. 새해 복 많이 받아!</p><button type="button">복사하기</button></div>
+<div class="msg"><p>새해 인사 왔어요. 작년 한 해 내 하소연 들어줘서 고마웠어. 올해는 좋은 소식만 들고 갈게. 복 많이 받아!</p><button type="button">복사하기</button></div>
+<div class="msg"><p>야, 새해 복 많이 받아. 올해는 우리 둘 다 작년보다 조금 더 잘 풀리는 한 해 만들자. 조만간 밥 한 끼 하자, 내가 살게(아마도).</p><button type="button">복사하기</button></div>
+<div class="msg"><p>새해 복 많이 받으세요, 친구님. 2027년에는 고민은 줄고 통장 잔고는 늘어나길 바랍니다. 건강 챙기고, 연락 자주 하자!</p><button type="button">복사하기</button></div>
+<div class="msg"><p>해피 뉴 이어! 작년의 우리, 고생 많았다. 올해는 여행도 가고 맛있는 것도 먹고, 인생 좀 즐기면서 살자. 새해 복 많이 받아!</p><button type="button">복사하기</button></div>
+</div>
+
+<div class="card" id="card">
+<h2>덕담·연하장 문구</h2>
+<p class="desc">연하장, 카드, 단체 메시지의 맺음말로 쓰기 좋은 문구입니다.</p>
+<div class="msg"><p>새해에는 하시는 일마다 순조롭고, 가정에 건강과 웃음이 가득하시길 기원합니다. 새해 복 많이 받으세요.</p><button type="button">복사하기</button></div>
+<div class="msg"><p>2027년 한 해, 계획하신 일들이 차근차근 결실을 맺는 해가 되시길 바랍니다. 늘 건강하시고 평안하세요.</p><button type="button">복사하기</button></div>
+<div class="msg"><p>지난해 보내 주신 마음에 감사드리며, 새해에도 좋은 인연으로 함께하길 소망합니다. 복 많이 받으십시오.</p><button type="button">복사하기</button></div>
+<div class="msg"><p>새해의 첫 해처럼 밝고 따뜻한 한 해 보내시길 바랍니다. 건강과 행운이 늘 함께하시길 기원합니다.</p><button type="button">복사하기</button></div>
+<div class="msg"><p>걱정은 지난해에 두고, 희망은 새해에 가득 안고 가시길 바랍니다. 2027년, 좋은 일만 가득하세요.</p><button type="button">복사하기</button></div>
+<div class="msg"><p>새해 복 많이 받으세요. 올해는 몸도 마음도 가볍게, 하고 싶은 일에 한 걸음 더 가까워지는 한 해 되시길 응원합니다.</p><button type="button">복사하기</button></div>
+</div>
+
+<div class="card">
+<h2>자주 묻는 질문</h2>
+<details><summary>새해 인사는 언제 보내는 게 좋나요?</summary><p>12월 31일 저녁부터 1월 1일 오전 사이가 무난합니다. 상사·거래처에게는 너무 이른 새벽이나 늦은 밤을 피하고, 가족·친구에게는 자정 전후의 가벼운 인사도 좋습니다.</p></details>
+<details><summary>단체 메시지로 보내도 괜찮을까요?</summary><p>거래처·고객 단체 발송은 흔하지만, 상사나 가까운 지인에게는 이름 한 글자만 바꿔 넣어도 훨씬 정성스럽게 느껴집니다. 이 페이지 문구의 [이름] 자리표시자를 활용해 보세요.</p></details>
+<details><summary>복사 버튼이 동작하지 않으면요?</summary><p>문구를 길게 눌러(모바일) 또는 드래그해(PC) 직접 복사하시면 됩니다. 브라우저 설정에 따라 자동 복사가 막힐 수 있습니다.</p></details>
+</div>
+
+<div class="links">
+<a href="/holiday-2027"><b>2027 공휴일·연차 캘린더</b><span>새해 연휴 계획 세우기</span></a>
+<a href="/text-counter"><b>글자수세기</b><span>연하장 문구 길이 확인</span></a>
+<a href="/direct-buy-tax"><b>해외직구 관세 체크리스트</b><span>새해 직구 전 면세 한도 점검</span></a>
+<a href="/salary"><b>연봉 실수령액 계산기</b><span>새해 연봉 협상 준비</span></a>
+</div>
+
+<footer>문구는 자유롭게 수정해 사용하실 수 있습니다. <a href="/about">소개</a> · <a href="/privacy">개인정보처리방침</a></footer>
+</div>
+<script>
+(function(){
+function copyText(text,btn){
+function done(){var old=btn.textContent;btn.textContent='복사됨!';btn.classList.add('done');
+setTimeout(function(){btn.textContent=old;btn.classList.remove('done');},1500);}
+function fail(){btn.textContent='직접 복사해 주세요';
+setTimeout(function(){btn.textContent='복사하기';},1500);}
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(done).catch(function(){fallback();});
+}else{fallback();}
+function fallback(){
+var tmp=document.createElement('textarea');tmp.value=text;tmp.style.position='fixed';tmp.style.opacity='0';
+document.body.appendChild(tmp);tmp.select();
+try{document.execCommand('copy')?done():fail();}catch(e){fail();}
+document.body.removeChild(tmp);}
+}
+document.querySelectorAll('.msg').forEach(function(box){
+var btn=box.querySelector('button'),p=box.querySelector('p');
+btn.addEventListener('click',function(){copyText(p.textContent.trim(),btn);});
+});
+})();
+</script>
+</body>
+</html>
