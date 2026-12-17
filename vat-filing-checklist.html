@@ -1,0 +1,287 @@
+<!--
+욱컴퍼니 웹사이트 신규 페이지 — 부가세 확정신고 체크리스트 (시즌)
+작성: 2026-12-17 / 배포 예정 경로: https://uk-margin-calc.pages.dev/vat-filing-checklist
+기준: 2026년 제2기(개인 일반과세자 하반기)·2026년 간이과세분 확정신고, 마감 2027-01-25(월)
+[출처 — 기존 guide-vat-january.html에서 확인된 국세청 안내를 그대로 인용]
+- 신고 기간·기한 표, 간이과세 기준, 납부면제 4,800만 원:
+  국세청 https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7806&mi=2272
+- 매입세액 불공제 항목:
+  국세청 https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7802
+- 2027-01-25 요일(월): 달력 계산으로 확인 (2026-12-17).
+[미확인 — 본문에 배지로 표시]
+- 가산세율 수치(무신고 20%·과소신고 10% 등): 법령 원문 직접 열람 미확인.
+- 홈택스 화면 메뉴 경로·첨부 서식의 정확한 명칭·제출 방식: 사업자 유형별로 달라 미확인.
+  본문에서는 일반 명칭으로만 적고 홈택스/관할 세무서 확인을 안내.
+- 체크 상태 저장: 브라우저 localStorage에만 저장, 서버 전송 없음.
+-->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>부가세 확정신고 체크리스트 — 2027년 1월 25일 마감, 준비 서류·공제 항목 점검</title>
+<meta name="description" content="2027년 1월 25일 부가가치세 확정신고 마감을 앞두고, 사업자 유형별 신고 기간, 매출·매입 자료 준비, 공제·불공제 항목, 예정고지 차감까지 체크박스로 하나씩 점검하는 체크리스트입니다. 국세청 안내 출처와 미확인 항목을 함께 표시했습니다.">
+<link rel="canonical" href="https://uk-margin-calc.pages.dev/vat-filing-checklist">
+<meta property="og:title" content="부가세 확정신고 체크리스트 — 2027.1.25 마감">
+<meta property="og:description" content="준비 서류·공제 항목·주의사항을 체크박스로 점검하세요. 개인 일반과세자는 하반기 6개월, 간이과세자는 1년 전체가 대상입니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://uk-margin-calc.pages.dev/vat-filing-checklist">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"2027년 1월 부가세 확정신고 마감은 언제인가요?","acceptedAnswer":{"@type":"Answer","text":"2026년 제2기(개인 일반과세자 하반기)와 2026년 간이과세분 확정신고·납부 기한은 2027년 1월 25일(월)까지입니다. 국세청 부가가치세 안내 기준입니다."}},
+{"@type":"Question","name":"간이과세자인데 매출이 4,800만 원 미만이면 신고를 안 해도 되나요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 공급대가 합계 4,800만 원 미만이면 납부 의무만 면제되고 신고 의무는 남습니다. 낼 세금이 없어도 신고서는 제출해야 합니다."}},
+{"@type":"Question","name":"개인 일반과세자는 1월에 1년치를 신고하나요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 개인 일반과세자는 제2기인 7월 1일부터 12월 31일까지 6개월분을 신고합니다. 1년 전체를 한 번에 신고하는 쪽은 간이과세자입니다."}}
+]}
+</script>
+<style>
+:root{--green:#113c32;--gold:#d9a441;--ink:#1a1d21;--sub:#5b6470;--line:#e3e7ec;--bg:#f6f8fa;--card:#fff;--warn:#8a5a00;--warnbg:#fdf3dd}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+nav.menu{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+nav.menu a{font-size:.85rem;color:var(--sub);text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px}
+nav.menu a.on{background:var(--green);color:#fff;border-color:var(--green);font-weight:700}
+.hero{background:var(--green);color:#fff;border-radius:16px;padding:24px 20px;margin:12px 0 16px;border-bottom:4px solid var(--gold)}
+.hero h1{font-size:1.5rem;line-height:1.35;margin:0 0 8px}
+.hero p{margin:0;color:#d8e6e0;font-size:.95rem}
+.dday{display:inline-block;margin-top:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px;font-weight:700;font-size:.92rem}
+.dday b{color:var(--gold)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+.card h2{font-size:1.1rem;margin:0 0 12px;color:var(--green)}
+.card h3{font-size:1rem;margin:18px 0 8px;color:var(--green)}
+.note{font-size:.85rem;color:var(--sub)}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;color:var(--warn);background:var(--warnbg);border:1px solid #ecd9ae;border-radius:999px;padding:1px 8px;vertical-align:middle;margin-left:4px;white-space:nowrap}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.95rem;white-space:nowrap}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}
+thead th{border-bottom:2px solid var(--gold);color:var(--sub);font-size:.85rem}
+.progressWrap{position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5}
+.progressCard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.bar{height:14px;background:#eef1f4;border-radius:999px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--gold));transition:width .25s}
+.progressTop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.progressTop b{color:var(--green)}
+ul.check{list-style:none;margin:0;padding:0}
+ul.check li{border-bottom:1px solid var(--line)}
+ul.check li:last-child{border-bottom:none}
+ul.check label{display:flex;gap:12px;align-items:flex-start;padding:12px 2px;cursor:pointer}
+ul.check input[type=checkbox]{width:22px;height:22px;flex:0 0 auto;margin-top:2px;accent-color:var(--green);cursor:pointer}
+ul.check .txt{flex:1}
+ul.check .txt b{display:block;font-size:.98rem}
+ul.check .txt span{font-size:.88rem;color:var(--sub)}
+ul.check li.done .txt b{color:var(--sub);text-decoration:line-through}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+button{padding:11px 18px;border-radius:10px;border:1px solid var(--green);background:var(--green);color:#fff;font-size:.95rem;font-weight:700;cursor:pointer}
+button.ghost{background:#fff;color:var(--green)}
+button:active{transform:translateY(1px)}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+details summary{font-weight:700;cursor:pointer}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.links{grid-template-columns:1fr}}
+.links a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink)}
+.links a b{display:block;margin-bottom:4px;color:var(--green)}
+.links a span{font-size:.88rem;color:var(--sub)}
+footer{font-size:.82rem;color:var(--sub);margin-top:24px}
+a{color:var(--green)}
+@media print{
+ nav.menu,.btns,.progressWrap,.links,footer{display:none}
+ body{background:#fff}.card{border:none;padding:8px 0}
+ .hero{background:#fff;color:#000;border:1px solid #999}
+ .hero p{color:#333}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="menu">
+<a href="/">마진 계산기</a><a href="/vat">부가세 계산기</a><a href="/guide-vat">부가세 가이드</a><a href="/guide-vat-january">1월 확정신고 가이드</a><a href="/vat-filing-checklist" class="on">확정신고 체크리스트</a><a href="/salary">연봉 실수령액</a>
+</nav>
+
+<div class="hero">
+<h1>부가세 확정신고 체크리스트</h1>
+<p>2026년 제2기·간이과세분 확정신고 마감은 <b>2027년 1월 25일(월)</b>입니다. 준비 서류부터 공제 항목, 제출 후 보관까지 체크박스로 하나씩 점검하세요. 체크 상태는 이 브라우저에만 저장됩니다.</p>
+<span class="dday" id="dday">마감까지 <b>계산 중…</b></span>
+</div>
+
+<div class="card">
+<h2>먼저: 내 신고 대상 기간 확인</h2>
+<p class="note">국세청 부가가치세 안내 기준입니다. 같은 1월 25일 마감이라도 유형마다 신고 기간이 다릅니다.</p>
+<div class="scroll"><table>
+<thead><tr><th>사업자 유형</th><th>신고 대상 기간</th><th>확정신고·납부 기한</th></tr></thead>
+<tbody>
+<tr><td>개인 일반과세자</td><td>제2기 7월 1일~12월 31일 (6개월)</td><td>2027년 1월 1일~1월 25일</td></tr>
+<tr><td>간이과세자</td><td>1월 1일~12월 31일 (1년)</td><td>2027년 1월 1일~1월 25일</td></tr>
+<tr><td>법인사업자</td><td>제2기 확정분 (예정신고분 제외)</td><td>2027년 1월 1일~1월 25일</td></tr>
+</tbody></table></div>
+<p class="note">폐업한 사업자는 1월까지 기다리지 않고 폐업일이 속한 달의 다음 달 25일까지 신고해야 합니다. 휴업·폐업·개업 시점이 있는 해는 기간 판정이 달라질 수 있으니 홈택스·관할 세무서 안내를 확인하세요.</p>
+</div>
+
+<div class="progressWrap">
+<div class="progressCard">
+<div class="progressTop"><b>체크 진행률</b><span class="note" id="progressText" aria-live="polite">0 / 0 완료</span></div>
+<div class="bar" role="progressbar" aria-label="체크리스트 진행률"><i id="barFill"></i></div>
+</div>
+</div>
+
+<div class="card">
+<h2>1단계 · 유형과 기간</h2>
+<ul class="check">
+<li><label><input type="checkbox" data-k="type"><span class="txt"><b>내 과세 유형 확인 (일반과세자 / 간이과세자)</b><span>사업자등록증과 홈택스에서 현재 유형을 확인합니다. 유형이 바뀌는 해라면 적용 시점을 함께 확인하세요.</span></span></label></li>
+<li><label><input type="checkbox" data-k="period"><span class="txt"><b>신고 대상 기간 확정</b><span>개인 일반과세자는 하반기 6개월(7/1~12/31), 간이과세자는 1년 전체(1/1~12/31)입니다. 상반기분을 다시 넣지 않도록 주의하세요.</span></span></label></li>
+<li><label><input type="checkbox" data-k="exempt"><span class="txt"><b>(간이과세자) 납부면제 여부와 신고 의무 구분</b><span>공급대가 합계 4,800만 원 미만이면 납부는 면제되지만 신고 의무는 남습니다. 개업·휴업·폐업이 있던 해는 12개월 환산 판정을 확인하세요.</span></span></label></li>
+<li><label><input type="checkbox" data-k="invoice-duty"><span class="txt"><b>(간이과세자) 세금계산서 발급 의무 여부 확인</b><span>직전 연도 공급대가가 4,800만 원 이상인 간이과세자는 세금계산서 발급 의무가 있고, 예정신고 대상이 될 수 있습니다.</span></span></label></li>
+</ul>
+</div>
+
+<div class="card">
+<h2>2단계 · 매출 자료 모으기</h2>
+<ul class="check">
+<li><label><input type="checkbox" data-k="sales-tax-invoice"><span class="txt"><b>발급한 세금계산서·계산서 내역</b><span>전자세금계산서 발급분과 종이 발급분을 모두 모읍니다. 취소·수정 발급분이 있으면 반영됐는지 확인하세요.</span></span></label></li>
+<li><label><input type="checkbox" data-k="sales-card"><span class="txt"><b>신용카드·현금영수증 매출</b><span>카드사·현금영수증 매출 집계를 기간 기준으로 내려받습니다. 세금계산서 발급분과 중복 집계되지 않는지 확인하세요.</span></span></label></li>
+<li><label><input type="checkbox" data-k="sales-platform"><span class="txt"><b>(온라인 셀러) 플랫폼 정산 매출은 수수료 차감 전 금액으로</b><span>신고 기준 매출은 수수료를 떼기 전 판매 금액입니다. 입금액만 넣으면 과소신고가 됩니다.</span></span></label></li>
+<li><label><input type="checkbox" data-k="sales-etc"><span class="txt"><b>기타 매출 (현금 매출, 수출·영세율, 면세 매출 등)</b><span>해당 거래가 있으면 증빙과 함께 따로 정리합니다. 영세율·면세 적용 요건은 거래별로 확인이 필요합니다.<span class="badge">요건 미확인</span></span></span></label></li>
+<li><label><input type="checkbox" data-k="supply-amount"><span class="txt"><b>공급가액과 공급대가 구분</b><span>일반과세자 매출세액은 공급가액의 10%(공급대가 기준으로는 공급대가 ÷ 11)입니다. 부가세 포함 금액을 그대로 공급가액에 넣지 마세요.</span></span></label></li>
+</ul>
+</div>
+
+<div class="card">
+<h2>3단계 · 매입 자료와 공제 점검</h2>
+<ul class="check">
+<li><label><input type="checkbox" data-k="purchase-invoice"><span class="txt"><b>수취한 세금계산서·계산서 내역</b><span>필요적 기재사항이 누락됐거나 사실과 다르게 적힌 세금계산서는 매입세액 공제가 안 될 수 있습니다.</span></span></label></li>
+<li><label><input type="checkbox" data-k="purchase-card"><span class="txt"><b>사업용 신용카드·현금영수증 지출 내역</b><span>사업과 관련된 지출만 추립니다. 개인 생활비·가사용 물품은 공제 대상이 아닙니다.</span></span></label></li>
+<li><label><input type="checkbox" data-k="non-deductible"><span class="txt"><b>불공제 항목 걸러내기</b><span>비영업용 소형승용차 구입·임차·유지비, 접대비, 면세사업·토지 관련 매입세액, 사업자등록 전 매입세액(예외 있음) 등은 공제되지 않습니다. (국세청 안내 기준)</span></span></label></li>
+<li><label><input type="checkbox" data-k="simplified-deduction"><span class="txt"><b>(간이과세자) 공제 방식 확인</b><span>간이과세자는 매입세액 전액이 아니라 세금계산서 등으로 받은 매입 공급대가의 0.5%만 공제되고, 초과분은 환급되지 않습니다.</span></span></label></li>
+<li><label><input type="checkbox" data-k="fixed-asset"><span class="txt"><b>고정자산·임차료 등 큰 지출 증빙</b><span>장비 구입, 사업장 임차료처럼 금액이 큰 지출은 계약서·세금계산서 등 증빙을 따로 챙겨 둡니다.</span></span></label></li>
+</ul>
+</div>
+
+<div class="card">
+<h2>4단계 · 미리 낸 세금 차감</h2>
+<ul class="check">
+<li><label><input type="checkbox" data-k="prepaid"><span class="txt"><b>예정고지·예정부과 납부 내역 확인</b><span>개인 일반과세자는 4월·10월 예정고지, 간이과세자는 7월 예정부과로 미리 낸 금액이 있을 수 있습니다. 확정신고에서 차감하지 않으면 세금을 두 번 내는 셈이 됩니다.</span></span></label></li>
+<li><label><input type="checkbox" data-k="refund"><span class="txt"><b>환급 발생 여부와 계좌 확인</b><span>차감할 금액이 납부세액보다 크면 환급으로 이어질 수 있습니다. 환급 계좌가 정확한지 확인하세요. 환급 시기·절차는 홈택스 안내를 확인하세요.<span class="badge">미확인</span></span></span></label></li>
+</ul>
+</div>
+
+<div class="card">
+<h2>5단계 · 신고서 작성·제출·납부</h2>
+<ul class="check">
+<li><label><input type="checkbox" data-k="hometax"><span class="txt"><b>홈택스 로그인·인증 수단 준비</b><span>마감일에는 접속이 몰릴 수 있으니 인증 수단이 되는지 미리 확인하고, 가능하면 마감 며칠 전에 제출하세요. 화면 메뉴 경로는 개편될 수 있어 이 페이지에 적지 않았습니다.<span class="badge">메뉴 경로 미확인</span></span></span></label></li>
+<li><label><input type="checkbox" data-k="attachments"><span class="txt"><b>첨부 서류 준비</b><span>매출·매입 관련 합계표와 명세서 등 필요한 첨부는 사업자 유형·거래 형태에 따라 다릅니다. 홈택스 신고 화면에서 요구하는 첨부를 확인해 준비하세요.<span class="badge">서식 명칭 미확인</span></span></span></label></li>
+<li><label><input type="checkbox" data-k="review"><span class="txt"><b>제출 전 숫자 대조</b><span>매출 합계가 카드·플랫폼·통장 입금 흐름과 크게 어긋나지 않는지, 기간이 맞는지 마지막으로 대조합니다.</span></span></label></li>
+<li><label><input type="checkbox" data-k="submit"><span class="txt"><b>신고서 제출 완료 확인</b><span>제출 후 접수 확인 화면·신고서 사본을 저장해 둡니다.</span></span></label></li>
+<li><label><input type="checkbox" data-k="pay"><span class="txt"><b>납부까지 완료 (2027년 1월 25일까지)</b><span>신고만 하고 납부를 놓치면 납부지연 가산세가 붙을 수 있습니다. 납부 후 영수증·이체 내역을 보관하세요.</span></span></label></li>
+</ul>
+<div class="btns">
+<button type="button" id="printBtn">체크리스트 인쇄하기</button>
+<button type="button" class="ghost" id="resetBtn">체크 모두 초기화</button>
+</div>
+<p class="note" id="resetMsg" aria-live="polite"></p>
+</div>
+
+<div class="card">
+<h2>6단계 · 제출 후</h2>
+<ul class="check">
+<li><label><input type="checkbox" data-k="archive"><span class="txt"><b>신고서·증빙 보관</b><span>신고서 사본, 세금계산서, 카드·플랫폼 정산 자료를 기간별로 묶어 보관합니다. 보관 기간·방식은 관련 규정을 확인하세요.<span class="badge">미확인</span></span></span></label></li>
+<li><label><input type="checkbox" data-k="next"><span class="txt"><b>다음 신고 일정 메모</b><span>일반과세자는 상반기분 7월 25일, 간이과세자는 다음 해 1월 25일이 다음 확정신고입니다. 예정고지 일정도 함께 메모해 두세요.</span></span></label></li>
+</ul>
+</div>
+
+<div class="card">
+<h2>자주 틀리는 지점</h2>
+<h3>납부면제 = 신고 면제가 아닙니다</h3>
+<p>간이과세자 공급대가 4,800만 원 미만이면 낼 세금은 없어도 신고서는 내야 합니다. 이걸 놓치는 경우가 가장 흔합니다.</p>
+<h3>기간을 섞는 실수</h3>
+<p>개인 일반과세자가 1년 전체를 넣거나, 간이과세자가 하반기만 넣는 실수입니다. 위 표에서 내 기간부터 확정하세요.</p>
+<h3>플랫폼 입금액 = 매출이 아닙니다</h3>
+<p>수수료를 떼고 입금된 금액이 아니라 수수료 차감 전 판매 금액이 신고 기준 매출입니다.</p>
+<h3>기한을 놓쳤다면</h3>
+<p>신고·납부를 하지 않거나 적게 하면 가산세가 붙습니다. 일반적으로 무신고·과소신고·납부지연 가산세가 각각 적용되며, 늦더라도 빨리 신고·납부할수록 부담이 줄어듭니다. 정확한 가산세율은 법령 원문을 직접 확인하지 못해 이 페이지에 수치로 적지 않았습니다.<span class="badge">가산세율 미확인</span> 놓쳤다면 홈택스나 관할 세무서 안내를 바로 확인하세요.</p>
+</div>
+
+<div class="card">
+<h2>자주 묻는 질문</h2>
+<details><summary>마감일이 주말·공휴일이면 어떻게 되나요?</summary><p>2027년 1월 25일은 월요일이라 이번 확정신고는 해당 사항이 없습니다. 다른 신고에서 기한이 공휴일과 겹치는 경우의 처리 방식은 국세청 안내를 확인하세요.<span class="badge">미확인</span></p></details>
+<details><summary>세무 대리인에게 맡기면 이 체크리스트가 필요 없나요?</summary><p>대리인이 있어도 매출·매입 자료를 모아 전달하는 일은 사업자 몫입니다. 2~3단계 자료 준비까지는 그대로 활용하시고, 전달 기한은 대리인과 미리 정해 두세요.</p></details>
+<details><summary>체크 상태가 저장되나요?</summary><p>이 브라우저의 localStorage에만 저장되며 서버로 전송되지 않습니다. 다른 기기·브라우저에서는 체크가 이어지지 않습니다.</p></details>
+</div>
+
+<h2 style="font-size:1.05rem;color:var(--green);margin:20px 0 10px">함께 보면 좋은 페이지</h2>
+<div class="links">
+<a href="/vat"><b>부가세·간이과세 비교 계산기</b><span>내 매출로 예상 세액과 납부면제 여부 확인</span></a>
+<a href="/guide-vat-january"><b>1월 확정신고 가이드</b><span>자주 틀리는 다섯 가지 자세히 보기</span></a>
+<a href="/guide-vat"><b>부가세 가이드</b><span>일반과세자 vs 간이과세자 기본 구조</span></a>
+<a href="/"><b>셀러 마진 계산기</b><span>수수료·배송비 반영한 실제 마진 확인</span></a>
+</div>
+
+<footer>
+<p><b>출처</b></p>
+<ul>
+<li>신고 기간·기한, 간이과세 납부면제 4,800만 원, 간이과세자 공제 방식 등: 국세청 부가가치세 안내 (<a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7806&amp;mi=2272" rel="noopener">nts.go.kr</a>)</li>
+<li>매입세액 불공제 항목: 국세청 안내 (<a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7802" rel="noopener">nts.go.kr</a>)</li>
+<li>2027년 1월 25일이 월요일인 점: 달력 계산으로 확인.</li>
+<li>가산세율, 홈택스 메뉴 경로, 첨부 서식의 정확한 명칭, 환급 시기·보관 기간: <b>미확인</b>으로 표시했으며, 게시·신고 전 홈택스·국세청 안내로 재확인이 필요합니다.</li>
+</ul>
+<p>이 페이지는 일반 정보 안내이며 세무 상담을 대신하지 않습니다. 개별 사안은 홈택스·관할 세무서 또는 세무 대리인에게 확인하세요.</p>
+<p><a href="/about">소개</a> · <a href="/privacy">개인정보처리방침</a></p>
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+
+/* --- D-day (마감: 2027-01-25) --- */
+(function(){
+  var now=new Date();
+  var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  var deadline=new Date(2027,0,25);
+  var diff=Math.round((deadline-today)/86400000);
+  var el=$("dday");
+  if(diff>0) el.innerHTML="2027년 1월 25일(월) 마감까지 <b>D-"+diff+"</b>";
+  else if(diff===0) el.innerHTML="<b>오늘이 마감일입니다</b> (2027년 1월 25일)";
+  else el.innerHTML="마감일(2027년 1월 25일)이 <b>"+(-diff)+"일</b> 지났습니다. 아직 신고·납부 전이라면 홈택스·관할 세무서 안내를 바로 확인하세요.";
+})();
+
+/* --- 체크 상태 저장 (localStorage, 서버 전송 없음) --- */
+var KEY="vat-filing-checklist-2027-01";
+var boxes=Array.prototype.slice.call(document.querySelectorAll("ul.check input[type=checkbox]"));
+var saved={};
+try{ saved=JSON.parse(localStorage.getItem(KEY)||"{}"); }catch(e){ saved={}; }
+
+function update(){
+  var done=0;
+  boxes.forEach(function(b){
+    var li=b.closest("li");
+    if(b.checked){done++; if(li) li.classList.add("done");}
+    else if(li) li.classList.remove("done");
+  });
+  var pct=boxes.length? Math.round(done/boxes.length*100):0;
+  $("barFill").style.width=pct+"%";
+  $("progressText").textContent=done+" / "+boxes.length+" 완료 ("+pct+"%)"+(done===boxes.length&&boxes.length? " — 전부 점검했습니다. 제출·납부 확인까지 마쳤는지 마지막으로 보세요.":"");
+}
+boxes.forEach(function(b){
+  var k=b.getAttribute("data-k");
+  if(saved[k]) b.checked=true;
+  b.addEventListener("change",function(){
+    saved[k]=b.checked;
+    try{ localStorage.setItem(KEY,JSON.stringify(saved)); }catch(e){}
+    update();
+  });
+});
+update();
+
+$("resetBtn").addEventListener("click",function(){
+  boxes.forEach(function(b){b.checked=false;});
+  saved={};
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  update();
+  $("resetMsg").textContent="체크를 모두 초기화했습니다.";
+});
+$("printBtn").addEventListener("click",function(){window.print();});
+})();
+</script>
+</body>
+</html>
