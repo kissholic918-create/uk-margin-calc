@@ -1,275 +1,196 @@
-<!--
-욱컴퍼니 수익형 웹사이트 — 택배 분실·파손 보상 신청 체크리스트
-작성: 2026-12-17 (뮤즈) / 배포 예정 경로: https://uk-margin-calc.pages.dev/parcel-damage-claim
-상태: 미배포 (제작만 완료, 배포·로그인·게시 금지 지시 준수)
-[확인 — 2026-12-17 browser.search/open]
-- 공정거래위원회 표준약관 목록·택배 표준약관 원문 일부 직접 열람(제8조~제10조):
-  제8조 제3항 포장당 50만원 초과 시 할증요금 청구 가능
-  https://www.ftc.go.kr/viewer/synap/preview/BBS_202006170927057600.files/4.html
-  https://www.ftc.go.kr/www/selectBbsNttList.do?bordCd=201&key=202
-- 택배 표준약관 제10026호(2020-06-05 개정) 제22조·제25조 내용은 아래 3곳 교차 일치 확인
-  (원문 전체 직접 열람은 못 함 — 본문에 그 사실을 표기):
-  · 가액 기재 시 기재 가액/입증 손해액, 미기재 시 한도 50만원(할증 시 구간 최고가액)
-  · 수선 가능 파손은 실수선비, 수선 불가 시 멸실 준용
-  · 고의·중대한 과실 시 한도 없이 전 손해(제22조 제4항)
-  · 손해입증서류 제출일부터 30일 이내 우선 배상(제22조 제5항)
-  · 연착: 초과일수 × 운임액 50%, 운임액 200% 한도(제22조 제2항 제3호)
-  · 일부 멸실·훼손: 수령일부터 14일 이내 통지 발송, 아니면 책임 소멸(제25조 제1항)
-  · 책임 소멸 1년(전부 멸실은 인도예정일부터), 알면서 숨긴 경우 5년(제25조 제2·3항)
-  https://pomdal.com/posts/parcel-loss-compensation/
-  https://doingbrand.kr/lost-parcel-claim-limit/
-  https://kor.pismaker.com/parcel-lost-damaged-compensation/
-- 1372 소비자상담센터: 정부24 안내(기존 페이지에서 확인한 출처 재사용)
-  https://www.gov.kr/portal/service/serviceInfo/PTR000051208
-[미확인 — 본문에 단정하지 않음]
-- 택배사별 실제 약관 문구·할증요금 구간표·고객센터 접수 경로
-- 한국소비자원 피해구제 처리 기간·온라인 신청 세부 조건
-- 표준약관 원문 전체(제22조·제25조 직접 열람 미확인, 2차 출처 3곳 교차 확인으로 대체)
--->
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>택배 분실·파손 보상 신청 체크리스트 — 14일 통지·50만원 한도·30일 우선 배상</title>
-<meta name="description" content="택배 분실·파손 보상 체크리스트. 일부 파손은 받은 날부터 14일 이내 통지, 운송장 가액 미기재 시 한도 50만원, 입증서류 제출 후 30일 이내 우선 배상까지 공정위 택배 표준약관 기준으로 정리했습니다.">
-<link rel="canonical" href="https://uk-margin-calc.pages.dev/parcel-damage-claim">
-<meta name="robots" content="index,follow">
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>택배 분실·파손 보상 신청 — 14일 통지·50만원 한도 계산기 | 욱컴퍼니</title><meta name="description" content="택배 분실·파손 보상: 일부 분실·파손은 받은 날부터 14일 이내 통지, 운송장 가액 미기재 시 한도 50만원, 입증서류 제출 후 30일 이내 우선 배상. 공정위 택배 표준약관 기준으로 보상 상한액과 마감일을 계산하는 도구와 체크리스트입니다."><meta name="keywords" content="택배 파손 보상, 택배 분실 보상, 택배 표준약관, 14일 통지, 50만원 한도, 우선 배상 30일, 운송장 가액"><meta name="author" content="욱컴퍼니"><meta name="robots" content="index, follow">
+<link rel="canonical" href="https://uk-margin-calc.pages.dev/parcel-damage-claim"><meta property="og:type" content="article"><meta property="og:site_name" content="욱컴퍼니"><meta property="og:title" content="택배 분실·파손 보상 신청 — 14일 통지·50만원 한도 계산기 | 욱컴퍼니"><meta property="og:description" content="택배 분실·파손 보상: 일부 분실·파손은 받은 날부터 14일 이내 통지, 운송장 가액 미기재 시 한도 50만원, 입증서류 제출 후 30일 이내 우선 배상. 공정위 택배 표준약관 기준으로 보상 상한액과 마감일을 계산하는 도구와 체크리스트입니다."><meta property="og:url" content="https://uk-margin-calc.pages.dev/parcel-damage-claim"><meta property="og:locale" content="ko_KR"><meta property="og:image" content="https://uk-margin-calc.pages.dev/og-default.png"><meta property="og:image:alt" content="택배 분실·파손 보상 신청 — 14일 통지·50만원 한도 계산기 | 욱컴퍼니"><meta property="article:modified_time" content="2026-12-17">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="택배 분실·파손 보상 신청 — 14일 통지·50만원 한도 계산기 | 욱컴퍼니"><meta name="twitter:description" content="택배 분실·파손 보상: 일부 분실·파손은 받은 날부터 14일 이내 통지, 운송장 가액 미기재 시 한도 50만원, 입증서류 제출 후 30일 이내 우선 배상. 공정위 택배 표준약관 기준으로 보상 상한액과 마감일을 계산하는 도구와 체크리스트입니다."><meta name="twitter:image" content="https://uk-margin-calc.pages.dev/og-default.png"><meta name="twitter:image:alt" content="택배 분실·파손 보상 신청 — 14일 통지·50만원 한도 계산기 | 욱컴퍼니">
 <meta name="theme-color" content="#113c32">
-<meta property="og:type" content="article">
-<meta property="og:title" content="택배 분실·파손 보상 체크리스트 — 14일·50만원·30일">
-<meta property="og:description" content="파손 택배, 받은 날부터 14일이 중요합니다. 보상 한도와 신청 순서를 한 번에 점검하세요.">
-<meta property="og:url" content="https://uk-margin-calc.pages.dev/parcel-damage-claim">
-<meta property="og:site_name" content="욱컴퍼니">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="택배 분실·파손 보상 신청 체크리스트">
-<meta name="twitter:description" content="14일 통지, 50만원 한도, 30일 우선 배상 기준 정리.">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"택배 파손 보상은 언제까지 알려야 하나요?","acceptedAnswer":{"@type":"Answer","text":"공정거래위원회 택배 표준약관 제25조 제1항 기준으로, 일부 멸실·훼손은 운송물을 수령한 날부터 14일 이내에 그 사실을 사업자에게 통지 발송하지 않으면 배상 책임이 소멸합니다. 받은 즉시 사진 증거를 남기고 택배사에 접수하세요."}},
-{"@type":"Question","name":"운송장에 물건값을 안 적으면 보상 한도는 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"택배 표준약관 제22조 기준으로 운송장에 가액을 기재하지 않은 경우 손해배상 한도는 50만원입니다. 다만 가액에 따라 할증요금을 낸 경우 해당 구간 최고가액이 한도가 되고, 택배사의 고의·중대한 과실이면 한도와 관계없이 모든 손해를 배상합니다."}},
-{"@type":"Question","name":"보상금은 언제까지 받을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"택배 표준약관 제22조 제5항 기준으로, 고객이 영수증 등 손해입증서류를 제출하면 사업자는 제출일부터 30일 이내에 우선 배상하도록 되어 있습니다. 실제 택배사 약관이 다를 수 있어 접수 시 확인하세요."}}
-]}
-</script>
-<style>
-:root{--green:#113c32;--green2:#1a5748;--gold:#d9a441;--gold-soft:#f3e3bd;--ivory:#fbf7ec;--paper:#fffdf7;--ink:#1e2a26;--muted:#66736d;--line:#e5dcc4;--danger:#b42318;--danger-bg:#fef3f2;--ok:#067647;--ok-bg:#ecfdf3;--radius:16px}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;background:var(--ivory);color:var(--ink);line-height:1.65;font-size:16px;-webkit-text-size-adjust:100%}
-a{color:var(--green2);text-underline-offset:3px}
-.wrap{max-width:880px;margin:0 auto;padding:0 16px 64px}
-header.top{background:var(--green);color:#fff;padding:14px 16px;position:sticky;top:0;z-index:10}
-.top-in{max-width:880px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.logo{font-weight:800;letter-spacing:-.02em;color:#fff;text-decoration:none}
-.logo span{color:var(--gold)}
-.top nav{display:flex;gap:14px;font-size:.86rem}
-.top nav a{color:#e8f0ec;text-decoration:none}
-.hero{background:linear-gradient(150deg,var(--green) 55%,var(--green2));color:#fff;border-radius:0 0 24px 24px;padding:34px 22px 28px;margin:0 -16px 20px}
-.eyebrow{display:inline-block;background:rgba(217,164,65,.18);color:var(--gold-soft);border:1px solid rgba(217,164,65,.55);padding:3px 10px;border-radius:999px;font-size:.8rem;font-weight:700;margin-bottom:12px}
-h1{font-size:1.75rem;line-height:1.25;letter-spacing:-.03em;margin-bottom:10px}
-h1 em{color:var(--gold);font-style:normal}
-.hero p{color:#dce8e1;font-size:.98rem;max-width:640px}
-.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:800;text-decoration:none;font-size:.95rem}
-.btn-gold{background:var(--gold);color:#231a05}
-.btn-ghost{border:1px solid rgba(255,255,255,.5);color:#fff}
-section.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px 18px;margin:16px 0;box-shadow:0 2px 10px rgba(17,60,50,.05)}
-h2{font-size:1.28rem;letter-spacing:-.02em;color:var(--green);margin-bottom:6px;display:flex;gap:8px;align-items:baseline}
-h2 .no{color:var(--gold);font-size:.95rem;font-weight:900}
-.lead{color:var(--muted);font-size:.94rem;margin-bottom:14px}
-h3{font-size:1.02rem;color:var(--green);margin:18px 0 6px}
-p{margin:8px 0}
-ul.plain{padding-left:20px}ul.plain li{margin:6px 0}
-ol.steps{list-style:none;counter-reset:s}
-ol.steps li{counter-increment:s;position:relative;padding:12px 0 12px 48px;border-bottom:1px dashed var(--line)}
-ol.steps li:last-child{border-bottom:0}
-ol.steps li::before{content:counter(s);position:absolute;left:0;top:12px;width:32px;height:32px;border-radius:50%;background:var(--green);color:var(--gold);font-weight:900;display:grid;place-items:center}
-ol.steps b{display:block}ol.steps span{color:var(--muted);font-size:.92rem}
-.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px -4px}
-table{border-collapse:collapse;width:100%;min-width:540px;font-size:.92rem}
-th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
-th{background:var(--green);color:#fff;font-weight:700}
-th.gold{background:var(--gold);color:#231a05}
-tr:nth-child(even) td{background:#f7f1de}
-.check-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.progress{height:10px;background:#eee3c8;border-radius:999px;overflow:hidden;margin:12px 0}
-.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--green2));transition:width .3s}
-.checklist{list-style:none}
-.checklist li{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#fff}
-.checklist label{display:flex;gap:12px;padding:13px 14px;cursor:pointer;align-items:flex-start}
-.checklist input{width:22px;height:22px;accent-color:var(--green);flex:none;margin-top:2px}
-.checklist b{display:block}.checklist span{color:var(--muted);font-size:.9rem}
-.checklist li.done{border-color:var(--gold);background:#fdf6e0}
-.verdict{border-radius:12px;padding:15px 16px;margin:14px 0;font-weight:700;display:none}
-.verdict.show{display:block}
-.verdict.good{background:var(--ok-bg);color:var(--ok);border:1px solid #a6f4c5}
-.verdict.mid{background:#fffaeb;color:#b54708;border:1px solid #fedf89}
-.callout{border-radius:12px;padding:15px 16px;margin:14px 0;font-size:.94rem}
-.callout.danger{background:var(--danger-bg);border:1px solid #fecdca}
-.callout.warn{background:#fffaeb;border:1px solid #fedf89}
-.callout.info{background:#eef6f2;border:1px solid #b9d8ca}
-.callout b.title{display:block;margin-bottom:4px}
-.tag{display:inline-block;font-size:.75rem;font-weight:800;padding:2px 8px;border-radius:999px;vertical-align:middle}
-.tag.unverified{background:#eee;color:#555;border:1px dashed #999}
-.tag.official{background:var(--gold-soft);color:#7a5a12}
-details{border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin:8px 0;background:#fff}
-summary{font-weight:800;color:var(--green);cursor:pointer}
-details p{color:var(--muted);font-size:.94rem}
-.links{display:grid;gap:10px}
-@media(min-width:640px){.links{grid-template-columns:1fr 1fr}h1{font-size:2.2rem}.hero{padding:44px 34px 36px}section.card{padding:28px 26px}}
-.links a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
-.links a b{color:var(--green);display:block}.links a span{color:var(--muted);font-size:.88rem}
-footer{color:var(--muted);font-size:.85rem;text-align:center;padding:24px 16px 8px}
-.toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
-.toc a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:.87rem;font-weight:700;text-decoration:none;color:var(--green)}
-</style>
-</head>
-<body>
-<header class="top"><div class="top-in">
-<a class="logo" href="https://uk-margin-calc.pages.dev/">욱<span>컴퍼니</span></a>
-<nav><a href="/parcel-damage-claim">생활 가이드</a><a href="https://uk-margin-calc.pages.dev/">마진 계산기</a></nav>
-</div></header>
-
-<div class="wrap">
-<div class="hero">
-<span class="eyebrow">생활정보 · 택배 보상</span>
-<h1>파손 택배, <em>14일</em>이<br>지나면 늦을 수 있어요</h1>
-<p>상자가 찌그러져 왔거나 물건이 사라졌다면, 감정보다 순서가 중요합니다. 사진 증거 → 14일 안에 통지 → 입증서류 제출 → 30일 우선 배상. 공정위 택배 표준약관 기준으로 정리했습니다.</p>
-<div class="hero-cta">
-<a class="btn btn-gold" href="#checklist">신청 체크리스트 시작</a>
-<a class="btn btn-ghost" href="#amount">보상 한도 먼저 보기</a>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M7M55C7SWH"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-M7M55C7SWH');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1646680746582409" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "택배 분실·파손 보상 신청 — 14일 통지·50만원 한도 계산기 | 욱컴퍼니", "description": "택배 분실·파손 보상: 일부 분실·파손은 받은 날부터 14일 이내 통지, 운송장 가액 미기재 시 한도 50만원, 입증서류 제출 후 30일 이내 우선 배상. 공정위 택배 표준약관 기준으로 보상 상한액과 마감일을 계산하는 도구와 체크리스트입니다.", "author": {"@type": "Organization", "name": "욱컴퍼니"}, "publisher": {"@type": "Organization", "name": "욱컴퍼니"}, "dateModified": "2026-12-17", "inLanguage": "ko-KR", "mainEntityOfPage": "https://uk-margin-calc.pages.dev/parcel-damage-claim", "image": "https://uk-margin-calc.pages.dev/og-default.png"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "욱컴퍼니", "item": "https://uk-margin-calc.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "택배 분실·파손 보상 신청 — 14일 통지·50만원 한도 계산기 | 욱컴퍼니", "item": "https://uk-margin-calc.pages.dev/parcel-damage-claim"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "택배 보상 계산기", "url": "https://uk-margin-calc.pages.dev/parcel-damage-claim", "applicationCategory": "UtilityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "inLanguage": "ko-KR"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "택배가 파손됐는데 며칠 안에 알려야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "일부 분실·파손은 물건을 받은 날부터 14일 이내에 택배사에 통지를 발송해야 합니다(택배 표준약관 제25조 제1항). 기준은 판매자에게 말한 날이 아니라 실제로 받은 날이며, 택배사 접수 기록을 14일 안에 남기는 것이 핵심입니다."}}, {"@type": "Question", "name": "운송장에 물건값을 안 적으면 얼마까지 보상되나요?", "acceptedAnswer": {"@type": "Answer", "text": "가액을 기재하지 않은 경우 손해배상 한도는 50만원입니다(제22조). 한도는 무조건 받는 금액이 아니라 입증한 손해액이 그 한도 안에서 인정되는 구조입니다. 할증요금을 낸 경우 구간별 최고가액이 한도가 됩니다."}}, {"@type": "Question", "name": "72만원 물건이 분실됐는데 가액을 안 적었어요.", "acceptedAnswer": {"@type": "Answer", "text": "입증액이 72만원이어도 한도는 50만원입니다. 반대로 3만8천원 물건이면 한도가 아니라 입증액 3만8천원이 기준입니다. 위 계산기에 물건값과 가액 기재 여부를 넣어 상한액을 확인하세요."}}, {"@type": "Question", "name": "파손된 물건은 어떻게 산정되나요?", "acceptedAnswer": {"@type": "Answer", "text": "수선이 가능하면 실제 수선 비용, 수선이 불가능하면 분실에 준해 산정합니다(가액 미기재 시 50만원 한도 적용). 수리 견적서를 손해입증서류에 포함하세요."}}, {"@type": "Question", "name": "늦게 도착한 택배(연착)는 보상 기준이 뭔가요?", "acceptedAnswer": {"@type": "Answer", "text": "인도예정일 초과일수 × 운송장 운임액의 50%로 산정하고, 운임액의 200%가 한도입니다. 예를 들어 운임 4,000원에 3일 초과면 3×2,000원=6,000원입니다."}}, {"@type": "Question", "name": "입증서류를 내면 언제까지 배상받나요?", "acceptedAnswer": {"@type": "Answer", "text": "영수증 등 손해입증서류를 낸 날부터 30일 이내에 택배사가 먼저 배상하는 우선 배상 조항이 있습니다(제22조 제5항). 제출일을 기록해 30일 기한을 계산해 두세요."}}, {"@type": "Question", "name": "기한을 넘기면 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "일부 분실·파손·연착은 받은 날부터 1년, 전부 분실은 인도예정일부터 1년이 지나면 배상 책임이 소멸합니다(제25조 제2항). 택배사가 알면서 숨기고 인도한 경우는 받은 날부터 5년 존속합니다(제25조 제3항)."}}, {"@type": "Question", "name": "택배사가 거절하거나 미루면 어디에 도움을 청하나요?", "acceptedAnswer": {"@type": "Answer", "text": "접수 번호·통화·문자 기록과 입증서류를 모아 둔 뒤 한국소비자원 피해구제 등 공식 상담 경로를 확인하세요. 이 페이지는 택배사별 고객센터 경로와 실제 약관 문구를 확인하지 않아 열거하지 않습니다. 이용 택배사 공식 채널에서 확인하세요."}}]}</script><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;background:#fbf7ec;color:#1e2a26;line-height:1.7;font-size:16px}
+a{color:#1a5748}.wrap{max-width:900px;margin:0 auto;padding:0 16px 64px}
+header.top{background:#113c32;color:#fff;padding:13px 16px;position:sticky;top:0;z-index:20}.top-in{max-width:900px;margin:0 auto;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{color:#fff;font-weight:900;text-decoration:none}.logo span{color:#d9a441}.top nav{display:flex;gap:12px;flex-wrap:wrap;font-size:.85rem}.top nav a{color:#e8f0ec;text-decoration:none}
+.hero{background:linear-gradient(150deg,#113c32 55%,#1a5748);color:#fff;border-radius:0 0 24px 24px;padding:36px 24px 30px;margin:0 -16px 18px}
+.eyebrow{display:inline-block;background:rgba(217,164,65,.18);color:#f3e3bd;border:1px solid rgba(217,164,65,.55);padding:3px 11px;border-radius:999px;font-size:.8rem;font-weight:800}
+h1{font-size:2rem;line-height:1.28;letter-spacing:-.03em;margin:12px 0}h1 em{color:#d9a441;font-style:normal}.hero p{color:#dce8e1;max-width:720px}
+.answer{background:#fff;color:#113c32;border-radius:14px;padding:16px 18px;margin:18px 0 4px;border-left:6px solid #d9a441}.answer b.big{font-size:1.25rem}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:800;text-decoration:none;border:0;cursor:pointer;font-size:.95rem;font-family:inherit}
+.btn-gold{background:#d9a441;color:#231a05}.btn-ghost{border:1px solid rgba(255,255,255,.55);color:#fff;background:transparent}.btn-green{background:#113c32;color:#fff}.btn-line{background:#fff;color:#113c32;border:1.5px solid #113c32}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{background:#fff;border:1px solid #e5dcc4;border-radius:999px;padding:7px 14px;font-size:.88rem;font-weight:700;color:#113c32;text-decoration:none;cursor:pointer;font-family:inherit}
+.chip:hover{border-color:#d9a441}.chip.on{background:#113c32;color:#fff;border-color:#113c32}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}nav.toc a{background:#fff;border:1px solid #e5dcc4;border-radius:999px;padding:7px 13px;font-size:.88rem;font-weight:700;color:#113c32;text-decoration:none}
+section.card{background:#fff;border:1px solid #ece3cd;border-radius:18px;padding:24px;margin:18px 0;box-shadow:0 2px 10px rgba(17,60,50,.05)}
+section.card h2{margin:0 0 6px;font-size:1.35rem;color:#113c32;letter-spacing:-.02em}section.card h3{margin:20px 0 6px;font-size:1.05rem;color:#113c32}
+.sub{color:#5f6f68;font-size:.93rem;margin:0 0 14px}.tag{display:inline-block;font-size:.75rem;font-weight:800;color:#fff;background:#113c32;border-radius:999px;padding:2px 10px;margin-bottom:8px}.tag.gold{background:#d9a441;color:#3a2a08}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:640px){.grid,.grid3{grid-template-columns:1fr}h1{font-size:1.55rem}.hero{padding:26px 18px 22px}section.card{padding:18px}}
+label{display:block;font-size:.92rem;font-weight:700;margin:12px 0 6px;color:#113c32}
+select,input[type=number],input[type=search]{width:100%;padding:12px;font-size:1rem;border:1.5px solid #d8cfb4;border-radius:12px;font-family:inherit;background:#fff;color:#1e2a26}
+select:focus,input:focus{outline:2px solid #d9a441;border-color:#d9a441}
+.result{background:#fdf6e7;border:1.5px solid #ecd9ae;border-radius:14px;padding:18px;margin-top:16px}.result .big{font-size:1.25rem;font-weight:900;color:#113c32}.result p{margin:8px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}@media(max-width:640px){.kpis{grid-template-columns:1fr}}
+.kpi{background:#fff;border:1px solid #ecd9ae;border-radius:12px;padding:12px;text-align:center}.kpi b{display:block;font-size:1.2rem;color:#113c32}.kpi span{font-size:.82rem;color:#5f6f68}
+.scroll{overflow-x:auto;margin:12px 0}table{width:100%;border-collapse:collapse;font-size:.95rem;min-width:540px}
+th,td{padding:9px 10px;border-bottom:1px solid #eee5cf;text-align:left;vertical-align:top}thead th{border-bottom:2.5px solid #d9a441;color:#5f6f68;font-size:.85rem;white-space:nowrap;background:#fdfaf2}
+tbody tr:hover{background:#fdfaf2}tr.hl{background:#fdf0d2!important;font-weight:700}.num{text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:.86rem;color:#5f6f68}.warn{background:#fdf1ec;border:1px solid #f0c9b8;border-radius:12px;padding:14px 16px;margin:14px 0}
+.ok{background:#eef6f1;border:1px solid #c8dfd2;border-radius:12px;padding:14px 16px;margin:14px 0}
+.todo3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:640px){.todo3{grid-template-columns:1fr}}
+.todo{background:#fdfaf2;border:1px solid #ece3cd;border-radius:14px;padding:16px}.todo b.n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:#113c32;color:#d9a441;align-items:center;justify-content:center;margin-bottom:8px}
+.figs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}@media(max-width:640px){.figs{grid-template-columns:1fr}}
+figure{margin:0;background:#fdfaf2;border:1px solid #ece3cd;border-radius:14px;padding:14px;text-align:center}figcaption{font-size:.85rem;color:#5f6f68;margin-top:8px}
+ul.check{list-style:none;padding:0;margin:0}ul.check li{margin:8px 0}ul.check label{display:flex;gap:10px;align-items:flex-start;background:#fdfaf2;border:1px solid #ece3cd;border-radius:12px;padding:12px 14px;cursor:pointer;font-weight:600;color:#1e2a26;margin:0}
+ul.check input{width:20px;height:20px;flex:0 0 auto;margin-top:3px;accent-color:#113c32}ul.check label.done{opacity:.65;text-decoration:line-through}
+.bar{height:14px;background:#eee5cf;border-radius:999px;overflow:hidden;margin:12px 0}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#113c32,#d9a441);transition:width .3s}
+details{border-bottom:1px solid #eee5cf;padding:12px 0}details summary{font-weight:700;cursor:pointer;color:#113c32}details p{margin:8px 0 2px}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.links{grid-template-columns:1fr}}
+.links a{display:block;background:#fff;border:1px solid #ece3cd;border-radius:14px;padding:16px;text-decoration:none;color:#1e2a26}.links a b{display:block;margin-bottom:4px;color:#113c32}.links a span{font-size:.88rem;color:#5f6f68}
+footer{font-size:.85rem;color:#5f6f68;margin-top:28px;border-top:3px solid #d9a441;padding-top:18px}
+#msg{font-weight:700;color:#113c32;min-height:1.4em}.recent{font-size:.9rem}
+</style></head><body><header class="top"><div class="top-in"><a class="logo" href="/">욱컴퍼니 <span>생활도구</span></a>
+<nav><a href="/margin">마진 계산기</a><a href="/hometown-tax-2026">고향사랑기부</a><a href="/car-tax">자동차세</a><a href="/holiday-2027">2027 공휴일</a><a href="/yearend-tax">연말정산</a></nav></div></header><div class="wrap">
+<section class="hero"><span class="eyebrow">생활정보 · 택배 보상</span><h1>파손 택배, <em>14일</em>이 지나면 늦을 수 있어요</h1><p>상자가 찌그러져 왔거나 물건이 사라졌다면 감정보다 순서가 중요합니다. 사진 증거 → 14일 안에 통지 → 입증서류 제출 → 30일 우선 배상. 공정거래위원회 택배 표준약관(제10026호, 2020-06-05 개정) 기준으로 정리했습니다.</p>
+<div class="answer"><b class="big">14일 통지 · 가액 미기재 한도 50만원 · 30일 우선 배상</b><br>보상액을 가르는 것은 운송장에 물건값(가액)을 적었는지입니다. 아래 계산기에 사고 유형과 금액, 받은 날짜를 넣으면 상한액과 마감일이 바로 나옵니다.</div>
+<div class="btns"><button class="btn btn-gold" id="ttsBtn" type="button">핵심 요약 듣기</button>
+<button class="btn btn-ghost" id="shareBtn" type="button">공유하기</button>
+<button class="btn btn-ghost" id="favBtn" type="button">☆ 즐겨찾기</button></div>
+<p class="note" style="color:#cfe0d8">입력값은 저장하지 않습니다. 즐겨찾기와 최근 본 페이지 목록만 이 브라우저에 남습니다.</p>
+<div class="chips" aria-label="자주 찾는 질문"><a class="chip" href="#table">택배 파손 며칠 안에</a><a class="chip" href="#compare">50만원 한도</a><a class="chip" href="#tool">보상액 계산</a><a class="chip" href="#checklist">신청 체크리스트</a><a class="chip" href="#faq">거절당했을 때</a></div></section>
+<nav class="toc"><a href="#tool">도구</a><a href="#todo">딱 3개 할일</a><a href="#compare">비교표</a><a href="#table">기준표</a><a href="#checklist">체크리스트</a><a href="#faq">FAQ</a><a href="#sources">출처</a></nav>
+<p id="msg" aria-live="polite"></p><p class="recent">최근 본 도구: <span id="recentList">불러오는 중</span></p>
+<section class="card" id="tool"><span class="tag">입력 → 결과</span><h2>보상 상한액·마감일 계산기</h2>
+<p class="sub">표준약관 기준 상한액 계산입니다. 실제 배상액은 입증한 손해액과 택배사 약관에 따라 달라질 수 있으며, 고의·중대한 과실 사고는 한도와 관계없이 모든 손해를 배상합니다(제22조 제4항).</p>
+<div class="chips" id="presets">
+<button class="chip" type="button" data-preset="lost,no,720000,0,4000,0">72만원 분실·가액 미기재</button>
+<button class="chip" type="button" data-preset="damageFix,no,38000,25000,3500,0">3.8만원 파손·수선 가능</button>
+<button class="chip" type="button" data-preset="lost,yes,720000,0,4000,0">72만원 분실·가액 기재</button>
+<button class="chip" type="button" data-preset="late,no,0,0,4000,3">운임 4,000원·3일 연착</button>
+<button class="chip" type="button" data-preset="damageNo,no,300000,0,4000,0">30만원 파손·수선 불가</button></div>
+<div class="grid3">
+<div><label for="kind">사고 유형</label><select id="kind"><option value="lost" selected>전부·일부 분실</option><option value="damageFix">파손 (수선 가능)</option><option value="damageNo">파손 (수선 불가)</option><option value="late">연착 (분실·파손 없음)</option></select></div>
+<div><label for="declared">운송장 가액 기재</label><select id="declared"><option value="no" selected>안 적음 (한도 50만원)</option><option value="yes">적음</option></select></div>
+<div><label for="price">물건값·입증 손해액 (원)</label><input id="price" type="number" inputmode="numeric" min="0" step="any" value="720000"></div>
+</div><div class="grid3">
+<div><label for="repair">수선 비용 (원, 수선 가능 시)</label><input id="repair" type="number" inputmode="numeric" min="0" step="any" value="0"></div>
+<div><label for="fare">운송장 운임액 (원, 연착 시)</label><input id="fare" type="number" inputmode="numeric" min="0" step="any" value="4000"></div>
+<div><label for="over">인도예정일 초과일수 (일, 연착 시)</label><input id="over" type="number" inputmode="numeric" min="0" step="1" value="0"></div>
+</div><div class="grid">
+<div><label for="recv">물건 받은 날짜</label><input id="recv" type="date"></div>
+<div><label for="docs">손해입증서류 제출일</label><input id="docs" type="date"></div>
 </div>
-</div>
+<div class="result" aria-live="polite"><div class="note" id="calcLabel">결과</div><div class="big" id="calcBig">-</div><p id="calcBody"></p>
+<div class="kpis"><div class="kpi"><b id="kpiAmt">-</b><span>보상 상한액</span></div><div class="kpi"><b id="kpiLimit">-</b><span>적용 한도</span></div><div class="kpi"><b id="kpiDue">-</b><span>14일 통지 마감</span></div></div>
+<div class="scroll"><table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody id="resultRows"></tbody></table></div>
+<div class="btns"><button class="btn btn-green" id="copyCalc" type="button">결과 복사</button></div></div>
+<p class="note">마감일 계산은 입력한 날짜에 14일·30일·1년을 더한 단순 산술입니다. 기한의 법적 기산·만료 방식은 약관과 사안에 따라 다를 수 있으니 마감 직전이면 택배사에 먼저 접수부터 하세요.</p>
+<div class="figs">
+<figure><svg width="150" height="110" viewBox="0 0 150 110" role="img" aria-label="파손 상자 그림"><path d="M30 35l45-18 45 18v45l-45 18-45-18z" fill="#fff" stroke="#113c32" stroke-width="4"/><path d="M30 35l45 18 45-18M75 53v45" fill="none" stroke="#113c32" stroke-width="3"/><path d="M52 62l14 10-10 8 16 10" fill="none" stroke="#d9a441" stroke-width="4"/></svg><figcaption>열기 전 겉면부터 사진으로 남기세요.</figcaption></figure>
+<figure><svg width="150" height="110" viewBox="0 0 150 110" role="img" aria-label="달력 그림"><rect x="30" y="25" width="90" height="70" rx="8" fill="#fff" stroke="#113c32" stroke-width="4"/><path d="M30 45h90" stroke="#113c32" stroke-width="4"/><circle cx="75" cy="70" r="15" fill="#d9a441"/><text x="75" y="76" text-anchor="middle" font-size="15" font-weight="bold" fill="#113c32">14</text></svg><figcaption>일부 분실·파손 통지는 받은 날부터 14일 이내.</figcaption></figure>
+<figure><svg width="150" height="110" viewBox="0 0 150 110" role="img" aria-label="영수증 그림"><path d="M45 15h60v80l-10-7-10 7-10-7-10 7-10-7-10 7z" fill="#fff" stroke="#113c32" stroke-width="4"/><path d="M58 38h34M58 54h34M58 70h22" stroke="#d9a441" stroke-width="5" stroke-linecap="round"/></svg><figcaption>입증서류 제출일부터 30일 이내 우선 배상.</figcaption></figure>
+</div></section>
 
-<nav class="toc" aria-label="목차">
-<a href="#deadline">기한 14일·1년</a><a href="#amount">보상 한도</a><a href="#checklist">신청 체크 10가지</a><a href="#steps">신청 순서</a><a href="#refused">거절당했을 때</a><a href="#faq">자주 묻는 질문</a>
-</nav>
+<section class="card" id="todo"><span class="tag gold">딱 3개</span><h2>신청 전에 딱 3개만 하세요</h2><div class="todo3">
+<div class="todo"><b class="n">1</b><h3>사진 먼저, 상자는 보관</h3><p>겉면 → 운송장 → 개봉 과정 → 파손·누락 부위 순으로 찍고, 포장재는 보상 확정 전까지 버리지 마세요.</p></div>
+<div class="todo"><b class="n">2</b><h3>14일 안에 택배사 접수</h3><p>판매자에게 말한 날이 아니라 받은 날이 기준입니다. 통화만 하지 말고 접수 번호가 남는 접수를 하세요.</p></div>
+<div class="todo"><b class="n">3</b><h3>가액 기재 여부 확인</h3><p>운송장에 물건값을 적었는지가 50만원 한도를 가릅니다. 영수증·주문 내역으로 손해액을 입증하세요.</p></div>
+</div></section>
 
-<section class="card" id="deadline">
-<h2><span class="no">01</span> 기한 — 14일, 1년, 30일</h2>
-<p class="lead"><span class="tag official">공정위 택배 표준약관 제10026호</span> 아래 기한은 표준약관(2020-06-05 개정) 기준입니다. 실제 이용 택배사의 약관이 다를 수 있어 접수 시 함께 확인하세요.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>상황</th><th>기한</th><th>근거</th></tr></thead>
-<tbody>
-<tr><td><b>일부 분실·파손 통지</b></td><td>물건을 <b>받은 날부터 14일 이내</b> 택배사에 통지 발송. 넘기면 배상 책임 소멸</td><td>제25조 제1항</td></tr>
-<tr><td><b>배상 책임 소멸</b></td><td>일부 분실·파손·연착은 받은 날부터 <b>1년</b>, 전부 분실은 인도예정일부터 1년</td><td>제25조 제2항</td></tr>
-<tr><td><b>알면서 숨기고 인도한 경우</b></td><td>위 기한이 적용되지 않고 받은 날부터 <b>5년</b> 존속</td><td>제25조 제3항</td></tr>
-<tr><td><b>우선 배상</b></td><td>영수증 등 손해입증서류를 <b>낸 날부터 30일 이내</b> 택배사가 먼저 배상</td><td>제22조 제5항</td></tr>
+<section class="card" id="compare"><span class="tag">비교표</span><h2>사고 유형별 보상 한도 비교</h2>
+<p class="sub">한도는 "무조건 받는 금액"이 아니라 입증한 손해액이 그 한도 안에서 인정되는 구조입니다.</p>
+<div class="scroll"><table><thead><tr><th>사고</th><th>가액을 적은 경우</th><th>가액을 안 적은 경우</th></tr></thead><tbody>
+<tr><td>전부 분실</td><td>기재 가액 또는 입증한 손해액</td><td>한도 50만원 안에서 입증 손해액</td></tr>
+<tr><td>일부 분실</td><td>기재 가액 또는 입증한 손해액</td><td>한도 50만원 안에서 입증 손해액</td></tr>
+<tr class="hl"><td>파손 (수선 가능)</td><td colspan="2">실제 수선 비용</td></tr>
+<tr><td>파손 (수선 불가)</td><td colspan="2">분실에 준해 산정 (가액 미기재 시 50만원 한도 적용)</td></tr>
+<tr><td>연착 (분실·파손 없음)</td><td colspan="2">초과일수 × 운임액의 50%, 운임액의 200% 한도</td></tr>
 </tbody></table></div>
-<p style="font-size:.9rem;color:var(--muted)">출처: <a href="https://www.ftc.go.kr/www/selectBbsNttList.do?bordCd=201&amp;key=202" target="_blank" rel="noopener">공정거래위원회 표준약관 목록</a> 및 택배 표준약관 원문 일부(제8조~제10조) 직접 열람, 제22조·제25조 내용은 2차 출처 3곳 교차 일치 확인 (2026-12-17). 표준약관 원문 전체를 직접 열람하지는 못했습니다. <span class="tag unverified">원문 전체 미확인</span></p>
-<div class="callout danger"><b class="title">⏰ 14일은 “판매자에게 말한 날”이 아닙니다</b>
-기준은 물건을 실제로 받은 날입니다. 쇼핑몰에서 산 물건이면 판매자에게도 알리되, 택배사 접수 기록을 14일 안에 남기는 것이 핵심입니다. 상자와 포장재는 보상 확정 전까지 버리지 마세요.</div>
-</section>
+<p class="note">할증요금을 낸 경우 가액 구간별 최고가액이 한도가 됩니다. 표준약관 제8조 제3항은 포장당 50만원을 초과하면 택배사가 할증요금을 청구할 수 있다고 정합니다. 고의·중대한 과실 사고는 한도와 관계없이 모든 손해를 배상합니다(제22조 제4항).</p></section>
 
-<section class="card" id="amount">
-<h2><span class="no">02</span> 보상 한도 — 운송장 가액이 가릅니다</h2>
-<p class="lead">보상액을 가르는 것은 <b>운송장에 물건값(가액)을 적었는지</b>입니다. 한도는 “무조건 받는 금액”이 아니라, 입증한 손해액이 그 한도 안에서 인정되는 구조입니다.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>사고</th><th>가액을 적은 경우</th><th class="gold">가액을 안 적은 경우</th></tr></thead>
-<tbody>
-<tr><td><b>전부 분실</b></td><td>기재 가액 또는 입증한 손해액</td><td><b>한도 50만원</b> 안에서 입증 손해액</td></tr>
-<tr><td><b>일부 분실</b></td><td>기재 가액 또는 입증한 손해액</td><td><b>한도 50만원</b> 안에서 입증 손해액</td></tr>
-<tr><td><b>파손 (수선 가능)</b></td><td colspan="2">실제 수선 비용</td></tr>
-<tr><td><b>파손 (수선 불가)</b></td><td colspan="2">분실에 준해 산정 (가액 미기재 시 50만원 한도 적용)</td></tr>
-<tr><td><b>연착 (분실·파손 없음)</b></td><td colspan="2">인도예정일 초과일수 × 운송장 운임액의 50%, 운임액의 200% 한도</td></tr>
-</tbody></table></div>
-<ul class="plain">
-<li><b>할증요금을 낸 경우:</b> 가액 구간별 최고가액이 한도가 됩니다. 표준약관 제8조 제3항은 포장당 50만원을 초과하면 택배사가 할증요금을 청구할 수 있다고 정합니다(원문 직접 확인).</li>
-<li><b>고의·중대한 과실:</b> 택배사나 담당자의 고의 또는 중대한 과실로 생긴 사고는 위 한도와 관계없이 모든 손해를 배상합니다(제22조 제4항).</li>
-<li><b>예시:</b> 72만원 물건이 분실됐는데 가액을 안 적었다면, 입증액이 72만원이어도 한도는 50만원입니다. 반대로 3만8천원 물건이면 한도가 아니라 입증액 3만8천원이 기준입니다.</li>
+<section class="card" id="table"><span class="tag">기준표</span><h2>기한 기준표 — 14일·1년·30일</h2>
+<p class="sub">검색어로 기한을 걸러 보세요. 실제 이용 택배사의 약관이 다를 수 있어 접수 시 함께 확인하세요.</p>
+<div class="chips"><button class="chip" type="button" data-q="">전체</button><button class="chip" type="button" data-q="14일">14일</button><button class="chip" type="button" data-q="1년">1년</button><button class="chip" type="button" data-q="30일">30일</button></div>
+<div><label for="q">기한 검색</label><input id="q" type="search" placeholder="예: 통지, 소멸, 우선 배상"></div><p class="note" id="qmsg"></p>
+<div class="scroll"><table id="setTable"><thead><tr><th>상황</th><th>기한</th><th>근거</th></tr></thead><tbody>
+<tr><td>일부 분실·파손 통지</td><td>받은 날부터 14일 이내 통지 발송. 넘기면 배상 책임 소멸</td><td>제25조 제1항</td></tr>
+<tr><td>배상 책임 소멸</td><td>일부 분실·파손·연착은 받은 날부터 1년, 전부 분실은 인도예정일부터 1년</td><td>제25조 제2항</td></tr>
+<tr><td>알면서 숨기고 인도한 경우</td><td>위 기한이 적용되지 않고 받은 날부터 5년 존속</td><td>제25조 제3항</td></tr>
+<tr><td>우선 배상</td><td>손해입증서류를 낸 날부터 30일 이내 택배사가 먼저 배상</td><td>제22조 제5항</td></tr>
+</tbody></table></div></section>
+<section class="card" id="checklist"><span class="tag">체크 진행률</span><h2>보상 신청 체크리스트 10가지</h2>
+<div class="bar"><div id="barFill"></div></div><p id="progressMsg" aria-live="polite"></p>
+<ul class="check"><li><label><input type="checkbox"><span>상자 겉면·운송장·파손 부위 사진을 찍었다 (열기 전 겉면부터)</span></label></li><li><label><input type="checkbox"><span>포장재와 상자를 버리지 않고 보관 중이다</span></label></li><li><label><input type="checkbox"><span>받은 날짜를 적어 두고 14일 마감을 계산했다</span></label></li><li><label><input type="checkbox"><span>운송장 번호와 택배사, 접수 일시를 기록했다</span></label></li><li><label><input type="checkbox"><span>택배사에 사고 접수를 하고 접수 번호를 받았다</span></label></li><li><label><input type="checkbox"><span>쇼핑몰 구매 건이면 판매자에게도 알렸다</span></label></li><li><label><input type="checkbox"><span>운송장에 가액이 적혔는지 확인했다</span></label></li><li><label><input type="checkbox"><span>영수증·주문 내역 등 손해입증서류를 모았다 (수선 가능 시 견적서 포함)</span></label></li><li><label><input type="checkbox"><span>입증서류 제출일을 기록해 30일 기한을 계산했다</span></label></li><li><label><input type="checkbox"><span>통화·문자·접수 기록을 한곳에 보관했다</span></label></li></ul>
+<div class="btns"><button class="btn btn-green" id="copyCheck" type="button">남은 항목 복사</button><button class="btn btn-ghost" id="resetCheck" type="button">체크 초기화</button></div>
+<p class="note">체크 상태는 이 페이지 안에서만 처리되며 서버로 전송·저장되지 않습니다. 새로고침하면 초기화됩니다.</p></section><section class="card" id="faq"><span class="tag">FAQ</span><h2>자주 묻는 질문</h2><details><summary>택배가 파손됐는데 며칠 안에 알려야 하나요?</summary><p>일부 분실·파손은 물건을 받은 날부터 14일 이내에 택배사에 통지를 발송해야 합니다(택배 표준약관 제25조 제1항). 기준은 판매자에게 말한 날이 아니라 실제로 받은 날이며, 택배사 접수 기록을 14일 안에 남기는 것이 핵심입니다.</p></details><details><summary>운송장에 물건값을 안 적으면 얼마까지 보상되나요?</summary><p>가액을 기재하지 않은 경우 손해배상 한도는 50만원입니다(제22조). 한도는 무조건 받는 금액이 아니라 입증한 손해액이 그 한도 안에서 인정되는 구조입니다. 할증요금을 낸 경우 구간별 최고가액이 한도가 됩니다.</p></details><details><summary>72만원 물건이 분실됐는데 가액을 안 적었어요.</summary><p>입증액이 72만원이어도 한도는 50만원입니다. 반대로 3만8천원 물건이면 한도가 아니라 입증액 3만8천원이 기준입니다. 위 계산기에 물건값과 가액 기재 여부를 넣어 상한액을 확인하세요.</p></details><details><summary>파손된 물건은 어떻게 산정되나요?</summary><p>수선이 가능하면 실제 수선 비용, 수선이 불가능하면 분실에 준해 산정합니다(가액 미기재 시 50만원 한도 적용). 수리 견적서를 손해입증서류에 포함하세요.</p></details><details><summary>늦게 도착한 택배(연착)는 보상 기준이 뭔가요?</summary><p>인도예정일 초과일수 × 운송장 운임액의 50%로 산정하고, 운임액의 200%가 한도입니다. 예를 들어 운임 4,000원에 3일 초과면 3×2,000원=6,000원입니다.</p></details><details><summary>입증서류를 내면 언제까지 배상받나요?</summary><p>영수증 등 손해입증서류를 낸 날부터 30일 이내에 택배사가 먼저 배상하는 우선 배상 조항이 있습니다(제22조 제5항). 제출일을 기록해 30일 기한을 계산해 두세요.</p></details><details><summary>기한을 넘기면 어떻게 되나요?</summary><p>일부 분실·파손·연착은 받은 날부터 1년, 전부 분실은 인도예정일부터 1년이 지나면 배상 책임이 소멸합니다(제25조 제2항). 택배사가 알면서 숨기고 인도한 경우는 받은 날부터 5년 존속합니다(제25조 제3항).</p></details><details><summary>택배사가 거절하거나 미루면 어디에 도움을 청하나요?</summary><p>접수 번호·통화·문자 기록과 입증서류를 모아 둔 뒤 한국소비자원 피해구제 등 공식 상담 경로를 확인하세요. 이 페이지는 택배사별 고객센터 경로와 실제 약관 문구를 확인하지 않아 열거하지 않습니다. 이용 택배사 공식 채널에서 확인하세요.</p></details></section><section class="card" id="sources"><span class="tag">출처</span><h2>출처와 미확인 사항 (2026-12-17 확인)</h2>
+<ul>
+<li>공정거래위원회 표준약관 목록 (택배 표준약관 제10026호, 2020-06-05 개정) — <a href="https://www.ftc.go.kr/www/selectBbsNttList.do?bordCd=201&amp;key=202">ftc.go.kr</a></li>
+<li>정부24 서비스 안내 — <a href="https://www.gov.kr/portal/service/serviceInfo/PTR000051208">gov.kr</a></li>
 </ul>
-<p style="font-size:.9rem;color:var(--muted)">출처: 택배 표준약관 제22조·제8조 (2026-12-17 확인, 제22조는 2차 출처 3곳 교차 일치). 택배사별 할증 구간표는 확인하지 못했습니다. <span class="tag unverified">할증 구간 미확인</span></p>
-</section>
+<p class="note"><b>미확인:</b> 표준약관 원문 일부(제8조~제10조)는 직접 열람했고, 제22조·제25조 내용은 2차 출처 3곳 교차 일치로 확인했습니다. 원문 전체를 직접 열람하지는 못했습니다. 택배사별 할증 구간표와 고객센터 접수 경로, 실제 약관 문구도 확인하지 않아 열거하지 않습니다. 이 페이지는 일반 기준 안내이며 법률 상담이 아닙니다.</p></section>
+<section class="card"><span class="tag">함께 쓰기</span><h2>함께 쓰면 좋은 욱컴퍼니 도구</h2><p class="sub">핵심 도구 5종과 이 페이지와 이어지는 생활 도구입니다.</p><div class="links"><a href="/phone-battery-tips"><b>스마트폰 배터리 설정 체크리스트</b><span>갤럭시·아이폰 충전 상한 정리</span></a><a href="/used-trade-safety"><b>중고거래 사기 예방 체크리스트</b><span>중고폰 거래 전 안전 점검</span></a><a href="/margin"><b>스마트스토어·쿠팡 마진 계산기</b><span>수수료 빼고 실제 남는 돈</span></a><a href="/hometown-tax-2026"><b>고향사랑기부제 2026</b><span>10만 원 기부, 세액공제와 답례품</span></a><a href="/car-tax"><b>자동차세 계산기</b><span>배기량·연식별 세액 확인</span></a><a href="/holiday-2027"><b>2027년 공휴일·연휴</b><span>쉬는 날과 연차 붙이기</span></a><a href="/yearend-tax"><b>연말정산 계산기</b><span>공제 항목별 환급 미리보기</span></a></div>
+<footer>기준일 2026-12-17 · 욱컴퍼니 · Instagram @ukcompany.tools · <a href="/">홈으로</a> · <a href="/about">소개</a> · <a href="/privacy">개인정보처리방침</a><br>보상 상한액·마감일은 표준약관 기준 단순 계산이며, 실제 배상은 입증 손해액과 택배사 약관에 따라 달라질 수 있습니다.</footer></section></div><script>(function(){
+function $(id){return document.getElementById(id)}
+function copyText(t,ok){function done(){$('msg').textContent=ok}function fail(){$('msg').textContent='복사에 실패했습니다. 직접 선택해 복사하세요.'}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(fallback)}else fallback();
+function fallback(){var x=document.createElement('textarea');x.value=t;x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();try{document.execCommand('copy')?done():fail()}catch(e){fail()}document.body.removeChild(x)}}
+function bindCheck(){var boxes=document.querySelectorAll('ul.check input[type=checkbox]');
+function prog(){var d=0;boxes.forEach(function(b){b.closest('label').classList.toggle('done',b.checked);if(b.checked)d++});
+var p=boxes.length?Math.round(d/boxes.length*100):0;$('barFill').style.width=p+'%';
+$('progressMsg').textContent='전체 '+boxes.length+'개 중 '+d+'개 완료 ('+p+'%)'+(p===100?' — 점검 완료!':'');return p}
+boxes.forEach(function(b){b.addEventListener('change',prog)});prog();return boxes}
+function bindCommon(summary,pageId,pageTitle){var boxes=bindCheck();
+$('resetCheck').addEventListener('click',function(){boxes.forEach(function(b){b.checked=false});boxes[0].dispatchEvent(new Event('change'))});
+$('copyCheck').addEventListener('click',function(){var left=[];boxes.forEach(function(b){if(!b.checked)left.push('- '+b.closest('label').querySelector('span').textContent.trim())});
+copyText(left.length?left.join('\n'):'체크리스트 완료!',left.length?'남은 항목을 복사했습니다.':'완료 문구를 복사했습니다.')});
+$('ttsBtn').addEventListener('click',function(){if(!('speechSynthesis' in window)){$('msg').textContent='이 브라우저는 음성 읽기를 지원하지 않습니다.';return}
+if(speechSynthesis.speaking){speechSynthesis.cancel();$('msg').textContent='읽기를 멈췄습니다.';return}
+var u=new SpeechSynthesisUtterance(summary);u.lang='ko-KR';u.rate=1;speechSynthesis.speak(u);$('msg').textContent='핵심 요약을 읽고 있습니다. 다시 누르면 멈춥니다.'});
+$('shareBtn').addEventListener('click',function(){var d={title:document.title,text:summary,url:location.href};
+if(navigator.share){navigator.share(d).catch(function(){})}else{copyText(location.href,'링크를 복사했습니다.')}});
+// 즐겨찾기·최근본만 저장, 입력값은 저장하지 않음
+try{var fav=JSON.parse(localStorage.getItem('uk-fav')||'[]');var rec=JSON.parse(localStorage.getItem('uk-recent')||'[]');
+rec=rec.filter(function(r){return r.id!==pageId});rec.unshift({id:pageId,title:pageTitle,url:location.pathname});rec=rec.slice(0,5);
+localStorage.setItem('uk-recent',JSON.stringify(rec));
+function paintFav(){$('favBtn').textContent=fav.indexOf(pageId)>=0?'★ 즐겨찾기 됨':'☆ 즐겨찾기'}
+paintFav();
+$('favBtn').addEventListener('click',function(){var i=fav.indexOf(pageId);if(i>=0)fav.splice(i,1);else fav.push(pageId);
+localStorage.setItem('uk-fav',JSON.stringify(fav));paintFav();$('msg').textContent=i>=0?'즐겨찾기를 해제했습니다.':'즐겨찾기에 넣었습니다.'});
+$('recentList').innerHTML=rec.map(function(r){return '<a href="'+r.url+'">'+r.title+'</a>'}).join(' · ')||'아직 없습니다.';
+}catch(e){$('recentList').textContent='이 브라우저에서는 최근 본 목록을 저장할 수 없습니다.'}}
 
-<section class="card" id="checklist">
-<div class="check-head">
-<div><h2><span class="no">03</span> 보상 신청 체크리스트 10가지</h2>
-<p class="lead" style="margin-bottom:0">증거 → 통지 → 서류 → 기록 순서입니다. 하나씩 눌러 확인하세요.</p></div>
-<strong id="checkCount">0 / 10</strong>
-</div>
-<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
-<ul class="checklist">
-<li><label><input type="checkbox"><span><b>1. 상자 겉면·운송장·파손 부위 사진을 찍었다</b><span>열기 전 겉면부터, 열면서 내용물까지 순서대로</span></span></label></li>
-<li><label><input type="checkbox"><span><b>2. 포장재와 상자를 버리지 않고 보관 중이다</b><span>포장 상태가 분쟁 쟁점이 될 수 있음</span></span></label></li>
-<li><label><input type="checkbox"><span><b>3. 받은 날짜를 적어 두고 14일 마감을 계산했다</b><span>일부 분실·파손 통지 기한의 기준일</span></span></label></li>
-<li><label><input type="checkbox"><span><b>4. 운송장 번호와 택배사, 접수 일시를 기록했다</b><span>모든 문의의 기준 번호</span></span></label></li>
-<li><label><input type="checkbox"><span><b>5. 택배사에 사고 접수를 하고 접수 번호를 받았다</b><span>통화만 하지 말고 기록이 남는 접수까지</span></span></label></li>
-<li><label><input type="checkbox"><span><b>6. 쇼핑몰 구매 건이면 판매자에게도 알렸다</b><span>판매자·택배사 책임 떠넘기기 방지</span></span></label></li>
-<li><label><input type="checkbox"><span><b>7. 운송장에 가액이 적혔는지 확인했다</b><span>50만원 한도 적용 여부를 가르는 항목</span></span></label></li>
-<li><label><input type="checkbox"><span><b>8. 영수증·주문 내역 등 손해입증서류를 모았다</b><span>수선 가능 파손이면 수리 견적서 포함</span></span></label></li>
-<li><label><input type="checkbox"><span><b>9. 입증서류 제출일을 기록해 30일 기한을 계산했다</b><span>우선 배상 기한의 시작일</span></span></label></li>
-<li><label><input type="checkbox"><span><b>10. 통화·문자·접수 기록을 한곳에 보관했다</b><span>거절·지연 시 상담·피해구제 증거</span></span></label></li>
-</ul>
-<div class="verdict" id="verdict" role="status" aria-live="polite"></div>
-</section>
 
-<section class="card" id="steps">
-<h2><span class="no">04</span> 신청 순서 4단계</h2>
-<ol class="steps">
-<li><b>증거 남기기</b><span>상자 겉면 → 운송장 → 개봉 과정 → 파손·누락 부위 순으로 사진·영상을 남기고 포장재를 보관합니다.</span></li>
-<li><b>14일 안에 택배사에 통지·접수</b><span>일부 분실·파손은 받은 날부터 14일 이내 통지가 책임 소멸을 막습니다. 접수 번호와 날짜를 기록하세요.</span></li>
-<li><b>손해입증서류 제출</b><span>구매 영수증, 주문 내역, 수리 견적서 등을 제출합니다. 제출일부터 30일 이내 우선 배상이 표준약관 기준입니다.</span></li>
-<li><b>결과 확인과 기록 보관</b><span>배상액 산정 근거(가액 기재 여부, 한도 적용)를 확인하고, 합의·입금 기록을 보관합니다.</span></li>
-</ol>
-<p>택배사별 고객센터 접수 경로와 실제 약관 문구는 확인하지 않아 이 페이지에서 열거하지 않습니다. 이용 택배사 공식 채널에서 확인하세요. <span class="tag unverified">택배사별 경로 미확인</span></p>
-</section>
+function fmt(v){if(!isFinite(v))return '-';return Math.round(v).toLocaleString('ko-KR')}
+function addDays(s,d){if(!s)return '';var t=new Date(s+'T00:00:00');if(isNaN(t))return '';t.setDate(t.getDate()+d);
+return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}
+var KIND={lost:'전부·일부 분실',damageFix:'파손 (수선 가능)',damageNo:'파손 (수선 불가)',late:'연착'};
+var lastText='';
+function calc(){var kind=$('kind').value,dec=$('declared').value,price=parseFloat($('price').value)||0,repair=parseFloat($('repair').value)||0,
+fare=parseFloat($('fare').value)||0,over=parseFloat($('over').value)||0,recv=$('recv').value,docs=$('docs').value;
+var amt,limit,basis;
+if(kind==='late'){limit=fare*2;amt=Math.min(over*fare*0.5,limit);basis='초과 '+over+'일 × 운임 '+fmt(fare)+'원의 50% = '+fmt(over*fare*0.5)+'원, 한도 운임의 200% = '+fmt(limit)+'원'}
+else if(kind==='damageFix'){amt=repair;limit=dec==='no'?500000:price;basis='실제 수선 비용 '+fmt(repair)+'원이 기준입니다'+(dec==='no'?' (가액 미기재 시 50만원 한도 적용 여부는 사안별로 확인하세요)':'')}
+else{limit=dec==='no'?500000:price;amt=Math.min(price,limit);basis=(dec==='no'?'가액 미기재 한도 50만원 안에서 입증 손해액 '+fmt(price)+'원':'기재 가액 또는 입증 손해액 '+fmt(price)+'원')}
+var due14=addDays(recv,14),due30=addDays(docs,30),due1y=addDays(recv,365);
+$('calcLabel').textContent=KIND[kind]+' · '+(dec==='no'?'가액 미기재':'가액 기재')+' 기준';
+$('calcBig').textContent='보상 상한액 '+fmt(amt)+'원';
+$('calcBody').textContent=basis+'. 실제 배상액은 입증한 손해액 범위에서 정해집니다.';
+$('kpiAmt').textContent=fmt(amt)+'원';$('kpiLimit').textContent=fmt(limit)+'원';$('kpiDue').textContent=due14||'날짜 입력';
+var rows=[['산정 근거',basis],['보상 상한액',fmt(amt)+'원'],['적용 한도',fmt(limit)+'원'],
+['14일 통지 마감 (일부 분실·파손)',due14?due14+' (받은 날 '+recv+' + 14일)':'받은 날짜를 입력하면 계산됩니다'],
+['우선 배상 기한 (서류 제출 + 30일)',due30?due30+' (제출일 '+docs+' + 30일)':'입증서류 제출일을 입력하면 계산됩니다'],
+['책임 소멸 참고 (받은 날 + 1년)',due1y?due1y+' — 전부 분실은 인도예정일부터 1년입니다':'받은 날짜를 입력하면 계산됩니다']];
+$('resultRows').innerHTML=rows.map(function(x){return '<tr><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>'}).join('');
+lastText='택배 '+KIND[kind]+' 보상 상한액 '+fmt(amt)+'원 (한도 '+fmt(limit)+'원)'+(due14?', 14일 통지 마감 '+due14:'')+' — 욱컴퍼니 택배 보상 계산기';}
+['kind','declared','price','repair','fare','over','recv','docs'].forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc)});
+document.querySelectorAll('#presets .chip').forEach(function(btn){btn.addEventListener('click',function(){var p=btn.getAttribute('data-preset').split(',');
+$('kind').value=p[0];$('declared').value=p[1];$('price').value=p[2];$('repair').value=p[3];$('fare').value=p[4];$('over').value=p[5];calc();$('msg').textContent='프리셋을 적용했습니다.'})});
+$('copyCalc').addEventListener('click',function(){copyText(lastText,'결과를 복사했습니다.')});
+function filter(){var q=$('q').value.trim();var n=0;
+document.querySelectorAll('#setTable tbody tr').forEach(function(tr){var show=!q||tr.textContent.indexOf(q)>=0;tr.style.display=show?'':'none';if(show)n++});
+$('qmsg').textContent=q?('검색 결과 '+n+'개 기한'):'전체 4개 기한을 보여줍니다.'}
+$('q').addEventListener('input',filter);
+document.querySelectorAll('[data-q]').forEach(function(btn){btn.addEventListener('click',function(){$('q').value=btn.getAttribute('data-q');filter()})});
+calc();filter();
+bindCommon('택배 보상 핵심입니다. 일부 분실이나 파손은 물건을 받은 날부터 14일 이내에 택배사에 통지를 보내야 합니다. 운송장에 물건값을 적지 않았다면 보상 한도는 50만원이고, 적었다면 기재 가액이나 입증한 손해액이 기준입니다. 영수증 같은 입증서류를 내면 택배사는 30일 이내에 먼저 배상합니다. 상자와 포장재는 보상 확정 전까지 버리지 말고 사진부터 남기세요.','parcel-damage-claim','택배 분실·파손 보상');
 
-<section class="card" id="refused">
-<h2><span class="no">05</span> 거절·지연됐을 때</h2>
-<ol class="steps">
-<li><b>거절 사유를 기록으로 받기</b><span>“포장 불량”, “가액 미기재 한도” 등 사유와 근거 조항을 문자·메일 등 남는 방식으로 요청합니다.</span></li>
-<li><b>1372 소비자상담</b><span><span class="tag official">공정거래위원회</span> 국번 없이 <b>1372</b> 소비자상담센터에 운송장, 사진, 영수증, 접수 기록을 갖추어 문의합니다. (<a href="https://www.gov.kr/portal/service/serviceInfo/PTR000051208" target="_blank" rel="noopener">정부24 1372 안내</a>)</span></li>
-<li><b>피해구제 절차 확인</b><span>상담으로 풀리지 않으면 한국소비자원 피해구제 등 다음 절차를 상담 창구에서 안내받으세요. 처리 기간 등 세부 조건은 이 페이지에서 단정하지 않습니다. <span class="tag unverified">처리 기간 미확인</span></span></li>
-</ol>
-</section>
-
-<section class="card" id="faq">
-<h2><span class="no">06</span> 자주 묻는 질문</h2>
-<details><summary>물건이 아예 안 왔어요. 14일 기한이 적용되나요?</summary><p>전부 분실은 “받은 날”이 없어 14일 통지 조항의 대상이 아니라는 해설이 있습니다. 배상 책임은 인도예정일부터 1년이 지나면 소멸하므로, 배송 조회 기록을 남기고 택배사에 분실 접수를 하세요.</p></details>
-<details><summary>50만원 한도면 무조건 50만원을 받나요?</summary><p>아닙니다. 한도는 상한일 뿐이고, 영수증 등으로 입증한 손해액이 기준입니다. 입증액이 20만원이면 20만원이 기준이 됩니다.</p></details>
-<details><summary>보낼 때 가액을 적는 게 유리한가요?</summary><p>50만원을 넘는 물건이라면 가액을 적고 할증요금 안내를 받는 쪽이 한도를 높이는 길입니다. 포장당 50만원 초과 시 할증요금이 붙을 수 있다는 것이 표준약관 제8조 제3항 기준입니다.</p></details>
-<details><summary>판매자가 “택배사에 문의하라”고만 합니다.</summary><p>판매자와 택배사 양쪽에 기록이 남는 방식으로 알리고, 접수 번호를 각각 보관하세요. 책임 떠넘기기가 이어지면 증거를 갖추어 1372에 상담하세요.</p></details>
-</section>
-
-<section class="card">
-<h2><span class="no">07</span> 함께 보면 좋은 욱컴퍼니 페이지</h2>
-<div class="links">
-<a href="/drill-bit-size"><b>전동드릴 비트·척 규격 고르는 법</b><span>육각 6.35mm·PH2·척 10/13mm·SDS</span></a>
-<a href="/group-buy-checklist"><b>공동구매 참여 전 체크리스트</b><span>입금 전 판매자·환불·사기 신호 점검</span></a>
-<a href="/"><b>셀러 마진 계산기</b><span>스마트스토어·쿠팡 판매 마진 계산</span></a>
-<a href="/vat"><b>부가세·간이과세 계산기</b><span>일반과세와 간이과세 부담 비교</span></a>
-<a href="/about"><b>욱컴퍼니 소개</b><span>이 사이트를 만든 이유와 운영 원칙</span></a>
-</div>
-</section>
-
-<div class="callout warn"><b class="title">안내</b>이 페이지는 공정거래위원회 택배 표준약관(제10026호, 2020-06-05 개정) 기준을 정리한 일반 정보이며 법률 자문이 아닙니다(2026-12-17 확인). 표준약관은 권고 약관이라 실제 택배사 약관과 다를 수 있고, 제22조·제25조는 원문 전체 직접 열람 대신 2차 출처 3곳 교차 확인으로 정리했습니다. 개별 사안은 접수 택배사와 1372 등 공식 창구에 확인하세요.</div>
-</div>
-
-<footer>욱컴퍼니 · <a href="https://uk-margin-calc.pages.dev/">uk-margin-calc.pages.dev</a> · <a href="/privacy">개인정보처리방침</a></footer>
-
-<script>
-(function(){
-var boxes=document.querySelectorAll('.checklist input[type=checkbox]');
-var count=document.getElementById('checkCount');
-var bar=document.getElementById('progressBar');
-var verdict=document.getElementById('verdict');
-function update(){
-  var done=0;
-  boxes.forEach(function(b){ if(b.checked) done++; b.closest('li').classList.toggle('done',b.checked); });
-  count.textContent=done+' / '+boxes.length;
-  bar.style.width=(boxes.length?done/boxes.length*100:0)+'%';
-  verdict.className='verdict show '+(done===boxes.length?'good':'mid');
-  if(done===boxes.length){
-    verdict.textContent='10가지 모두 확인했습니다. 제출일과 접수 번호를 보관하고 30일 우선 배상 기한을 지켜보세요.';
-  }else if(done===0){
-    verdict.textContent='아직 확인 전입니다. 사진 증거(1번)와 14일 마감 계산(3번)부터 시작하세요.';
-  }else{
-    verdict.textContent=done+'가지 확인, '+(boxes.length-done)+'가지 남았습니다. 특히 14일 안에 택배사 접수(5번)는 미루지 마세요.';
-  }
-}
-boxes.forEach(function(b){ b.addEventListener('change',update); });
-update();
-})();
-</script>
-</body>
-</html>
+})();</script></body></html>

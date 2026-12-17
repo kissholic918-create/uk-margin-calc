@@ -1,339 +1,198 @@
-<!--
-욱컴퍼니 수익형 웹사이트 — 상품권 잔액·유효기간·환불 규정
-작성: 2026-12-17 (뮤즈) / 배포 예정 경로: https://uk-margin-calc.pages.dev/gift-card-check
-상태: 미배포 (제작만 완료, 배포·로그인·외부 발송 금지 지시 준수)
-[기준 확인 — 2026-12-17 웹검색, 공식 출처]
-- 공정거래위원회 표준약관 목록: [제10073호] 신유형 상품권 표준약관
-  ('25.9.11. 개정, 2025-09-16 등록)
-  https://www.ftc.go.kr/www/selectBbsNttList.do?bordCd=201&key=202
-- 정책브리핑(공정위 발표, 2025-09-16): 유효기간 지난 신유형 상품권
-  환불 비율 5만원 이하 90% / 5만원 초과 95% / 포인트 선택 시 100%,
-  구매·충전일로부터 5년 이내 환불 청구, 구매·충전 후 7일 이내 전액 환불,
-  표준약관은 사업자가 사용 여부를 자율 결정
-  https://www.korea.kr/news/policyNewsView.do?newsId=148949397
-- 정책브리핑 공정위 브리핑(신유형 표준약관 제정): 금액형 60% 이상 사용 시
-  잔액 환불(질의응답에서 1만원 이하 80%), 유효기간 연장 요청 가능·
-  3개월 단위 연장, 만료 전 통지, 무상 제공 상품권 적용 제외
-  https://m.korea.kr/briefing/policyBriefingView.do?newsId=156044109
-- 소비자분쟁해결기준(공정위 고시, 한국소비자원 게재본): 지류·신유형 모두
-  잔액환급비율 1만원 초과 60% / 1만원 이하 80%, 2매 이상 동시 사용 시
-  합계액 기준, 유효기간 경과·상사채권 소멸시효(5년) 이내 지류 구매액 90%,
-  신유형 5만원 이하 90% / 5만원 초과 95%
-  https://www.kca.go.kr/home/board/downloadlink.do?fno=10028882&bid=00000152&did=1003039356
-[미확인·주의]
-- 개별 발행사의 약관 반영 시점·잔액 조회 방법·수수료는 발행사마다 달라
-  단정하지 않았다. 표준약관은 권고 성격이라 실제 적용은 발행사 약관 확인 필요.
-- 할인 구매한 상품권의 환불액 산정(할인율 반영)은 사안별로 달라질 수 있어
-  계산기는 권면금액 기준 참고값으로만 표시했다.
--->
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>상품권 잔액·유효기간·환불 규정 — 60% 잔액 환불, 만료 후 90~100%</title>
-<meta name="description" content="상품권 잔액 환불 기준(1만원 초과 60%, 1만원 이하 80%), 유효기간 연장, 기간이 지난 모바일 상품권의 환불 비율(5만원 이하 90%, 초과 95%, 포인트 100%)을 공정거래위원회 표준약관 기준으로 정리했습니다. 잔액 계산기 포함.">
-<link rel="canonical" href="https://uk-margin-calc.pages.dev/gift-card-check">
-<meta name="robots" content="index,follow">
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>상품권 잔액 환불·유효기간 규정 — 60%·80% 기준과 만료 후 90~100% 계산기 | 욱컴퍼니</title><meta name="description" content="상품권 잔액 환불은 1만 원 초과 60%, 1만 원 이하 80% 이상 쓰면 요구할 수 있습니다. 유효기간 지난 모바일 상품권은 구매·충전 후 5년 안이면 5만 원 이하 90%, 초과 95%, 포인트 100%가 공정거래위원회 표준약관 기준입니다. 권면금액과 쓴 금액을 넣는 계산기 포함."><meta name="keywords" content="상품권 잔액 환불, 상품권 유효기간, 모바일 상품권 환불, 상품권 60% 환불, 상품권 연장"><meta name="author" content="욱컴퍼니"><meta name="robots" content="index, follow">
+<link rel="canonical" href="https://uk-margin-calc.pages.dev/gift-card-check"><meta property="og:type" content="article"><meta property="og:site_name" content="욱컴퍼니"><meta property="og:title" content="상품권 잔액 환불·유효기간 규정 — 60%·80% 기준과 만료 후 90~100% 계산기 | 욱컴퍼니"><meta property="og:description" content="상품권 잔액 환불은 1만 원 초과 60%, 1만 원 이하 80% 이상 쓰면 요구할 수 있습니다. 유효기간 지난 모바일 상품권은 구매·충전 후 5년 안이면 5만 원 이하 90%, 초과 95%, 포인트 100%가 공정거래위원회 표준약관 기준입니다. 권면금액과 쓴 금액을 넣는 계산기 포함."><meta property="og:url" content="https://uk-margin-calc.pages.dev/gift-card-check"><meta property="og:locale" content="ko_KR"><meta property="og:image" content="https://uk-margin-calc.pages.dev/og-default.png"><meta property="og:image:alt" content="상품권 잔액 환불·유효기간 규정 — 60%·80% 기준과 만료 후 90~100% 계산기 | 욱컴퍼니">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="상품권 잔액 환불·유효기간 규정 — 60%·80% 기준과 만료 후 90~100% 계산기 | 욱컴퍼니"><meta name="twitter:description" content="상품권 잔액 환불은 1만 원 초과 60%, 1만 원 이하 80% 이상 쓰면 요구할 수 있습니다. 유효기간 지난 모바일 상품권은 구매·충전 후 5년 안이면 5만 원 이하 90%, 초과 95%, 포인트 100%가 공정거래위원회 표준약관 기준입니다. 권면금액과 쓴 금액을 넣는 계산기 포함."><meta name="twitter:image" content="https://uk-margin-calc.pages.dev/og-default.png">
 <meta name="theme-color" content="#113c32">
-<meta property="og:type" content="article">
-<meta property="og:title" content="상품권 잔액·유효기간·환불 규정 체크">
-<meta property="og:description" content="60% 쓰면 잔액 환불, 유효기간 지나도 5년 안이면 환불 청구 가능. 공정위 표준약관 기준으로 확인하세요.">
-<meta property="og:url" content="https://uk-margin-calc.pages.dev/gift-card-check">
-<meta property="og:site_name" content="욱컴퍼니">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="상품권 잔액·유효기간·환불 규정">
-<meta name="twitter:description" content="잔액 환불 60%·80% 기준, 유효기간 연장, 만료 후 90~100% 환불 기준 정리.">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"상품권을 얼마나 쓰면 잔액을 현금으로 돌려받을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"소비자분쟁해결기준과 표준약관 기준으로는 권면금액 1만원 초과 상품권은 60% 이상, 1만원 이하 상품권은 80% 이상 사용하면 잔액 환급을 요구할 수 있습니다. 여러 장을 동시에 쓰면 합계액을 기준으로 합니다."}},
-{"@type":"Question","name":"유효기간이 지난 모바일 상품권도 환불받을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"공정거래위원회 신유형 상품권 표준약관(2025년 9월 개정) 기준으로는 구매일 또는 충전일로부터 5년이 지나기 전이면 환불을 청구할 수 있고, 비율은 5만원 이하 90%, 5만원 초과 95%, 포인트로 선택하면 100%입니다. 실제 적용은 발행사 약관 반영 여부를 확인하세요."}},
-{"@type":"Question","name":"상품권 유효기간을 연장할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"신유형 상품권 표준약관은 유효기간 안에 연장 요청이 가능하고, 특별한 사유가 없으면 발행자가 3개월 단위로 연장하도록 정하고 있습니다. 연장은 유효기간이 지나기 전에 요청하는 것이 원칙입니다."}}
-]}
-</script>
-<style>
-:root{--green:#113c32;--green2:#1a5748;--gold:#d9a441;--gold-soft:#f3e3bd;--ivory:#fbf7ec;--paper:#fffdf7;--ink:#1e2a26;--muted:#66736d;--line:#e5dcc4;--danger:#b42318;--danger-bg:#fef3f2;--ok:#067647;--ok-bg:#ecfdf3;--radius:16px}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;background:var(--ivory);color:var(--ink);line-height:1.65;font-size:16px;-webkit-text-size-adjust:100%}
-a{color:var(--green2);text-underline-offset:3px}
-.wrap{max-width:880px;margin:0 auto;padding:0 16px 64px}
-header.top{background:var(--green);color:#fff;padding:14px 16px;position:sticky;top:0;z-index:10}
-.top-in{max-width:880px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.logo{font-weight:800;letter-spacing:-.02em;color:#fff;text-decoration:none}
-.logo span{color:var(--gold)}
-.top nav{display:flex;gap:14px;font-size:.86rem}
-.top nav a{color:#e8f0ec;text-decoration:none}
-.hero{background:linear-gradient(150deg,var(--green) 55%,var(--green2));color:#fff;border-radius:0 0 24px 24px;padding:34px 22px 28px;margin:0 -16px 20px}
-.eyebrow{display:inline-block;background:rgba(217,164,65,.18);color:var(--gold-soft);border:1px solid rgba(217,164,65,.55);padding:3px 10px;border-radius:999px;font-size:.8rem;font-weight:700;margin-bottom:12px}
-h1{font-size:1.75rem;line-height:1.25;letter-spacing:-.03em;margin-bottom:10px}
-h1 em{color:var(--gold);font-style:normal}
-.hero p{color:#dce8e1;font-size:.98rem;max-width:640px}
-.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:800;text-decoration:none;font-size:.95rem;border:0;cursor:pointer}
-.btn-gold{background:var(--gold);color:#231a05}
-.btn-ghost{border:1px solid rgba(255,255,255,.5);color:#fff}
-section.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px 18px;margin:16px 0;box-shadow:0 2px 10px rgba(17,60,50,.05)}
-h2{font-size:1.28rem;letter-spacing:-.02em;color:var(--green);margin-bottom:6px;display:flex;gap:8px;align-items:baseline}
-h2 .no{color:var(--gold);font-size:.95rem;font-weight:900}
-.lead{color:var(--muted);font-size:.94rem;margin-bottom:14px}
-h3{font-size:1.02rem;color:var(--green);margin:16px 0 6px}
-p{margin:8px 0}
-ul.plain{padding-left:20px}ul.plain li{margin:6px 0}
-ol.steps{list-style:none;counter-reset:s}
-ol.steps li{counter-increment:s;position:relative;padding:12px 0 12px 48px;border-bottom:1px dashed var(--line)}
-ol.steps li:last-child{border-bottom:0}
-ol.steps li::before{content:counter(s);position:absolute;left:0;top:12px;width:32px;height:32px;border-radius:50%;background:var(--green);color:var(--gold);font-weight:900;display:grid;place-items:center}
-ol.steps b{display:block}ol.steps span{color:var(--muted);font-size:.92rem}
-.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px -4px}
-table{border-collapse:collapse;width:100%;min-width:540px;font-size:.93rem}
-th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
-th{background:var(--green);color:#fff;font-weight:700}
-th.gold{background:var(--gold);color:#231a05}
-tr:nth-child(even) td{background:#f7f1de}
-td.win{font-weight:800;color:var(--ok)}
-.callout{border-radius:12px;padding:15px 16px;margin:14px 0;font-size:.94rem}
-.callout.warn{background:#fffaeb;border:1px solid #fedf89}
-.callout.danger{background:var(--danger-bg);border:1px solid #fecdca}
-.callout.info{background:#eef6f2;border:1px solid #b9d8ca}
-.callout b.title{display:block;margin-bottom:4px}
-.tag{display:inline-block;font-size:.75rem;font-weight:800;padding:2px 8px;border-radius:999px;vertical-align:middle}
-.tag.law{background:var(--gold-soft);color:#7a5a12}
-.tag.unverified{background:#eee;color:#555;border:1px dashed #999}
-.calc{display:grid;gap:12px}
-.calc-grid{display:grid;grid-template-columns:1fr;gap:12px}
-@media(min-width:640px){.calc-grid{grid-template-columns:1fr 1fr}.links{grid-template-columns:1fr 1fr}h1{font-size:2.2rem}.hero{padding:44px 34px 36px}section.card{padding:28px 26px}}
-.calc label{font-size:.9rem;font-weight:700;color:var(--green);display:block}
-.calc input,.calc select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:10px;font-size:1rem;background:#fff;margin-top:4px}
-.calc input:focus,.calc select:focus{outline:2px solid var(--gold);border-color:var(--gold)}
-.result{border-radius:12px;padding:16px;font-weight:700;display:none}
-.result.show{display:block}
-.result.good{background:var(--ok-bg);color:var(--ok);border:1px solid #a6f4c5}
-.result.bad{background:var(--danger-bg);color:var(--danger);border:1px solid #fecdca}
-.result.same{background:#fffaeb;color:#b54708;border:1px solid #fedf89}
-.check-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.progress{height:10px;background:#eee3c8;border-radius:999px;overflow:hidden;margin:12px 0}
-.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--green2));transition:width .3s}
-.checklist{list-style:none}
-.checklist li{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#fff}
-.checklist label{display:flex;gap:12px;padding:13px 14px;cursor:pointer;align-items:flex-start}
-.checklist input{width:22px;height:22px;accent-color:var(--green);flex:none;margin-top:2px}
-.checklist b{display:block}
-.checklist span{color:var(--muted);font-size:.9rem}
-.checklist li.done{border-color:var(--gold);background:#fdf6e0}
-details{border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin:8px 0;background:#fff}
-summary{font-weight:800;color:var(--green);cursor:pointer}
-details p{color:var(--muted);font-size:.94rem}
-.links{display:grid;gap:10px}
-.links a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
-.links a b{color:var(--green);display:block}.links a span{color:var(--muted);font-size:.88rem}
-footer{color:var(--muted);font-size:.85rem;text-align:center;padding:24px 16px 8px}
-.toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
-.toc a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:.87rem;font-weight:700;text-decoration:none;color:var(--green)}
-.src{font-size:.88rem;color:var(--muted)}
-</style>
-</head>
-<body>
-<header class="top"><div class="top-in">
-<a class="logo" href="https://uk-margin-calc.pages.dev/">욱<span>컴퍼니</span></a>
-<nav><a href="https://uk-margin-calc.pages.dev/">홈·마진 계산기</a><a href="https://uk-margin-calc.pages.dev/vat">부가세 계산기</a></nav>
-</div></header>
-
-<div class="wrap">
-<div class="hero">
-<span class="eyebrow">공구·쇼핑 · 상품권 규정</span>
-<h1>상품권, 기간 지났다고<br><em>버리지 마세요</em></h1>
-<p>잔액 환불은 몇 %부터 되는지, 유효기간은 연장할 수 있는지, 기간이 지난 모바일 상품권은 얼마를 돌려받는지 — 공정거래위원회 표준약관과 소비자분쟁해결기준으로 확인한 기준만 정리했습니다.</p>
-<div class="hero-cta">
-<a class="btn btn-gold" href="#calculator">잔액 환불 계산하기</a>
-<a class="btn btn-ghost" href="#expired">만료 후 환불 기준</a>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M7M55C7SWH"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-M7M55C7SWH');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1646680746582409" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "상품권 잔액 환불·유효기간 규정 — 60%·80% 기준과 만료 후 90~100% 계산기 | 욱컴퍼니", "description": "상품권 잔액 환불은 1만 원 초과 60%, 1만 원 이하 80% 이상 쓰면 요구할 수 있습니다. 유효기간 지난 모바일 상품권은 구매·충전 후 5년 안이면 5만 원 이하 90%, 초과 95%, 포인트 100%가 공정거래위원회 표준약관 기준입니다. 권면금액과 쓴 금액을 넣는 계산기 포함.", "author": {"@type": "Organization", "name": "욱컴퍼니"}, "publisher": {"@type": "Organization", "name": "욱컴퍼니"}, "dateModified": "2026-12-17", "inLanguage": "ko-KR", "mainEntityOfPage": "https://uk-margin-calc.pages.dev/gift-card-check", "image": "https://uk-margin-calc.pages.dev/og-default.png"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "욱컴퍼니", "item": "https://uk-margin-calc.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "상품권 잔액 환불·유효기간 규정 — 60%·80% 기준과 만료 후 90~100% 계산기 | 욱컴퍼니", "item": "https://uk-margin-calc.pages.dev/gift-card-check"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "상품권 잔액·만료 환불 계산기", "url": "https://uk-margin-calc.pages.dev/gift-card-check", "applicationCategory": "UtilityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "inLanguage": "ko-KR"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "상품권을 얼마나 쓰면 남은 잔액을 현금으로 돌려받을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "소비자분쟁해결기준과 표준약관 기준으로는 권면금액 1만 원 초과 상품권은 60% 이상, 1만 원 이하 상품권은 80% 이상 사용하면 잔액 환급을 요구할 수 있습니다. 예를 들어 5만 원권은 3만 원 이상, 1만 원권은 8천 원 이상 쓴 경우입니다. 여러 장을 동시에 쓰면 합계액을 기준으로 하되, 구매대금과 무관한 상품권은 합계에서 제외됩니다."}}, {"@type": "Question", "name": "유효기간이 지난 모바일 상품권도 환불받을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "공정거래위원회 신유형 상품권 표준약관(2025년 9월 개정) 기준으로는 구매일 또는 충전일로부터 5년이 지나기 전이면 환불을 청구할 수 있습니다. 비율은 5만 원 이하 90%, 5만 원 초과 95%, 포인트나 적립금으로 선택하면 100%입니다. 표준약관은 사업자가 사용 여부를 자율 결정하는 권고 기준이라, 발행사가 개정 내용을 약관에 반영했는지 확인이 필요합니다."}}, {"@type": "Question", "name": "종이 상품권은 유효기간이 지나면 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "소비자분쟁해결기준에서는 유효기간이 경과한 지류 상품권에 대해 상사채권 소멸시효 5년 이내에 구매액의 90%를 상환하는 것으로 안내합니다. 할인 구매한 경우 실제 산정은 구매액과 할인 여부에 따라 달라질 수 있어 발행사 확인이 필요합니다."}}, {"@type": "Question", "name": "상품권 유효기간을 연장할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "신유형 상품권 표준약관은 유효기간 안에 고객이 연장을 요청할 수 있고, 특별한 사유가 없으면 발행자가 3개월 단위로 연장하도록 정하고 있습니다. 연장은 기간이 지나기 전에 요청하는 것이 원칙이니, 쓸 계획이 있으면 만료 전에 먼저 요청하세요."}}, {"@type": "Question", "name": "사고 나서 마음이 바뀌면 전액 환불되나요?", "acceptedAnswer": {"@type": "Answer", "text": "신유형 상품권은 구매일 또는 충전일로부터 7일 이내에 취소하면 전액 환불이 표준약관 기준이며, 이 기간에는 별도 환불수수료를 부과해서는 안 된다는 것이 공정거래위원회 안내입니다. 이미 일부를 쓴 뒤의 처리는 발행사 약관을 확인하세요."}}, {"@type": "Question", "name": "선물 받은 상품권도 환불받을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "직접 구매하지 않고 양도받은 경우라도 환불받을 권리는 동일하게 보장돼야 한다는 것이 공정거래위원회의 시정 방향이고, 환불 요청권자는 원칙적으로 최종 소지자입니다. 발행사가 선물 받은 사람은 안 된다고 하면 근거 약관 조항을 요구하고 기록을 남기세요."}}, {"@type": "Question", "name": "현금 95%와 포인트 100% 중 어느 쪽이 나은가요?", "acceptedAnswer": {"@type": "Answer", "text": "포인트는 그 발행사에서만 쓸 수 있고 포인트 자체의 유효기간이 따로 있을 수 있습니다. 곧 쓸 곳이 확실하면 100%가 유리하고, 쓸 곳이 마땅치 않으면 비율이 낮아도 현금이 나을 수 있습니다. 포인트 유효기간과 사용처는 발행사마다 달라 확인이 필요합니다."}}, {"@type": "Question", "name": "발행사가 환불을 거부하면 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "거부 사유와 근거 조항을 기록이 남는 방식으로 받고, 상품권 화면·잔액·유효기간·구매 내역·대화 기록을 모아 국번 없이 1372 소비자상담센터에 상담하세요. 표준약관과 소비자분쟁해결기준은 분쟁 시 합의와 권고의 기준이 됩니다."}}]}</script><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;background:#fbf7ec;color:#1e2a26;line-height:1.7;font-size:16px}
+a{color:#1a5748}.wrap{max-width:900px;margin:0 auto;padding:0 16px 64px}
+header.top{background:#113c32;color:#fff;padding:13px 16px;position:sticky;top:0;z-index:20}.top-in{max-width:900px;margin:0 auto;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{color:#fff;font-weight:900;text-decoration:none}.logo span{color:#d9a441}.top nav{display:flex;gap:12px;flex-wrap:wrap;font-size:.85rem}.top nav a{color:#e8f0ec;text-decoration:none}
+.hero{background:linear-gradient(150deg,#113c32 55%,#1a5748);color:#fff;border-radius:0 0 24px 24px;padding:36px 24px 30px;margin:0 -16px 18px}
+.eyebrow{display:inline-block;background:rgba(217,164,65,.18);color:#f3e3bd;border:1px solid rgba(217,164,65,.55);padding:3px 11px;border-radius:999px;font-size:.8rem;font-weight:800}
+h1{font-size:2rem;line-height:1.28;letter-spacing:-.03em;margin:12px 0}h1 em{color:#d9a441;font-style:normal}.hero p{color:#dce8e1;max-width:720px}
+.answer{background:#fff;color:#113c32;border-radius:14px;padding:16px 18px;margin:18px 0 4px;border-left:6px solid #d9a441}.answer b.big{font-size:1.25rem}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:800;text-decoration:none;border:0;cursor:pointer;font-size:.95rem;font-family:inherit}
+.btn-gold{background:#d9a441;color:#231a05}.btn-ghost{border:1px solid rgba(255,255,255,.55);color:#fff;background:transparent}.btn-green{background:#113c32;color:#fff}.btn-line{background:#fff;color:#113c32;border:1.5px solid #113c32}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{background:#fff;border:1px solid #e5dcc4;border-radius:999px;padding:7px 14px;font-size:.88rem;font-weight:700;color:#113c32;text-decoration:none;cursor:pointer;font-family:inherit}
+.chip:hover{border-color:#d9a441}.chip.on{background:#113c32;color:#fff;border-color:#113c32}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}nav.toc a{background:#fff;border:1px solid #e5dcc4;border-radius:999px;padding:7px 13px;font-size:.88rem;font-weight:700;color:#113c32;text-decoration:none}
+section.card{background:#fff;border:1px solid #ece3cd;border-radius:18px;padding:24px;margin:18px 0;box-shadow:0 2px 10px rgba(17,60,50,.05)}
+section.card h2{margin:0 0 6px;font-size:1.35rem;color:#113c32;letter-spacing:-.02em}section.card h3{margin:20px 0 6px;font-size:1.05rem;color:#113c32}
+.sub{color:#5f6f68;font-size:.93rem;margin:0 0 14px}.tag{display:inline-block;font-size:.75rem;font-weight:800;color:#fff;background:#113c32;border-radius:999px;padding:2px 10px;margin-bottom:8px}.tag.gold{background:#d9a441;color:#3a2a08}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:640px){.grid,.grid3{grid-template-columns:1fr}h1{font-size:1.55rem}.hero{padding:26px 18px 22px}section.card{padding:18px}}
+label{display:block;font-size:.92rem;font-weight:700;margin:12px 0 6px;color:#113c32}
+select,input[type=number],input[type=search]{width:100%;padding:12px;font-size:1rem;border:1.5px solid #d8cfb4;border-radius:12px;font-family:inherit;background:#fff;color:#1e2a26}
+select:focus,input:focus{outline:2px solid #d9a441;border-color:#d9a441}
+.result{background:#fdf6e7;border:1.5px solid #ecd9ae;border-radius:14px;padding:18px;margin-top:16px}.result .big{font-size:1.25rem;font-weight:900;color:#113c32}.result p{margin:8px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}@media(max-width:640px){.kpis{grid-template-columns:1fr}}
+.kpi{background:#fff;border:1px solid #ecd9ae;border-radius:12px;padding:12px;text-align:center}.kpi b{display:block;font-size:1.2rem;color:#113c32}.kpi span{font-size:.82rem;color:#5f6f68}
+.scroll{overflow-x:auto;margin:12px 0}table{width:100%;border-collapse:collapse;font-size:.95rem;min-width:540px}
+th,td{padding:9px 10px;border-bottom:1px solid #eee5cf;text-align:left;vertical-align:top}thead th{border-bottom:2.5px solid #d9a441;color:#5f6f68;font-size:.85rem;white-space:nowrap;background:#fdfaf2}
+tbody tr:hover{background:#fdfaf2}tr.hl{background:#fdf0d2!important;font-weight:700}.num{text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:.86rem;color:#5f6f68}.warn{background:#fdf1ec;border:1px solid #f0c9b8;border-radius:12px;padding:14px 16px;margin:14px 0}
+.ok{background:#eef6f1;border:1px solid #c8dfd2;border-radius:12px;padding:14px 16px;margin:14px 0}
+.todo3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:640px){.todo3{grid-template-columns:1fr}}
+.todo{background:#fdfaf2;border:1px solid #ece3cd;border-radius:14px;padding:16px}.todo b.n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:#113c32;color:#d9a441;align-items:center;justify-content:center;margin-bottom:8px}
+.figs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}@media(max-width:640px){.figs{grid-template-columns:1fr}}
+figure{margin:0;background:#fdfaf2;border:1px solid #ece3cd;border-radius:14px;padding:14px;text-align:center}figcaption{font-size:.85rem;color:#5f6f68;margin-top:8px}
+ul.check{list-style:none;padding:0;margin:0}ul.check li{margin:8px 0}ul.check label{display:flex;gap:10px;align-items:flex-start;background:#fdfaf2;border:1px solid #ece3cd;border-radius:12px;padding:12px 14px;cursor:pointer;font-weight:600;color:#1e2a26;margin:0}
+ul.check input{width:20px;height:20px;flex:0 0 auto;margin-top:3px;accent-color:#113c32}ul.check label.done{opacity:.65;text-decoration:line-through}
+.bar{height:14px;background:#eee5cf;border-radius:999px;overflow:hidden;margin:12px 0}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#113c32,#d9a441);transition:width .3s}
+details{border-bottom:1px solid #eee5cf;padding:12px 0}details summary{font-weight:700;cursor:pointer;color:#113c32}details p{margin:8px 0 2px}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.links{grid-template-columns:1fr}}
+.links a{display:block;background:#fff;border:1px solid #ece3cd;border-radius:14px;padding:16px;text-decoration:none;color:#1e2a26}.links a b{display:block;margin-bottom:4px;color:#113c32}.links a span{font-size:.88rem;color:#5f6f68}
+footer{font-size:.85rem;color:#5f6f68;margin-top:28px;border-top:3px solid #d9a441;padding-top:18px}
+#msg{font-weight:700;color:#113c32;min-height:1.4em}.recent{font-size:.9rem}
+</style></head><body><header class="top"><div class="top-in"><a class="logo" href="/">욱컴퍼니 <span>생활도구</span></a><nav><a href="/margin">마진 계산기</a><a href="/hometown-tax-2026">고향사랑기부</a><a href="/car-tax">자동차세</a><a href="/holiday-2027">2027 공휴일</a><a href="/yearend-tax">연말정산</a></nav></div></header><div class="wrap"><section class="hero"><span class="eyebrow">상품권 규정 · 잔액·유효기간</span><h1>기간 지났다고 <em>버리지 마세요</em></h1><p>잔액을 현금으로 돌려받는 기준선, 유효기간 연장, 만료 뒤 환불 비율을 공정거래위원회 표준약관과 소비자분쟁해결기준으로 확인한 범위에서만 정리했습니다. 내 상품권 숫자를 넣으면 어느 기준에 닿았는지 바로 계산됩니다.</p>
+<div class="answer"><b class="big">1만 원 초과 60% · 1만 원 이하 80% 쓰면 잔액 환급 요구 가능</b><br>유효기간이 지난 모바일 상품권도 구매·충전 후 5년 안이면 5만 원 이하 90%, 5만 원 초과 95%, 포인트 선택 시 100%가 표준약관 기준입니다. 다만 표준약관은 권고 기준이라 발행사 약관 반영 여부 확인이 필요합니다.</div>
+<div class="btns"><button class="btn btn-gold" id="ttsBtn" type="button">핵심 요약 듣기</button><button class="btn btn-ghost" id="shareBtn" type="button">공유하기</button><button class="btn btn-ghost" id="favBtn" type="button">☆ 즐겨찾기</button></div>
+<p class="note" style="color:#cfe0d8">입력값은 저장하지 않습니다. 즐겨찾기와 최근 본 페이지 목록만 이 브라우저에 남습니다.</p>
+<div class="chips" aria-label="자주 찾는 항목"><a class="chip" href="#tool">잔액 환불 계산</a><a class="chip" href="#table">기준표 한눈에</a><a class="chip" href="#compare">현금 vs 포인트</a><a class="chip" href="#faq">선물 받은 상품권</a><a class="chip" href="#checklist">요청 전 체크</a></div></section><nav class="toc"><a href="#tool">환불 계산기</a><a href="#todo">딱 3개 할일</a><a href="#compare">종류·선택 비교</a><a href="#table">기준표</a><a href="#checklist">체크리스트</a><a href="#faq">FAQ</a><a href="#sources">출처</a></nav><p id="msg" aria-live="polite"></p><p class="recent">최근 본 도구: <span id="recentList">불러오는 중</span></p><section class="card" id="tool"><span class="tag">입력 → 결과</span><h2>상품권 잔액·만료 환불 계산기</h2>
+<p class="sub">권면금액과 지금까지 쓴 금액, 종류와 상태를 고르면 기준 충족 여부와 돌려받을 수 있는 금액의 기준값을 보여줍니다.</p>
+<div class="chips" id="presets">
+<button class="chip" type="button" data-preset="50000,30000,new,valid">5만 원권 3만 원 사용</button>
+<button class="chip" type="button" data-preset="10000,8000,new,valid">1만 원권 8천 원 사용</button>
+<button class="chip" type="button" data-preset="50000,20000,new,valid">5만 원권 2만 원 사용</button>
+<button class="chip" type="button" data-preset="30000,10000,new,expired">만료된 모바일 3만 원권</button>
+<button class="chip" type="button" data-preset="100000,60000,new,expired">만료된 모바일 10만 원권</button>
+<button class="chip" type="button" data-preset="50000,0,paper,expired">만료된 종이 5만 원권</button></div>
+<div class="grid">
+<div><label for="face">권면금액 (원)</label><input id="face" type="number" inputmode="numeric" min="0" step="any" value="50000"></div>
+<div><label for="used">지금까지 쓴 금액 (원)</label><input id="used" type="number" inputmode="numeric" min="0" step="any" value="30000"></div>
+<div><label for="kind">상품권 종류</label><select id="kind"><option value="new" selected>신유형 (모바일·전자·온라인)</option><option value="paper">지류형 (종이)</option></select></div>
+<div><label for="state">상태</label><select id="state"><option value="valid" selected>유효기간 안</option><option value="week">구매·충전 후 7일 이내</option><option value="expired">유효기간 지남 (구매·충전 후 5년 안)</option><option value="old">구매·충전 후 5년 지남</option></select></div>
 </div>
-</div>
-
-<nav class="toc" aria-label="목차">
-<a href="#types">상품권 종류</a><a href="#balance">잔액 환불 60%·80%</a><a href="#calculator">계산기</a><a href="#validity">유효기간·연장</a><a href="#expired">만료 후 환불</a><a href="#checklist">요청 전 체크</a><a href="#faq">자주 묻는 질문</a>
-</nav>
-
-<section class="card" id="types">
-<h2><span class="no">01</span> 먼저, 내 상품권이 어느 쪽인지</h2>
-<p class="lead">기준이 갈리는 지점은 <b>지류형(종이)</b>인지 <b>신유형(모바일·전자·온라인)</b>인지, 그리고 <b>금액형</b>인지 <b>물품·용역 제공형</b>인지입니다.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>구분</th><th>예</th><th>주로 보는 기준</th></tr></thead>
-<tbody>
-<tr><td><b>지류형 상품권</b></td><td>백화점·마트 종이 상품권</td><td>소비자분쟁해결기준 상품권 칸</td></tr>
-<tr><td><b>신유형 상품권</b></td><td>모바일 쿠폰, 전자·온라인 상품권</td><td>공정위 신유형 상품권 표준약관(제10073호, 2025-09-11 개정)</td></tr>
-<tr><td><b>금액형</b></td><td>금액만큼 자유롭게 쓰는 상품권</td><td>잔액 환불 비율(60%·80%) 적용</td></tr>
-<tr><td><b>물품·용역 제공형</b></td><td>특정 상품·서비스 교환권</td><td>제공이 불가능한 경우 전액 환불이 표준약관 기준</td></tr>
+<div class="result" aria-live="polite"><div class="note" id="calcLabel">결과</div><div class="big" id="calcBig">-</div><p id="calcBody"></p>
+<div class="kpis"><div class="kpi"><b id="kpiRemain">-</b><span>남은 잔액</span></div><div class="kpi"><b id="kpiRatio">-</b><span>사용 비율</span></div><div class="kpi"><b id="kpiNeed">-</b><span>기준까지 더 쓸 금액</span></div></div>
+<div class="scroll"><table><thead><tr><th>상황</th><th class="num">기준 금액</th><th>근거</th></tr></thead><tbody id="resultRows"></tbody></table></div>
+<div class="btns"><button class="btn btn-green" id="copyCalc" type="button">결과 복사</button></div></div>
+<p class="note" id="calcNote"></p>
+<div class="figs"><figure><svg viewBox="0 0 320 180" role="img" aria-label="권면금액의 60%(1만 원 이하는 80%)를 넘겨 쓰면 잔액 환급 기준에 닿습니다." xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" rx="14" fill="#113c32"/><rect x="40" y="70" width="240" height="34" rx="17" fill="#ffffff" opacity="0.25"/><rect x="40" y="70" width="144" height="34" rx="17" fill="#d9a441"/><line x1="184" y1="55" x2="184" y2="120" stroke="#fff" stroke-width="3"/><text x="184" y="45" fill="#fff" font-size="15" text-anchor="middle">60% 기준선</text><text x="160" y="145" fill="#f3e3bd" font-size="14" text-anchor="middle">쓴 금액이 기준선을 넘으면 잔액 환급 요구 가능</text></svg><figcaption>권면금액의 60%(1만 원 이하는 80%)를 넘겨 쓰면 잔액 환급 기준에 닿습니다.</figcaption></figure><figure><svg viewBox="0 0 320 180" role="img" aria-label="유효기간 연장은 만료 전에 요청하는 것이 원칙입니다." xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" rx="14" fill="#113c32"/><circle cx="160" cy="82" r="52" fill="none" stroke="#d9a441" stroke-width="8"/><line x1="160" y1="82" x2="160" y2="48" stroke="#fff" stroke-width="6"/><line x1="160" y1="82" x2="188" y2="96" stroke="#fff" stroke-width="6"/><text x="160" y="160" fill="#fff" font-size="14" text-anchor="middle">만료 전 3개월 단위 연장 요청</text></svg><figcaption>유효기간 연장은 만료 전에 요청하는 것이 원칙입니다.</figcaption></figure><figure><svg viewBox="0 0 320 180" role="img" aria-label="만료 후에도 구매·충전 후 5년 안이면 환불 청구가 기준입니다." xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" rx="14" fill="#113c32"/><rect x="35" y="75" width="250" height="16" rx="8" fill="#ffffff" opacity="0.25"/><rect x="35" y="75" width="190" height="16" rx="8" fill="#d9a441"/><text x="60" y="60" fill="#fff" font-size="14">구매·충전일</text><text x="285" y="60" fill="#fff" font-size="14" text-anchor="end">5년</text><text x="160" y="125" fill="#f3e3bd" font-size="14" text-anchor="middle">90% · 95% · 포인트 100%</text></svg><figcaption>만료 후에도 구매·충전 후 5년 안이면 환불 청구가 기준입니다.</figcaption></figure></div></section><section class="card" id="todo"><span class="tag gold">딱 3개</span><h2>환불 요청 전에 딱 3개만 확인하세요</h2><div class="todo3"><div class="todo"><b class="n">1</b><h3>종류부터 구분하기</h3><p>종이인지 모바일·전자형인지, 금액형인지 특정 상품 교환형인지에 따라 보는 기준이 갈립니다. 무상 제공 상품권은 표준약관 적용에서 제외될 수 있습니다.</p></div><div class="todo"><b class="n">2</b><h3>날짜 두 개 적어두기</h3><p>구매·충전일과 유효기간이 판단의 축입니다. 7일 이내인지, 만료 전 연장 대상인지, 5년이 지났는지가 이 날짜로 정해집니다.</p></div><div class="todo"><b class="n">3</b><h3>발행사 약관 조항 찾기</h3><p>표준약관은 권고 기준이라 실제 처리는 발행사 약관이 개정 내용을 반영했는지에 달렸습니다. 환불 조항과 수수료 고지를 먼저 캡처해 두세요.</p></div></div></section><section class="card" id="compare"><span class="tag">비교표</span><h2>종류별 기준과 현금·포인트 선택 비교</h2>
+<p class="sub">같은 상품권이라도 종류와 시점에 따라 기준이 다릅니다. 아래 표로 내 경우를 먼저 찾으세요.</p>
+<div class="scroll"><table><thead><tr><th>구분</th><th>예</th><th>주로 보는 기준</th></tr></thead><tbody>
+<tr><td>지류형 상품권</td><td>백화점·마트 종이 상품권</td><td>소비자분쟁해결기준의 상품권 항목</td></tr>
+<tr><td>신유형 상품권</td><td>모바일 쿠폰, 전자·온라인 상품권</td><td>공정거래위원회 신유형 상품권 표준약관 (제10073호, 2025-09-11 개정)</td></tr>
+<tr><td>금액형</td><td>금액만큼 자유롭게 쓰는 상품권</td><td>잔액 환급 비율 60%·80% 적용</td></tr>
+<tr><td>물품·용역 제공형</td><td>특정 상품·서비스 교환권</td><td>제공이 불가능한 경우 전액 환불이 표준약관 기준</td></tr>
 </tbody></table></div>
-<div class="callout info"><b class="title">표준약관은 '권고 기준'입니다</b>
-공정거래위원회 표준약관은 사업자가 사용 여부를 자율적으로 결정하는 표준입니다. 그래서 실제 환불은 <b>발행사의 약관이 개정 내용을 반영했는지</b>에 따라 달라질 수 있습니다. 이 페이지는 기준을 알려주는 지도이고, 최종 확인은 발행사 약관·고객센터에서 하세요.</div>
-</section>
-
-<section class="card" id="balance">
-<h2><span class="no">02</span> 잔액 환불 — 60%·80% 기준</h2>
-<p class="lead">금액형 상품권을 일정 비율 이상 쓰면 남은 잔액을 돌려달라고 요구할 수 있습니다. <span class="tag law">소비자분쟁해결기준·표준약관</span></p>
-<div class="table-wrap"><table>
-<thead><tr><th>권면금액</th><th>잔액 환급 기준</th><th>예시</th></tr></thead>
-<tbody>
-<tr><td><b>1만원 초과</b></td><td class="win">60% 이상 사용</td><td>5만원권으로 3만원 이상 쓰면 잔액 환급 요구 가능</td></tr>
-<tr><td><b>1만원 이하</b></td><td class="win">80% 이상 사용</td><td>1만원권으로 8천원 이상 쓰면 잔액 환급 요구 가능</td></tr>
-<tr><td><b>여러 장 동시 사용</b></td><td>합계액을 기준으로 계산</td><td>다만 구매대금과 무관한 상품권은 합계에서 제외</td></tr>
+<h3>만료 후 현금 vs 포인트, 숫자로 비교</h3>
+<div class="scroll"><table><thead><tr><th>남은 잔액</th><th class="num">현금 90% (5만 원 이하)</th><th class="num">현금 95% (5만 원 초과)</th><th class="num">포인트 100%</th><th class="num">포인트가 더 받는 금액</th></tr></thead><tbody>
+<tr><td>10,000원</td><td class="num">9,000원</td><td class="num">-</td><td class="num">10,000원</td><td class="num">1,000원</td></tr>
+<tr><td>20,000원</td><td class="num">18,000원</td><td class="num">-</td><td class="num">20,000원</td><td class="num">2,000원</td></tr>
+<tr><td>40,000원</td><td class="num">-</td><td class="num">38,000원</td><td class="num">40,000원</td><td class="num">2,000원</td></tr>
+<tr><td>60,000원</td><td class="num">-</td><td class="num">57,000원</td><td class="num">60,000원</td><td class="num">3,000원</td></tr>
 </tbody></table></div>
-<ul class="plain">
-<li><b>구매 후 7일 이내:</b> 신유형 상품권은 구매일 또는 충전일로부터 7일 이내에 취소하면 전액 환불이 기준이며, 이 기간에는 별도 환불수수료를 부과해서는 안 된다는 것이 공정위 안내입니다.</li>
-<li><b>선물 받은 상품권:</b> 직접 구매하지 않고 양도받은 경우라도 환불받을 권리는 동일하게 보장돼야 한다는 것이 공정위 시정 방향입니다. 환불 요청권자는 원칙적으로 최종 소지자입니다.</li>
-<li><b>무상 제공 상품권:</b> 발행자가 무상으로 제공한 상품권은 신유형 표준약관 적용에서 제외될 수 있습니다. 이벤트 경품 쿠폰이 여기에 해당하는지는 발행사 안내를 확인하세요.</li>
-<li><b>할인 구매한 경우:</b> 환불액 산정에 할인율이 반영될 수 있어 권면금액 그대로 돌려받는다고 단정할 수 없습니다. <span class="tag unverified">개별 산정 미확인</span></li>
-</ul>
-<p class="src">출처(2026-12-17 확인): <a href="https://www.kca.go.kr/home/board/downloadlink.do?fno=10028882&amp;bid=00000152&amp;did=1003039356" target="_blank" rel="noopener">소비자분쟁해결기준(공정거래위원회 고시, 한국소비자원 게재본)</a> · <a href="https://m.korea.kr/briefing/policyBriefingView.do?newsId=156044109" target="_blank" rel="noopener">정책브리핑 공정위 신유형 상품권 표준약관 브리핑</a> · <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148949397" target="_blank" rel="noopener">정책브리핑 2025-09-16 공정위 발표</a></p>
-</section>
+<div class="warn"><b>포인트의 조건:</b> 포인트는 그 발행사에서만 쓸 수 있고 자체 유효기간이 따로 있을 수 있습니다. 곧 쓸 곳이 확실할 때만 100%가 이득이고, 포인트 유효기간은 발행사마다 달라 이 페이지에서는 미확인으로 둡니다.</div>
+<h3>이런 안내를 받으면 한 번 더 확인하세요</h3>
+<div class="scroll"><table><thead><tr><th>안내 유형</th><th>확인할 것</th></tr></thead><tbody>
+<tr><td>유효기간 지나면 무조건 소멸</td><td>구매·충전 후 5년 이내인지, 만료 후 환불 비율 조항이 약관에 있는지</td></tr>
+<tr><td>선물 받은 사람은 환불 불가</td><td>최종 소지자의 환불 권리를 제한하는 근거 조항이 무엇인지</td></tr>
+<tr><td>회원 탈퇴하면 잔액 소멸</td><td>탈퇴 전 잔액 환불·이전 방법이 안내됐는지, 기록이 남았는지</td></tr>
+<tr><td>할인 구매라 환불액이 크게 줄어듦</td><td>할인율 반영 산정 방식이 구매 화면과 약관에 고지됐는지 (개별 산정은 미확인)</td></tr>
+</tbody></table></div></section><section class="card" id="table"><span class="tag">결과표</span><h2>상품권 환불·연장 기준표</h2>
+<p class="sub">공정거래위원회 표준약관과 소비자분쟁해결기준에서 확인한 기준만 모았습니다. 상황으로 검색해 좁힐 수 있습니다.</p>
+<label for="q">기준표 검색</label><input id="q" type="search" placeholder="예: 만료, 연장, 60%">
+<div class="chips"><button class="chip" type="button" data-q="">전체</button><button class="chip" type="button" data-q="잔액 환급">잔액 환급</button><button class="chip" type="button" data-q="만료 후">만료 후</button><button class="chip" type="button" data-q="연장">연장</button><button class="chip" type="button" data-q="지류">지류형</button></div>
+<p class="note" id="qmsg" aria-live="polite"></p>
+<div class="scroll"><table id="ruleTable"><thead><tr><th>상황</th><th>대상</th><th>기준</th><th>예시</th></tr></thead><tbody><tr><td>잔액 환급</td><td>1만 원 초과 금액형</td><td>60% 이상 사용 시 잔액 환급 요구 가능</td><td>5만 원권으로 3만 원 이상 사용</td></tr><tr><td>잔액 환급</td><td>1만 원 이하 금액형</td><td>80% 이상 사용 시 잔액 환급 요구 가능</td><td>1만 원권으로 8천 원 이상 사용</td></tr><tr><td>잔액 환급</td><td>여러 장 동시 사용</td><td>합계액 기준으로 계산 (구매대금과 무관한 상품권 제외)</td><td>두 장 합쳐 기준을 넘기는 경우</td></tr><tr><td>구매 취소</td><td>신유형, 구매·충전 후 7일 이내</td><td>전액 환불, 별도 환불수수료 부과 금지</td><td>사고 일주일 안에 취소</td></tr><tr><td>유효기간 연장</td><td>신유형, 유효기간 안</td><td>요청 시 특별한 사유 없으면 3개월 단위 연장</td><td>만료 전에 연장 요청</td></tr><tr><td>만료 후 환불</td><td>신유형 5만 원 이하, 구매·충전 후 5년 이내</td><td>90% 환불</td><td>잔액 2만 원이면 1만 8천 원</td></tr><tr><td>만료 후 환불</td><td>신유형 5만 원 초과, 구매·충전 후 5년 이내</td><td>95% 환불</td><td>잔액 4만 원이면 3만 8천 원</td></tr><tr><td>만료 후 환불</td><td>신유형, 포인트·적립금 선택</td><td>100% 환불</td><td>잔액 전액을 포인트로</td></tr><tr><td>만료 후 환불</td><td>지류형, 소멸시효 5년 이내</td><td>구매액의 90% 상환 (소비자분쟁해결기준)</td><td>할인 구매 시 산정 확인 필요</td></tr><tr><td>적용 제외 가능</td><td>무상 제공 상품권</td><td>신유형 표준약관 적용에서 제외될 수 있음</td><td>이벤트 경품 쿠폰인지 확인</td></tr></tbody></table></div>
+<div class="ok"><b>표준약관은 권고 기준입니다.</b> 공정거래위원회 표준약관은 사업자가 사용 여부를 자율적으로 결정하는 표준이라, 실제 환불은 발행사가 개정 내용을 약관에 반영했는지에 따라 달라질 수 있습니다. 이 표는 기준을 찾는 지도이고, 최종 확인은 발행사 약관과 고객센터에서 하세요.</div>
+<p class="note">개별 상품권의 유효기간 길이는 발행사·상품마다 다릅니다. 이 페이지에서 일괄 기간을 단정하지 않으니 보유 상품권에 표시된 유효기간을 확인하세요. (개별 유효기간 미확인)</p></section><section class="card" id="checklist"><span class="tag gold">체크리스트</span><h2>환불 요청 전 체크리스트</h2><p class="sub">발행사에 연락하기 전에 하나씩 눌러 진행률을 확인하세요. 남은 항목만 복사할 수 있습니다.</p>
+<div class="bar"><i id="barFill"></i></div><p id="progressMsg" aria-live="polite"></p><ul class="check"><li><label><input type="checkbox"><span>종류를 구분했다 (지류형·신유형, 금액형·물품 제공형)</span></label></li><li><label><input type="checkbox"><span>권면금액과 쓴 금액을 적어 60%·80% 기준을 계산했다</span></label></li><li><label><input type="checkbox"><span>구매일·충전일을 확인했다 (7일 이내인지, 5년이 지났는지)</span></label></li><li><label><input type="checkbox"><span>유효기간이 남았으면 만료 전 연장부터 검토했다</span></label></li><li><label><input type="checkbox"><span>발행사 약관에서 환불 조항과 수수료 고지를 찾았다</span></label></li><li><label><input type="checkbox"><span>현금과 포인트 중 받을 방법을 정했다</span></label></li><li><label><input type="checkbox"><span>상품권 화면·잔액·유효기간·구매 내역을 캡처했다</span></label></li><li><label><input type="checkbox"><span>거부당하면 1372 소비자상담센터 등 상담 경로를 안다</span></label></li></ul>
+<div class="btns"><button class="btn btn-green" id="copyCheck" type="button">남은 항목 복사</button><button class="btn btn-line" id="resetCheck" type="button">체크 초기화</button></div></section><section class="card" id="faq"><span class="tag">FAQ</span><h2>자주 묻는 질문</h2><details><summary>상품권을 얼마나 쓰면 남은 잔액을 현금으로 돌려받을 수 있나요?</summary><p>소비자분쟁해결기준과 표준약관 기준으로는 권면금액 1만 원 초과 상품권은 60% 이상, 1만 원 이하 상품권은 80% 이상 사용하면 잔액 환급을 요구할 수 있습니다. 예를 들어 5만 원권은 3만 원 이상, 1만 원권은 8천 원 이상 쓴 경우입니다. 여러 장을 동시에 쓰면 합계액을 기준으로 하되, 구매대금과 무관한 상품권은 합계에서 제외됩니다.</p></details><details><summary>유효기간이 지난 모바일 상품권도 환불받을 수 있나요?</summary><p>공정거래위원회 신유형 상품권 표준약관(2025년 9월 개정) 기준으로는 구매일 또는 충전일로부터 5년이 지나기 전이면 환불을 청구할 수 있습니다. 비율은 5만 원 이하 90%, 5만 원 초과 95%, 포인트나 적립금으로 선택하면 100%입니다. 표준약관은 사업자가 사용 여부를 자율 결정하는 권고 기준이라, 발행사가 개정 내용을 약관에 반영했는지 확인이 필요합니다.</p></details><details><summary>종이 상품권은 유효기간이 지나면 어떻게 되나요?</summary><p>소비자분쟁해결기준에서는 유효기간이 경과한 지류 상품권에 대해 상사채권 소멸시효 5년 이내에 구매액의 90%를 상환하는 것으로 안내합니다. 할인 구매한 경우 실제 산정은 구매액과 할인 여부에 따라 달라질 수 있어 발행사 확인이 필요합니다.</p></details><details><summary>상품권 유효기간을 연장할 수 있나요?</summary><p>신유형 상품권 표준약관은 유효기간 안에 고객이 연장을 요청할 수 있고, 특별한 사유가 없으면 발행자가 3개월 단위로 연장하도록 정하고 있습니다. 연장은 기간이 지나기 전에 요청하는 것이 원칙이니, 쓸 계획이 있으면 만료 전에 먼저 요청하세요.</p></details><details><summary>사고 나서 마음이 바뀌면 전액 환불되나요?</summary><p>신유형 상품권은 구매일 또는 충전일로부터 7일 이내에 취소하면 전액 환불이 표준약관 기준이며, 이 기간에는 별도 환불수수료를 부과해서는 안 된다는 것이 공정거래위원회 안내입니다. 이미 일부를 쓴 뒤의 처리는 발행사 약관을 확인하세요.</p></details><details><summary>선물 받은 상품권도 환불받을 수 있나요?</summary><p>직접 구매하지 않고 양도받은 경우라도 환불받을 권리는 동일하게 보장돼야 한다는 것이 공정거래위원회의 시정 방향이고, 환불 요청권자는 원칙적으로 최종 소지자입니다. 발행사가 선물 받은 사람은 안 된다고 하면 근거 약관 조항을 요구하고 기록을 남기세요.</p></details><details><summary>현금 95%와 포인트 100% 중 어느 쪽이 나은가요?</summary><p>포인트는 그 발행사에서만 쓸 수 있고 포인트 자체의 유효기간이 따로 있을 수 있습니다. 곧 쓸 곳이 확실하면 100%가 유리하고, 쓸 곳이 마땅치 않으면 비율이 낮아도 현금이 나을 수 있습니다. 포인트 유효기간과 사용처는 발행사마다 달라 확인이 필요합니다.</p></details><details><summary>발행사가 환불을 거부하면 어떻게 하나요?</summary><p>거부 사유와 근거 조항을 기록이 남는 방식으로 받고, 상품권 화면·잔액·유효기간·구매 내역·대화 기록을 모아 국번 없이 1372 소비자상담센터에 상담하세요. 표준약관과 소비자분쟁해결기준은 분쟁 시 합의와 권고의 기준이 됩니다.</p></details></section><section class="card" id="sources"><span class="tag">출처</span><h2>출처와 미확인 사항 (2026-12-17 확인)</h2>
+<p>신유형 상품권 표준약관의 개정 사실과 만료 후 환불 비율(5만 원 이하 90%·초과 95%·포인트 100%), 구매·충전 후 5년 이내 청구, 7일 이내 전액 환불은 정책브리핑의 공정거래위원회 발표에서 확인했습니다:
+<a href="https://www.korea.kr/news/policyNewsView.do?newsId=148949397" target="_blank" rel="noopener">정책브리핑 — 유효기간 지난 모바일상품권 환불 (2025-09-16)</a> ·
+<a href="https://www.ftc.go.kr/www/selectBbsNttList.do?bordCd=201&amp;key=202" target="_blank" rel="noopener">공정거래위원회 — 표준약관 목록 ([제10073호] 신유형 상품권 표준약관)</a>.</p>
+<p>잔액 환급 비율(1만 원 초과 60%·1만 원 이하 80%), 유효기간 연장, 만료 전 통지는 공정거래위원회 브리핑과 소비자분쟁해결기준에서 확인했습니다:
+<a href="https://m.korea.kr/briefing/policyBriefingView.do?newsId=156044109" target="_blank" rel="noopener">정책브리핑 — 신유형 상품권 표준약관 브리핑</a> ·
+<a href="https://www.kca.go.kr/home/board/downloadlink.do?fno=10028882&amp;bid=00000152&amp;did=1003039356" target="_blank" rel="noopener">한국소비자원 — 소비자분쟁해결기준 게재본</a>.</p>
+<p class="note"><b>미확인:</b> 개별 발행사의 약관 반영 시점, 잔액 조회 방법, 환불 수수료, 포인트 유효기간, 할인 구매 상품권의 환불액 산정은 발행사·사안마다 달라 단정하지 않았습니다. 계산기는 권면금액 기준 참고값입니다.</p></section><h2 style="color:#113c32;margin:26px 0 4px">함께 쓰면 좋은 욱컴퍼니 도구</h2><p class="sub">핵심 도구 5종과 이 페이지와 이어지는 생활 도구입니다.</p><div class="links"><a href="/delivery-fee-compare"><b>택배 요금·배송비 비교 계산기</b><span>우체국택배 요금표와 무료배송 총액 비교</span></a><a href="/used-trade-safety"><b>중고거래 사기 예방 체크리스트</b><span>상품권 중고 거래 전 안전 확인</span></a><a href="/margin"><b>스마트스토어·쿠팡 마진 계산기</b><span>수수료 빼고 실제 남는 돈</span></a><a href="/hometown-tax-2026"><b>고향사랑기부제 2026</b><span>10만 원 기부, 세액공제와 답례품</span></a><a href="/car-tax"><b>자동차세 계산기</b><span>배기량·연식별 세액 확인</span></a><a href="/holiday-2027"><b>2027년 공휴일·연휴</b><span>쉬는 날과 연차 붙이기</span></a><a href="/yearend-tax"><b>연말정산 계산기</b><span>공제 항목별 환급 미리보기</span></a></div><footer>기준일 2026-12-17 · 욱컴퍼니 · Instagram @ukcompany.tools · <a href="/">홈으로</a> · <a href="/about">소개</a> · <a href="/privacy">개인정보처리방침</a><br>이 페이지는 공식 자료를 정리한 일반 정보이며 법률 자문이 아닙니다. 개별 상품권의 환불 가능 여부와 금액은 발행사 약관 반영 여부, 할인 구매 여부, 구매 시점에 따라 달라질 수 있습니다.</footer></div><script>(function(){
+function $(id){return document.getElementById(id)}
+function copyText(t,ok){function done(){$('msg').textContent=ok}function fail(){$('msg').textContent='복사에 실패했습니다. 직접 선택해 복사하세요.'}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(fallback)}else fallback();
+function fallback(){var x=document.createElement('textarea');x.value=t;x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();try{document.execCommand('copy')?done():fail()}catch(e){fail()}document.body.removeChild(x)}}
+function won(n){return Math.round(n).toLocaleString('ko-KR')+'원'}
+function bindCheck(){var boxes=document.querySelectorAll('ul.check input[type=checkbox]');
+function prog(){var d=0;boxes.forEach(function(b){b.closest('label').classList.toggle('done',b.checked);if(b.checked)d++});
+var p=boxes.length?Math.round(d/boxes.length*100):0;$('barFill').style.width=p+'%';
+$('progressMsg').textContent='전체 '+boxes.length+'개 중 '+d+'개 완료 ('+p+'%)'+(p===100?' — 점검 완료!':'');return p}
+boxes.forEach(function(b){b.addEventListener('change',prog)});prog();return boxes}
+function bindCommon(summary,pageId,pageTitle){var boxes=bindCheck();
+$('resetCheck').addEventListener('click',function(){boxes.forEach(function(b){b.checked=false});boxes[0].dispatchEvent(new Event('change'))});
+$('copyCheck').addEventListener('click',function(){var left=[];boxes.forEach(function(b){if(!b.checked)left.push('- '+b.closest('label').querySelector('span').textContent.trim())});
+copyText(left.length?left.join('\n'):'체크리스트 완료!',left.length?'남은 항목을 복사했습니다.':'완료 문구를 복사했습니다.')});
+$('ttsBtn').addEventListener('click',function(){if(!('speechSynthesis' in window)){$('msg').textContent='이 브라우저는 음성 읽기를 지원하지 않습니다.';return}
+if(speechSynthesis.speaking){speechSynthesis.cancel();$('msg').textContent='읽기를 멈췄습니다.';return}
+var u=new SpeechSynthesisUtterance(summary);u.lang='ko-KR';u.rate=1;speechSynthesis.speak(u);$('msg').textContent='핵심 요약을 읽고 있습니다. 다시 누르면 멈춥니다.'});
+$('shareBtn').addEventListener('click',function(){var d={title:document.title,text:summary,url:location.href};
+if(navigator.share){navigator.share(d).catch(function(){})}else{copyText(location.href,'링크를 복사했습니다.')}});
+try{var fav=JSON.parse(localStorage.getItem('uk-fav')||'[]');var rec=JSON.parse(localStorage.getItem('uk-recent')||'[]');
+rec=rec.filter(function(r){return r.id!==pageId});rec.unshift({id:pageId,title:pageTitle,url:location.pathname});rec=rec.slice(0,5);
+localStorage.setItem('uk-recent',JSON.stringify(rec));
+function paintFav(){$('favBtn').textContent=fav.indexOf(pageId)>=0?'★ 즐겨찾기 됨':'☆ 즐겨찾기'}
+paintFav();
+$('favBtn').addEventListener('click',function(){var i=fav.indexOf(pageId);if(i>=0)fav.splice(i,1);else fav.push(pageId);
+localStorage.setItem('uk-fav',JSON.stringify(fav));paintFav();$('msg').textContent=i>=0?'즐겨찾기를 해제했습니다.':'즐겨찾기에 넣었습니다.'});
+$('recentList').innerHTML=rec.map(function(r){return '<a href="'+r.url+'">'+r.title+'</a>'}).join(' · ')||'아직 없습니다.';
+}catch(e){$('recentList').textContent='이 브라우저에서는 최근 본 목록을 저장할 수 없습니다.'}}
+function bindFilter(tableId,msgId,totalLabel){function filter(){var q=$('q').value.trim();var n=0;
+document.querySelectorAll('#'+tableId+' tbody tr').forEach(function(tr){var show=!q||tr.textContent.indexOf(q)>=0;tr.style.display=show?'':'none';if(show)n++});
+$(msgId).textContent=q?('검색 결과 '+n+'행'):totalLabel}
+$('q').addEventListener('input',filter);
+document.querySelectorAll('[data-q]').forEach(function(b){b.addEventListener('click',function(){$('q').value=b.getAttribute('data-q');filter()})});filter()}
 
-<section class="card" id="calculator">
-<h2><span class="no">03</span> 잔액 환불 간이 계산기</h2>
-<p class="lead">권면금액과 지금까지 쓴 금액을 입력하세요. 권면금액 기준 참고 계산이며, 할인 구매·발행사 약관에 따라 실제 금액은 달라질 수 있습니다.</p>
-<div class="calc">
-<div class="calc-grid">
-<div><label for="face">상품권 권면금액 (원)</label><input id="face" type="number" inputmode="numeric" min="0" placeholder="예: 50000"></div>
-<div><label for="used">지금까지 쓴 금액 (원)</label><input id="used" type="number" inputmode="numeric" min="0" placeholder="예: 32000"></div>
-<div><label for="kind">상품권 종류</label>
-<select id="kind">
-<option value="new">신유형 (모바일·전자·온라인)</option>
-<option value="paper">지류형 (종이)</option>
-</select></div>
-<div><label for="state">상태</label>
-<select id="state">
-<option value="valid">유효기간 안</option>
-<option value="expired">유효기간 지남 (구매·충전 후 5년 안)</option>
-</select></div>
-</div>
-<button class="btn btn-gold" type="button" id="calcBtn">환불 기준 계산하기</button>
-<div class="result" id="result" role="status" aria-live="polite"></div>
-</div>
-</section>
-
-<section class="card" id="validity">
-<h2><span class="no">04</span> 유효기간과 연장</h2>
-<ul class="plain">
-<li><b>연장 요청:</b> 신유형 상품권 표준약관은 고객이 유효기간 안에 연장을 요청할 수 있고, 특별한 사유가 없으면 발행자가 <b>3개월 단위</b>로 연장하도록 정하고 있습니다. 연장은 기간이 지나기 전에 요청하는 것이 원칙입니다.</li>
-<li><b>만료 전 알림:</b> 표준약관은 발행자가 유효기간 도래 전 고객에게 도래 사실과 연장 가능 여부·방법 등을 알리도록 정하고 있습니다. 알림을 못 받았다면 그 기록도 함께 남겨 두세요.</li>
-<li><b>표시 사항:</b> 발행자, 구매가격(할인 시 할인율·할인금액), 유효기간, 사용조건, 사용 가능 가맹점, 환불 조건·방법 등이 표시 대상입니다. 구매 화면에서 이 정보가 보이는지 확인하세요.</li>
-<li><b>개별 상품권의 유효기간 길이</b>는 발행사·상품마다 다릅니다. 이 페이지에서 일괄 기간을 단정하지 않으니, 보유 상품권의 표시된 유효기간과 발행사 약관을 확인하세요. <span class="tag unverified">개별 유효기간 미확인</span></li>
-</ul>
-<div class="callout warn"><b class="title">⏰ 연장 버튼은 만료 전에</b>
-유효기간이 지난 뒤에는 연장보다 아래 만료 후 환불 기준이 적용됩니다. 쓸 계획이 있다면 만료 전에 연장부터 요청하세요.</div>
-</section>
-
-<section class="card" id="expired">
-<h2><span class="no">05</span> 유효기간이 지난 뒤 환불</h2>
-<p class="lead">기간이 지났다고 바로 사라지는 것이 아닙니다. 핵심은 <b>구매일 또는 충전일로부터 5년</b>이 지났는지입니다.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>구분</th><th>기준</th><th>비고</th></tr></thead>
-<tbody>
-<tr><td><b>신유형, 5만원 이하</b></td><td class="win">90% 환불</td><td rowspan="3">2025-09-11 개정 표준약관 기준. 포인트·적립금으로 선택하면 100%</td></tr>
-<tr><td><b>신유형, 5만원 초과</b></td><td class="win">95% 환불</td></tr>
-<tr><td><b>신유형, 포인트 선택</b></td><td class="win">100% 환불</td></tr>
-<tr><td><b>지류형</b></td><td class="win">구매액의 90%</td><td>유효기간 경과·상사채권 소멸시효(5년) 이내, 소비자분쟁해결기준</td></tr>
-<tr><td><b>구매·충전 후 5년 경과</b></td><td>원칙적으로 청구 어려움</td><td>소멸시효 완성 여부는 사안별로 확인 필요</td></tr>
-</tbody></table></div>
-<p class="src">출처(2026-12-17 확인): <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148949397" target="_blank" rel="noopener">정책브리핑 「유효기간 지난 모바일상품권, 최대 100%까지 환불받는다」(2025-09-16, 공정위 발표)</a> · <a href="https://www.ftc.go.kr/www/selectBbsNttList.do?bordCd=201&amp;key=202" target="_blank" rel="noopener">공정거래위원회 표준약관 목록([제10073호] 신유형 상품권 표준약관, 2025-09-11 개정)</a> · <a href="https://www.kca.go.kr/home/board/downloadlink.do?fno=10028882&amp;bid=00000152&amp;did=1003039356" target="_blank" rel="noopener">소비자분쟁해결기준(한국소비자원 게재본)</a></p>
-<div class="callout info"><b class="title">현금 95% vs 포인트 100%, 뭐가 나을까</b>
-포인트는 그 발행사에서만 쓸 수 있고 포인트 자체의 유효기간이 따로 있을 수 있습니다. 곧 쓸 곳이 확실하면 100%가 유리하고, 쓸 곳이 마땅치 않으면 현금 비율이 낮아도 현금이 나을 수 있습니다. 포인트 유효기간은 발행사마다 달라 확인이 필요합니다. <span class="tag unverified">포인트 조건 미확인</span></div>
-</section>
-
-<section class="card" id="checklist">
-<div class="check-head">
-<div><h2><span class="no">06</span> 환불 요청 전 체크리스트</h2>
-<p class="lead" style="margin-bottom:0">발행사에 연락하기 전에 하나씩 확인하세요.</p></div>
-<strong id="checkCount">0 / 8</strong>
-</div>
-<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
-<ul class="checklist" id="checklistUl">
-<li><label><input type="checkbox"><span><b>종류를 구분했다</b><span>지류형인지 신유형인지, 금액형인지 물품 제공형인지</span></span></label></li>
-<li><label><input type="checkbox"><span><b>권면금액과 쓴 금액을 적었다</b><span>60%·80% 기준을 넘었는지 계산</span></span></label></li>
-<li><label><input type="checkbox"><span><b>구매일·충전일을 확인했다</b><span>7일 이내인지, 5년이 지났는지 판단 기준</span></span></label></li>
-<li><label><input type="checkbox"><span><b>유효기간이 남았으면 연장부터 검토했다</b><span>만료 전 3개월 단위 연장 요청 가능</span></span></label></li>
-<li><label><input type="checkbox"><span><b>발행사 약관에서 환불 조항을 찾았다</b><span>개정 표준약관 반영 여부와 수수료 고지 확인</span></span></label></li>
-<li><label><input type="checkbox"><span><b>현금과 포인트 중 받을 방법을 정했다</b><span>신유형 만료 후 포인트 선택 시 100% 기준</span></span></label></li>
-<li><label><input type="checkbox"><span><b>증거를 캡처했다</b><span>상품권 화면, 잔액, 유효기간, 구매 내역, 대화 기록</span></span></label></li>
-<li><label><input type="checkbox"><span><b>거부당하면 상담 경로를 안다</b><span>1372 소비자상담센터 등 공식 창구에 기록을 갖고 문의</span></span></label></li>
-</ul>
-<div class="callout danger"><b class="title">🚩 이런 안내를 받으면 한 번 더 확인하세요</b>
-“유효기간 지나면 무조건 소멸”, “선물 받은 사람은 환불 불가”, “회원 탈퇴하면 잔액 소멸” 같은 안내는 공정위가 시정 대상으로 본 유형입니다. 근거 약관 조항을 요구하고, 기록을 남긴 뒤 1372에 상담하세요.</div>
-</section>
-
-<section class="card" id="faq">
-<h2><span class="no">07</span> 자주 묻는 질문</h2>
-<details><summary>5만원권으로 2만원만 썼는데 잔액을 돌려받을 수 있나요?</summary><p>사용 비율이 40%로 60% 기준에 못 미쳐, 잔액 환급 기준만으로는 요구하기 어렵습니다. 더 써서 3만원(60%)을 넘기거나, 유효기간 연장·양도 등 다른 방법을 검토하세요.</p></details>
-<details><summary>유효기간이 지난 모바일 상품권, 정말 환불되나요?</summary><p>구매일 또는 충전일로부터 5년이 지나기 전이면 환불 청구가 가능하다는 것이 표준약관 기준입니다. 비율은 5만원 이하 90%, 5만원 초과 95%, 포인트 선택 시 100%입니다. 다만 발행사가 개정 약관을 반영했는지에 따라 실제 처리가 달라질 수 있어 발행사 확인이 필요합니다.</p></details>
-<details><summary>종이 상품권도 같은 비율인가요?</summary><p>잔액 환급 기준(60%·80%)은 지류형과 신유형이 같습니다. 다만 유효기간이 지난 뒤 기준은 지류형이 구매액의 90%로 안내되고, 신유형의 95%·포인트 100% 상향은 신유형 표준약관 개정 내용입니다.</p></details>
-<details><summary>발행사가 환불을 거부하면 어떻게 하나요?</summary><p>거부 사유와 근거 조항을 기록이 남는 방식으로 받고, 상품권·구매 내역·대화 기록을 모아 1372 소비자상담센터에 상담하세요. 표준약관·소비자분쟁해결기준은 분쟁 시 합의·권고의 기준이 됩니다.</p></details>
-</section>
-
-<section class="card">
-<h2><span class="no">08</span> 함께 보면 좋은 욱컴퍼니 페이지</h2>
-<div class="links">
-<a href="/overseas-clothing-size"><b>해외 옷 사이즈 변환표</b><span>한국 55·66·95·100 ↔ US·EU·UK·일본</span></a>
-<a href="/group-buy"><b>공동구매 똑똑하게 참여하기</b><span>가격 비교·사기 예방·환불 기준</span></a>
-<a href="/sale-season-check"><b>대형 세일 시즌 체크리스트</b><span>진짜 할인·쿠폰 중복·가격변동 확인</span></a>
-<a href="/shoe-size"><b>신발 사이즈 변환표</b><span>KR mm ↔ US·EU·UK 남녀 변환</span></a>
-<a href="/used-trade-safety"><b>중고거래 사기 예방 체크리스트</b><span>상품권 중고 거래 전 안전 확인</span></a>
-<a href="/"><b>셀러 마진 계산기</b><span>스마트스토어·쿠팡 판매 마진 계산</span></a>
-</div>
-</section>
-
-<div class="callout warn"><b class="title">안내</b>이 페이지는 공정거래위원회 표준약관·소비자분쟁해결기준 등 공식 자료를 정리한 일반 정보이며 법률 자문이 아닙니다(2026-12-17 확인). 개별 상품권의 환불 가능 여부와 금액은 발행사 약관 반영 여부, 할인 구매 여부, 구매 시점에 따라 달라질 수 있으니 발행사 확인 후 진행하세요.</div>
-</div>
-
-<footer>욱컴퍼니 · <a href="https://uk-margin-calc.pages.dev/">uk-margin-calc.pages.dev</a> · <a href="/privacy">개인정보처리방침</a> · 인스타그램 @ukcompany.tools</footer>
-
-<script>
-(function(){
-  var boxes=document.querySelectorAll('#checklistUl input[type=checkbox]');
-  var count=document.getElementById('checkCount'),bar=document.getElementById('progressBar');
-  function update(){
-    var done=0;
-    boxes.forEach(function(b){if(b.checked)done++;b.closest('li').classList.toggle('done',b.checked);});
-    count.textContent=done+' / '+boxes.length;
-    bar.style.width=(boxes.length?done/boxes.length*100:0)+'%';
-  }
-  boxes.forEach(function(b){b.addEventListener('change',update);});
-  update();
-
-  function num(id){var v=parseFloat(document.getElementById(id).value);return isNaN(v)?null:v;}
-  function won(n){return Math.round(n).toLocaleString('ko-KR')+'원';}
-  document.getElementById('calcBtn').addEventListener('click',function(){
-    var face=num('face'),used=num('used')||0;
-    var kind=document.getElementById('kind').value,state=document.getElementById('state').value;
-    var box=document.getElementById('result');
-    box.className='result show';
-    if(face===null||face<=0||used<0||used>face){
-      box.classList.add('same');
-      box.textContent='권면금액과 쓴 금액을 확인해 주세요. 쓴 금액은 권면금액보다 클 수 없습니다.';
-      return;
-    }
-    var remain=face-used, ratio=face?used/face*100:0;
-    if(state==='expired'){
-      if(kind==='new'){
-        var rate=face>50000?95:90;
-        box.classList.add('good');
-        box.textContent='유효기간이 지난 신유형 상품권 기준: 남은 금액 '+won(remain)+'의 '+rate+'%인 약 '+won(remain*rate/100)+' 현금 환불, 또는 포인트 선택 시 '+won(remain)+' 전액이 표준약관 기준입니다. (구매·충전 후 5년 이내, 발행사 약관 반영 여부 확인 필요)';
-      }else{
-        box.classList.add('good');
-        box.textContent='유효기간이 지난 지류형 상품권 기준: 구매액의 90% 상환이 소비자분쟁해결기준입니다. 남은 금액 '+won(remain)+' 기준으로는 약 '+won(remain*0.9)+' 수준이며, 실제 산정은 구매액·할인 여부에 따라 달라질 수 있습니다. (소멸시효 5년 이내)';
-      }
-      return;
-    }
-    var threshold=face>10000?60:80;
-    var need=Math.ceil(face*threshold/100);
-    if(ratio>=threshold){
-      box.classList.add('good');
-      box.textContent='사용 비율 '+ratio.toFixed(1)+'%로 기준 '+threshold+'%를 넘었습니다. 남은 잔액 '+won(remain)+'의 환급을 요구할 수 있는 기준에 해당합니다.';
-    }else{
-      box.classList.add('bad');
-      box.textContent='사용 비율 '+ratio.toFixed(1)+'%로 아직 기준 '+threshold+'%에 못 미칩니다. 총 '+won(need)+' 이상 쓰면(추가 '+won(need-used)+') 잔액 환급 기준에 닿습니다. 남은 잔액은 '+won(remain)+'입니다.';
-    }
-  });
-})();
-</script>
-</body>
-</html>
+var lastText='';
+function calc(){var face=parseFloat($('face').value),used=parseFloat($('used').value);
+var kind=$('kind').value,state=$('state').value;
+if(!(face>0)||!(used>=0)||used>face){$('calcBig').textContent='금액을 확인하세요';$('calcBody').textContent='권면금액은 0보다 커야 하고, 쓴 금액은 권면금액보다 클 수 없습니다.';return}
+var remain=face-used,ratio=used/face*100;
+var threshold=face>10000?60:80,needTotal=Math.ceil(face*threshold/100),needMore=Math.max(0,needTotal-used);
+$('kpiRemain').textContent=won(remain);$('kpiRatio').textContent=(Math.round(ratio*10)/10)+'%';$('kpiNeed').textContent=needMore?won(needMore):'기준 충족';
+var rows=[];
+if(state==='week'){
+$('calcLabel').textContent='구매·충전 후 7일 이내 · '+(kind==='new'?'신유형':'지류형');
+$('calcBig').textContent='전액 환불 기준: '+won(face-used>0?remain:face);
+$('calcBody').textContent=kind==='new'?'신유형 상품권은 구매일 또는 충전일로부터 7일 이내 취소 시 전액 환불이 표준약관 기준이며, 이 기간에는 별도 환불수수료를 부과해서는 안 됩니다. 이미 쓴 금액이 있으면 그 부분의 처리는 발행사 약관을 확인하세요.':'7일 이내 전액 환불 기준은 신유형 표준약관에서 확인한 내용입니다. 지류형 상품권의 구매 취소 조건은 발행사 약관에서 확인하세요.';
+rows=[['7일 이내 취소 (신유형)',won(remain),'표준약관: 전액 환불 기준']];
+}else if(state==='old'){
+$('calcLabel').textContent='구매·충전 후 5년 지남';
+$('calcBig').textContent='원칙적으로 청구 어려움';
+$('calcBody').textContent='구매일 또는 충전일로부터 5년이 지나면 상사채권 소멸시효 완성 여부가 문제 됩니다. 사안별로 확인이 필요하니 구매 기록을 모아 1372 소비자상담센터에 상담하세요.';
+rows=[['5년 경과','-','소멸시효 완성 여부 사안별 확인']];
+}else if(state==='expired'){
+if(kind==='new'){var rate=face>50000?95:90;
+$('calcLabel').textContent='유효기간 지남 · 신유형 (구매·충전 후 5년 안)';
+$('calcBig').textContent='현금 약 '+won(remain*rate/100)+' · 포인트 '+won(remain);
+$('calcBody').textContent='남은 잔액 '+won(remain)+'에 '+(face>50000?'5만 원 초과 95%':'5만 원 이하 90%')+'를 적용한 현금 환불 기준값입니다. 포인트나 적립금으로 선택하면 잔액 전액 100%가 기준입니다. 발행사가 개정 표준약관을 반영했는지 확인하세요.';
+rows=[['현금 환불 ('+rate+'%)',won(remain*rate/100),'신유형 표준약관 (2025-09 개정)'],['포인트 선택 (100%)',won(remain),'신유형 표준약관 (2025-09 개정)']];
+}else{
+$('calcLabel').textContent='유효기간 지남 · 지류형 (소멸시효 5년 안)';
+$('calcBig').textContent='구매액의 90% 상환 기준';
+$('calcBody').textContent='소비자분쟁해결기준은 유효기간이 경과한 지류 상품권에 대해 소멸시효 5년 이내에 구매액의 90% 상환으로 안내합니다. 남은 잔액 '+won(remain)+'의 90%는 약 '+won(remain*0.9)+'이지만, 실제 산정은 구매액과 할인 여부에 따라 달라질 수 있습니다.';
+rows=[['지류형 만료 후',won(remain*0.9),'잔액 기준 참고값 · 실제는 구매액 기준 확인']];
+}
+}else{
+$('calcLabel').textContent='유효기간 안 · 잔액 환급 기준 '+threshold+'%';
+if(ratio>=threshold){
+$('calcBig').textContent='잔액 '+won(remain)+' 환급 요구 가능 기준';
+$('calcBody').textContent='사용 비율 '+(Math.round(ratio*10)/10)+'%로 기준 '+threshold+'%를 넘었습니다. 남은 잔액의 환급을 요구할 수 있는 기준에 해당합니다. 실제 지급 방식과 수수료는 발행사 약관을 확인하세요.';
+}else{
+$('calcBig').textContent='아직 기준 미달 · '+won(needMore)+' 더 쓰면 도달';
+$('calcBody').textContent='사용 비율 '+(Math.round(ratio*10)/10)+'%로 기준 '+threshold+'%에 못 미칩니다. 총 '+won(needTotal)+' 이상 쓰면 잔액 환급 기준에 닿습니다. 억지로 쓰기보다 유효기간 연장이나 양도도 함께 검토하세요.';
+}
+rows=[['잔액 환급 기준선 ('+threshold+'%)',won(needTotal),'소비자분쟁해결기준·표준약관'],['현재 남은 잔액',won(remain),'권면금액 - 쓴 금액']];
+}
+$('resultRows').innerHTML=rows.map(function(r){return '<tr><td>'+r[0]+'</td><td class="num">'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('');
+$('calcNote').textContent='권면금액 기준 참고 계산입니다. 할인 구매 여부와 발행사 약관 반영 여부에 따라 실제 금액은 달라질 수 있습니다.';
+lastText='상품권 권면 '+won(face)+' · 사용 '+won(used)+' · 잔액 '+won(remain)+' — '+$('calcBig').textContent+' (욱컴퍼니 상품권 잔액·환불 규정 체크)';}
+['face','used','kind','state'].forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc)});
+document.querySelectorAll('#presets .chip').forEach(function(btn){btn.addEventListener('click',function(){var p=btn.getAttribute('data-preset').split(',');
+$('face').value=p[0];$('used').value=p[1];$('kind').value=p[2];$('state').value=p[3];calc();$('msg').textContent='프리셋을 적용했습니다.'})});
+$('copyCalc').addEventListener('click',function(){copyText(lastText,'결과를 복사했습니다.')});
+calc();bindFilter('ruleTable','qmsg','전체 10행을 보여줍니다.');
+bindCommon('상품권 환불 핵심입니다. 1만 원 초과 상품권은 60퍼센트, 1만 원 이하는 80퍼센트 이상 쓰면 남은 잔액 환급을 요구할 수 있습니다. 유효기간이 지난 모바일 상품권도 구매나 충전 후 5년 안이면 5만 원 이하 90퍼센트, 5만 원 초과 95퍼센트, 포인트로 선택하면 100퍼센트가 표준약관 기준입니다. 연장은 만료 전에 3개월 단위로 요청하고, 실제 처리는 발행사 약관 반영 여부를 확인하세요.','gift-card-check','상품권 잔액·환불 규정 체크');
+})();</script></body></html>
