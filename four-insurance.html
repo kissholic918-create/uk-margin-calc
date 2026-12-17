@@ -1,0 +1,389 @@
+<!--
+====================================================================
+욱컴퍼니 수익형 웹사이트 13호 — 4대보험료 계산기 (2026·2027)
+작성: 2026-12-17 (뮤즈) / 배포 예정 경로: https://uk-margin-calc.pages.dev/four-insurance
+선정 이유: 2027-01-01 국민연금 9.5%→10%·장기요양 인상 적용으로
+12월~1월 "2027 4대보험 요율·월급 공제액" 검색 수요가 큰 시기.
+연봉 실수령액(salary)과 달리 사업주 부담·회사 규모별 고용안정 요율·
+산재보험까지 포함해 근로자 공제와 회사 총부담을 함께 보여준다.
+====================================================================
+[기준값 검증 — 2026-12-17 browser.search, 공식 출처 우선]
+- 국민연금: 2026년 근로자·사업주 각 4.75%(합계 9.5%),
+  2027년 각 5.0%(합계 10%). 국민연금법 부칙(법률 제20903호) 제4조:
+  2026년 1만분의 475, 2027년 1만분의 500.
+  https://www.law.go.kr/LSW/lsRvsDocInfoR.do?lsiSeq=270511
+- 국민연금 기준소득월액: 신고 소득월액 천원 미만 절사,
+  2026-07~2027-06 하한 410,000원·상한 6,590,000원
+  (보건복지부고시 제2026-31호). law.go.kr 고시 원문 검색 확인:
+  http://law.go.kr/flDownload.do?flSeq=161404479
+- 건강보험: 2026·2027년 모두 7.19%(각 3.595%).
+  2027년 동결은 보건복지부 2026-09-08 건정심 의결 보도자료:
+  https://www.mohw.go.kr/board.es?mid=a10411010100&bid=0027&act=view&list_no=1491824&tag=&nPage=16
+- 장기요양: 건강보험료의 2026년 13.14%(소득 대비 0.9448%),
+  2027년 13.90%(소득 대비 0.9994%), 근로자·사업주 절반씩.
+  보건복지부 보도자료(2026-10-30 장기요양위원회 의결):
+  https://www.mohw.go.kr/board.es?mid=a10503010100&bid=0027&act=view&list_no=1492396&nPage=1
+  2026년분: https://www.mohw.go.kr/board.es?mid=a10503010100&bid=0027&act=view&list_no=1487817&nPage=1
+- 고용보험 실업급여: 현행 1.8%(각 0.9%). 고용안정·직업능력개발은
+  사업주만 150인 미만 0.25% / 150인 이상 우선지원대상 0.45% /
+  150~1,000인 미만 0.65% / 1,000인 이상·국가·지자체 0.85%.
+  고용산재보험료징수법 시행령 제12조:
+  https://www.law.go.kr/LSW/lsPdfPrint.do?ancYnChk=0&bylChaChk=N&efGubun=Y&efYd=20220701&joAllCheck=Y&lsiSeq=243399&mokChaChk=N
+- 산재보험: 사업주 전액, 업종별 요율+출퇴근재해 0.06%.
+  2026년 평균 1.47%(고용노동부고시 제2025-91호, 2차 출처 일치).
+  기본값 1.47%는 평균값일 뿐 개별 사업장 요율이 아니므로 직접 입력 가능.
+- 공식 모의계산: 4대사회보험 정보연계센터
+  https://www.4insure.or.kr/pbiz/ntcn/inscSmlCalcView.do
+[미확인·주의]
+- 고용보험 실업급여 2.0% 인상안은 2026-12-17 기준 공포 여부를
+  공식 출처로 확인하지 못해 현행 1.8%로 계산하고 본문에 명시했다.
+- 2027년 산재보험 요율 고시는 확인되지 않아 2026년 평균을 기본값으로 쓴다.
+- 2027년 장기요양 요율의 시행령 반영 여부는 미확인(위원회 의결값 사용).
+- 건강보험 보수월액 상·하한, 두루누리 지원, 감면·경감, 월 중 입·퇴사
+  일할 계산은 반영하지 않았다. 금액은 원 단위 반올림 표시라
+  공단 고지의 절사 방식과 수십 원 차이가 날 수 있다.
+[검산 — 손계산 3케이스, JS 로직과 대조 예정]
+- 케이스 1: 2027년, 월 보수 3,000,000원, 150인 미만(0.25%), 산재 1.47%
+  국민연금 각 3,000,000×5%=150,000 / 건강 각 3,000,000×3.595%=107,850
+  장기요양 각 (3,000,000×7.19%×13.90%)÷2=14,991.15
+  고용 실업급여 각 27,000 / 고용안정(사업주) 7,500 / 산재(사업주) 44,100
+  → 근로자 합계 299,841원, 사업주 합계 351,441원, 총 651,282원
+- 케이스 2: 2026년, 월 보수 2,156,880원(2026 최저임금 월 환산), 150인 미만, 산재 1.47%
+  국민연금 기준소득월액 천원 미만 절사 2,156,000×4.75%=102,410 (각)
+  건강 각 2,156,880×3.595%=77,539.836
+  장기요양 각 (2,156,880×7.19%×13.14%)÷2=10,188.73
+  고용 각 19,411.92 / 고용안정 5,392.20 / 산재 31,706.14
+  → 근로자 합계 209,550원, 사업주 합계 246,649원, 총 456,199원
+- 케이스 3: 2027년, 월 보수 8,000,000원(상한 적용), 150~1,000인 미만(0.65%), 산재 1.47%
+  국민연금 기준소득월액 상한 6,590,000×5%=329,500 (각)
+  건강 각 8,000,000×3.595%=287,600
+  장기요양 각 (8,000,000×7.19%×13.90%)÷2=39,976.40
+  고용 각 72,000 / 고용안정 52,000 / 산재 117,600
+  → 근로자 합계 729,076원, 사업주 합계 898,676원, 총 1,627,753원
+====================================================================
+-->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4대보험료 계산기 — 2027년 국민연금 10%·건강보험 7.19% 근로자 공제액과 사업주 부담</title>
+<meta name="description" content="월 보수를 넣으면 2026년과 2027년 4대보험료(국민연금·건강보험·장기요양·고용보험·산재보험)를 근로자 공제액과 사업주 부담으로 나눠 계산합니다. 2027년 국민연금 10%, 건강보험 7.19% 동결, 장기요양 건강보험료의 13.90% 반영.">
+<link rel="canonical" href="https://uk-margin-calc.pages.dev/four-insurance">
+<meta property="og:title" content="4대보험료 계산기 — 2026·2027 요율">
+<meta property="og:description" content="2027년 1월부터 국민연금이 10%로 오릅니다. 월급에서 빠지는 근로자 몫과 회사가 내는 사업주 몫을 한 번에 계산하세요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://uk-margin-calc.pages.dev/four-insurance">
+<style>
+  :root{--ink:#1a1d21;--sub:#5b6470;--line:#e3e7ec;--bg:#f6f8fa;--card:#fff;--accent:#0b6e4f;--accent-bg:#e7f4ee;--warn:#b42318;--warn-bg:#fef3f2}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+  nav.menu{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+  nav.menu a{font-size:.85rem;color:var(--sub);text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px}
+  nav.menu a.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
+  h1{font-size:1.55rem;line-height:1.35;margin:12px 0 6px}
+  .lead{color:var(--sub);margin:0 0 20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+  .card h2{font-size:1.1rem;margin:0 0 14px}
+  .tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+  .tabs button{flex:1;min-width:100px;padding:10px;border:1px solid var(--line);background:#fff;border-radius:10px;font-size:.98rem;cursor:pointer}
+  .tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
+  label{display:block;font-size:.92rem;font-weight:600;margin:14px 0 6px}
+  label:first-of-type{margin-top:0}
+  .hint{font-size:.82rem;color:var(--sub);font-weight:400}
+  input[type=number],select{width:100%;padding:12px;font-size:1.05rem;border:1px solid var(--line);border-radius:10px;background:#fff}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:560px){.row{grid-template-columns:1fr}}
+  .result{background:var(--accent-bg);border:1px solid #bfe0d1;border-radius:14px;padding:20px;margin-bottom:16px;text-align:center}
+  .result .cap{font-size:.92rem;color:var(--sub)}
+  .result .net{font-size:2rem;font-weight:800;color:var(--accent);margin:4px 0}
+  .result .sub{font-size:.9rem;color:var(--sub)}
+  .warnbox{background:var(--warn-bg);border:1px solid #f5c6c0;border-radius:14px;padding:14px 18px;margin-bottom:16px;color:var(--warn);font-size:.93rem;display:none}
+  .scroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:.95rem;white-space:nowrap}
+  th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  thead th{border-bottom:2px solid var(--line);color:var(--sub);font-size:.85rem}
+  tr.total td{font-weight:800;border-top:2px solid var(--line)}
+  tr.pick td{background:var(--accent-bg);font-weight:700}
+  .note{font-size:.85rem;color:var(--sub)}
+  .links{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:560px){.links{grid-template-columns:1fr}}
+  .links a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink)}
+  .links a b{display:block;margin-bottom:4px}
+  .links a span{font-size:.88rem;color:var(--sub)}
+  footer{font-size:.82rem;color:var(--sub);margin-top:24px}
+  ol,ul{padding-left:20px}
+  h3{font-size:1rem;margin:18px 0 6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="menu">
+    <a href="/">마진 계산기</a>
+    <a href="/vat">부가세 계산기</a>
+    <a href="/salary">연봉 실수령액</a>
+    <a href="/retirement">퇴직금·실업급여</a>
+    <a href="/freelancer">프리랜서 세금</a>
+    <a href="/loan">대출·전월세</a>
+    <a href="/car-tax">자동차세·연납</a>
+    <a href="/housing-score">청약 가점</a>
+    <a href="/yearend-tax">연말정산 환급</a>
+    <a href="/weekly-holiday-pay">주휴수당·최저임금</a>
+    <a href="/dsr-loan-limit">DSR 대출한도</a>
+    <a href="/four-insurance" class="on">4대보험료</a>
+  </nav>
+
+  <h1>4대보험료 계산기</h1>
+  <p class="lead">2027년 1월 1일부터 국민연금 보험료율이 9.5%에서 10%로 오르고 장기요양보험료율도 오릅니다. 월 보수를 넣으면 국민연금·건강보험·장기요양·고용보험·산재보험을 근로자 공제액과 사업주 부담으로 나눠 계산해요. 입력값은 서버로 전송되지 않습니다.</p>
+
+  <div class="card">
+    <h2>월 보수와 사업장 조건</h2>
+    <div class="tabs">
+      <button type="button" id="tab2026">2026년 요율</button>
+      <button type="button" id="tab2027" class="on">2027년 요율</button>
+    </div>
+    <div class="row">
+      <div>
+        <label>월 보수 (원) <span class="hint">비과세 제외, 세전</span></label>
+        <input type="number" id="pay" value="3000000" min="0" step="10000" inputmode="numeric">
+      </div>
+      <div>
+        <label>산재보험 요율 (%) <span class="hint">사업주 전액, 업종별</span></label>
+        <input type="number" id="industrialRate" value="1.47" min="0" step="0.01" inputmode="decimal">
+      </div>
+    </div>
+    <label>회사 규모 <span class="hint">고용안정·직업능력개발 요율(사업주만 부담)</span></label>
+    <select id="companySize">
+      <option value="0.0025" selected>상시근로자 150명 미만 — 0.25%</option>
+      <option value="0.0045">150명 이상 우선지원대상기업 — 0.45%</option>
+      <option value="0.0065">150명 이상 1,000명 미만 — 0.65%</option>
+      <option value="0.0085">1,000명 이상·국가·지방자치단체 — 0.85%</option>
+    </select>
+    <p class="note">월 보수는 식대 등 비과세를 뺀 보험료 산정 대상 보수예요. 산재보험 기본값 1.47%는 2026년 전 업종 평균(출퇴근재해 요율 0.06% 포함)이라 내 사업장 요율과 다를 수 있습니다. 고지서나 근로복지공단 안내의 업종 요율로 바꿔 넣으세요. 2027년 산재 요율은 2026-12-17 기준 고시 확인이 안 돼 2026년 평균을 기본값으로 둡니다.</p>
+  </div>
+
+  <div class="warnbox" id="warnBox"></div>
+
+  <div class="result">
+    <div class="cap" id="resultCap">근로자 공제액 합계 (월)</div>
+    <div class="net" id="workerTotal">-</div>
+    <div class="sub" id="resultSub">-</div>
+  </div>
+
+  <div class="card">
+    <h2>항목별 근로자·사업주 부담</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>항목</th><th>요율</th><th>근로자</th><th>사업주</th><th>합계</th></tr></thead>
+      <tbody id="detailBody"></tbody>
+    </table></div>
+    <p class="note" id="baseNote"></p>
+    <p class="note">금액은 원 단위 반올림으로 표시해요. 실제 공단 고지는 항목별 절사 방식이 달라 수십 원 차이가 날 수 있습니다. 두루누리 지원, 보험료 감면·경감, 월 중 입·퇴사 일할 계산은 반영하지 않았습니다.</p>
+  </div>
+
+  <div class="card">
+    <h2>2026년 → 2027년, 같은 월급이면 얼마나 더 빠지나</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>월 보수</th><th>2026년 근로자</th><th>2027년 근로자</th><th>차이</th></tr></thead>
+      <tbody id="compareBody"></tbody>
+    </table></div>
+    <p class="note">회사 규모 150명 미만, 산재 요율은 근로자 부담이 없어 비교에서 제외했어요. 국민연금 기준소득월액 상한(659만 원)에 걸리면 월 보수가 더 높아도 국민연금은 늘지 않습니다.</p>
+  </div>
+
+  <div class="card">
+    <h2>2026·2027년 요율 한눈에 보기</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>항목</th><th>2026년</th><th>2027년</th><th>부담</th></tr></thead>
+      <tbody>
+        <tr><td>국민연금</td><td>9.5%</td><td><b>10%</b></td><td>근로자·사업주 각 절반</td></tr>
+        <tr><td>건강보험</td><td>7.19%</td><td>7.19% (동결)</td><td>근로자·사업주 각 절반</td></tr>
+        <tr><td>장기요양보험</td><td>건강보험료의 13.14%</td><td><b>건강보험료의 13.90%</b></td><td>근로자·사업주 각 절반</td></tr>
+        <tr><td>고용보험 (실업급여)</td><td>1.8%</td><td>1.8% (현행 기준)</td><td>근로자·사업주 각 0.9%</td></tr>
+        <tr><td>고용안정·직업능력개발</td><td>0.25~0.85%</td><td>0.25~0.85%</td><td>사업주 전액</td></tr>
+        <tr><td>산재보험</td><td>업종별 (평균 1.47%)</td><td>고시 미확인</td><td>사업주 전액</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">고용보험 실업급여 요율을 2.0%로 올리는 방안이 논의됐지만, 2026-12-17 기준 시행령 공포를 공식 출처로 확인하지 못해 이 계산기는 현행 1.8%로 계산합니다. 확정되면 근로자·사업주가 각각 0.1%포인트씩 더 냅니다(월 보수 300만 원이면 각 3,000원).</p>
+  </div>
+
+  <div class="card">
+    <h2>계산기 사용법</h2>
+    <ol>
+      <li><b>연도 고르기</b> — 2026년·2027년 탭으로 요율을 바꿔 같은 월급의 공제액 차이를 비교하세요.</li>
+      <li><b>월 보수 넣기</b> — 비과세 식대 등을 뺀 금액이에요. 연봉만 알면 연봉÷12에서 월 비과세를 빼고 넣으세요.</li>
+      <li><b>회사 규모·산재 요율 고르기</b> — 사업주 부담을 볼 때만 영향을 줘요. 근로자 공제액은 이 두 값과 무관합니다.</li>
+    </ol>
+
+    <h2 style="margin-top:24px">계산 기준</h2>
+    <h3>국민연금 — 기준소득월액 상·하한</h3>
+    <p>국민연금은 월 보수를 천 원 미만 절사한 기준소득월액에 요율을 곱해요. 2026년 7월분부터 2027년 6월분까지 하한 41만 원, 상한 659만 원이라 월 보수가 659만 원을 넘어도 국민연금은 상한 기준으로 멈춥니다. 예를 들어 2027년 월 보수 800만 원이면 기준소득월액 659만 원 × 5% = 근로자 329,500원이에요. 요율은 국민연금법 부칙에 따라 2026년 각 4.75%, 2027년 각 5.0%로 매년 오릅니다.</p>
+    <h3>건강보험·장기요양보험</h3>
+    <p>건강보험료는 월 보수 × 7.19%를 근로자와 사업주가 절반씩(각 3.595%) 냅니다. 장기요양보험료는 건강보험료 총액에 비율을 곱한 뒤 절반씩 나눠요. 2027년은 건강보험료의 13.90%로, 소득 대비로는 0.9994%입니다. 월 보수 300만 원이면 건강보험 각 107,850원, 장기요양 각 약 14,991원이에요.</p>
+    <h3>고용보험·산재보험</h3>
+    <p>고용보험 실업급여분은 현행 1.8%를 각 0.9%씩 냅니다. 여기에 사업주만 고용안정·직업능력개발 보험료를 회사 규모에 따라 0.25~0.85% 더 내요. 산재보험은 업종별 요율에 출퇴근재해 요율 0.06%를 더한 금액을 사업주가 전액 부담합니다. 그래서 같은 월급이라도 회사가 실제로 부담하는 인건비는 근로자 공제액보다 큽니다.</p>
+
+    <h2 style="margin-top:24px">자주 묻는 질문</h2>
+    <h3>2027년 1월 월급에서 실제로 얼마가 더 빠지나요?</h3>
+    <p>월 보수 300만 원 기준 근로자 공제액은 2026년 약 291,521원에서 2027년 약 299,841원으로 약 8,320원 늘어요. 국민연금 인상분 7,500원과 장기요양 인상분 약 820원의 합입니다. 건강보험료율이 동결이라 건강보험 몫은 그대로예요.</p>
+    <h3>월급이 659만 원을 넘으면 국민연금은 계속 늘어나나요?</h3>
+    <p>아니에요. 기준소득월액 상한이 659만 원(2026년 7월분~2027년 6월분)이라 그 이상 소득에는 국민연금이 더 붙지 않습니다. 다만 건강보험·고용보험·산재보험은 이 상한과 무관하게 월 보수 전체에 요율을 곱해요.</p>
+    <h3>산재보험료는 왜 급여명세서에 없나요?</h3>
+    <p>산재보험료는 사업주가 전액 부담해 근로자 급여에서 공제하지 않기 때문이에요. 고용안정·직업능력개발 보험료도 마찬가지입니다. 급여명세서에는 국민연금·건강보험·장기요양·고용보험(실업급여) 근로자 몫만 보여요.</p>
+    <h3>비과세 식대는 월 보수에 넣어야 하나요?</h3>
+    <p>넣지 않아요. 4대보험료는 비과세 항목을 제외한 보수를 기준으로 계산합니다. 월급 320만 원에 비과세 식대 20만 원이 포함돼 있으면 300만 원을 넣어 계산하세요. 다만 비과세 인정 범위와 보수 신고 방식은 사업장마다 다를 수 있습니다.</p>
+    <h3>계산 결과와 실제 고지 금액이 다른 이유는 무엇인가요?</h3>
+    <p>국민연금 기준소득월액은 전년도 소득 신고를 바탕으로 정해져 현재 월급과 다를 수 있고, 건강보험은 보수월액 신고·정산 시점에 따라 달라져요. 두루누리 지원이나 감면이 적용되는 사업장도 다릅니다. 정확한 금액은 4대사회보험 정보연계센터 모의계산과 각 공단 고지서로 확인하세요.</p>
+  </div>
+
+  <div class="links">
+    <a href="/salary"><b>연봉 실수령액 계산기</b><span>4대보험·소득세를 빼고 통장에 들어오는 월급 계산</span></a>
+    <a href="/weekly-holiday-pay"><b>주휴수당·최저임금 계산기</b><span>주 15시간 이상 개근 시 주휴수당과 2027년 최저임금</span></a>
+    <a href="/retirement"><b>퇴직금·실업급여 계산기</b><span>근속연수와 평균임금으로 퇴직금과 구직급여 계산</span></a>
+    <a href="/yearend-tax"><b>연말정산 환급 계산기</b><span>공제 항목으로 예상 환급액·추가 납부액 계산</span></a>
+  </div>
+
+  <footer>
+    <nav class="menu" style="margin-bottom:12px">
+      <a href="/">마진 계산기</a>
+      <a href="/vat">부가세 계산기</a>
+      <a href="/salary">연봉 실수령액</a>
+      <a href="/retirement">퇴직금·실업급여</a>
+      <a href="/freelancer">프리랜서 세금</a>
+      <a href="/loan">대출·전월세</a>
+      <a href="/car-tax">자동차세·연납</a>
+      <a href="/housing-score">청약 가점</a>
+      <a href="/yearend-tax">연말정산 환급</a>
+      <a href="/weekly-holiday-pay">주휴수당·최저임금</a>
+      <a href="/dsr-loan-limit">DSR 대출한도</a>
+      <a href="/four-insurance" class="on">4대보험료</a>
+    </nav>
+    <p>기준일 2026-12-17. 근거: 국민연금법 부칙(법률 제20903호) 제4조 — 2026년 각 1만분의 475, 2027년 각 1만분의 500(<a href="https://www.law.go.kr/LSW/lsRvsDocInfoR.do?lsiSeq=270511">국가법령정보센터</a>), 기준소득월액 하한 41만 원·상한 659만 원(2026년 7월분~2027년 6월분, 보건복지부고시 제2026-31호). 건강보험료율 7.19% 동결은 보건복지부 2026-09-08 건강보험정책심의위원회 의결(<a href="https://www.mohw.go.kr/board.es?mid=a10411010100&amp;bid=0027&amp;act=view&amp;list_no=1491824&amp;tag=&amp;nPage=16">보건복지부 보도자료</a>), 장기요양보험료율 2027년 건강보험료의 13.90%는 2026-10-30 장기요양위원회 의결(<a href="https://www.mohw.go.kr/board.es?mid=a10503010100&amp;bid=0027&amp;act=view&amp;list_no=1492396&amp;nPage=1">보건복지부 보도자료</a>)에서 확인했습니다. 고용보험 요율은 고용산재보험료징수법 시행령 제12조(실업급여 1천분의 18, 고용안정·직업능력개발 0.25~0.85%) 기준입니다.</p>
+    <p>미확인 사항: 고용보험 실업급여 2.0% 인상안의 시행령 공포 여부, 2027년 산재보험 요율 고시, 2027년 장기요양 요율의 시행령 반영 여부는 2026-12-17 기준 공식 출처로 확인하지 못해 현행·의결값으로 계산했습니다. 이 계산기는 참고용 추정 도구이며 <b>세무·노무 자문이 아닙니다</b>. 정확한 보험료는 <a href="https://www.4insure.or.kr/pbiz/ntcn/inscSmlCalcView.do">4대사회보험 정보연계센터 모의계산</a>과 각 공단(국민연금 1355, 건강보험 1577-1000, 고용·산재 1588-0075)에서 확인하세요.</p>
+  </footer>
+</div>
+
+<script>
+var FourInsuranceCalc = (function(){
+  "use strict";
+  var RATES = {
+    2026: { pensionEach: 0.0475, healthEach: 0.03595, ltcOfHealth: 0.1314, employmentEach: 0.009 },
+    2027: { pensionEach: 0.05,   healthEach: 0.03595, ltcOfHealth: 0.1390, employmentEach: 0.009 }
+  };
+  var PENSION_FLOOR = 410000;   // 2026-07~2027-06 기준소득월액 하한
+  var PENSION_CAP = 6590000;    // 2026-07~2027-06 기준소득월액 상한
+  // opts: {year, pay, companyRate(고용안정 요율), industrialRate(산재 요율, 소수)}
+  function calc(opts){
+    var r = RATES[opts.year] || RATES[2027];
+    var pay = Math.max(0, opts.pay || 0);
+    var pensionBase = 0;
+    if (pay > 0){
+      pensionBase = Math.min(PENSION_CAP, Math.max(PENSION_FLOOR, Math.floor(pay / 1000) * 1000));
+    }
+    var pensionEach = pensionBase * r.pensionEach;
+    var healthEach = pay * r.healthEach;
+    var ltcEach = pay * r.healthEach * 2 * r.ltcOfHealth / 2; // 건강보험료 총액×비율÷2
+    var employmentEach = pay * r.employmentEach;
+    var stability = pay * Math.max(0, opts.companyRate || 0);       // 사업주만
+    var industrial = pay * Math.max(0, opts.industrialRate || 0);    // 사업주만
+    var worker = pensionEach + healthEach + ltcEach + employmentEach;
+    var employer = worker + stability + industrial;
+    return {
+      pensionBase: pensionBase,
+      pensionEach: pensionEach,
+      healthEach: healthEach,
+      ltcEach: ltcEach,
+      employmentEach: employmentEach,
+      stability: stability,
+      industrial: industrial,
+      worker: worker,
+      employer: employer,
+      total: worker + employer,
+      capped: pay > PENSION_CAP,
+      floored: pay > 0 && pay < PENSION_FLOOR,
+      rates: r
+    };
+  }
+  return { calc: calc, RATES: RATES, PENSION_FLOOR: PENSION_FLOOR, PENSION_CAP: PENSION_CAP };
+})();
+
+(function(){
+  "use strict";
+  var year = 2027;
+  var $ = function(id){ return document.getElementById(id); };
+  function won(v){ return Math.round(v).toLocaleString("ko-KR") + "원"; }
+  function pct(v){ return (Math.round(v * 100000) / 1000).toString() + "%"; }
+  function inputs(){
+    return {
+      pay: parseFloat($("pay").value) || 0,
+      companyRate: parseFloat($("companySize").value) || 0,
+      industrialRate: (parseFloat($("industrialRate").value) || 0) / 100
+    };
+  }
+  function renderCompare(){
+    var rows = [2156880, 2500000, 3000000, 4000000, 5000000, 6590000];
+    var cur = inputs().pay;
+    $("compareBody").innerHTML = rows.map(function(p){
+      var a = FourInsuranceCalc.calc({year:2026, pay:p, companyRate:0.0025, industrialRate:0});
+      var b = FourInsuranceCalc.calc({year:2027, pay:p, companyRate:0.0025, industrialRate:0});
+      return "<tr" + (p === cur ? " class=\"pick\"" : "") + "><td>" + won(p) + "</td><td>"
+        + won(a.worker) + "</td><td>" + won(b.worker) + "</td><td>+"
+        + won(b.worker - a.worker) + "</td></tr>";
+    }).join("");
+  }
+  function render(){
+    var inp = inputs();
+    var r = FourInsuranceCalc.calc({year:year, pay:inp.pay, companyRate:inp.companyRate, industrialRate:inp.industrialRate});
+    var other = FourInsuranceCalc.calc({year:(year === 2027 ? 2026 : 2027), pay:inp.pay, companyRate:inp.companyRate, industrialRate:inp.industrialRate});
+    $("resultCap").textContent = year + "년 근로자 공제액 합계 (월)";
+    $("workerTotal").textContent = won(r.worker);
+    var diff = r.worker - other.worker;
+    $("resultSub").textContent = "사업주 부담 " + won(r.employer) + " · 근로자+사업주 총 " + won(r.total)
+      + " · " + (year === 2027 ? "2026년보다 근로자 +" + won(diff) : "2027년에는 근로자 +" + won(-diff) + " 예정");
+    var rows = [
+      ["국민연금", "각 " + pct(r.rates.pensionEach), r.pensionEach, r.pensionEach],
+      ["건강보험", "각 " + pct(r.rates.healthEach), r.healthEach, r.healthEach],
+      ["장기요양보험", "건강보험료의 " + pct(r.rates.ltcOfHealth), r.ltcEach, r.ltcEach],
+      ["고용보험 (실업급여)", "각 " + pct(r.rates.employmentEach), r.employmentEach, r.employmentEach],
+      ["고용안정·직업능력개발", pct(inp.companyRate), 0, r.stability],
+      ["산재보험", pct(inp.industrialRate), 0, r.industrial]
+    ];
+    var html = rows.map(function(row){
+      return "<tr><td>" + row[0] + "</td><td>" + row[1] + "</td><td>"
+        + (row[2] ? won(row[2]) : "—") + "</td><td>" + won(row[3]) + "</td><td>"
+        + won(row[2] + row[3]) + "</td></tr>";
+    }).join("");
+    html += "<tr class=\"total\"><td>합계</td><td></td><td>" + won(r.worker) + "</td><td>"
+      + won(r.employer) + "</td><td>" + won(r.total) + "</td></tr>";
+    $("detailBody").innerHTML = html;
+    $("baseNote").textContent = inp.pay > 0
+      ? "국민연금 기준소득월액: " + won(r.pensionBase)
+        + (r.capped ? " (상한 659만 원 적용 — 월 보수가 더 높아도 국민연금은 늘지 않아요)" : "")
+        + (r.floored ? " (하한 41만 원 적용)" : "")
+        + " · 그 외 보험은 월 보수 " + won(inp.pay) + " 전체에 요율을 곱했어요."
+      : "";
+    var warn = "";
+    if (year === 2027){
+      warn = "2027년 고용보험 실업급여 요율(현행 1.8%)과 산재보험 요율은 2026-12-17 기준 확정 고시를 확인하지 못해 현행·2026년 평균으로 계산했어요. 확정되면 금액이 달라질 수 있습니다.";
+    }
+    $("warnBox").textContent = warn;
+    $("warnBox").style.display = warn ? "block" : "none";
+    renderCompare();
+  }
+  function setYear(y){
+    year = y;
+    $("tab2026").className = y === 2026 ? "on" : "";
+    $("tab2027").className = y === 2027 ? "on" : "";
+    render();
+  }
+  $("tab2026").addEventListener("click", function(){ setYear(2026); });
+  $("tab2027").addEventListener("click", function(){ setYear(2027); });
+  ["pay","industrialRate","companySize"].forEach(function(id){
+    $(id).addEventListener("input", render);
+    $(id).addEventListener("change", render);
+  });
+  render();
+})();
+</script>
+</body>
+</html>
