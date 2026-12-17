@@ -3,206 +3,459 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>청약 가점 가이드 — 무주택기간·부양가족·통장 가입기간 84점 산정법 | 욱컴퍼니 셀러 도구</title>
-<meta name="description" content="청약 가점 84점(무주택기간 32점·부양가족 35점·통장 가입기간 17점)의 항목별 점수표와 무주택 기산일, 부양가족 인정 요건, 배우자 통장 합산 최대 3점, 미성년 가입기간 상한을 정리했습니다.">
+<title>청약 가점 계산기 — 무주택기간·부양가족·청약통장 84점 점수표와 내 점수 계산 | 욱컴퍼니</title>
+<meta name="description" content="청약 가점 84점(무주택기간 32점·부양가족 35점·청약통장 가입기간 17점)을 바로 계산하세요. 항목별 점수표 전체, 배우자 통장 합산 최대 3점, 미성년 가입기간 상한, 가구별 도달 상한(4인 가구 69점)과 자주 틀리는 경계사례까지 정리했습니다.">
 <link rel="canonical" href="https://uk-margin-calc.pages.dev/guide-housing-score">
+<meta name="robots" content="index,follow">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="욱컴퍼니 셀러 도구">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="청약 가점 가이드 — 무주택기간·부양가족·통장 가입기간 84점 산정법">
-<meta property="og:description" content="청약 가점 84점(무주택기간 32점·부양가족 35점·통장 가입기간 17점)의 항목별 점수표와 무주택 기산일, 부양가족 인정 요건, 배우자 통장 합산 최대 3점, 미성년 가입기간 상한을 정리했습니다.">
+<meta property="og:title" content="청약 가점 계산기 — 무주택·부양가족·통장 84점 내 점수는?">
+<meta property="og:description" content="84점 만점 중 내 점수와 가구별 상한을 10초 만에 계산. 점수표·배우자 합산·경계사례 포함.">
 <meta property="og:url" content="https://uk-margin-calc.pages.dev/guide-housing-score">
+<meta property="og:image" content="https://uk-margin-calc.pages.dev/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="청약 가점 계산기 — 84점 만점 내 점수는?">
+<meta name="twitter:description" content="무주택기간 32·부양가족 35·통장 17점. 내 점수와 다음 상승 시점까지 계산합니다.">
+<meta name="twitter:image" content="https://uk-margin-calc.pages.dev/og-default.png">
+<link rel="icon" href="/favicon.svg">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M7M55C7SWH"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-M7M55C7SWH');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1646680746582409" crossorigin="anonymous"></script>
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "청약 가점 몇 점이면 당첨되나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "단지·지역·면적마다 달라 정해진 커트라인은 없습니다. 가점제는 민영주택 일반공급 1순위 경쟁이 있을 때 가점제 물량의 당첨자를 정하는 방식이라, 같은 점수라도 공고마다 결과가 다릅니다."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "만 30세 전에 결혼하면 무주택기간이 늘어나나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "네. 무주택기간은 만 30세 도달일과 혼인신고일 중 빠른 날부터 세기 때문에, 30세 전에 혼인신고를 했다면 그날부터 기간이 쌓입니다. 반대로 만 30세 미만 미혼은 아직 기간이 시작되지 않아 0점입니다."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "부모님을 부양가족으로 넣을 수 있나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "신청자가 세대주이고 공고일 기준 최근 3년 이상 계속 같은 주민등록표에 올라 있어야 인정됩니다. 부모님이 집을 가지고 계시면 부양가족에서 빠지고, 직계존속 부부 중 한 명이라도 유주택이면 두 분 모두 제외됩니다."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "배우자 통장 점수는 어떻게 더해지나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "배우자 가입기간의 절반에 해당하는 기간을 점수표에 넣어 나온 점수를 더하되 최대 3점까지입니다. 배우자 가입기간이 2년 이상이면 3점을 다 받고, 본인 점수와 합친 통장 항목은 17점이 상한입니다."
-      }
-    }
-  ]
-}
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"청약 가점 계산기","url":"https://uk-margin-calc.pages.dev/guide-housing-score","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"무주택기간 32점, 부양가족 35점, 청약통장 가입기간 17점, 총 84점 만점 청약 가점을 계산합니다."},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://uk-margin-calc.pages.dev/"},{"@type":"ListItem","position":2,"name":"청약 가점 계산기·가이드","item":"https://uk-margin-calc.pages.dev/guide-housing-score"}]},
+{"@type":"HowTo","name":"청약 가점 계산 순서","step":[{"@type":"HowToStep","name":"무주택 기산일 확인","text":"만 30세 도달일과 혼인신고일 중 빠른 날, 주택 처분 이력이 있으면 무주택자가 된 날을 기산일로 잡습니다."},{"@type":"HowToStep","name":"부양가족 수 세기","text":"본인을 빼고 배우자, 요건을 갖춘 직계존속, 미혼 자녀 등 인정되는 가족만 셉니다."},{"@type":"HowToStep","name":"통장 가입기간 넣기","text":"본인 통장 인정기간과 배우자 통장 가입기간(최대 3점 합산)을 넣어 총점을 확인합니다."}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"청약 가점 몇 점이면 당첨되나요?","acceptedAnswer":{"@type":"Answer","text":"정해진 커트라인은 없습니다. 가점제는 민영주택 일반공급 1순위 경쟁이 있을 때 가점제 물량의 당첨자를 정하는 방식이라 단지·지역·면적·공고마다 결과가 다릅니다."}},
+{"@type":"Question","name":"청약 가점 84점은 어떻게 나뉘나요?","acceptedAnswer":{"@type":"Answer","text":"무주택기간 최대 32점, 부양가족 수(본인 제외) 최대 35점, 청약통장 가입기간 최대 17점을 더한 값입니다. 기준일은 입주자모집공고일 현재입니다."}},
+{"@type":"Question","name":"만 30세 전에 결혼하면 무주택기간이 늘어나나요?","acceptedAnswer":{"@type":"Answer","text":"네. 무주택기간은 만 30세 도달일과 혼인신고일 중 빠른 날부터 세므로, 30세 전에 혼인신고했다면 그날부터 기간이 쌓입니다. 만 30세 미만 미혼은 0점입니다."}},
+{"@type":"Question","name":"부모님을 부양가족으로 넣을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"신청자가 세대주이고 공고일 기준 최근 3년 이상 계속 같은 주민등록표에 올라 있어야 합니다. 직계존속 부부 중 한 명이라도 주택을 소유하면 두 분 모두 제외됩니다."}},
+{"@type":"Question","name":"배우자 통장 점수는 어떻게 더해지나요?","acceptedAnswer":{"@type":"Answer","text":"배우자 가입기간의 50%에 해당하는 기간을 점수표에 넣어 나온 점수를 최대 3점까지 더합니다. 배우자 가입기간 2년 이상이면 3점, 본인과 합친 통장 항목은 17점이 상한입니다."}},
+{"@type":"Question","name":"미성년 때 만든 청약통장 기간은 다 인정되나요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 미성년 가입기간은 최대 5년까지만 인정되고, 그중 2023년 12월 31일 이전 기간은 최대 2년까지만 들어갑니다."}}]}
+]}
 </script>
 <style>
-  :root{--ink:#1a1d21;--sub:#5b6470;--line:#e3e7ec;--bg:#f6f8fa;--card:#fff;--accent:#0b6e4f;--accent-bg:#e7f4ee}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
-  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
-  nav.top{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-  nav.top a{font-size:.88rem;color:var(--sub);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px}
-  nav.top a:hover{color:var(--accent);border-color:var(--accent)}
-  nav.top a.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
-  h1{font-size:1.55rem;line-height:1.35;margin:12px 0 6px}
-  .lead{color:var(--sub);margin:0 0 20px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
-  .card h2{font-size:1.1rem;margin:24px 0 10px}
-  .card h2:first-child{margin-top:0}
-  .card h3{font-size:1rem;margin:18px 0 6px}
-  .card p{margin:0 0 12px}
-  .card p:last-child{margin-bottom:0}
-  .tbl{overflow-x:auto;margin:12px 0;-webkit-overflow-scrolling:touch}
-  table{width:100%;border-collapse:collapse;font-size:.95rem;min-width:520px}
-  th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
-  th:first-child,td:first-child{text-align:left}
-  thead th{border-bottom:2px solid var(--line);color:var(--sub);font-size:.85rem;white-space:nowrap}
-  blockquote{margin:12px 0;padding:14px 16px;background:var(--accent-bg);border-left:4px solid var(--accent);border-radius:0 10px 10px 0}
-  blockquote p{margin:0 0 8px}
-  blockquote p:last-child{margin-bottom:0}
-  code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
-  .cta{display:block;background:var(--accent-bg);border:1px solid #bfe0d1;border-radius:14px;padding:16px 20px;text-decoration:none;color:var(--ink);margin:16px 0}
-  .cta b{color:var(--accent)}
-  .note{font-size:.85rem;color:var(--sub)}
-  .src{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:20px}
-  .src h2{font-size:.95rem;margin:0 0 8px}
-  .src ul{margin:0;font-size:.85rem;color:var(--sub);word-break:break-all}
-  details{border-bottom:1px solid var(--line);padding:12px 0}
-  details:last-child{border-bottom:0;padding-bottom:0}
-  summary{font-weight:700;cursor:pointer}
-  details p{margin:8px 0 0;color:var(--ink)}
-  .links{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
-  @media(max-width:560px){.links{grid-template-columns:1fr}h1{font-size:1.35rem}.card{padding:16px}}
-  .links a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink)}
-  .links a b{display:block;margin-bottom:4px;color:var(--accent)}
-  .links a span{font-size:.88rem;color:var(--sub)}
-  h2.rel{font-size:1.1rem;margin:24px 0 12px}
-  footer{font-size:.82rem;color:var(--sub);margin-top:24px}
-  footer nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-  footer nav a{color:var(--sub);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 11px}
-  ol,ul{padding-left:20px;margin:0 0 12px}
-  li{margin-bottom:6px}
-  a{color:var(--accent)}
+:root{--green:#113c32;--green2:#0b2c24;--gold:#d9a441;--gold-soft:#f3e3bd;--ivory:#faf7ef;--card:#fffdf7;--ink:#1d2622;--sub:#5c6a63;--line:#e6dfcd;--red:#b42318}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--ivory);line-height:1.65}
+.wrap{max-width:860px;margin:0 auto;padding:16px 16px 64px}
+a{color:var(--green)}
+.topbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px}
+.topbar a{font-size:.85rem;text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px}
+.topbar a.on{background:var(--green);color:#fff;border-color:var(--green);font-weight:700}
+.topbar .sp{flex:1}
+.toolbtn{font-size:.85rem;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;cursor:pointer;color:var(--green)}
+.toolbtn[aria-pressed="true"]{background:var(--gold-soft);border-color:var(--gold);font-weight:700}
+.hero{background:linear-gradient(150deg,var(--green),var(--green2));color:#fff;border-radius:20px;padding:28px 24px;border-bottom:6px solid var(--gold)}
+.hero .k{color:var(--gold);font-weight:800;font-size:.85rem;letter-spacing:.05em}
+.hero h1{margin:8px 0;font-size:1.7rem;line-height:1.32}
+.hero p{margin:0;color:#d8e6e0}
+.answer{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.answer div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px;text-align:center}
+.answer b{display:block;font-size:1.5rem;color:var(--gold)}
+.answer span{font-size:.85rem;color:#d8e6e0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+.chips a{font-size:.85rem;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:16px}
+.card h2{font-size:1.25rem;margin:0 0 10px;color:var(--green)}
+.card h3{font-size:1.02rem;margin:18px 0 6px}
+.card p{margin:0 0 12px}
+.todo{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.todo div{border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:14px;padding:14px;background:#fff}
+.todo b{color:var(--green)} .todo p{font-size:.9rem;color:var(--sub);margin:6px 0 0}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.presets button{border:1px solid var(--green);color:var(--green);background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:700}
+.presets button:hover{background:var(--green);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-size:.9rem;font-weight:700;margin:12px 0 4px}
+input,select{width:100%;padding:12px;border:1px solid #c9d4ce;border-radius:10px;font-size:1rem;background:#fff}
+.hint{font-size:.82rem;color:var(--sub);margin-top:4px}
+.resultbar{margin-top:18px;background:var(--green);color:#fff;border-radius:16px;padding:20px;text-align:center}
+.resultbar .big{font-size:2.6rem;font-weight:900;line-height:1.1}
+.resultbar .big em{color:var(--gold);font-style:normal}
+.resultbar p{margin:6px 0 0;color:#d8e6e0;font-size:.92rem}
+.breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.breakdown div{border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;background:#fff}
+.breakdown b{display:block;font-size:1.35rem;color:var(--green)}
+.breakdown span{font-size:.85rem;color:var(--sub)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.actions button{flex:1;min-width:140px;padding:13px;border-radius:12px;border:1px solid var(--green);background:#fff;color:var(--green);font-weight:800;cursor:pointer}
+.actions button.primary{background:var(--gold);border-color:var(--gold);color:#231a05}
+.tbl{overflow-x:auto;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:.93rem;min-width:480px;background:#fff}
+th,td{border:1px solid var(--line);padding:9px;text-align:left;vertical-align:top}
+th{background:#eef4f1;color:var(--green)}
+td.n,th.n{text-align:right;white-space:nowrap}
+.callout{background:#fdf6e7;border-left:5px solid var(--gold);padding:14px 16px;border-radius:10px;margin:14px 0}
+.warn{background:#fdf0ec;border-left:5px solid var(--red);padding:14px 16px;border-radius:10px;margin:14px 0}
+.check{list-style:none;padding:0;margin:0}
+.check li{padding:10px 0;border-bottom:1px solid var(--line)}
+.check input{width:auto;margin-right:10px;transform:scale(1.25)}
+.progress{height:10px;background:#e9e2cf;border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--gold);transition:.3s}
+details{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:10px;background:#fff}
+summary{font-weight:800;cursor:pointer;color:var(--green)}
+details p{margin:8px 0 0}
+.rel{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rel a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff}
+.rel b{color:var(--green)} .rel span{display:block;color:var(--sub);font-size:.88rem;margin-top:4px}
+.core5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.core5 a{text-align:center;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:14px;padding:14px 6px;font-weight:800;color:var(--green);font-size:.9rem}
+.core5 span{display:block;font-weight:400;color:var(--sub);font-size:.78rem;margin-top:4px}
+.small{font-size:.85rem;color:var(--sub)}
+.src{background:#fff;border:1px dashed var(--gold);border-radius:14px;padding:16px;margin-top:16px;font-size:.9rem}
+.src ul{margin:8px 0 0;padding-left:18px;word-break:break-all}
+figure{margin:14px 0}figcaption{font-size:.85rem;color:var(--sub);margin-top:6px}
+.sticky{position:sticky;bottom:12px;margin-top:18px}
+.sticky a{display:block;text-align:center;background:var(--gold);color:#231a05;font-weight:900;text-decoration:none;padding:15px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+footer{margin-top:26px;color:var(--sub);font-size:.85rem;text-align:center}
+@media(max-width:640px){.grid,.rel,.todo{grid-template-columns:1fr}.answer,.breakdown{grid-template-columns:1fr 1fr 1fr;gap:6px}.answer b{font-size:1.15rem}.core5{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:1.4rem}.card{padding:18px}}
+@media print{.topbar,.chips,.sticky,.actions,.presets{display:none}body{background:#fff}.card{break-inside:avoid}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <nav class="top">
-    <a href="/">마진 계산기</a>
-    <a href="/vat">부가세 계산기</a>
-    <a href="/salary">연봉 실수령액</a>
-    <a href="/retirement">퇴직금·실업급여</a>
-    <a href="/freelancer">프리랜서 세금</a>
-    <a href="/loan">대출·전월세</a>
-    <a href="/car-tax">자동차세·연납</a>
-    <a href="/housing-score">청약 가점</a>
-    <a href="/yearend-tax">연말정산 환급</a>
-    <a href="/guide-housing-score" class="on">청약 가점 가이드</a>
-  </nav>
+<nav class="topbar" aria-label="주요 도구">
+<a href="/">홈</a><a href="/margin">마진 계산기</a><a href="/salary">연봉 실수령액</a><a href="/loan">대출·전월세</a><a href="/housing-score">청약 가점</a><a href="/guide-housing-score" class="on">청약 가점 가이드</a>
+<span class="sp"></span>
+<button class="toolbtn" id="favBtn" aria-pressed="false">☆ 즐겨찾기</button>
+<button class="toolbtn" id="shareBtn">공유</button>
+</nav>
+<div id="recentBox" class="small" hidden></div>
 
-  <h1>청약 가점 가이드 — 무주택기간·부양가족·통장 가입기간 84점 산정법</h1>
-  <p class="lead">가점은 세 항목의 합이고, 가구 구성에 따라 도달 가능한 상한이 다릅니다. 기산일과 부양가족 인정에서 자주 틀리는 지점을 정리했습니다.</p>
-
-  <div class="card">
-    <h2>청약 가점 84점은 세 항목의 합이다</h2>
-    <p>가점제는 민영주택 일반공급 1순위 경쟁이 있을 때 가점제 물량의 당첨자를 정하는 방식입니다. 점수는 입주자모집공고일 현재 기준으로 세 항목을 더해 만듭니다.</p>
-    <div class="tbl"><table><thead><tr><th>항목</th><th>만점</th><th>점수가 오르는 방식</th></tr></thead><tbody>
-      <tr><td>무주택기간</td><td>32점</td><td>1년 미만 2점, 1년마다 2점씩, 15년 이상 32점</td></tr>
-      <tr><td>부양가족 수 (본인 제외)</td><td>35점</td><td>0명 5점, 1명마다 5점씩, 6명 이상 35점</td></tr>
-      <tr><td>청약통장 가입기간</td><td>17점</td><td>6개월 미만 1점, 6개월~1년 미만 2점, 1년 이상 3점부터 1년마다 1점씩, 15년 이상 17점</td></tr>
-    </tbody></table></div>
-    <p>84점은 이론상 만점일 뿐입니다. 배우자·자녀 2명인 4인 가구는 부양가족이 3명이라 20점이 상한이고, 무주택기간과 통장 기간을 모두 만점으로 채워도 32+20+17=<strong>69점</strong>이 최대입니다. 내 가구 구성에서 도달 가능한 상한부터 아는 것이 중요합니다.</p>
-  <a class="cta" href="/housing-score">→ <b>청약 가점 계산기로 기산일부터 항목별 점수 확인하기</b></a>
-
-    <h2>무주택기간은 만 30세와 혼인신고일 중 빠른 날부터 센다</h2>
-    <p>무주택기간은 신청자가 만 30세가 되는 날부터 계속 무주택인 기간을 셉니다. 만 30세 전에 혼인했다면 혼인신고일부터, 본인이나 배우자가 집을 가졌던 적이 있다면 처분해 무주택자가 된 날부터 다시 셉니다. 만 30세 미만 미혼이거나 현재 주택을 소유 중이면 0점입니다. 공고일이 기산일 기념일 앞뒤 하루 차이로 점수가 갈릴 수 있으니, 지원하려는 단지의 입주자모집공고일로 기준일을 맞춰 계산하세요.</p>
-
-    <h2>부양가족은 「같은 등본」이 원칙, 배우자만 예외</h2>
-    <ul>
-      <li><strong>배우자</strong> — 주소가 달라도 부양가족 1명으로 인정됩니다.</li>
-      <li><strong>부모님 등 직계존속</strong> — 신청자가 세대주이고 공고일 기준 최근 3년 이상 계속 같은 주민등록표에 올라 있어야 합니다. 직계존속 부부 중 한 명이라도 집이 있으면 두 분 모두 부양가족에서 빠집니다.</li>
-      <li><strong>자녀</strong> — 미혼 자녀만 인정되고, 만 30세 이상 자녀는 1년 이상 같은 등본에 등재돼 있어야 합니다.</li>
-    </ul>
-    <p>인원수를 잘못 세면 점수가 5점 단위로 어긋납니다. 최종 인정 여부는 해당 단지 입주자모집공고문과 한국부동산원 청약홈 안내로 확인해야 합니다.</p>
-
-    <h2>통장 가입기간: 배우자 합산 최대 3점, 미성년 기간은 상한이 있다</h2>
-    <p>2024년 3월 25일 이후 공고부터는 배우자 청약통장 가입기간의 50%에 해당하는 기간을 같은 점수표로 계산해 최대 3점을 더할 수 있습니다. 배우자 가입기간이 2년 이상이면 절반이 1년 이상이라 3점을 다 받고, 본인 점수와 합친 통장 항목은 17점이 상한입니다. 통장 종류·금액을 바꿨거나 명의를 변경했어도 최초 가입일부터 셉니다.</p>
-    <p>미성년 때 가입한 기간은 최대 5년까지만 인정되고, 그중 2023년 12월 31일 이전 기간은 최대 2년까지만 들어갑니다. 어릴 때 만든 통장이라고 가입기간 전체가 인정되지는 않으니, 생년월일과 가입일을 넣어 인정기간을 조정해 계산하세요.</p>
-  <a class="cta" href="/housing-score">→ <b>배우자 통장 합산과 다음 점수 상승일 확인하기</b></a>
-    <p>당첨 뒤 자금 계획까지 이어서 보려면 <a href="/loan">대출 이자·전월세 전환 계산기</a>에서 주택담보대출 이자와 전월세 환산을 먼저 계산해 보세요. 이 가이드는 점수 산정만 다루며, 1순위 자격·특별공급 자격·소형·저가주택 무주택 간주 같은 판정은 하지 않습니다.</p>
-
-    <div class="src">
-    <h2>출처·확인 상태</h2>
-    <ul>
-      <li>점수표와 배우자 통장 합산 최대 3점: 「주택공급에 관한 규칙」 별표 1(가점제 적용기준), 미성년 가입기간 인정 최대 5년·2023년 이전분 최대 2년: 같은 규칙 제10조 제6항. 청약 가점 계산기(/housing-score) 하단 근거 표기와 동일합니다.</li>
-      <li>항목별 만점(32·35·17점)과 구간 점수: 법령 별표를 인용한 출처 4곳 이상에서 수치 일치를 교차 확인했습니다. 국가법령정보센터 별표 원문 직접 열람은 <strong>미확인</strong>입니다.</li>
-      <li>2026년 11월 24일 개정(국토교통부령 제1635호)의 점수표 외 세부 변경은 <strong>미확인</strong>입니다. 신청 전 입주자모집공고문과 청약홈 가점 계산으로 최종 확인하세요.</li>
-    </ul>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2>자주 묻는 질문 (FAQ)</h2>
-    <details><summary>청약 가점 몇 점이면 당첨되나요?</summary><p>단지·지역·면적마다 달라 정해진 커트라인은 없습니다. 가점제는 민영주택 일반공급 1순위 경쟁이 있을 때 가점제 물량의 당첨자를 정하는 방식이라, 같은 점수라도 공고마다 결과가 다릅니다.</p></details>
-    <details><summary>만 30세 전에 결혼하면 무주택기간이 늘어나나요?</summary><p>네. 무주택기간은 만 30세 도달일과 혼인신고일 중 빠른 날부터 세기 때문에, 30세 전에 혼인신고를 했다면 그날부터 기간이 쌓입니다. 반대로 만 30세 미만 미혼은 아직 기간이 시작되지 않아 0점입니다.</p></details>
-    <details><summary>부모님을 부양가족으로 넣을 수 있나요?</summary><p>신청자가 세대주이고 공고일 기준 최근 3년 이상 계속 같은 주민등록표에 올라 있어야 인정됩니다. 부모님이 집을 가지고 계시면 부양가족에서 빠지고, 직계존속 부부 중 한 명이라도 유주택이면 두 분 모두 제외됩니다.</p></details>
-    <details><summary>배우자 통장 점수는 어떻게 더해지나요?</summary><p>배우자 가입기간의 절반에 해당하는 기간을 점수표에 넣어 나온 점수를 더하되 최대 3점까지입니다. 배우자 가입기간이 2년 이상이면 3점을 다 받고, 본인 점수와 합친 통장 항목은 17점이 상한입니다.</p></details>
-  </div>
-
-  <h2 class="rel">관련 계산기·가이드</h2>
-  <div class="links">
-    <a href="/housing-score"><b>청약 가점 계산기</b><span>무주택 기산일부터 항목별 점수와 다음 상승일 계산</span></a>
-    <a href="/loan"><b>대출 이자·전월세 전환 계산기</b><span>당첨 후 자금 계획 — 대출 이자와 전월세 환산</span></a>
-    <a href="/salary"><b>연봉 실수령액 계산기</b><span>가구 소득 확인 — 4대보험·세금을 뺀 월 실수령액</span></a>
-    <a href="/guide-yearend-tax"><b>연말정산 가이드</b><span>월세 세액공제와 카드공제 자녀 한도 정리</span></a>
-  </div>
-
-  <footer>
-    <nav>
-      <a href="/">마진 계산기</a>
-      <a href="/vat">부가세 계산기</a>
-      <a href="/salary">연봉 실수령액</a>
-      <a href="/retirement">퇴직금·실업급여</a>
-      <a href="/freelancer">프리랜서 세금</a>
-      <a href="/loan">대출·전월세</a>
-      <a href="/car-tax">자동차세·연납</a>
-      <a href="/housing-score">청약 가점</a>
-      <a href="/yearend-tax">연말정산 환급</a>
-      <a href="/guide-smartstore">스마트스토어 수수료 가이드</a>
-      <a href="/guide-coupang">쿠팡 수수료 가이드</a>
-      <a href="/guide-vat">부가세 가이드</a>
-      <a href="/guide-rocket">로켓그로스 가이드</a>
-      <a href="/guide-start">사업자등록 가이드</a>
-      <a href="/guide-roas">손익분기 ROAS</a>
-      <a href="/guide-vat-january">1월 부가세 신고</a>
-      <a href="/guide-insurance-2026">2026 4대보험 요율표</a>
-      <a href="/guide-unemployment">실업급여 수급조건</a>
-      <a href="/guide-salary-table">연봉 실수령액 구간표</a>
-      <a href="/guide-yearend-tax">연말정산 가이드</a>
-      <a href="/guide-car-tax">자동차세 연납 가이드</a>
-      <a href="/guide-housing-score">청약 가점 가이드</a>
-      <a href="/about">소개</a>
-      <a href="/privacy">개인정보처리방침</a>
-    </nav>
-    <p>※ 기준일 2026-12-17. 본 페이지는 참고용 일반 정보이며, 개별 사안은 담당 기관·전문가 확인이 필요합니다. 요율·기준은 정책 변경에 따라 달라질 수 있으니 공식 안내를 함께 확인하세요.</p>
-  </footer>
+<header class="hero">
+<div class="k">청약 가점 · 84점 만점</div>
+<h1>청약 가점 계산기 — 내 점수는 몇 점일까?</h1>
+<p>답 먼저: 가점은 <b>무주택기간 32점 + 부양가족 35점 + 청약통장 가입기간 17점 = 84점</b>입니다. 아래에 세 가지만 넣으면 총점, 가구별 상한, 다음 점수가 오르는 시점까지 바로 나옵니다. 기준일은 입주자모집공고일 현재입니다.</p>
+<div class="answer">
+<div><b>32점</b><span>무주택기간<br>15년 이상 만점</span></div>
+<div><b>35점</b><span>부양가족 6명 이상<br>본인 제외</span></div>
+<div><b>17점</b><span>통장 가입기간<br>15년 이상 만점</span></div>
 </div>
+</header>
+
+<nav class="chips" aria-label="빠른 이동">
+<a href="#calc">내 가점 계산</a><a href="#table">점수표 전체</a><a href="#cap">가구별 상한</a><a href="#boundary">경계사례</a><a href="#mistakes">자주 틀리는 점</a><a href="#faq">FAQ</a>
+</nav>
+
+<section class="card">
+<h2>딱 3개만 확인하면, 점수 착오를 막아요</h2>
+<div class="todo">
+<div><b>1. 기산일</b><p>만 30세 도달일과 혼인신고일 중 빠른 날이 무주택기간의 시작입니다.</p></div>
+<div><b>2. 부양가족 요건</b><p>부모님은 세대주 + 최근 3년 이상 같은 등본이어야 인정됩니다.</p></div>
+<div><b>3. 배우자 통장</b><p>가입기간 절반을 점수로 바꿔 최대 3점까지 더할 수 있습니다.</p></div>
+</div>
+<p class="small" style="margin-top:12px">입력값은 저장하지 않습니다. 즐겨찾기와 최근 본 도구 목록만 이 브라우저에 남습니다.</p>
+</section>
+
+<section class="card" id="calc">
+<h2>내 청약 가점 계산하기</h2>
+<p>가구 유형을 눌러 예시를 먼저 보고, 내 숫자로 바꿔 보세요. 기간은 <b>공고일 기준 인정기간</b>으로 넣습니다(미성년 통장 기간은 아래 상한을 적용한 뒤의 기간).</p>
+<div class="presets" role="group" aria-label="가구 예시">
+<button type="button" data-preset="single">1인 가구 예시</button>
+<button type="button" data-preset="newly">신혼부부 예시</button>
+<button type="button" data-preset="four">4인 가구 예시</button>
+<button type="button" data-preset="full">84점 만점 경계</button>
+</div>
+<div class="grid">
+<div>
+<label for="houseStatus">무주택 상태</label>
+<select id="houseStatus">
+<option value="ok">계속 무주택 (기산일부터)</option>
+<option value="zero">유주택이거나 만 30세 미만 미혼 (0점)</option>
+</select>
+<label for="houseYears">무주택기간 — 연</label>
+<input id="houseYears" type="number" min="0" max="40" value="10" inputmode="numeric">
+<label for="houseMonths">무주택기간 — 개월 (0~11)</label>
+<input id="houseMonths" type="number" min="0" max="11" value="0" inputmode="numeric">
+<p class="hint">1년 미만 2점부터 1년마다 2점씩, 15년 이상 32점.</p>
+</div>
+<div>
+<label for="family">부양가족 수 (본인 제외, 인정 요건 충족분만)</label>
+<select id="family">
+<option value="0">0명 — 5점</option><option value="1">1명 — 10점</option><option value="2">2명 — 15점</option>
+<option value="3" selected>3명 — 20점</option><option value="4">4명 — 25점</option><option value="5">5명 — 30점</option>
+<option value="6">6명 이상 — 35점</option>
+</select>
+<label for="bankYears">본인 통장 인정 가입기간 — 연</label>
+<input id="bankYears" type="number" min="0" max="40" value="10" inputmode="numeric">
+<label for="bankMonths">본인 통장 인정 가입기간 — 개월 (0~11)</label>
+<input id="bankMonths" type="number" min="0" max="11" value="0" inputmode="numeric">
+<label for="spouse">배우자 통장 가입기간</label>
+<select id="spouse">
+<option value="0">배우자 없음·미가입 — 0점</option>
+<option value="1">1년 미만 — 1점</option>
+<option value="2">1년 이상 2년 미만 — 2점</option>
+<option value="3" selected>2년 이상 — 3점</option>
+</select>
+<p class="hint">배우자 점수는 가입기간 50%를 점수표에 넣은 값이며 최대 3점, 본인과 합쳐 17점이 상한입니다.</p>
+</div>
+</div>
+
+<div class="resultbar" aria-live="polite">
+<div class="big"><em id="totalScore">57</em>점 <span style="font-size:1.1rem">/ 84점</span></div>
+<p id="totalMsg"></p>
+</div>
+<div class="breakdown">
+<div><b id="houseScore">–</b><span>무주택기간 / 32점</span></div>
+<div><b id="familyScore">–</b><span>부양가족 / 35점</span></div>
+<div><b id="bankScore">–</b><span>통장 가입기간 / 17점</span></div>
+</div>
+
+<figure>
+<svg id="scoreSvg" viewBox="0 0 720 150" width="100%" role="img" aria-label="항목별 점수를 84점 만점 막대로 표시한 차트">
+<rect x="10" y="18" width="700" height="34" rx="8" fill="#e9e2cf"/>
+<rect id="segHouse" x="10" y="18" height="34" fill="#113c32"/>
+<rect id="segFamily" y="18" height="34" fill="#d9a441"/>
+<rect id="segBank" y="18" height="34" fill="#7a9b8e"/>
+<text x="10" y="76" font-size="15" fill="#1d2622">■ 무주택기간</text>
+<text x="150" y="76" font-size="15" fill="#1d2622">■ 부양가족</text>
+<text x="280" y="76" font-size="15" fill="#1d2622">■ 통장 가입기간</text>
+<text id="svgTotal" x="710" y="76" font-size="16" font-weight="700" text-anchor="end" fill="#113c32"></text>
+<text x="10" y="112" font-size="14" fill="#5c6a63">막대 전체 길이 = 84점. 색 구간이 내 항목별 점수입니다.</text>
+<text x="10" y="136" font-size="14" fill="#5c6a63">부양가족 구간이 가장 넓습니다 — 1명 차이가 5점입니다.</text>
+</svg>
+<figcaption>항목별 점수 구성 (입력 즉시 갱신)</figcaption>
+</figure>
+
+<p id="nextMsg" class="callout" style="margin-bottom:0"></p>
+<div class="actions">
+<button type="button" class="primary" id="copyBtn">결과 복사하기</button>
+<button type="button" id="printBtn">인쇄·PDF로 저장</button>
+</div>
+<p class="small" id="copyMsg" aria-live="polite"></p>
+</section>
+
+<section class="card" id="table">
+<h2>항목별 점수표 전체</h2>
+<h3>① 무주택기간 — 최대 32점</h3>
+<p>신청자와 배우자를 기준으로, 만 30세가 되는 날부터 계속 무주택인 기간을 셉니다. 만 30세 전에 혼인했다면 혼인신고일부터, 주택을 소유했던 적이 있다면 처분해 무주택자가 된 날부터 다시 셉니다. 유주택이거나 만 30세 미만 미혼이면 0점입니다.</p>
+<div class="tbl"><table>
+<thead><tr><th>무주택기간</th><th class="n">점수</th><th>무주택기간</th><th class="n">점수</th></tr></thead>
+<tbody>
+<tr><td>만 30세 미만 미혼·유주택</td><td class="n">0점</td><td>8년 이상 9년 미만</td><td class="n">18점</td></tr>
+<tr><td>1년 미만</td><td class="n">2점</td><td>9년 이상 10년 미만</td><td class="n">20점</td></tr>
+<tr><td>1년 이상 2년 미만</td><td class="n">4점</td><td>10년 이상 11년 미만</td><td class="n">22점</td></tr>
+<tr><td>2년 이상 3년 미만</td><td class="n">6점</td><td>11년 이상 12년 미만</td><td class="n">24점</td></tr>
+<tr><td>3년 이상 4년 미만</td><td class="n">8점</td><td>12년 이상 13년 미만</td><td class="n">26점</td></tr>
+<tr><td>4년 이상 5년 미만</td><td class="n">10점</td><td>13년 이상 14년 미만</td><td class="n">28점</td></tr>
+<tr><td>5년 이상 6년 미만</td><td class="n">12점</td><td>14년 이상 15년 미만</td><td class="n">30점</td></tr>
+<tr><td>6년 이상 7년 미만</td><td class="n">14점</td><td><b>15년 이상</b></td><td class="n"><b>32점</b></td></tr>
+<tr><td>7년 이상 8년 미만</td><td class="n">16점</td><td colspan="2">공식: (만 햇수+1)×2점, 15년 이상은 32점</td></tr>
+</tbody></table></div>
+
+<h3>② 부양가족 수 — 최대 35점 (본인 제외)</h3>
+<div class="tbl"><table>
+<thead><tr><th>부양가족</th><th class="n">0명</th><th class="n">1명</th><th class="n">2명</th><th class="n">3명</th><th class="n">4명</th><th class="n">5명</th><th class="n">6명 이상</th></tr></thead>
+<tbody><tr><td>점수</td><td class="n">5점</td><td class="n">10점</td><td class="n">15점</td><td class="n">20점</td><td class="n">25점</td><td class="n">30점</td><td class="n"><b>35점</b></td></tr></tbody>
+</table></div>
+<ul>
+<li><b>배우자</b> — 주소가 달라도 부양가족 1명으로 인정됩니다.</li>
+<li><b>부모님 등 직계존속</b> — 신청자가 세대주이고 공고일 기준 최근 3년 이상 계속 같은 주민등록표에 올라 있어야 합니다. 직계존속 부부 중 한 명이라도 주택을 소유하면 두 분 모두 빠집니다.</li>
+<li><b>자녀</b> — 미혼 자녀만 인정되고, 만 30세 이상 자녀는 1년 이상 같은 등본에 등재돼 있어야 합니다.</li>
+</ul>
+<div class="warn">인원수를 잘못 세면 5점 단위로 어긋납니다. 최종 인정 여부는 해당 단지 입주자모집공고문과 청약홈 안내로 확인하세요. 2026년 11월 24일 개정(국토교통부령 제1635호)으로 부양가족 인정에 「같이 거주」 요건이 조문에 들어갔다는 확인이 있으나, 이 페이지에서 법령 원문을 직접 열람하지는 못했습니다(<b>미확인</b>) — 공고문 문구를 우선하세요.</div>
+
+<h3>③ 청약통장 가입기간 — 최대 17점</h3>
+<div class="tbl"><table>
+<thead><tr><th>가입기간</th><th class="n">점수</th><th>가입기간</th><th class="n">점수</th></tr></thead>
+<tbody>
+<tr><td>6개월 미만</td><td class="n">1점</td><td>8년 이상 9년 미만</td><td class="n">10점</td></tr>
+<tr><td>6개월 이상 1년 미만</td><td class="n">2점</td><td>9년 이상 10년 미만</td><td class="n">11점</td></tr>
+<tr><td>1년 이상 2년 미만</td><td class="n">3점</td><td>10년 이상 11년 미만</td><td class="n">12점</td></tr>
+<tr><td>2년 이상 3년 미만</td><td class="n">4점</td><td>11년 이상 12년 미만</td><td class="n">13점</td></tr>
+<tr><td>3년 이상 4년 미만</td><td class="n">5점</td><td>12년 이상 13년 미만</td><td class="n">14점</td></tr>
+<tr><td>4년 이상 5년 미만</td><td class="n">6점</td><td>13년 이상 14년 미만</td><td class="n">15점</td></tr>
+<tr><td>5년 이상 6년 미만</td><td class="n">7점</td><td>14년 이상 15년 미만</td><td class="n">16점</td></tr>
+<tr><td>6년 이상 7년 미만</td><td class="n">8점</td><td><b>15년 이상</b></td><td class="n"><b>17점</b></td></tr>
+<tr><td>7년 이상 8년 미만</td><td class="n">9점</td><td colspan="2">1년 이상이면 공식: 만 햇수+2점</td></tr>
+</tbody></table></div>
+<p><b>배우자 합산:</b> 2024년 3월 25일 이후 공고부터 배우자 가입기간의 50%에 해당하는 기간을 같은 점수표로 계산해 최대 3점을 더합니다(배우자 1년 미만 1점, 1~2년 2점, 2년 이상 3점). 본인과 합친 통장 항목은 17점이 상한이고, 노부모 부양 특별공급에는 적용되지 않습니다. 통장 종류·금액을 바꿨거나 명의를 변경했어도 최초 가입일부터 셉니다.</p>
+<p><b>미성년 기간 상한:</b> 미성년 때 가입한 기간은 최대 5년까지만 인정되고, 그중 2023년 12월 31일 이전 기간은 최대 2년까지만 들어갑니다. 어릴 때 만든 통장이라고 전체 기간이 인정되지는 않습니다.</p>
+</section>
+
+<section class="card" id="cap">
+<h2>84점은 누구에게나 열려 있지 않다 — 가구별 상한</h2>
+<p>부양가족 점수가 가구 구성으로 고정되므로, 무주택·통장을 모두 만점으로 채워도 도달 상한이 다릅니다.</p>
+<figure>
+<svg viewBox="0 0 720 300" width="100%" role="img" aria-label="가구원 수별 청약 가점 도달 상한 막대그래프">
+<g font-size="14" fill="#1d2622">
+<text x="10" y="34">1인 (부양 0명)</text><rect x="170" y="18" width="386" height="22" rx="5" fill="#7a9b8e"/><text x="566" y="34" font-weight="700">54점</text>
+<text x="10" y="74">부부 2인 (1명)</text><rect x="170" y="58" width="421" height="22" rx="5" fill="#7a9b8e"/><text x="601" y="74" font-weight="700">59점</text>
+<text x="10" y="114">3인 (2명)</text><rect x="170" y="98" width="457" height="22" rx="5" fill="#113c32"/><text x="637" y="114" font-weight="700">64점</text>
+<text x="10" y="154">4인 (3명)</text><rect x="170" y="138" width="493" height="22" rx="5" fill="#113c32"/><text x="673" y="154" font-weight="700">69점</text>
+<text x="10" y="194">5인 (4명)</text><rect x="170" y="178" width="529" height="22" rx="5" fill="#113c32"/><text x="690" y="194" font-weight="700" text-anchor="end">74점</text>
+<text x="10" y="234">6인 (5명)</text><rect x="170" y="218" width="564" height="22" rx="5" fill="#d9a441"/><text x="690" y="234" font-weight="700" text-anchor="end">79점</text>
+<text x="10" y="274">7인 이상 (6명+)</text><rect x="170" y="258" width="600" height="22" rx="5" fill="#d9a441"/><text x="690" y="274" font-weight="700" text-anchor="end">84점</text>
+</g></svg>
+<figcaption>무주택 32점 + 통장 17점을 모두 채웠을 때의 상한 = 49점 + 부양가족 점수</figcaption>
+</figure>
+<div class="tbl"><table>
+<thead><tr><th>시나리오 (예시 입력)</th><th class="n">무주택</th><th class="n">부양가족</th><th class="n">통장</th><th class="n">총점</th></tr></thead>
+<tbody>
+<tr><td>1인 가구: 무주택 5년, 부양 0명, 통장 5년</td><td class="n">12점</td><td class="n">5점</td><td class="n">7점</td><td class="n"><b>24점</b></td></tr>
+<tr><td>신혼부부: 무주택 3년, 부양 1명, 통장 4년+배우자 3점</td><td class="n">8점</td><td class="n">10점</td><td class="n">9점</td><td class="n"><b>27점</b></td></tr>
+<tr><td>4인 가구: 무주택 10년, 부양 3명, 통장 10년+배우자 3점</td><td class="n">22점</td><td class="n">20점</td><td class="n">15점</td><td class="n"><b>57점</b></td></tr>
+<tr><td>만점 경계: 무주택 15년, 부양 6명, 통장 15년</td><td class="n">32점</td><td class="n">35점</td><td class="n">17점</td><td class="n"><b>84점</b></td></tr>
+</tbody></table></div>
+<p class="small">위 시나리오는 계산기 프리셋과 같은 입력이며, 점수는 이 페이지에서 재계산한 값입니다. 당첨 커트라인이 아닙니다.</p>
+</section>
+
+<section class="card" id="boundary">
+<h2>하루 차이로 갈리는 경계사례</h2>
+<div class="tbl"><table>
+<thead><tr><th>경계</th><th>하루 전</th><th>기준일 도달</th><th>차이</th></tr></thead>
+<tbody>
+<tr><td>무주택기간 9년 11개월 → 10년</td><td>20점</td><td>22점</td><td>+2점</td></tr>
+<tr><td>통장 가입기간 5년 11개월 → 6년</td><td>7점</td><td>8점</td><td>+1점</td></tr>
+<tr><td>통장 가입기간 5개월 → 6개월</td><td>1점</td><td>2점</td><td>+1점</td></tr>
+<tr><td>배우자 통장 1년 11개월 → 2년</td><td>2점</td><td>3점</td><td>+1점</td></tr>
+<tr><td>본인 통장 14년 + 배우자 3점</td><td colspan="2">16+3=19점이지만 상한 적용</td><td>17점</td></tr>
+<tr><td>부모님 같은 등본 2년 11개월 → 3년</td><td>부양가족 제외</td><td>인정 시 +5점</td><td>5점</td></tr>
+</tbody></table></div>
+<p>그래서 지원 단지의 <b>입주자모집공고일</b>이 내 기산일 기념일 앞인지 뒤인지가 중요합니다. 계산기의 「다음 점수 상승까지」 안내로 남은 개월을 확인하세요.</p>
+</section>
+
+<section class="card" id="mistakes">
+<h2>자주 틀리는 점 5가지</h2>
+<ol>
+<li><b>만 30세 전 기간을 세는 경우</b> — 미혼이면 만 30세 도달일부터입니다. 20대 무주택 기간은 점수에 들어가지 않습니다.</li>
+<li><b>본인을 부양가족에 넣는 경우</b> — 부양가족 수는 본인 제외입니다. 1인 가구도 0명 구간 5점은 받습니다.</li>
+<li><b>부모님을 무조건 넣는 경우</b> — 세대주 요건과 최근 3년 이상 같은 등본, 직계존속 부부의 주택 소유 여부를 모두 봐야 합니다.</li>
+<li><b>배우자 통장을 통째로 더하는 경우</b> — 절반 기간을 점수표에 넣고 최대 3점, 합산 상한 17점입니다.</li>
+<li><b>미성년 통장 기간을 전부 세는 경우</b> — 최대 5년, 2023년 이전분은 최대 2년까지만 인정됩니다.</li>
+</ol>
+<h3>신청 전 체크리스트</h3>
+<div class="progress"><i id="bar"></i></div>
+<p class="small" id="bartxt">0 / 6 완료</p>
+<ul class="check">
+<li><label style="margin:0;font-weight:400"><input type="checkbox">공고일 기준으로 무주택 기산일(만 30세·혼인신고·처분일) 확정</label></li>
+<li><label style="margin:0;font-weight:400"><input type="checkbox">부양가족 각자의 인정 요건(등본 기간·주택 소유) 확인</label></li>
+<li><label style="margin:0;font-weight:400"><input type="checkbox">본인 통장 최초 가입일과 미성년 기간 상한 적용</label></li>
+<li><label style="margin:0;font-weight:400"><input type="checkbox">배우자 통장 가입기간과 순위확인서 발급 여부 확인</label></li>
+<li><label style="margin:0;font-weight:400"><input type="checkbox">청약홈 청약가점계산기로 같은 입력 재확인</label></li>
+<li><label style="margin:0;font-weight:400"><input type="checkbox">입주자모집공고문의 가점 산정표와 대조</label></li>
+</ul>
+</section>
+
+<section class="card" id="faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>청약 가점 몇 점이면 당첨되나요?</summary><p>정해진 커트라인은 없습니다. 가점제는 민영주택 일반공급 1순위 경쟁이 있을 때 가점제 물량의 당첨자를 정하는 방식이라 단지·지역·면적·공고마다 결과가 다릅니다.</p></details>
+<details><summary>청약 가점 84점은 어떻게 나뉘나요?</summary><p>무주택기간 최대 32점, 부양가족 수(본인 제외) 최대 35점, 청약통장 가입기간 최대 17점을 더한 값입니다. 기준일은 입주자모집공고일 현재입니다.</p></details>
+<details><summary>만 30세 전에 결혼하면 무주택기간이 늘어나나요?</summary><p>네. 무주택기간은 만 30세 도달일과 혼인신고일 중 빠른 날부터 세므로, 30세 전에 혼인신고했다면 그날부터 기간이 쌓입니다. 만 30세 미만 미혼은 0점입니다.</p></details>
+<details><summary>부모님을 부양가족으로 넣을 수 있나요?</summary><p>신청자가 세대주이고 공고일 기준 최근 3년 이상 계속 같은 주민등록표에 올라 있어야 합니다. 직계존속 부부 중 한 명이라도 주택을 소유하면 두 분 모두 제외됩니다.</p></details>
+<details><summary>배우자 통장 점수는 어떻게 더해지나요?</summary><p>배우자 가입기간의 50%에 해당하는 기간을 점수표에 넣어 나온 점수를 최대 3점까지 더합니다. 배우자 가입기간 2년 이상이면 3점, 본인과 합친 통장 항목은 17점이 상한입니다.</p></details>
+<details><summary>미성년 때 만든 청약통장 기간은 다 인정되나요?</summary><p>아닙니다. 미성년 가입기간은 최대 5년까지만 인정되고, 그중 2023년 12월 31일 이전 기간은 최대 2년까지만 들어갑니다.</p></details>
+<div class="src">
+<b>공식 출처·확인 상태</b>
+<ul>
+<li>한국부동산원 청약홈(청약가점계산기·자격 확인): <a href="https://www.applyhome.co.kr" rel="noopener">https://www.applyhome.co.kr</a></li>
+<li>국가법령정보센터 「주택공급에 관한 규칙」 별표 1 가점제 적용기준: <a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=155496437" rel="noopener">https://www.law.go.kr/LSW/flDownload.do?flSeq=155496437</a></li>
+<li>점수표 수치(32·35·17점, 배우자 합산 최대 3점, 미성년 상한 5년·2023년 이전분 2년)는 법령 별표를 인용한 복수 출처에서 일치를 교차 확인했습니다. 2026-11-24 개정 세부 문구의 원문 직접 열람은 <b>미확인</b>이며, 최종 판단은 입주자모집공고문과 청약홈 계산을 우선하세요.</li>
+<li>이 페이지는 점수 산정만 다룹니다. 1순위 자격·특별공급 자격·소형·저가주택 무주택 간주 판정은 하지 않습니다.</li>
+</ul>
+</div>
+</section>
+
+<section class="card">
+<h2>핵심 5개 도구</h2>
+<div class="core5">
+<a href="/margin">마진 계산기<span>스마트스토어·쿠팡</span></a>
+<a href="/hometown-tax-2026">고향사랑기부<span>10만 원 세액공제</span></a>
+<a href="/car-tax">자동차세<span>연납 할인</span></a>
+<a href="/holiday-2027">2027 공휴일<span>연차 붙이기</span></a>
+<a href="/yearend-tax">연말정산<span>환급 계산</span></a>
+</div>
+<h3>이어서 보면 좋은 글</h3>
+<div class="rel">
+<a href="/housing-score"><b>청약 가점 계산기</b><span>기산일부터 항목별 점수 확인</span></a>
+<a href="/loan"><b>대출 이자·전월세 전환 계산기</b><span>당첨 후 자금 계획 세우기</span></a>
+<a href="/salary"><b>연봉 실수령액 계산기</b><span>가구 소득과 월 상환 여력 확인</span></a>
+<a href="/guide-yearend-tax"><b>연말정산 가이드</b><span>월세 세액공제와 자녀 한도 정리</span></a>
+</div>
+</section>
+
+<div class="sticky"><a href="#calc">내 가점 다시 계산하기 ↑</a></div>
+<footer>욱컴퍼니 셀러 도구 · 기준일 2026-12-17 · 본 페이지는 참고용 일반 정보이며 청약 자격 판정이 아닙니다. 최종 확인은 청약홈과 입주자모집공고문으로 하세요.</footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const PRESETS={
+ single:{status:'ok',hy:5,hm:0,fam:0,by:5,bm:0,sp:0},
+ newly:{status:'ok',hy:3,hm:0,fam:1,by:4,bm:0,sp:3},
+ four:{status:'ok',hy:10,hm:0,fam:3,by:10,bm:0,sp:3},
+ full:{status:'ok',hy:15,hm:0,fam:6,by:15,bm:0,sp:0}
+};
+function clampInt(v,min,max){v=parseInt(v,10);if(isNaN(v))v=0;return Math.min(max,Math.max(min,v));}
+function houseScore(months,zero){if(zero)return 0;const y=Math.floor(months/12);return Math.min(32,(y+1)*2);}
+function bankScore(months){if(months<6)return 1;if(months<12)return 2;return Math.min(17,Math.floor(months/12)+2);}
+function calc(){
+ const zero=$('houseStatus').value==='zero';
+ const hMonths=clampInt($('houseYears').value,0,40)*12+clampInt($('houseMonths').value,0,11);
+ const fam=clampInt($('family').value,0,6);
+ const bMonths=clampInt($('bankYears').value,0,40)*12+clampInt($('bankMonths').value,0,11);
+ const sp=clampInt($('spouse').value,0,3);
+ const hs=houseScore(hMonths,zero), fs=5+fam*5, bs=Math.min(17,bankScore(bMonths)+sp);
+ const total=hs+fs+bs, cap=49+fs;
+ $('totalScore').textContent=total;
+ $('houseScore').textContent=hs+'점';$('familyScore').textContent=fs+'점';$('bankScore').textContent=bs+'점';
+ $('totalMsg').textContent='부양가족 '+fam+'명 기준 도달 상한은 '+cap+'점, 지금 상한까지 '+(cap-total)+'점 남았습니다.';
+ const W=700/84;
+ const segH=$('segHouse'),segF=$('segFamily'),segB=$('segBank');
+ segH.setAttribute('width',Math.max(0,hs*W));segF.setAttribute('x',10+hs*W);segF.setAttribute('width',fs*W);
+ segB.setAttribute('x',10+(hs+fs)*W);segB.setAttribute('width',bs*W);
+ $('svgTotal').textContent='합계 '+total+'점 / 84점';
+ const notes=[];
+ if(zero)notes.push('무주택기간이 0점 상태입니다. 기산일이 시작됐는지 먼저 확인하세요.');
+ else if(hs<32)notes.push('무주택기간은 '+(12-(hMonths%12))+'개월 뒤 다음 구간으로 올라 +2점입니다.');
+ else notes.push('무주택기간은 만점(32점)입니다.');
+ if(bs<17){const nextAt=bMonths<6?6:(Math.floor(bMonths/12)+1)*12;notes.push('통장 항목은 본인 가입기간 기준 약 '+(nextAt-bMonths)+'개월 뒤 +1점 구간입니다(배우자 합산·상한에 따라 달라질 수 있음).');}
+ else notes.push('통장 항목은 상한 17점에 도달했습니다.');
+ notes.push('부양가족 1명 차이는 5점입니다. 인정 요건이 바뀌면 총점이 가장 크게 움직입니다.');
+ $('nextMsg').textContent=notes.join(' ');
+ return {total,hs,fs,bs,fam,cap};
+}
+document.querySelectorAll('[data-preset]').forEach(btn=>btn.addEventListener('click',()=>{
+ const p=PRESETS[btn.dataset.preset];if(!p)return;
+ $('houseStatus').value=p.status;$('houseYears').value=p.hy;$('houseMonths').value=p.hm;
+ $('family').value=p.fam;$('bankYears').value=p.by;$('bankMonths').value=p.bm;$('spouse').value=p.sp;calc();
+}));
+['houseStatus','houseYears','houseMonths','family','bankYears','bankMonths','spouse'].forEach(id=>{
+ $(id).addEventListener('input',calc);$(id).addEventListener('change',calc);
+});
+$('copyBtn').addEventListener('click',async()=>{
+ const r=calc();
+ const text='청약 가점 계산 결과: 총 '+r.total+'점/84점 (무주택 '+r.hs+'점 + 부양가족 '+r.fs+'점 + 통장 '+r.bs+'점), 부양가족 '+r.fam+'명 기준 상한 '+r.cap+'점. https://uk-margin-calc.pages.dev/guide-housing-score';
+ try{await navigator.clipboard.writeText(text);$('copyMsg').textContent='결과를 복사했습니다.';}
+ catch(e){$('copyMsg').textContent=text;}
+});
+$('printBtn').addEventListener('click',()=>window.print());
+document.querySelectorAll('.check input').forEach(c=>c.addEventListener('change',()=>{
+ const all=[...document.querySelectorAll('.check input')];const done=all.filter(x=>x.checked).length;
+ $('bar').style.width=(all.length?done/all.length*100:0)+'%';
+ $('bartxt').textContent=done+' / '+all.length+' 완료'+(done===all.length?' — 신청 전 확인을 마쳤어요.':'');
+}));
+/* 즐겨찾기·최근 본 도구·공유 (입력값은 저장하지 않음) */
+const PAGE={slug:'guide-housing-score',title:'청약 가점 계산기'};
+try{
+ const favs=JSON.parse(localStorage.getItem('uk-fav')||'[]');
+ const favBtn=$('favBtn');
+ const paint=()=>{const on=favs.includes(PAGE.slug);favBtn.textContent=(on?'★':'☆')+' 즐겨찾기';favBtn.setAttribute('aria-pressed',on);};
+ paint();
+ favBtn.addEventListener('click',()=>{const i=favs.indexOf(PAGE.slug);if(i>=0)favs.splice(i,1);else favs.push(PAGE.slug);localStorage.setItem('uk-fav',JSON.stringify(favs));paint();});
+ let recent=JSON.parse(localStorage.getItem('uk-recent')||'[]').filter(r=>r.slug!==PAGE.slug);
+ if(recent.length){const box=$('recentBox');box.hidden=false;box.innerHTML='최근 본 도구: '+recent.slice(0,4).map(r=>'<a href="/'+r.slug+'">'+r.title+'</a>').join(' · ');}
+ recent.unshift(PAGE);localStorage.setItem('uk-recent',JSON.stringify(recent.slice(0,8)));
+}catch(e){}
+$('shareBtn').addEventListener('click',async()=>{
+ const data={title:document.title,text:'청약 가점 84점 중 내 점수 계산하기',url:'https://uk-margin-calc.pages.dev/guide-housing-score'};
+ if(navigator.share){try{await navigator.share(data);}catch(e){}}
+ else{try{await navigator.clipboard.writeText(data.url);$('shareBtn').textContent='링크 복사됨';}catch(e){}}
+});
+calc();
+</script>
 </body>
 </html>

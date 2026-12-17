@@ -1,567 +1,112 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head><meta charset="UTF-8">
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>고향사랑기부 답례품·세액공제 계산기 — 10만 원 전액공제+답례품 3만 원</title><meta name="description" content="기부액을 넣으면 2026년 기준 세액공제(10만 원 100%·20만 원까지 44%·초과 16.5%)와 답례품 최대 30%, 실부담을 계산합니다. 지역 선택 체크리스트와 12월 31일 마감 동선 포함."><link rel="canonical" href="https://uk-margin-calc.pages.dev/hometown-donation">
+<meta name="robots" content="index, follow, max-image-preview:large"><meta name="theme-color" content="#113c32">
+<meta property="og:type" content="website"><meta property="og:site_name" content="욱컴퍼니"><meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="고향사랑기부 답례품·세액공제 계산기 — 10만 원 전액공제+답례품 3만 원"><meta property="og:description" content="기부액을 넣으면 2026년 기준 세액공제(10만 원 100%·20만 원까지 44%·초과 16.5%)와 답례품 최대 30%, 실부담을 계산합니다. 지역 선택 체크리스트와 12월 31일 마감 동선 포함."><meta property="og:url" content="https://uk-margin-calc.pages.dev/hometown-donation"><meta property="og:image" content="https://uk-margin-calc.pages.dev/og-default.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="고향사랑기부 답례품·세액공제 계산기 — 10만 원 전액공제+답례품 3만 원"><meta name="twitter:description" content="기부액을 넣으면 2026년 기준 세액공제(10만 원 100%·20만 원까지 44%·초과 16.5%)와 답례품 최대 30%, 실부담을 계산합니다. 지역 선택 체크리스트와 12월 31일 마감 동선 포함.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M7M55C7SWH"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-M7M55C7SWH');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1646680746582409" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "고향사랑기부 답례품·세액공제 계산기", "url": "https://uk-margin-calc.pages.dev/hometown-donation", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "ko-KR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "욱컴퍼니 홈", "item": "https://uk-margin-calc.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "고향사랑기부 답례품·세액공제 계산기", "item": "https://uk-margin-calc.pages.dev/hometown-donation"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "10만 원 기부하면 얼마 돌아오나요?", "acceptedAnswer": {"@type": "Answer", "text": "세액공제 약 10만 원(지방소득세 포함, 원 단위 차이로 99,999원일 수 있음)과 답례품 최대 3만 원어치 포인트를 합쳐 약 13만 원 상당입니다. 낼 세금이 있어야 공제됩니다."}}, {"@type": "Question", "name": "20만 원 기부하면요?", "acceptedAnswer": {"@type": "Answer", "text": "2026년 기부분 기준 세액공제 144,000원(10만 원 전액+초과 10만 원의 44%)에 답례품 최대 60,000원을 더해 204,000원 상당입니다."}}, {"@type": "Question", "name": "내 주소지에도 기부할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 주민등록상 광역(시·도)·기초(시·군·구) 지자체에는 기부할 수 없습니다."}}, {"@type": "Question", "name": "답례품 포인트는 어디서 쓰나요?", "acceptedAnswer": {"@type": "Answer", "text": "기부한 지자체의 답례품몰에서만 쓸 수 있고 유효기간은 5년으로 안내됩니다."}}]}]}</script><style>:root{--g:#113c32;--g2:#0b2c24;--gold:#d9a441;--gold2:#f3e3c2;--ivory:#f7f5ef;--ink:#1c2420;--mut:#5d6b64;--line:#e4e0d4}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:var(--ivory);color:var(--ink);line-height:1.65}
+a{color:inherit}.wrap{max-width:980px;margin:0 auto;padding:0 16px 56px}
+header{background:linear-gradient(150deg,var(--g),var(--g2));color:#fff;padding:34px 0 28px}header .wrap{padding-bottom:0}
+.eyebrow{color:var(--gold2);font-weight:800;font-size:13px}h1{font-size:clamp(26px,4.5vw,40px);line-height:1.22;margin:10px 0}h1 em{color:var(--gold);font-style:normal}
+.lead{color:#d7e4dd;max-width:720px;margin:0}.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line);white-space:nowrap}
+.tabs a{padding:7px 13px;border:1px solid var(--line);border-radius:999px;color:var(--g);text-decoration:none;font-size:14px;font-weight:700}.tabs a.on{background:var(--g);color:#fff}
+section{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0}h2{color:var(--g);margin:0 0 8px;font-size:21px}h3{color:var(--g)}
+.sub{color:var(--mut);margin:0 0 14px}.core{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:16px;padding:16px;text-decoration:none;display:block;background:#fffdf6}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(17,60,50,.12)}.card .tag{font-size:12px;font-weight:900;color:#8a6d2f}.card b{display:block;font-size:17px;color:var(--g);margin:5px 0}.card span{color:var(--mut);font-size:14px}
+.search{display:flex;background:#fff;border-radius:14px;padding:6px;max-width:640px;margin-top:18px}.search input{flex:1;border:0;outline:0;font-size:16px;padding:11px;min-width:0}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.chip{cursor:pointer;border:1.5px solid var(--g);background:#fff;color:var(--g);border-radius:999px;padding:8px 14px;font-weight:800}.chip.on{background:var(--g);color:#fff}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}.tool{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;gap:8px;align-items:flex-start;background:#fff}
+.tool a{text-decoration:none;flex:1;min-width:0}.tool b{display:block;font-size:14.5px}.tool span{color:var(--mut);font-size:12.5px}.star{border:0;background:none;font-size:20px;cursor:pointer;color:#c9c2ae;padding:2px}.star.on{color:var(--gold)}
+.btn{cursor:pointer;border:0;border-radius:999px;padding:11px 18px;font-weight:900;background:var(--g);color:#fff}.btn.gold{background:var(--gold);color:var(--g2)}.btn.ghost{background:#fff;color:var(--g);border:1.5px solid var(--g)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:right}th:first-child,td:first-child{text-align:left}thead th{background:var(--g);color:#fff}
+.scroll{overflow-x:auto}.note{font-size:13.5px;color:var(--mut)}.warn{background:#fff8e6;border:1px solid var(--gold);border-radius:14px;padding:14px 18px}
+label{display:block;font-weight:800;margin:14px 0 6px}input[type=number]{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:10px;font-size:16px}
+input[type=range]{width:100%;accent-color:var(--g)}.preset{display:flex;gap:7px;flex-wrap:wrap}.preset button{cursor:pointer;border:1.5px solid var(--g);background:#fff;color:var(--g);border-radius:999px;padding:8px 14px;font-weight:800}.preset button.on{background:var(--g);color:#fff}
+.result{background:var(--g);color:#fff;border-radius:16px;padding:18px;margin-top:16px}.result .row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.16)}.result b{color:var(--gold)}
+.check{list-style:none;padding:0}.check li{padding:9px 0;border-bottom:1px dashed var(--line)}.check label{display:flex;gap:10px;font-weight:600;margin:0;cursor:pointer}.check input{width:20px;height:20px;flex:none}
+.progress{height:10px;background:#eee7d2;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:var(--gold);transition:.3s}
+details{border-bottom:1px solid var(--line);padding:11px 0}summary{cursor:pointer;font-weight:800;color:var(--g)}
+footer{color:var(--mut);font-size:13.5px;padding:10px 0 30px}svg{width:100%;height:auto;display:block}
+@media(max-width:620px){section{padding:17px}.tools{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="wrap"><div class="eyebrow">2026년 귀속 · 12월 31일 결제 완료분까지 · <span id="dday"></span></div>
+<h1>고향사랑기부, <em>답례품 먼저</em> 고르면 실수가 줄어요</h1>
+<p class="lead">답부터: <strong>10만 원 기부 → 세액공제 약 10만 원 + 답례품 최대 3만 원.</strong> 포인트는 기부한 지역에서만 쓰니, 받을 품목을 정한 뒤 지자체를 고르세요.</p></div></header><nav class="tabs"><a href="/margin">마진 계산기</a><a href="/hometown-tax-2026">고향사랑기부 44%</a><a href="/car-tax">자동차세 연납</a><a href="/holiday-2027">2027 공휴일</a><a href="/yearend-tax">연말정산</a><a href="/links">링크 모음</a></nav>
+<main class="wrap">
+<section><h2>내 기부액 계산기</h2><p class="sub">2026년 기부분, 지방소득세 포함. 입력값은 서버로 전송되지 않습니다.</p>
+<div class="preset" id="presets"><button data-v="100000">10만 원</button><button data-v="200000" class="on">20만 원</button><button data-v="300000">30만 원</button><button data-v="500000">50만 원</button><button data-v="1000000">100만 원</button></div>
+<label for="amt">연간 기부액 (원 · 1인 한도 2,000만 원)</label><input id="amt" type="number" min="0" max="20000000" step="10000" value="200000">
+<input id="range" type="range" min="10000" max="1000000" step="10000" value="200000" aria-label="기부액 슬라이더">
+<label for="tax">내 결정세액 (원, 선택 — 비우면 제한 없음)</label><input id="tax" type="number" min="0" step="10000" placeholder="예: 500000">
+<label style="font-weight:600"><input type="checkbox" id="disaster" style="width:20px;height:20px;vertical-align:-4px"> 특별재난지역에 선포일부터 3개월 이내 기부 (20만 원 초과분 33%)</label>
+<div class="result" id="out" aria-live="polite"></div>
+<p style="margin-top:12px"><button class="btn gold" id="copyBtn">결과 복사</button> <button class="btn ghost" onclick="ukShare('고향사랑기부 답례품·세액공제 계산기')">공유하기</button> <span class="note" id="copyMsg"></span></p>
+<p class="note">세액공제는 낼 세금 범위에서만 적용되고 이월되지 않습니다. 답례품은 현금이 아니라 기부 지역 답례품몰 포인트(최대 30%)입니다.</p></section>
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>고향사랑기부 세액공제 계산기 2026 — 10만·20만 원 환급·답례품</title>
-<meta name="description" content="2026년 고향사랑기부 세액공제(10만 원까지 100%·20만 원까지 44%·초과분 16.5%, 지방소득세 포함)와 답례품 최대 30%를 금액별로 계산합니다. 부부 나눠 기부 비교와 12월 31일 마감 체크리스트 포함.">
-<link rel="canonical" href="https://uk-margin-calc.pages.dev/hometown-donation">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="욱컴퍼니 셀러 도구">
-<meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="고향사랑기부 세액공제·답례품 — 10만 원 기부하면 얼마 돌아오나">
-<meta property="og:description" content="기부액별 세액공제·답례품 계산기와 답례품 비교표, 부부 나눠 기부 차이, 12월 31일 마감 체크리스트.">
-<meta property="og:url" content="https://uk-margin-calc.pages.dev/hometown-donation">
-<meta property="og:image" content="https://uk-margin-calc.pages.dev/og-default.png">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="고향사랑기부 세액공제·답례품 계산기 — 금액별 환급액">
-<meta name="twitter:description" content="10만·20만·30만·100만 원 기부 시 세액공제와 답례품, 실부담을 한 표로 비교.">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type":"Question","name":"10만 원을 기부하면 정말 13만 원을 받나요?","acceptedAnswer":{"@type":"Answer","text":"세액공제 약 10만 원(지방소득세 포함)과 기부액의 30% 이내인 답례품 최대 3만 원어치를 합친 설명입니다. 세액공제는 내야 할 세금이 있을 때 그 범위에서 적용되므로 현금 13만 원을 그대로 받는다는 뜻은 아닙니다."}},
-    {"@type":"Question","name":"2026년 고향사랑기부 세액공제율은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"인용 출처 기준으로 한 해 누적 기부액 10만 원까지 100%, 10만 원 초과 20만 원 이하는 44%, 20만 원 초과분은 16.5%입니다(지방소득세 포함). 특별재난지역에 선포일부터 3개월 이내 기부하면 20만 원 초과분에 33%가 적용되는 것으로 안내돼 있습니다."}},
-    {"@type":"Question","name":"내가 사는 지역에도 기부할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 주민등록상 주소지의 광역지자체(시·도)와 기초지자체(시·군·구)에는 기부할 수 없습니다. 그 외 지역이면 태어난 고향이 아니어도 기부할 수 있습니다."}},
-    {"@type":"Question","name":"2026년 연말정산에 반영하려면 언제까지 기부해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"2026년 12월 31일까지 기부를 마쳐야 합니다. 고향사랑e음 기부 가능 시간은 01:00~23:30으로 인용돼 있어 마감일 자정 직전에는 결제할 수 없으니 여유를 두세요."}},
-    {"@type":"Question","name":"낼 세금이 없으면 공제액을 다음 해로 넘길 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"세액공제는 그해 내야 할 세금 범위에서 적용되고, 남은 공제액의 이월은 적용되지 않는 것으로 인용 출처에 안내돼 있습니다. 결정세액이 적으면 기부액을 줄이는 편이 낫습니다."}},
-    {"@type":"Question","name":"답례품은 기부한 지역에서만 고를 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 기부액의 30% 이내 포인트는 기부한 지자체의 답례품몰에서만 쓸 수 있고 유효기간은 5년으로 인용돼 있습니다. 그래서 답례품을 먼저 정하고 지자체를 고르는 순서가 실수를 줄입니다."}}
-  ]
-}
-</script>
-<style>:root{--ink:#2b2118;--sub:#71624f;--line:#e6dac6;--bg:#faf5ea;--brand:#8c3a22;--accent:#5f7247;--tint:#f3ecdb;--ring:#f7e8d8;--paper:#fffdf7;--green:#5f7247;--gold:#c98a2d;--gold-d:#8c3a22}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
-.wrap{max-width:1080px;margin:0 auto;padding:18px 18px 56px}
-nav.menu,nav.top{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
-nav.menu a,nav.top a{font-size:.84rem;color:var(--sub);text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px}
-nav.menu a.on,nav.top a.on{background:var(--brand);color:#fff;border-color:var(--brand);font-weight:800}
-.meta-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.82rem;color:var(--sub);margin:10px 0 0}
-.meta-bar span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px}
-.meta-bar b{color:var(--brand)}
-h1{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.25;letter-spacing:-.02em;margin:14px 0 10px;max-width:820px}
-.lead{color:var(--sub);font-size:1.02rem;max-width:800px;margin:0 0 22px}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:16px;box-shadow:0 1px 2px rgba(20,30,50,.04)}
-.card h2{font-size:1.22rem;letter-spacing:-.01em;margin:0 0 14px;padding-left:13px;border-left:5px solid var(--accent);line-height:1.4}
-h3{font-size:1.02rem;margin:20px 0 6px}
-label{display:block;font-size:.92rem;font-weight:700;margin:15px 0 6px}
-.hint{font-size:.82rem;color:var(--sub);font-weight:400}
-input[type=number],select{width:100%;padding:13px 14px;font-size:1.05rem;border:1.5px solid var(--line);border-radius:12px;background:#fbfcfe}
-input:focus{outline:3px solid var(--ring);border-color:var(--brand)}
-.check{display:flex;align-items:flex-start;gap:8px;font-weight:400;font-size:.92rem;margin-top:12px}
-.check input{width:18px;height:18px;margin-top:3px;flex:none;accent-color:var(--brand)}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:620px){.row{grid-template-columns:1fr}.card{padding:18px}}
-.scroll,.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
-table{width:100%;border-collapse:collapse;font-size:.94rem;white-space:nowrap;background:#fff}
-th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
-th:first-child,td:first-child{text-align:left}
-thead th{background:var(--brand);color:#fff;font-size:.86rem;border-bottom:none;position:sticky;top:0}
-tbody tr:nth-child(even){background:var(--tint)}
-tbody tr:hover{background:var(--ring)}
-tr.total td{font-weight:800;border-top:2px solid var(--brand)}
-.note{font-size:.87rem;color:var(--sub)}
-details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:9px 0}
-details[open]{border-color:var(--accent);box-shadow:0 2px 10px rgba(20,30,50,.06)}
-summary{font-weight:800;cursor:pointer;list-style:none}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";float:right;color:var(--accent);font-size:1.15rem}
-details[open] summary::after{content:"–"}
-.links{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:620px){.links{grid-template-columns:1fr}}
-.links a{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;color:var(--ink)}
-.links a:hover{border-color:var(--accent)}
-.links a b{display:block;margin-bottom:4px;color:var(--brand)}
-.links a span{font-size:.88rem;color:var(--sub)}
-footer{font-size:.83rem;color:var(--sub);margin-top:26px}
-ol,ul{padding-left:22px}li{margin:5px 0}
-.toc-sticky{position:sticky;top:10px;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:9px 16px;margin-bottom:16px;font-size:.88rem;overflow-x:auto;white-space:nowrap}
-.toc-sticky a{color:var(--brand);text-decoration:none;font-weight:700;margin-right:14px}
-.toc-sticky a:hover{text-decoration:underline}
-.uk-rich{max-width:1080px!important;margin:30px auto!important;padding:0 18px!important}
-.uk-rich table th{background:var(--brand)!important}
-.uk-rich .case{border-color:var(--accent)!important;background:var(--tint)!important}
-.uk-share button,.uk-share a{background:var(--brand)!important;border-color:var(--accent)!important;color:#fff!important}
+<section><h2>기부액별 혜택 차트</h2>
+<svg viewBox="0 0 640 250" role="img" aria-label="기부액별 세액공제와 답례품 막대 차트"><line x1="40" y1="210" x2="620" y2="210" stroke="#ccc"/><rect x="90" y="180" width="52" height="30" fill="#113c32"/><rect x="90" y="171" width="52" height="9" fill="#d9a441"/><text x="90" y="232" font-size="13">10만</text><text x="82" y="163" font-size="13" font-weight="bold">13만</text><rect x="230" y="168" width="52" height="42" fill="#113c32"/><rect x="230" y="150" width="52" height="18" fill="#d9a441"/><text x="230" y="232" font-size="13">20만</text><text x="222" y="142" font-size="13" font-weight="bold">20.4만</text><rect x="370" y="163" width="52" height="47" fill="#113c32"/><rect x="370" y="136" width="52" height="27" fill="#d9a441"/><text x="370" y="232" font-size="13">30만</text><text x="362" y="128" font-size="13" font-weight="bold">25.05만</text><rect x="510" y="129" width="52" height="81" fill="#113c32"/><rect x="510" y="40" width="52" height="89" fill="#d9a441"/><text x="510" y="232" font-size="13">100만</text><text x="502" y="32" font-size="13" font-weight="bold">57.6만</text>
+<rect x="400" y="6" width="12" height="12" fill="#113c32"/><text x="418" y="17" font-size="12">세액공제</text><rect x="500" y="6" width="12" height="12" fill="#d9a441"/><text x="518" y="17" font-size="12">답례품(최대 30%)</text></svg>
+<div class="scroll"><table><thead><tr><th>기부액</th><th>세액공제</th><th>답례품</th><th>합계</th><th>실부담</th></tr></thead><tbody>
+<tr><td>10만 원</td><td>100,000원</td><td>30,000원</td><td>130,000원</td><td>0원*</td></tr>
+<tr><td>20만 원</td><td>144,000원</td><td>60,000원</td><td>204,000원</td><td>0원*</td></tr>
+<tr><td>30만 원</td><td>160,500원</td><td>90,000원</td><td>250,500원</td><td>49,500원</td></tr>
+<tr><td>50만 원</td><td>193,500원</td><td>150,000원</td><td>343,500원</td><td>156,500원</td></tr>
+<tr><td>100만 원</td><td>276,000원</td><td>300,000원</td><td>576,000원</td><td>424,000원</td></tr></tbody></table></div>
+<p class="note">*답례품을 액면만큼 쓸 때 기준. 산식: 공제=min(기부액,10만)+min(초과분,10만)×44%+20만 초과분×16.5%(특별재난지역 33%). 예) 30만 원=100,000+44,000+16,500=160,500원.</p></section>
 
-body{background:linear-gradient(180deg,#f6ecd9,#faf5ea 340px)}
-h1{font-family:Georgia,"Nanum Myeongjo","Apple SD Gothic Neo",serif}
-.hero{background:#fffdf7;border:1px solid var(--line);border-top:6px solid var(--brand);border-radius:20px;padding:28px;margin-bottom:16px}
-.badge{display:inline-block;background:var(--brand);color:#fff;border-radius:999px;padding:5px 14px;font-size:.83rem;font-weight:800}
-.formula{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch;margin:20px 0}
-@media(max-width:620px){.formula{grid-template-columns:1fr}.formula .op{transform:rotate(90deg);justify-self:center}}
-.formula .box{background:var(--tint);border:1px dashed var(--gold);border-radius:16px;padding:18px;text-align:center}
-.formula .box b{display:block;font-size:1.12rem;color:var(--brand)}
-.formula .box span{font-size:.85rem;color:var(--sub)}
-.formula .op{align-self:center;font-size:1.4rem;font-weight:900;color:var(--accent)}
-.fine{font-size:.88rem;color:var(--sub)}
-.pick{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
-@media(max-width:620px){.pick{grid-template-columns:1fr}}
-.pick>div{background:var(--tint);border-radius:14px;padding:16px}
-.pick b{font-size:1.35rem;color:var(--brand);display:block}
-.pick span{font-size:.84rem;color:var(--sub)}
-input[type=range]{width:100%;accent-color:var(--brand);margin-top:10px}
-#calc{border-top:6px solid var(--accent)}
-.src{background:var(--tint)}
-.rel{margin:26px 0 12px}
-</style>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-M7M55C7SWH"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-M7M55C7SWH');</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1646680746582409" crossorigin="anonymous"></script><style id="tq2140">
-.tq{max-width:1080px;margin:18px auto;padding:0 18px;font-family:inherit}
-.tq-card{background:#fff;border:1px solid #e3e0d4;border-radius:20px;padding:24px;margin:16px 0;box-shadow:0 8px 28px rgba(20,40,30,.07)}
-.tq-card h2{margin:0 0 8px;font-size:1.35rem;letter-spacing:-.02em}
-.tq-sub{color:#5c6a63;margin:0 0 16px}
-.tq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.tq-tile{border:1px solid #e6dfcd;border-radius:16px;padding:18px;background:linear-gradient(160deg,#fff,#faf7ef);text-decoration:none;color:inherit;display:block}
-.tq-tile:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,40,30,.12)}
-.tq-tile b{font-size:1.12rem;display:block;margin:6px 0}.tq-tile span{color:#5c6a63;font-size:.94rem}
-.tq-badge{display:inline-block;background:#0e3b2e;color:#f0dfb8;border-radius:999px;padding:3px 10px;font-size:.78rem;font-weight:700}
-.tq-bar{margin:10px 0}.tq-bar label{display:flex;justify-content:space-between;font-size:.92rem;margin-bottom:4px}
-.tq-track{height:16px;background:#eee9da;border-radius:999px;overflow:hidden}.tq-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#0e3b2e,#c9a24b)}
-.tq-btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.tq-btn{border:1px solid #0e3b2e;background:#0e3b2e;color:#fff;border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:700}
-.tq-btn.alt{background:#fff;color:#0e3b2e}
-.tq-toc{display:flex;flex-wrap:wrap;gap:8px}.tq-toc a{border:1px solid #ddd6c2;border-radius:999px;padding:6px 12px;text-decoration:none;color:#33413a;background:#fff;font-size:.9rem}
-.tq-src{font-size:.9rem;color:#5c6a63}.tq-src a{color:#0e5a43;word-break:break-all}
-.tq-note{background:#fdf6e0;border:1px solid #ecd9a0;border-radius:12px;padding:12px 14px;font-size:.93rem}
-.tq-table{width:100%;border-collapse:collapse;font-size:.95rem}.tq-table th,.tq-table td{border-bottom:1px solid #e6dfcd;padding:9px 8px;text-align:right}.tq-table th:first-child,.tq-table td:first-child{text-align:left}
-@media(max-width:640px){.tq-card{padding:18px}.tq-table{font-size:.86rem}}
-</style><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "고향사랑기부 세액공제 계산기 2026", "description": "기부액별 세액공제·답례품·실부담 계산기", "url": "https://uk-margin-calc.pages.dev/hometown-donation", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "inLanguage": "ko-KR"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "욱컴퍼니 홈", "item": "https://uk-margin-calc.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "고향사랑기부 세액공제 계산기 2026", "item": "https://uk-margin-calc.pages.dev/hometown-donation"}]}]}</script><style id="opt2147-css">
-#opt-progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,#0e3b2e,#c9a24b);z-index:9999}
-.opt{max-width:1080px;margin:18px auto;padding:0 18px}
-.opt-card{background:#fff;border:1px solid #e3e0d4;border-radius:20px;padding:24px;margin:16px 0;box-shadow:0 8px 28px rgba(20,40,30,.07)}
-.opt-card h2{margin:0 0 8px;font-size:1.35rem;letter-spacing:-.02em}
-.opt-sub{color:#5c6a63;margin:0 0 16px}
-.opt-row{display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:center;margin:8px 0}
-.opt-lab{font-weight:700;font-size:.92rem;text-align:right}
-.opt-track{background:#f1ecdc;border-radius:999px;height:26px;position:relative;overflow:hidden}
-.opt-bar{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#0e3b2e,#1d6a50);transition:width .9s ease}
-.opt-val{font-size:.88rem;color:#33413a;margin:2px 0 10px 140px}
-.opt-btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.opt-btn{border:1px solid #0e3b2e;background:#0e3b2e;color:#f0dfb8;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer}
-.opt-btn.alt{background:#fff;color:#0e3b2e}
-.opt-src{font-size:.85rem;color:#5c6a63;border-top:1px dashed #ddd6c2;padding-top:10px}
-.opt-hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.opt-hub a{border:1px solid #e6dfcd;border-radius:16px;padding:16px;text-decoration:none;color:inherit;font-weight:800;background:linear-gradient(160deg,#fff,#faf7ef)}
-.opt-hub a:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,40,30,.12)}
-.opt table{width:100%;border-collapse:collapse}.opt th,.opt td{border-bottom:1px solid #eee5cf;padding:8px;text-align:left}
-@media(max-width:640px){.opt-row{grid-template-columns:96px 1fr}.opt-val{margin-left:106px}}
-@media print{#opt-progress,.opt-btns{display:none}}
-</style><meta name="keywords" content="고향사랑기부 세액공제, 고향사랑기부 답례품, 10만 원 기부 환급">
-<meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#0e3b2e">
-<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="욱컴퍼니">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com">
-</head>
-<body>
-<div class="wrap">
-  <nav class="top" aria-label="주요 메뉴">
-    <a href="/margin">마진 계산기</a>
-    <a href="/vat">부가세 계산기</a>
-    <a href="/salary">연봉 실수령액</a>
-    <a href="/yearend-tax">연말정산 환급</a>
-    <a href="/guide-yearend-tax">연말정산 가이드</a>
-    <a href="/hometown-donation" class="on">고향사랑기부 세액공제·답례품</a>
-  </nav>
+<section><h2>이 페이지와 44% 페이지, 뭐가 다른가요</h2><div class="warn">
+<p style="margin:0"><strong>이 페이지(hometown-donation)</strong>는 답례품·지역 선택·결제 동선 중심, <a href="/hometown-tax-2026"><strong>hometown-tax-2026</strong></a>은 2026년 신설된 10만~20만 원 구간 44% 세율 해설 중심입니다. <strong>적용 공제율은 같습니다</strong>: 2026년 1월 1일 이후 기부분부터 10만 원까지 100%, 10만~20만 원 44%, 20만 원 초과 16.5%(지방소득세 포함). 2025년까지는 10만 원 초과분이 일괄 16.5%였으니 옛 글을 보면 헷갈립니다. 2027년 지역 우대 공제율(55%·27.5% 등)은 2026년 기부분에 적용되지 않으며 확정·공포 여부는 <strong>미확인</strong>으로 표기합니다.</p></div>
+<h3>맞벌이는 나눠 기부</h3><p>공제 구간은 사람마다 따로 적용됩니다. 합계 20만 원이면 한 사람 기부 공제 144,000원 vs 각자 10만 원씩 200,000원으로 <strong>56,000원 차이</strong>(각자 결정세액이 충분할 때). 답례품 합계는 같습니다.</p></section>
 
-  <header class="hero">
-    <span class="badge">2026년 12월 31일 마감 · 올해 연말정산 반영 기준</span>
-    <h1>고향사랑기부 세액공제·답례품 — 10만 원 기부하면 무엇이 돌아오나</h1>
-    <p>내 주소지가 아닌 지자체에 기부하면 세액공제와 답례품을 함께 받는 제도입니다. 답례품은 기부한 지역에서만 고를 수 있으니, <strong>받고 싶은 품목을 먼저 정하고 지자체를 고르는 순서</strong>가 핵심입니다.</p>
-    <div class="formula" aria-label="10만 원 기부 시 혜택 구조">
-      <div class="box"><b>기부 10만 원</b><span>본인 명의 결제</span></div>
-      <div class="op">→</div>
-      <div class="box"><b>세액공제 약 10만 원</b><span>지방소득세 포함</span></div>
-      <div class="op">+</div>
-      <div class="box"><b>답례품 최대 3만 원</b><span>기부액의 30% 이내</span></div>
-    </div>
-    <p class="fine">세액공제는 내야 할 세금이 있을 때 그 범위에서 적용되며, 현금 13만 원을 그대로 받는다는 뜻이 아닙니다. 아래 계산기에서 내 기부액과 결정세액을 넣어 직접 확인해 보세요.</p>
-  </header><section class="tq-card" aria-label="금액별 혜택 시각화">
-<span class="tq-badge">첫 화면에서 바로 비교</span>
-<h2>얼마 기부하면 얼마 돌아오나요</h2>
-<p class="tq-sub">2026년 기부분, 지방소득세 포함 세액공제 + 답례품 최대 30% 기준입니다. 세액공제는 낼 세금이 있을 때 적용되고, 답례품 비율은 지자체가 30% 이내에서 정합니다.</p>
-<table class="tq-table"><thead><tr><th>기부액</th><th>세액공제</th><th>답례품(최대)</th><th>합계</th></tr></thead><tbody>
-<tr><td><b>10만 원</b></td><td>약 10만 원</td><td>3만 원</td><td><b>13만 원</b></td></tr>
-<tr><td><b>20만 원</b></td><td>14.4만 원</td><td>6만 원</td><td><b>20.4만 원</b></td></tr>
-<tr><td>30만 원</td><td>16.05만 원</td><td>9만 원</td><td>25.05만 원</td></tr>
-<tr><td>100만 원</td><td>27.6만 원</td><td>30만 원</td><td>57.6만 원</td></tr>
-</tbody></table>
-<div class="tq-bar" style="margin-top:16px"><label><span>부부 각자 10만 원(합계 20만 원)</span><b>혜택 26만 원</b></label><div class="tq-track"><div class="tq-fill" style="width:100%"></div></div></div>
-<div class="tq-bar"><label><span>한 사람 20만 원</span><b>혜택 20.4만 원</b></label><div class="tq-track"><div class="tq-fill" style="width:78%"></div></div></div>
-<p class="tq-note">맞벌이라면 각자 본인 명의로 10만 원씩 나눠 기부하는 쪽이 <b>5.6만 원</b> 유리합니다(각자 낼 세금이 충분할 때). 본인 주민등록 주소지 지자체에는 기부할 수 없습니다.</p>
-<div class="tq-btns"><button class="tq-btn" onclick="tqShare('고향사랑기부 세액공제 계산기 2026')">공유하기</button><button class="tq-btn alt" onclick="tqCopy('r-breakdown')">내 계산 결과 복사</button><a class="tq-btn alt" href="#calc" style="text-decoration:none">내 금액 계산하기</a></div>
-<nav class="tq-toc" aria-label="목차"><a href="#calc">금액 계산기</a><a href="#rates">구간별 공제율</a><a href="#couple">부부 비교</a><a href="#gifts">답례품 비교</a><a href="#check">기부 전 체크</a><a href="#faq">FAQ</a><a href="/yearend-tax">연말정산 환급</a></nav>
-<p class="tq-src">출처(2026-12-17 확인): 고향사랑e음(공식 기부·답례품) <a href="https://ilovegohyang.go.kr">https://ilovegohyang.go.kr</a> · 세종특별자치시 고향사랑기부제 안내(10만 원 100%·20만 원 44%·초과 16.5%, 답례품 30% 이내) <a href="https://www.sejong.go.kr/depart/sub01_15.do;jsessionid=CE1E5E2351948E4C324E1D6FBD85B5BD.portal1">sejong.go.kr</a>. 기부 직전 공식 안내에서 대상 지자체·답례품 비율을 다시 확인하세요.</p>
-</section>
+<section><h2>지역 선택 체크리스트</h2><div class="progress"><i id="prog"></i></div>
+<ul class="check" id="checklist">
+<li><label><input type="checkbox"><span><strong>받을 답례품 유형 먼저</strong> — 햅쌀·한돈·한우·과일·상품권 중 실제로 쓸 것. 포인트는 기부 지역에서만 사용, 유효기간 5년 안내.</span></label></li>
+<li><label><input type="checkbox"><span><strong>내 주소지 제외</strong> — 주민등록상 광역(시·도)+기초(시·군·구) 모두 기부 불가. 태어난 고향일 필요는 없습니다.</span></label></li>
+<li><label><input type="checkbox"><span><strong>품목 재고·구성·배송 확인</strong> — 중량·등급·사용처·발송 일정은 결제 직전 답례품몰 상품 페이지 기준(개별 재고는 미확인).</span></label></li>
+<li><label><input type="checkbox"><span><strong>본인 명의·결정세액</strong> — 공제는 기부자 본인 기준, 낼 세금이 없으면 공제도 없습니다.</span></label></li>
+<li><label><input type="checkbox"><span><strong>12월 31일 23:30 전 결제</strong> — 고향사랑e음 기부 가능 시간 01:00~23:30 안내 기준. 마감일 밤에 몰지 마세요.</span></label></li>
+<li><label><input type="checkbox"><span><strong>1월 간소화 반영 확인</strong> — 간소화 화면엔 소득세분만 보여 총 공제보다 작게 보일 수 있습니다.</span></label></li></ul>
+<p class="note" id="checkMsg">체크하면 진행률이 표시됩니다.</p>
+<p><button class="btn" id="favBtn">★ 즐겨찾기에 넣기</button> <span class="note" id="favMsg"></span></p>
+<p class="note">최근 본 도구</p><div class="chips" id="recent"></div></section>
 
-  <section class="card" aria-label="세 줄 요약">
-    <h2>세 줄 요약</h2>
-    <ul>
-      <li>2026년 기부분 세액공제율은 누적 <strong>10만 원까지 100%, 10만 원 초과~20만 원 44%, 20만 원 초과분 16.5%</strong>(지방소득세 포함)이고, 답례품은 기부액의 <strong>30% 이내</strong> 포인트로 받습니다.</li>
-      <li>혜택 비율은 <strong>10만 원 기부 때 130%로 가장 높고</strong>, 20만 원이면 102%, 그 위로는 기부액이 커질수록 낮아집니다. 처음이라면 10만 원, 맞벌이라면 각자 10만 원이 단순한 기준점입니다.</li>
-      <li>올해 공제는 <strong>2026년 12월 31일까지</strong> 낸 기부만 해당하고, 고향사랑e음 기부 가능 시간은 01:00~23:30으로 인용돼 있어 <strong>마감일 자정 직전 결제는 불가능</strong>합니다.</li>
-    </ul>
-  </section>
+<section><h2>연말 마감 동선</h2><div class="core">
+<a class="card" href="/yearend-tax"><span class="tag">먼저</span><b>연말정산 환급금</b><span>결정세액이 공제액보다 큰지 확인</span></a>
+<a class="card" href="/hometown-tax-2026"><span class="tag">세율 확인</span><b>44% 구간 해설</b><span>2026 신설 구간 근거</span></a>
+<a class="card" href="/car-tax"><span class="tag">1월</span><b>자동차세 연납</b><span>기부 다음 시즌 할 일</span></a></div></section>
 
-  <nav class="toc-sticky" aria-label="빠른 이동"><a href="#calc">계산기</a><a href="#rates">공제율·환급표</a><a href="#couple">부부 비교</a><a href="#gifts">답례품</a><a href="#check">체크리스트</a><a href="#faq">FAQ</a></nav>
+<section><h2>자주 묻는 질문</h2>
+<details open><summary>10만 원 기부하면 정말 13만 원을 받나요?</summary><p>세액공제 약 10만 원(소득세 90,909원+지방소득세 9,090원=99,999원일 수 있음)과 답례품 최대 3만 원어치를 합친 설명입니다. 현금 13만 원을 받는 게 아닙니다.</p></details>
+<details><summary>여러 지역에 나눠 기부하면 구간이 초기화되나요?</summary><p>아닙니다. 연간 누적 합계로 구간을 적용합니다. 합계 20만 원이면 공제 144,000원입니다.</p></details>
+<details><summary>개인사업자도 같은가요?</summary><p>개인사업자는 10만 원까지 세액공제, 초과분은 필요경비 산입으로 방식이 다릅니다. 이 계산기는 근로소득자 기준입니다.</p></details>
+<details><summary>답례품을 안 받으면 공제가 늘어나나요?</summary><p>아닙니다. 답례품 수령 여부와 세액공제는 별개입니다.</p></details></section>
 
-  <section class="card" id="calc">
-    <h2>내 기부액 계산기 — 얼마 내면 얼마 돌아오나</h2>
-    <p>올해 기부할 금액을 넣으면 구간별 세액공제와 답례품 포인트, 답례품까지 액면으로 쳤을 때의 실부담을 계산합니다. 결정세액(다른 공제를 뺀 뒤 남은 세금)을 알면 함께 넣어 보세요. 공제액은 그 금액을 넘지 않게 계산합니다.</p>
-      <nav class="top" aria-label="기부액 빠른 선택">
-        <a href="#calc" data-amt="100000" class="on">10만 원</a>
-        <a href="#calc" data-amt="200000">20만 원</a>
-        <a href="#calc" data-amt="300000">30만 원</a>
-        <a href="#calc" data-amt="500000">50만 원</a>
-        <a href="#calc" data-amt="1000000">100만 원</a>
-      </nav>
-      <div class="pick">
-        <div>
-          <label for="amt">올해 기부할 금액 (원)</label>
-          <input type="number" id="amt" value="100000" min="0" max="20000000" step="10000" inputmode="numeric">
-          <input type="range" id="amt-range" min="10000" max="1000000" step="10000" value="100000" aria-label="기부액 슬라이더">
-          <span>한 해 누적 합계 기준 · 연 한도 2,000만 원</span>
-        </div>
-        <div>
-          <label for="tax">내 결정세액 (원, 선택)</label>
-          <input type="number" id="tax" placeholder="비워 두면 제한 없이 계산" min="0" step="10000" inputmode="numeric">
-          <span>작년 원천징수영수증의 결정세액을 참고하세요</span>
-        </div>
-      </div>
-      <p><label><input type="checkbox" id="disaster"> 특별재난지역에 선포일부터 3개월 이내 기부 (20만 원 초과분 공제율 33% 적용)</label></p>
-      <div class="pick" aria-live="polite">
-        <div><b id="r-credit">100,000원</b><span>세액공제 (지방소득세 포함)</span></div>
-        <div><b id="r-gift">30,000원</b><span>답례품 포인트 (30%)</span></div>
-        <div><b id="r-net">-30,000원</b><span>실부담 (답례품 액면 포함)</span></div>
-        <div><b id="r-ratio">130%</b><span>혜택 ÷ 기부액</span></div>
-      </div>
-      <div class="tbl"><table>
-        <thead><tr><th>구간</th><th>해당 기부액</th><th>공제율</th><th>공제액</th></tr></thead>
-        <tbody id="r-breakdown"></tbody>
-      </table></div>
-      <p id="calc-note"></p>
-    <p>계산은 인용 출처의 구간 공제율(100%·44%·16.5%, 특별재난지역 초과분 33%)을 그대로 적용한 가늠용입니다. 실제로는 소득세 공제 90,909원에 지방소득세 9,090원이 더해지는 구조라 10만 원 기부 시 합계가 99,999원이 되는 등 원 단위 차이가 생길 수 있고, 답례품 포인트는 현금이 아니라 기부한 지역의 답례품을 살 때만 쓸 수 있습니다.</p>
-  </section>
-
-  <section class="card" id="rates">
-    <h2>구간별 공제율 — 10만 원이 기준점인 이유</h2>
-    <p>공제율은 기부한 총액에 한 번에 붙는 게 아니라, <strong>한 해 누적 기부액을 구간으로 나눠 구간마다 다른 비율</strong>을 적용합니다. 2026년 기부분부터 10만 원 초과~20만 원 이하 구간의 공제율이 올랐다는 점이 올해 달라진 부분입니다.</p>
-    <div class="tbl"><table>
-      <thead><tr><th>누적 기부액 구간</th><th>세액공제율 (지방소득세 포함)</th><th>소득세 기준 표기</th><th>읽는 법</th></tr></thead>
-      <tbody>
-        <tr><th>10만 원까지 <span class="tag">기준점</span></th><td>100%</td><td>110분의 100</td><td>전액 공제 구간. 혜택 비율이 가장 높음</td></tr>
-        <tr><th>10만 원 초과 ~ 20만 원</th><td>44%</td><td>40%</td><td>2026년 기부분부터 상향 적용으로 인용됨</td></tr>
-        <tr><th>20만 원 초과분</th><td>16.5%</td><td>15%</td><td>추가 1만 원당 공제 1,650원 + 답례품 3,000원</td></tr>
-        <tr><th>특별재난지역 (선포 후 3개월 이내)</th><td>초과분 33%</td><td>초과분 30%</td><td>20만 원 초과분에만 높은 비율 적용</td></tr>
-      </tbody>
-    </table></div>
-    <p>소득세 기준 40%·15%에 지방소득세 10%가 더해져 체감 공제율이 44%·16.5%가 됩니다. 그래서 연말정산 간소화 화면에는 국세(소득세) 공제액만 표시돼, 위 표로 계산한 총 공제액보다 작게 보일 수 있습니다. 연간 기부 한도는 개인별 2,000만 원, 법인은 기부할 수 없는 것으로 인용돼 있습니다.</p>
-
-    <h3>기부액별 환급액 한눈에 보기</h3>
-    <div class="tbl"><table>
-      <thead><tr><th>기부액</th><th>세액공제</th><th>답례품 (30%)</th><th>혜택 합계</th><th>실부담*</th><th>혜택 ÷ 기부액</th></tr></thead>
-      <tbody>
-        <tr><th>10만 원 <span class="tag">기준점</span></th><td>100,000원</td><td>30,000원</td><td>130,000원</td><td>3만 원 이득</td><td>130%</td></tr>
-        <tr><th>20만 원</th><td>144,000원</td><td>60,000원</td><td>204,000원</td><td>4천 원 이득</td><td>102%</td></tr>
-        <tr><th>30만 원</th><td>160,500원</td><td>90,000원</td><td>250,500원</td><td>49,500원</td><td>83.5%</td></tr>
-        <tr><th>50만 원</th><td>193,500원</td><td>150,000원</td><td>343,500원</td><td>156,500원</td><td>68.7%</td></tr>
-        <tr><th>100만 원</th><td>276,000원</td><td>300,000원</td><td>576,000원</td><td>424,000원</td><td>57.6%</td></tr>
-      </tbody>
-    </table></div>
-    <p>* 실부담은 기부액에서 세액공제와 답례품 액면을 모두 뺀 값입니다. 답례품을 실제로 그만큼의 가치로 쓸 수 있을 때만 성립하므로, 안 먹는 특산품을 고르면 체감 실부담은 표보다 커집니다. 20만 원을 넘기면 추가 기부 1만 원당 돌아오는 금액이 공제 1,650원 + 답례품 3,000원 = 4,650원으로 줄어, 나머지 5,350원은 순수한 기부로 남는 구조입니다.</p>
-    <a class="cta" href="/yearend-tax">→ <b>연말정산 환급금 계산기</b>로 기부 전 내 환급·추가납부 규모 추정하기</a>
-  </section>
-
-  <section class="card" id="couple">
-    <h2>맞벌이 부부, 나눠 기부하면 얼마나 다른가</h2>
-    <p>공제 구간은 <strong>기부한 사람마다 따로</strong> 적용됩니다. 그래서 같은 총액이라도 한 사람이 몰아 기부하는 것보다, 소득이 있는 부부가 각자 본인 명의로 나눠 기부하면 전액 공제 구간을 두 번 쓸 수 있습니다. 답례품은 기부액의 30%라 나눠도 합계가 같습니다.</p>
-    <div class="tbl"><table>
-      <thead><tr><th>부부 합계 기부액</th><th>한 사람이 모두 기부</th><th>각자 반씩 기부</th><th>세액공제 차이</th></tr></thead>
-      <tbody>
-        <tr><th>20만 원 <span class="tag">기준점</span></th><td>약 144,000원</td><td>약 100,000원 × 2 = 200,000원</td><td>약 56,000원</td></tr>
-        <tr><th>40만 원</th><td>약 177,000원</td><td>약 144,000원 × 2 = 288,000원</td><td>약 111,000원</td></tr>
-      </tbody>
-    </table></div>
-    <p>단, 이 비교는 <strong>두 사람 모두 결정세액이 공제액보다 충분할 때</strong>만 성립합니다. 낼 세금이 거의 없는 배우자 명의로 기부하면 그 몫은 공제를 받지 못하고 답례품만 남습니다. 나누기 전에 각자의 작년 결정세액부터 확인하세요. 세액공제는 기부자 본인 기준이며 남은 공제액의 이월은 적용되지 않는 것으로 인용돼 있습니다.</p>
-  </section>
-
-  <section class="card" id="gifts">
-    <h2>인기 답례품 카테고리 비교표</h2>
-    <p>아래 유형은 인용 출처에서 반복해 언급된 인기 카테고리를 묶은 것입니다. 실제 품목 구성·중량·재고·배송 일정은 지자체와 상품마다 달라 <strong>결제 직전 답례품몰 상품 페이지에서 확인</strong>해야 하며, 이 표의 예시는 특정 상품의 현재 판매를 보장하지 않습니다.</p>
-    <div class="tbl"><table>
-      <thead><tr><th>유형</th><th>대표 예시</th><th>장점</th><th>단점·확인할 것</th><th>추천 대상</th><th>보관·사용</th></tr></thead>
-      <tbody>
-        <tr>
-          <th>햅쌀·잡곡</th><td>지역 햅쌀 10kg 안팎, 증량 행사 상품</td>
-          <td>매일 먹는 필수품이라 남김 없이 소비. 인기 순위 상위권에 자주 오르는 유형으로 인용됨</td>
-          <td>10kg 이상이면 부피·보관 공간 부담. 도정일·중량·증량 조건은 상품별 확인</td>
-          <td>집밥 비중이 높은 가구, 생활비 방어를 원하는 사람</td>
-          <td><span class="tag easy">상온 보관</span></td>
-        </tr>
-        <tr>
-          <th>한돈</th><td>삼겹살·목살 세트 2kg 안팎</td>
-          <td>중량 대비 체감 가성비가 좋다는 평가가 인용됨. 가족 식사로 바로 소비</td>
-          <td>냉장·냉동 수령 날짜를 맞춰야 함. 상품명의 "최대 ○kg"은 옵션별 중량이 다를 수 있어 옵션 확인</td>
-          <td>고기 소비가 잦은 가구, 연말 홈파티 계획이 있는 사람</td>
-          <td><span class="tag hard">냉동 보관</span></td>
-        </tr>
-        <tr>
-          <th>한우</th><td>등심·국거리·불고기 세트</td>
-          <td>선물 체감이 크고 연간 판매 상위 품목으로 반복 인용됨</td>
-          <td>3만 포인트로는 중량이 적을 수 있음. 등급·중량·냉장/냉동 여부 확인</td>
-          <td>부모님 선물, 특별한 한 끼를 원하는 사람</td>
-          <td><span class="tag hard">냉장·냉동</span></td>
-        </tr>
-        <tr>
-          <th>제철 과일</th><td>사과·감귤·겨울 딸기·곶감</td>
-          <td>산지 직송 체감과 선물 만족도가 높음. 계절 상품이라 연말 수요와 맞음</td>
-          <td>신선도·배송 시점·파손 변수가 큼. 사전예약 상품은 발송까지 오래 걸릴 수 있음</td>
-          <td>과일을 자주 먹는 가구, 명절·연말 선물용</td>
-          <td><span class="tag hard">빠른 소비</span></td>
-        </tr>
-        <tr>
-          <th>명물 상품권</th><td>대전 성심당 상품권(지류·모바일)</td>
-          <td>금액이 딱 떨어지고 선물·가족 모임에 쓰기 쉬움</td>
-          <td>해당 매장에 가야 쓸 수 있음. 지류/모바일 구분, 사용처·유효기간 확인 필요</td>
-          <td>대전 방문·출장·환승 계획이 있는 사람</td>
-          <td><span class="tag easy">보관 쉬움</span></td>
-        </tr>
-        <tr>
-          <th>지역사랑상품권</th><td>기부 지자체 모바일·지류 상품권</td>
-          <td>현지 식당·시장 등에서 현금처럼 사용 가능. 여행 경비 절약에 직접적</td>
-          <td>그 지역 가맹점에서만 사용. 모바일/지류, 사용 기한·가맹점 확인 필요</td>
-          <td>기부 지역 여행·고향 방문 일정이 확정된 사람</td>
-          <td><span class="tag easy">보관 쉬움</span></td>
-        </tr>
-        <tr>
-          <th>숙박·체험 할인권</th><td>기부 지역 숙박·체험·관광 할인권(제공 여부는 지자체별 상이)</td>
-          <td>여행 일정과 맞으면 현금 지출을 직접 줄일 수 있음</td>
-          <td>사용 가능 기간·예약 조건·제외 날짜 확인 필요. 일정이 바뀌면 쓰기 어려움</td>
-          <td>기부 지역 여행 날짜가 확정된 사람</td>
-          <td><span class="tag hard">기한 확인</span></td>
-        </tr>
-        <tr>
-          <th>가공식품·생필품</th><td>젓갈·김·떡·화장지·세제 세트 등</td>
-          <td>보관이 쉽고 1인 가구도 부담이 적음. 선택지가 가장 많은 유형으로 인용됨</td>
-          <td>시중가 대비 이득인지 비교가 필요. 유통기한·구성 확인</td>
-          <td>냉동 보관이 어려운 1인 가구, 실용파</td>
-          <td><span class="tag easy">상온 보관</span></td>
-        </tr>
-      </tbody>
-    </table></div>
-
-    <h3>답례품 순위·후기, 이렇게 읽으세요</h3>
-    <p>민간 플랫폼의 인기 순위는 보통 최근 며칠간의 기부 건수 기준이라, 증량 행사나 사전예약을 시작한 상품이 빠르게 오릅니다. 순위를 그대로 따라가기보다 아래 네 가지를 함께 보면 실패가 줄어듭니다.</p>
-    <div class="criteria">
-      <div><b>1. 평점보다 후기 수</b><span>인기 상품은 평점이 대부분 높게 몰려 있어 차이가 잘 안 드러납니다. 후기가 많은 상품의 불만 후기에서 반복되는 점(배송 지연, 중량 아쉬움 등)을 먼저 읽으세요.</span></div>
-      <div><b>2. "○만 원 상당" 표기의 함정</b><span>10만 원 기부 답례품은 상품명에 뭐라고 적혀 있든 3만 원어치로 계산됩니다. 숫자보다 실제 중량과 구성을 시중가와 비교하세요.</span></div>
-      <div><b>3. "최대 ○kg"은 옵션 확인</b><span>옵션마다 중량이 다른 상품은 기본 선택이 가장 적은 중량일 수 있습니다. 기부 전에 원하는 옵션이 포인트 안에 들어오는지 확인하세요.</span></div>
-      <div><b>4. 연말 배송 지연 감안</b><span>12월에는 기부와 주문이 몰려 평소보다 배송이 늦어질 수 있고, 사전예약 과일은 수확 일정에 맞춰 더 오래 걸립니다. 선물 날짜가 정해져 있으면 여유를 두세요.</span></div>
-    </div>
-
-    <h3>상황별로 빠르게 고르기</h3>
-    <div class="pick">
-      <div><b>대전에 갈 일이 있다</b><span>성심당 상품권 — 단, 지류/모바일과 사용처를 먼저 확인</span></div>
-      <div><b>여행 일정이 정해졌다</b><span>그 지역 지역사랑상품권 — 가맹점과 사용 기한 확인</span></div>
-      <div><b>냉장고가 비어 있다</b><span>한돈 세트 — 수령 날짜에 집에 있을 수 있을 때</span></div>
-      <div><b>보관이 제일 걱정이다</b><span>햅쌀·가공식품·생필품 — 부피와 유통기한만 확인</span></div>
-      <div><b>부모님 선물용이다</b><span>한우·과일 — 등급·중량·발송 일정 확인</span></div>
-      <div><b>아무 계획이 없다</b><span>매일 쓰는 햅쌀이나 생필품이 남을 확률이 가장 낮음</span></div>
-    </div>
-    <p style="margin-top:12px">포인트 유효기간은 5년으로 인용돼 있고 누적해 쓸 수 있는 것으로 안내됩니다. 당장 쓸 품목이 없으면 포인트를 남겨두는 선택지도 있지만, 기부한 지역 안에서만 쓸 수 있다는 점은 변하지 않습니다. 답례품을 받지 않겠다고 선택해도 세액공제는 같은 것으로 인용돼 있습니다. 지자체·플랫폼별 연말 이벤트(페이 지급, 증량 등)는 기부 경로마다 적용 여부가 다르고 선착순·예산 소진으로 조기 종료될 수 있으니, 이벤트를 노린다면 해당 플랫폼에서 조건과 종료일을 먼저 확인하세요.</p>
-  </section>
-
-  <section class="warn">
-    <h2>주의 — 내 주소지에는 기부할 수 없습니다</h2>
-    <p>주민등록상 주소지의 <strong>광역지자체(시·도)와 기초지자체(시·군·구) 모두</strong> 기부 대상에서 제외됩니다. 예를 들어 수원시에 살면 경기도와 수원시에는 기부할 수 없고, 그 외 지역을 골라야 합니다.</p>
-    <p>반대로 태어난 고향일 필요는 없습니다. 주소지만 아니면 전국 어디든 고를 수 있어, 답례품 기준으로 지역을 정해도 됩니다. 개인만 기부할 수 있고 법인은 불가하며, 업무·계약 등으로 재산상 이해관계가 있는 지자체에 대한 기부 제한도 인용돼 있습니다(해당하면 결제 전 공식 안내 확인).</p>
-  </section>
-
-  <section class="card" id="check">
-    <h2>기부 전 1분 체크리스트 — 결제 버튼 누르기 전에</h2>
-    <p>고향사랑기부는 <strong>지역을 먼저 고르는 기부가 아니라, 답례품과 내 세금 상황을 먼저 확인하는 기부</strong>에 가깝습니다. 아래 여섯 가지 중 하나라도 걸리면 결제부터 하지 말고 그 항목부터 확인하세요.</p>
-    <div class="precheck">
-      <label><input type="checkbox" class="prechk"><b>내 주소지가 아닌 지역인가</b><span>주민등록상 주소지의 광역지자체(시·도)와 기초지자체(시·군·구) 모두 기부 불가입니다. 이사 직후라면 주민등록 주소 기준으로 다시 보세요.</span></label>
-      <label><input type="checkbox" class="prechk"><b>공제받을 본인 명의인가</b><span>배우자·가족 명의로 대신 결제하면 공제 대상이 어긋납니다. 맞벌이라면 각자 본인 명의로 나눌지 먼저 정하세요.</span></label>
-      <label><input type="checkbox" class="prechk"><b>낼 세금(결정세액)이 있는가</b><span>세액공제는 내야 할 세금 범위에서 적용되고 이월되지 않습니다. 위 계산기에 결정세액을 넣어 확인해 보세요.</span></label>
-      <label><input type="checkbox" class="prechk"><b>12월 31일 마감 전에 여유가 있는가</b><span>고향사랑e음 기부 가능 시간은 01:00~23:30으로 인용돼 있습니다. 마감일 밤 11시 반 이후에는 결제할 수 없으니 당일 몰아서 하지 마세요.</span></label>
-      <label><input type="checkbox" class="prechk"><b>받을 답례품을 먼저 정했는가</b><span>포인트는 기부한 지자체의 답례품몰에서만 씁니다. 품목 재고·구성·발송 일정을 결제 직전에 확인하세요.</span></label>
-      <label><input type="checkbox" class="prechk"><b>시중가와 비교했는가</b><span>같은 포인트라도 중량·구성·배송비 포함 여부가 다릅니다. "○만 원 상당" 표기보다 실제 중량으로 비교하세요.</span></label>
-    </div>
-    <p class="progress" id="pre-progress">기부 전 체크 0 / 6 완료</p>
-
-    <h3>기부 절차 순서</h3>
-    <ol class="steps">
-      <li><label><input type="checkbox" class="chk"><strong>받을 답례품 유형 정하기</strong></label><span class="sub">상품권·햅쌀·고기·과일 중 내 생활에 맞는 것부터. 포인트는 기부한 지역에서만 씁니다.</span></li>
-      <li><label><input type="checkbox" class="chk"><strong>내 주소지(광역+기초)가 아닌 지자체인지 확인</strong></label><span class="sub">주민등록 주소지의 시·도와 시·군·구는 제외됩니다.</span></li>
-      <li><label><input type="checkbox" class="chk"><strong>답례품몰에서 품목 재고·구성·배송 조건 확인</strong></label><span class="sub">중량·등급·사용처·유효기간·발송 일정은 상품 페이지 기준입니다.</span></li>
-      <li><label><input type="checkbox" class="chk"><strong>기부 경로 정하기 — 고향사랑e음 / 농협 창구 / 민간 플랫폼</strong></label><span class="sub">플랫폼별 이벤트는 경로마다 적용 여부가 다릅니다. 이벤트 조건을 먼저 확인하세요.</span></li>
-      <li><label><input type="checkbox" class="chk"><strong>본인 명의로 2026년 12월 31일 23:30 전에 결제 완료</strong></label><span class="sub">기부 가능 시간 01:00~23:30 인용 기준. 마감일 밤 몰림을 피하세요.</span></li>
-      <li><label><input type="checkbox" class="chk"><strong>기부 포인트로 답례품 신청하기</strong></label><span class="sub">기부액의 30% 이내 포인트, 유효기간 5년으로 인용돼 있습니다.</span></li>
-      <li><label><input type="checkbox" class="chk"><strong>연말정산 간소화 자료에 기부 내역이 들어갔는지 확인</strong></label><span class="sub">간소화 화면에는 소득세 공제액만 표시돼 총 공제액보다 작게 보일 수 있습니다. 누락 시 기부금 영수증으로 회사에 제출하세요.</span></li>
-    </ol>
-    <p class="progress" id="progress">체크 0 / 7 완료</p>
-    <a class="cta" href="/yearend-checklist">→ <b>연말 체크리스트</b>에서 기부 외 12월 31일 전 마감 항목까지 한 번에 점검하기</a>
-  </section>
-
-  <section class="card" id="faq">
-    <h2>자주 묻는 질문 (FAQ)</h2>
-    <details><summary>10만 원을 기부하면 정말 13만 원을 받나요?</summary><p>세액공제 약 10만 원(지방소득세 포함)과 답례품 최대 3만 원어치를 합친 설명입니다. 세액공제는 내야 할 세금이 있을 때 그 범위에서 적용되므로, 낼 세금이 적으면 공제액도 그만큼 줄어들고 현금 13만 원을 그대로 받는다는 뜻은 아닙니다.</p></details>
-    <details><summary>2026년에 공제율이 달라졌나요?</summary><p>10만 원 초과~20만 원 이하 구간의 공제율이 2026년 기부분부터 상향돼 지방소득세 포함 44%로 인용되고 있습니다. 같은 20만 원을 기부해도 작년보다 공제액이 커지는 구조입니다. 10만 원까지 100%, 20만 원 초과분 16.5%는 그대로입니다.</p></details>
-    <details><summary>내가 사는 지역에도 기부할 수 있나요?</summary><p>아니요. 주민등록상 주소지의 광역지자체(시·도)와 기초지자체(시·군·구)에는 기부할 수 없습니다. 그 외 지역이면 태어난 고향이 아니어도 기부할 수 있습니다.</p></details>
-    <details><summary>2026년 연말정산에 반영하려면 언제까지 기부해야 하나요?</summary><p>2026년 12월 31일까지 기부를 마쳐야 합니다. 고향사랑e음 기부 가능 시간은 01:00~23:30으로 인용돼 있어, 마감일에도 밤 11시 반 이후에는 기부할 수 없습니다. 1월 1일 결제는 다음 해 공제로 넘어갑니다.</p></details>
-    <details><summary>답례품은 기부한 지역에서만 고를 수 있나요?</summary><p>네. 기부액의 30% 이내로 쌓이는 포인트는 기부한 지자체의 답례품몰에서만 쓸 수 있고, 유효기간은 5년으로 인용돼 있습니다. 그래서 답례품을 먼저 정하고 그 품목을 파는 지자체를 고르는 순서가 실수를 줄입니다.</p></details>
-    <details><summary>여러 지역에 나눠 기부해도 되나요?</summary><p>공제 구간은 한 사람의 연간 누적 합계로 계산되므로, 여러 지역에 나눠도 구간 적용은 합산 기준입니다. 지역별 포인트는 각 지자체 안에서만 쓸 수 있어, 10만 원을 한곳에 기부해 3만 포인트로 한 품목을 고르는 쪽이 관리가 단순합니다.</p></details>
-    <details><summary>배우자 명의로 대신 결제해도 되나요?</summary><p>세액공제는 기부자 본인 기준으로 적용되므로, 공제받을 사람 본인 명의로 기부하는 것이 원칙입니다. 맞벌이라면 각자 본인 명의로 나눠 기부하는 편이 공제 구간을 두 번 쓸 수 있어 유리할 수 있지만, 각자의 결정세액이 충분한지 먼저 확인하세요.</p></details>
-    <details><summary>낼 세금이 없으면 공제액을 다음 해로 넘길 수 있나요?</summary><p>세액공제는 그해 내야 할 세금 범위에서 적용되고, 남은 공제액의 이월은 적용되지 않는 것으로 인용돼 있습니다. 결정세액이 적으면 기부액을 줄이거나, 답례품 가치만으로 판단하는 편이 낫습니다.</p></details>
-    <details><summary>연말정산 간소화 화면의 공제액이 계산보다 작게 보여요</summary><p>간소화 서비스에는 국세(소득세) 공제 금액만 표시되는 것으로 인용돼 있습니다. 지방소득세 공제분이 따로 있어, 10만 원 기부 시 간소화 화면에는 약 90,909원이 보이고 총 공제는 약 10만 원이 됩니다.</p></details>
-    <details><summary>특별재난지역에 기부하면 얼마나 더 받나요?</summary><p>특별재난지역으로 선포된 지자체에 선포일부터 3개월 이내 기부하면 20만 원 초과분 공제율이 16.5%에서 33%로 오르는 것으로 인용돼 있습니다. 100만 원 기부 시 공제액이 일반 지역 약 27만 6천 원에서 약 40만 8천 원으로 늘어나는 계산입니다. 대상 지역과 기간은 기부 전 공식 안내에서 확인하세요.</p></details>
-    <details><summary>원하던 답례품이 품절이면 어떻게 하나요?</summary><p>인기 품목은 연말에 품절될 수 있어 기부 전에 재고를 확인하는 순서가 안전합니다. 이미 기부한 뒤라면 같은 지자체의 다른 품목을 고르거나, 유효기간 5년인 포인트를 남겨두는 방법이 있습니다.</p></details>
-    <details><summary>개인사업자도 직장인과 같은 방식으로 공제받나요?</summary><p>사업소득이 있는 거주자는 일정 금액을 넘는 기부금을 필요경비로 처리하는 등 근로소득자와 방식이 다를 수 있다는 인용이 있어, 이 페이지의 직장인 기준 설명을 그대로 적용하면 안 됩니다. 기부 전 세무 기준과 공식 안내를 확인하세요.</p></details>
-  </section>
-
-  <section class="card">
-    <h2>핵심 정리</h2>
-    <ul>
-      <li>2026년 기부분은 <strong>10만 원까지 100%, 20만 원까지 44%, 초과분 16.5%</strong> 공제에 답례품 30%가 더해집니다.</li>
-      <li>혜택 비율은 10만 원(130%) &gt; 20만 원(102%) 순으로, 맞벌이는 각자 10만 원씩 나눌 때 차이가 가장 큽니다.</li>
-      <li>답례품은 기부한 지역에서만 고를 수 있으니 <strong>품목 먼저, 지자체는 그다음</strong>입니다.</li>
-      <li>마감은 <strong>12월 31일 23:30</strong>(기부 가능 시간 인용 기준). 마지막 날 밤에 몰아서 하지 마세요.</li>
-    </ul>
-    <style>.uk-rich{max-width:860px;margin:36px auto;padding:0 16px}.uk-rich h2{margin:28px 0 12px}.uk-rich table{width:100%;border-collapse:collapse;background:#fff}.uk-rich th,.uk-rich td{border:1px solid #e4e0d4;padding:10px;text-align:left;font-size:15px}.uk-rich th{background:#113c32;color:#fff}.uk-rich .case{background:#fffdf6;border:2px solid #d9a441;border-radius:14px;padding:16px}.uk-rich details{background:#fff;border:1px solid #e4e0d4;border-radius:12px;padding:14px 16px;margin:8px 0}.uk-share{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}.uk-share button,.uk-share a{cursor:pointer;border:1px solid #d9a441;background:#113c32;color:#f3e3c2;border-radius:999px;padding:10px 18px;font-weight:700;text-decoration:none}</style><div class="uk-share">
-      <button type="button" id="share-btn">이 페이지 공유하기</button>
-    </div>
-  </section>
-
-  <section class="card src">
-    <h2>출처·확인 상태</h2>
-    <ul>
-      <li>제도 구조(구간 공제율 100%·44%·16.5%, 특별재난지역 초과분 33%, 답례품 30% 이내·포인트 유효기간 5년, 주소지 광역+기초 기부 불가, 연 한도 2,000만 원, 기부 가능 시간 01:00~23:30, 이월 불가): 아래 상위 노출 페이지 3곳이 고향사랑e음·법령을 인용해 제시한 수치·설명이 서로 일치하는 범위에서 정리했습니다. 행정안전부·고향사랑e음 공식 원문 직접 대조는 <strong>미확인</strong>입니다.
-        <br>· https://k-policyguide.com/2026-hometown-love-donation-year-end-guide/
-        <br>· https://dodam-lab.com/hometown-donation-tax-credit-calculation/
-        <br>· https://finez.kr/blog/hometown-donation-gifts/</li>
-      <li>인기 답례품 유형과 순위 읽는 법: 위 답례품 페이지가 인용한 민간 플랫폼 순위·후기 경향을 카테고리 수준으로 일반화했습니다. 개별 상품의 현재 순위·재고·구성·중량·배송 일정은 시점에 따라 바뀌므로 <strong>결제 직전 상품 페이지 확인이 필요</strong>합니다.</li>
-      <li><strong>미확인 항목</strong>: 개별 답례품의 현재 판매 여부와 재고, 상품권 사용처·유효기간, 지자체·플랫폼별 연말 이벤트의 현재 조건, 2027년 공제율 개편안의 확정 여부. 기부 전 고향사랑e음 상품 페이지와 공식 안내에서 확인하세요.</li>
-      <li>기준일 2026-12-17. 본 페이지는 참고용 일반 정보이며 개별 세무 판단이 아닙니다.</li>
-    </ul>
-  </section>
-
-  <h2 class="rel">관련 계산기·가이드</h2>
-  <div class="links">
-    <a href="/yearend-checklist"><b>연말 체크리스트</b><span>12월 31일 전 기부·공제·마감 항목을 한 페이지에서 점검</span></a>
-    <a href="/guide-yearend-tax"><b>연말정산 가이드</b><span>카드공제·자녀세액공제·월세 등 12월 31일 전 체크리스트</span></a>
-    <a href="/yearend-tax"><b>연말정산 환급금 계산기</b><span>총급여·카드·월세를 넣으면 환급액·추가납부액 추정</span></a>
-    <a href="/salary"><b>연봉 실수령액 계산기</b><span>총급여와 매달 떼이는 세금·4대보험 확인</span></a>
-    <a href="/"><b>스마트스토어·쿠팡 마진 계산기</b><span>수수료·배송비를 넣으면 순이익과 마진율 계산</span></a>
-  </div>
-
-  <div id="opt-progress" aria-hidden="true"></div>
-<section class="opt" aria-label="시각화와 다음 계산">
-<div class="opt-card"><h2>기부액별 세액공제 + 답례품 합계</h2><p class="opt-sub">10만 원까지 전액 공제, 이후 구간별 공제율이 낮아집니다. 답례품은 기부액의 30% 기준입니다.</p>
-<div id="opt-chart" role="img" aria-label="기부액별 세액공제 + 답례품 합계 막대그래프"><div class="opt-row"><div class="opt-lab">기부 10만</div><div class="opt-track"><div class="opt-bar" data-w="22.6"></div></div></div><div class="opt-val">공제 100,000 + 답례품 30,000 · 합계 130,000원</div><div class="opt-row"><div class="opt-lab">기부 20만</div><div class="opt-track"><div class="opt-bar" data-w="35.4"></div></div></div><div class="opt-val">공제 144,000 + 답례품 60,000 · 합계 204,000원</div><div class="opt-row"><div class="opt-lab">기부 30만</div><div class="opt-track"><div class="opt-bar" data-w="43.5"></div></div></div><div class="opt-val">공제 160,500 + 답례품 90,000 · 합계 250,500원</div><div class="opt-row"><div class="opt-lab">기부 50만</div><div class="opt-track"><div class="opt-bar" data-w="59.6"></div></div></div><div class="opt-val">공제 193,500 + 답례품 150,000 · 합계 343,500원</div><div class="opt-row"><div class="opt-lab">기부 100만</div><div class="opt-track"><div class="opt-bar" data-w="100.0"></div></div></div><div class="opt-val">공제 276,000 + 답례품 300,000 · 합계 576,000원</div></div>
-<div id="opt-table" hidden><table><thead><tr><th>구분</th><th>값</th><th>비고</th></tr></thead><tbody><tr><td>기부 10만</td><td>공제 100,000 + 답례품 30,000</td><td>합계 130,000원</td></tr><tr><td>기부 20만</td><td>공제 144,000 + 답례품 60,000</td><td>합계 204,000원</td></tr><tr><td>기부 30만</td><td>공제 160,500 + 답례품 90,000</td><td>합계 250,500원</td></tr><tr><td>기부 50만</td><td>공제 193,500 + 답례품 150,000</td><td>합계 343,500원</td></tr><tr><td>기부 100만</td><td>공제 276,000 + 답례품 300,000</td><td>합계 576,000원</td></tr></tbody></table></div>
-<div class="opt-btns">
-<button class="opt-btn" id="opt-tts" type="button">🔊 핵심 수치 읽어주기</button>
-<button class="opt-btn alt" id="opt-toggle" type="button">데이터표 보기</button>
-<button class="opt-btn alt" id="opt-csv" type="button">CSV 저장</button>
-<button class="opt-btn alt" id="opt-print" type="button">인쇄</button>
-</div>
-<p class="opt-src">기준·재계산: 구간 공제율 100%/44%/16.5%와 답례품 30%로 재계산. 결정세액이 부족하면 공제가 제한될 수 있습니다. 최종 점검 2026-12-17.</p></div>
-<div class="opt-card"><h2>이어서 계산하기</h2><p class="opt-sub">시즌 핵심 계산기를 한 번에 오가며 비교하세요.</p><div class="opt-hub"><a href="/">계산기 모음 홈 →</a><a href="/yearend-tax">연말정산 환급금 →</a><a href="/salary">연봉 실수령액 →</a><a href="/hometown-donation">고향사랑기부 →</a></div></div>
-</section>
-<script>
-(function(){
- var bar=document.getElementById('opt-progress');
- addEventListener('scroll',function(){var h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
- var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){document.querySelectorAll('.opt-bar').forEach(function(b){b.style.width=b.dataset.w+'%';});io.disconnect();}});},{threshold:.2});
- io.observe(document.getElementById('opt-chart'));
- document.getElementById('opt-tts').addEventListener('click',function(){
-   if(!('speechSynthesis' in window)){alert('이 브라우저는 음성 읽기를 지원하지 않습니다.');return;}
-   speechSynthesis.cancel();var u=new SpeechSynthesisUtterance("10만 원 기부하면 세액공제 10만 원에 답례품 3만 원 상당을 받아 합계 13만 원 혜택입니다.");u.lang='ko-KR';u.rate=.95;speechSynthesis.speak(u);});
- document.getElementById('opt-toggle').addEventListener('click',function(){
-   var t=document.getElementById('opt-table'),c=document.getElementById('opt-chart');
-   var show=t.hidden;t.hidden=!show;c.hidden=show;this.textContent=show?'그래프 보기':'데이터표 보기';});
- document.getElementById('opt-csv').addEventListener('click',function(){
-   var blob=new Blob(['\ufeff'+"구분,값,비고\\n기부 10만,130000,합계 130,000원\\n기부 20만,204000,합계 204,000원\\n기부 30만,250500,합계 250,500원\\n기부 50만,343500,합계 343,500원\\n기부 100만,576000,합계 576,000원"],{type:'text/csv;charset=utf-8'});
-   var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hometown-donation-data.csv';a.click();URL.revokeObjectURL(a.href);});
- document.getElementById('opt-print').addEventListener('click',function(){window.print();});
-})();
-</script>
-<footer>
-    <nav>
-      <a href="/margin">마진 계산기</a>
-      <a href="/vat">부가세 계산기</a>
-      <a href="/salary">연봉 실수령액</a>
-      <a href="/yearend-tax">연말정산 환급</a>
-      <a href="/guide-yearend-tax">연말정산 가이드</a>
-      <a href="/hometown-donation">고향사랑기부 세액공제·답례품</a>
-      <a href="/yearend-checklist">연말 체크리스트</a>
-      <a href="/about">소개</a>
-      <a href="/privacy">개인정보처리방침</a>
-    </nav>
-    <p>※ 기준일 2026-12-17. 수치는 인용 출처 기준이며 공식 원문 미확인 항목은 본문에 표시했습니다. 요율·기준은 정책 변경에 따라 달라질 수 있으니 기부 전 공식 안내를 함께 확인하세요.</p>
-  </footer>
-</div>
-<script>
-  (function(){
-    function fmt(n){return Math.round(n).toLocaleString('ko-KR')+'원';}
-    var amt=document.getElementById('amt'),range=document.getElementById('amt-range'),
-        tax=document.getElementById('tax'),dis=document.getElementById('disaster');
-    function calc(){
-      var a=Math.max(0,Math.min(20000000,Number(amt.value)||0));
-      var t1=Math.min(a,100000),t2=Math.max(0,Math.min(a,200000)-100000),t3=Math.max(0,a-200000);
-      var r3=dis.checked?0.33:0.165;
-      var credit=t1*1+t2*0.44+t3*r3;
-      var taxVal=tax.value===''?null:Math.max(0,Number(tax.value)||0);
-      var capped=false;
-      if(taxVal!==null&&credit>taxVal){credit=taxVal;capped=true;}
-      var gift=a*0.3,net=a-credit-gift;
-      document.getElementById('r-credit').textContent=fmt(credit);
-      document.getElementById('r-gift').textContent=fmt(gift);
-      document.getElementById('r-net').textContent=(net<0?'-':'')+fmt(Math.abs(net));
-      document.getElementById('r-ratio').textContent=a>0?((credit+gift)/a*100).toFixed(1).replace(/\.0$/,'')+'%':'-';
-      var rows='';
-      if(t1>0)rows+='<tr><th>10만 원까지</th><td>'+fmt(t1)+'</td><td>100%</td><td>'+fmt(t1)+'</td></tr>';
-      if(t2>0)rows+='<tr><th>10만~20만 원</th><td>'+fmt(t2)+'</td><td>44%</td><td>'+fmt(t2*0.44)+'</td></tr>';
-      if(t3>0)rows+='<tr><th>20만 원 초과분</th><td>'+fmt(t3)+'</td><td>'+(dis.checked?'33% (특별재난지역)':'16.5%')+'</td><td>'+fmt(t3*r3)+'</td></tr>';
-      document.getElementById('r-breakdown').innerHTML=rows||'<tr><td colspan="4">기부액을 입력하세요.</td></tr>';
-      var note='';
-      if(capped)note='결정세액이 공제액보다 적어 공제가 결정세액까지만 적용됐습니다. 남은 공제액은 이월되지 않는 것으로 인용돼 있으니 기부액을 줄이는 것도 검토하세요.';
-      else if(net<0)note='답례품을 액면 가치로 쓸 수 있다면 기부액보다 혜택이 큰 구간입니다. 단, 답례품은 현금이 아니므로 실제로 쓸 품목인지가 중요합니다.';
-      else if(a>200000)note='20만 원을 넘긴 구간은 추가 1만 원당 공제 1,650원'+(dis.checked?' (특별재난지역 3,300원)':'')+' + 답례품 3,000원이 돌아옵니다. 나머지는 순수한 기부로 남습니다.';
-      document.getElementById('calc-note').textContent=note;
-      document.querySelectorAll('[data-amt]').forEach(function(b){
-        b.classList.toggle('on',Number(b.dataset.amt)===a);
-      });
-    }
-    amt.addEventListener('input',function(){range.value=Math.min(1000000,Number(amt.value)||0);calc();});
-    range.addEventListener('input',function(){amt.value=range.value;calc();});
-    tax.addEventListener('input',calc);
-    dis.addEventListener('change',calc);
-    document.querySelectorAll('[data-amt]').forEach(function(b){
-      b.addEventListener('click',function(e){e.preventDefault();amt.value=b.dataset.amt;range.value=Math.min(1000000,Number(b.dataset.amt));calc();});
-    });
-    calc();
-
-    function bindCheck(sel,outId,label,doneMsg){
-      var boxes=document.querySelectorAll(sel),out=document.getElementById(outId);
-      function update(){
-        var done=0;boxes.forEach(function(b){if(b.checked)done++;});
-        out.textContent=label+' '+done+' / '+boxes.length+' 완료'+(done===boxes.length?doneMsg:'');
-      }
-      boxes.forEach(function(b){b.addEventListener('change',update);});
-      update();
-    }
-    bindCheck('.prechk','pre-progress','기부 전 체크',' — 이제 아래 절차 순서로 진행하세요.');
-    bindCheck('.chk','progress','체크',' — 기부 준비가 끝났습니다. 결제 전 상품 페이지 조건만 마지막으로 확인하세요.');
-
-    document.getElementById('share-btn').addEventListener('click',function(){
-      if(navigator.share){navigator.share({title:document.title,url:location.href});}
-      else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(function(){alert('링크가 복사됐어요');});}
-    });
-  })();
-</script>
-<script>
-function tqShare(t){var u=location.href;if(navigator.share){navigator.share({title:t,url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){alert('링크가 복사됐어요')})}}
-function tqCopy(id){var e=document.getElementById(id);if(e&&navigator.clipboard){navigator.clipboard.writeText(e.innerText+'\n'+location.href).then(function(){alert('결과가 복사됐어요')})}}
-</script></body>
-</html>
+<footer><p>출처: 조세특례제한법 제58조·지방세특례제한법 제167조의2(국가법령정보센터 <a href="https://www.law.go.kr">law.go.kr</a>), 고향사랑e음(<a href="https://ilovegohyang.go.kr">ilovegohyang.go.kr</a>) 안내 기준, 최종 확인 2026-12-17. 개별 답례품 재고·이벤트 조건·2027년 우대 공제율 확정 여부는 미확인입니다. 참고용 모의 계산이며 최종 적용은 공식 안내를 확인하세요. · 욱컴퍼니</p></footer></main>
+<script>function ukShare(t){if(navigator.share){navigator.share({title:t,url:location.href}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(location.href);alert('링크를 복사했어요')}}
+function ukRecentRender(){try{var a=JSON.parse(localStorage.getItem('uk-recent')||'[]');var e=document.getElementById('recent');if(e)e.innerHTML=a.length?a.map(function(p){return '<a class=chip style="text-decoration:none" href="'+p+'">'+p+'</a>'}).join(''):'<span class=note>아직 없어요. 도구를 열면 여기에 쌓입니다.</span>'}catch(e){}}
+try{var k='uk-recent',a=JSON.parse(localStorage.getItem(k)||'[]'),p=location.pathname;if(p!=='/links'){a=[p].concat(a.filter(function(x){return x!==p})).slice(0,6);localStorage.setItem(k,JSON.stringify(a))}}catch(e){}
+var amt=document.getElementById('amt'),range=document.getElementById('range'),tax=document.getElementById('tax'),dis=document.getElementById('disaster'),out=document.getElementById('out'),last='';
+function won(n){return Math.round(n).toLocaleString('ko-KR')+'원'}
+function calc(){var a=Math.min(Math.max(+amt.value||0,0),20000000);
+var credit=Math.min(a,100000)+Math.min(Math.max(a-100000,0),100000)*0.44+Math.max(a-200000,0)*(dis.checked?0.33:0.165);
+var capped=credit;if(tax.value!==''&&+tax.value>=0)capped=Math.min(credit,+tax.value);
+var gift=a*0.3,total=capped+gift,burden=Math.max(a-total,0),ratio=a?Math.round(total/a*1000)/10:0;
+out.innerHTML='<div class="row"><span>세액공제(지방소득세 포함'+(capped<credit?', 결정세액 한도 적용':'')+')</span><b>'+won(capped)+'</b></div><div class="row"><span>답례품 포인트(최대 30%)</span><b>'+won(gift)+'</b></div><div class="row"><span>혜택 합계</span><b>'+won(total)+' ('+ratio+'%)</b></div><div class="row"><span>실부담(답례품 액면 기준)</span><b>'+won(burden)+'</b></div>';
+last='고향사랑기부 '+won(a)+' → 공제 '+won(capped)+' + 답례품 '+won(gift)+' = '+won(total)+', 실부담 '+won(burden)+' (욱컴퍼니 계산기)';
+document.querySelectorAll('#presets button').forEach(function(b){b.classList.toggle('on',+b.dataset.v===a)})}
+amt.addEventListener('input',function(){range.value=Math.min(+amt.value||0,1000000);calc()});
+range.addEventListener('input',function(){amt.value=range.value;calc()});
+[tax,dis].forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc)});
+document.querySelectorAll('#presets button').forEach(function(b){b.onclick=function(){amt.value=b.dataset.v;range.value=Math.min(+b.dataset.v,1000000);calc()}});
+document.getElementById('copyBtn').onclick=function(){var m=document.getElementById('copyMsg');if(navigator.clipboard)navigator.clipboard.writeText(last).then(function(){m.textContent='복사됐어요'},function(){m.textContent=last});else m.textContent=last};
+var boxes=document.querySelectorAll('#checklist input');
+function prog(){var n=0;boxes.forEach(function(b){if(b.checked)n++});document.getElementById('prog').style.width=(n/boxes.length*100)+'%';document.getElementById('checkMsg').textContent=n+' / '+boxes.length+' 완료'+(n===boxes.length?' — 결제 준비 끝. 12월 31일 23:30 전에 기부하세요.':'')}
+boxes.forEach(function(b){b.addEventListener('change',prog)});
+document.getElementById('favBtn').onclick=function(){try{var f=JSON.parse(localStorage.getItem('uk-fav')||'[]');if(f.indexOf(location.pathname)<0)f.push(location.pathname);localStorage.setItem('uk-fav',JSON.stringify(f));document.getElementById('favMsg').textContent='즐겨찾기에 넣었어요'}catch(e){}};
+(function(){var now=new Date(),end=new Date(now.getFullYear(),11,31),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());var d=Math.round((end-today)/86400000);document.getElementById('dday').textContent=d>=0?'마감까지 '+d+'일':''})();
+calc();ukRecentRender();
+</script></body></html>
