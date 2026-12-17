@@ -1,0 +1,296 @@
+<!--
+욱컴퍼니 수익형 웹사이트 — 대용량·공동구매 식품 소분 보관법
+작성: 2026-12-17 (뮤즈) / 배포 예정 경로: https://uk-margin-calc.pages.dev/bulk-food-split
+상태: 미배포 (제작만 완료, 배포·로그인·외부발송 금지 지시 준수)
+분야: 공구·쇼핑 / 생활
+[표현 원칙]
+- 식품별 보관기간 수치는 이 페이지에서 단정하지 않음.
+  제품 포장 표시(소비기한·보관방법)와 식품별 공식 안내를 확인하도록 안내.
+- 해동·재냉동·폐기 판단은 보수적으로: 의심되면 먹지 않기.
+-->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>대용량·공동구매 식품 소분 보관법 — 고기·채소·빵·치즈 냉동 소분 체크리스트</title>
+<meta name="description" content="공구·대용량으로 산 고기, 채소, 빵, 치즈를 한 번 먹을 양으로 나누는 소분 단위, 라벨링 방법, 해동 원칙, 버려야 하는 신호까지. 보관기간은 포장 표시와 공식 안내로 확인하는 보수적 체크리스트.">
+<link rel="canonical" href="https://uk-margin-calc.pages.dev/bulk-food-split">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#113c32">
+<meta property="og:type" content="article">
+<meta property="og:title" content="대용량 식품 소분 보관법 — 고기·채소·빵·치즈 체크리스트">
+<meta property="og:description" content="싸게 산 뒤 버리지 않으려면 소분 단위·라벨링·해동 순서가 먼저입니다.">
+<meta property="og:url" content="https://uk-margin-calc.pages.dev/bulk-food-split">
+<meta property="og:site_name" content="욱컴퍼니">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="대용량·공동구매 식품 소분 보관법">
+<meta name="twitter:description" content="고기·채소·빵·치즈 냉동 소분 단위, 라벨링, 해동 원칙, 버리는 신호.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"대용량 식품은 어느 정도씩 소분하면 좋나요?","acceptedAnswer":{"@type":"Answer","text":"한 번 조리할 때 실제로 쓰는 양을 기준으로 나누는 것이 원칙입니다. 가구 인원과 평소 요리량에 맞춰 1회분 봉지를 만들고, 남는 양을 다시 얼리지 않도록 양을 보수적으로 잡으세요."}},
+{"@type":"Question","name":"냉동 식품 보관기간은 어디서 확인하나요?","acceptedAnswer":{"@type":"Answer","text":"제품 포장의 소비기한과 보관방법 표시를 먼저 확인하고, 식품 종류별 기준은 식품의약품안전처 등 공식 안내에서 확인하세요. 개봉·소분 뒤에는 원래 표시와 조건이 달라질 수 있어 더 보수적으로 판단해야 합니다."}},
+{"@type":"Question","name":"해동한 고기를 다시 냉동해도 되나요?","acceptedAnswer":{"@type":"Answer","text":"해동 후 다시 얼리는 것은 품질과 안전 모두 보수적으로 피하는 편이 좋습니다. 처음부터 1회분으로 소분해 필요한 만큼만 해동하고, 해동한 식품은 지체 없이 조리하세요."}},
+{"@type":"Question","name":"냉동실 식품을 버려야 하는 신호는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"포장이 찢어졌거나, 이상한 냄새·끈적임·변색이 있거나, 언제 얼렸는지 알 수 없거나, 해동과 냉동을 반복한 흔적이 있으면 맛보기로 확인하지 말고 버리는 쪽이 안전합니다."}}
+]}
+</script>
+<style>
+:root{--green:#113c32;--green2:#1a5748;--gold:#d9a441;--gold-soft:#f3e3bd;--ivory:#fbf7ec;--paper:#fffdf7;--ink:#1e2a26;--muted:#66736d;--line:#e5dcc4;--danger:#b42318;--danger-bg:#fef3f2;--ok:#067647;--ok-bg:#ecfdf3;--radius:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;background:var(--ivory);color:var(--ink);line-height:1.65;font-size:16px;-webkit-text-size-adjust:100%}
+a{color:var(--green2);text-underline-offset:3px}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 64px}
+header.top{background:var(--green);color:#fff;padding:14px 16px;position:sticky;top:0;z-index:10}
+.top-in{max-width:880px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-weight:800;letter-spacing:-.02em;color:#fff;text-decoration:none}
+.logo span{color:var(--gold)}
+.top nav{display:flex;gap:14px;font-size:.86rem}
+.top nav a{color:#e8f0ec;text-decoration:none}
+.hero{background:linear-gradient(150deg,var(--green) 55%,var(--green2));color:#fff;border-radius:0 0 24px 24px;padding:34px 22px 28px;margin:0 -16px 20px}
+.eyebrow{display:inline-block;background:rgba(217,164,65,.18);color:var(--gold-soft);border:1px solid rgba(217,164,65,.55);padding:3px 10px;border-radius:999px;font-size:.8rem;font-weight:700;margin-bottom:12px}
+h1{font-size:1.75rem;line-height:1.25;letter-spacing:-.03em;margin-bottom:10px}
+h1 em{color:var(--gold);font-style:normal}
+.hero p{color:#dce8e1;font-size:.98rem;max-width:640px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:800;text-decoration:none;font-size:.95rem}
+.btn-gold{background:var(--gold);color:#231a05}
+.btn-ghost{border:1px solid rgba(255,255,255,.5);color:#fff}
+section.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px 18px;margin:16px 0;box-shadow:0 2px 10px rgba(17,60,50,.05)}
+h2{font-size:1.28rem;letter-spacing:-.02em;color:var(--green);margin-bottom:6px;display:flex;gap:8px;align-items:baseline}
+h2 .no{color:var(--gold);font-size:.95rem;font-weight:900}
+.lead{color:var(--muted);font-size:.94rem;margin-bottom:14px}
+h3{font-size:1.02rem;color:var(--green);margin:18px 0 6px}
+p{margin:8px 0}
+ul.plain{padding-left:20px}ul.plain li{margin:6px 0}
+ol.steps{list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:12px 0 12px 48px;border-bottom:1px dashed var(--line)}
+ol.steps li:last-child{border-bottom:0}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:12px;width:32px;height:32px;border-radius:50%;background:var(--green);color:var(--gold);font-weight:900;display:grid;place-items:center}
+ol.steps b{display:block}ol.steps span{color:var(--muted);font-size:.92rem}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px -4px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+th{background:var(--green);color:#fff;font-weight:700}
+th.gold{background:var(--gold);color:#231a05}
+tr:nth-child(even) td{background:#f7f1de}
+.check-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.progress{height:10px;background:#eee3c8;border-radius:999px;overflow:hidden;margin:12px 0}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--green2));transition:width .3s}
+.checklist{list-style:none}
+.checklist li{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#fff}
+.checklist label{display:flex;gap:12px;padding:13px 14px;cursor:pointer;align-items:flex-start}
+.checklist input{width:22px;height:22px;accent-color:var(--green);flex:none;margin-top:2px}
+.checklist b{display:block}.checklist span{color:var(--muted);font-size:.9rem}
+.checklist li.done{border-color:var(--gold);background:#fdf6e0}
+.verdict{border-radius:12px;padding:15px 16px;margin:14px 0;font-weight:700;display:none}
+.verdict.show{display:block}
+.verdict.good{background:var(--ok-bg);color:var(--ok);border:1px solid #a6f4c5}
+.verdict.mid{background:#fffaeb;color:#b54708;border:1px solid #fedf89}
+.callout{border-radius:12px;padding:15px 16px;margin:14px 0;font-size:.94rem}
+.callout.danger{background:var(--danger-bg);border:1px solid #fecdca}
+.callout.warn{background:#fffaeb;border:1px solid #fedf89}
+.callout.info{background:#eef6f2;border:1px solid #b9d8ca}
+.callout b.title{display:block;margin-bottom:4px}
+.tag{display:inline-block;font-size:.75rem;font-weight:800;padding:2px 8px;border-radius:999px;vertical-align:middle}
+.tag.unverified{background:#eee;color:#555;border:1px dashed #999}
+.tag.official{background:var(--gold-soft);color:#7a5a12}
+.label-demo{background:#fff;border:2px dashed var(--gold);border-radius:12px;padding:16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.95rem;line-height:1.9}
+details{border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin:8px 0;background:#fff}
+summary{font-weight:800;color:var(--green);cursor:pointer}
+details p{color:var(--muted);font-size:.94rem}
+.links{display:grid;gap:10px}
+@media(min-width:640px){.links{grid-template-columns:1fr 1fr}h1{font-size:2.2rem}.hero{padding:44px 34px 36px}section.card{padding:28px 26px}}
+.links a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.links a b{color:var(--green);display:block}.links a span{color:var(--muted);font-size:.88rem}
+footer{color:var(--muted);font-size:.85rem;text-align:center;padding:24px 16px 8px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.toc a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:.87rem;font-weight:700;text-decoration:none;color:var(--green)}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+<a class="logo" href="https://uk-margin-calc.pages.dev/">욱<span>컴퍼니</span></a>
+<nav><a href="/group-buy">공동구매 가이드</a><a href="/food-storage-period">식품 보관기간</a></nav>
+</div></header>
+
+<div class="wrap">
+<div class="hero">
+<span class="eyebrow">공구·쇼핑 / 생활 · 냉동 소분</span>
+<h1>대용량으로 싸게 샀다면,<br><em>소분</em>에서 승부가 납니다</h1>
+<p>고기·채소·빵·치즈를 통째로 얼리면 꺼낼 때마다 해동과 재냉동을 반복하게 됩니다. 한 번 먹을 양으로 나누고, 라벨을 붙이고, 먼저 넣은 것부터 쓰는 것 — 그 세 가지가 공구 식품을 버리지 않는 방법입니다.</p>
+<div class="hero-cta">
+<a class="btn btn-gold" href="#checklist">소분 체크리스트 시작</a>
+<a class="btn btn-ghost" href="#discard">버리는 신호 먼저 보기</a>
+</div>
+</div>
+
+<nav class="toc" aria-label="목차">
+<a href="#checklist">16가지 체크</a><a href="#units">식품별 소분 단위</a><a href="#label">라벨링</a><a href="#thaw">해동 원칙</a><a href="#discard">버리는 신호</a><a href="#faq">자주 묻는 질문</a>
+</nav>
+
+<section class="card">
+<h2><span class="no">00</span> 먼저, 보관기간은 여기서 단정하지 않습니다</h2>
+<p class="lead">식품마다, 제품마다, 개봉 여부마다 기준이 다릅니다. 이 페이지는 소분·라벨·해동 <b>방법</b>을 다루고, 기간 수치는 아래 순서로 확인하세요.</p>
+<ol class="steps">
+<li><b>제품 포장 표시 먼저</b><span>소비기한과 보관방법(냉장·냉동 여부)을 포장에서 확인합니다. 소분 전에 원래 표시를 사진으로 남겨 두면 라벨에 옮겨 적기 쉽습니다.</span></li>
+<li><b>식품별 공식 안내 확인</b><span>식품 종류별 보관 기준은 식품의약품안전처 등 공식 안내에서 확인하세요. <a href="/food-storage-period">식품 보관기간 페이지</a>도 함께 참고하세요.</span></li>
+<li><b>개봉·소분 뒤에는 더 보수적으로</b><span>개봉하고 옮겨 담은 뒤에는 원래 포장 조건과 달라질 수 있습니다. 기간을 넉넉히 잡지 말고, 먼저 먹을 순서로 배치하세요.</span></li>
+</ol>
+<div class="callout warn"><b class="title">⚠️ “냉동하면 무한정”은 아닙니다</b>얼려 두는 동안에도 품질은 서서히 떨어지고, 포장 상태와 냉동실 여닫는 빈도에 따라 달라집니다. 오래 둘 계획이라면 공식 안내로 기간을 확인한 뒤 구매량을 정하세요.</div>
+</section>
+
+<section class="card" id="checklist">
+<div class="check-head">
+<div><h2><span class="no">01</span> 소분 체크리스트 16가지</h2>
+<p class="lead" style="margin-bottom:0">구매 직후 → 소분 → 라벨 → 냉동실 배치 → 꺼낼 때 순서입니다.</p></div>
+<strong id="checkCount">0 / 16</strong>
+</div>
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<h3>구매 직후 (1~3)</h3>
+<ul class="checklist">
+<li><label><input type="checkbox"><span><b>1. 포장의 소비기한·보관방법을 확인하고 사진으로 남겼다</b><span>소분하면 원래 표시가 사라지므로 라벨에 옮길 정보를 먼저 확보</span></span></label></li>
+<li><label><input type="checkbox"><span><b>2. 냉동 가능한 식품인지, 냉장이 맞는 식품인지 구분했다</b><span>모든 식품이 냉동에 적합한 것은 아님. 포장 표시와 공식 안내 확인</span></span></label></li>
+<li><label><input type="checkbox"><span><b>3. 냉동실에 들어갈 공간을 먼저 비웠다</b><span>소분 봉지를 납작하게 쌓을 자리와 먼저 먹을 칸을 확보</span></span></label></li>
+</ul>
+
+<h3>소분할 때 (4~8)</h3>
+<ul class="checklist">
+<li><label><input type="checkbox"><span><b>4. 한 번 조리할 양(1회분)으로 나눴다</b><span>가구 인원·평소 요리량 기준. 해동 후 남는 양이 없도록 보수적으로</span></span></label></li>
+<li><label><input type="checkbox"><span><b>5. 손·도마·칼을 씻고, 생고기와 채소 도구를 구분했다</b><span>교차오염 방지. 생고기 작업 뒤에는 도구와 손을 다시 씻기</span></span></label></li>
+<li><label><input type="checkbox"><span><b>6. 물기를 제거하고 공기를 최대한 빼서 밀봉했다</b><span>수분과 공기가 많을수록 냉동 화상(표면 건조·변색)이 생기기 쉬움</span></span></label></li>
+<li><label><input type="checkbox"><span><b>7. 납작하게 펴서 얼릴 모양으로 만들었다</b><span>두꺼운 덩어리보다 빨리 얼고 빨리 해동되며 공간도 적게 차지</span></span></label></li>
+<li><label><input type="checkbox"><span><b>8. 용도별로 나눴다</b><span>예: 볶음용·국물용·구이용처럼 쓸 요리를 정해 두면 꺼낼 때 고민이 줄어듦</span></span></label></li>
+</ul>
+
+<h3>라벨과 배치 (9~12)</h3>
+<ul class="checklist">
+<li><label><input type="checkbox"><span><b>9. 식품명·소분 날짜·양·용도를 라벨에 적었다</b><span>날짜 없는 봉지는 결국 정체불명이 됨 (아래 03 라벨 예시)</span></span></label></li>
+<li><label><input type="checkbox"><span><b>10. 원래 소비기한을 라벨에 함께 적었다</b><span>포장 표시를 옮겨 적어 판단 기준을 잃지 않기</span></span></label></li>
+<li><label><input type="checkbox"><span><b>11. 먼저 먹을 것을 앞·위, 새것은 뒤·아래에 뒀다</b><span>먼저 넣은 것부터 쓰는 선입선출 배치</span></span></label></li>
+<li><label><input type="checkbox"><span><b>12. 냉동실 목록을 한곳에 적어 뒀다</b><span>메모앱·냉장고 메모 등. 중복 구매와 방치를 막는 가장 쉬운 장치</span></span></label></li>
+</ul>
+
+<h3>꺼낼 때 (13~16)</h3>
+<ul class="checklist">
+<li><label><input type="checkbox"><span><b>13. 필요한 봉지만 꺼냈다</b><span>전체를 꺼내 녹였다가 다시 넣는 일을 피하기</span></span></label></li>
+<li><label><input type="checkbox"><span><b>14. 해동 방법을 식품에 맞게 골랐다</b><span>냉장 해동을 기본으로, 실온에 오래 방치하지 않기 (아래 04)</span></span></label></li>
+<li><label><input type="checkbox"><span><b>15. 해동한 식품은 다시 얼리지 않고 조리했다</b><span>남을 것 같으면 처음 소분 단위를 줄이는 쪽으로 조정</span></span></label></li>
+<li><label><input type="checkbox"><span><b>16. 이상 신호가 있으면 맛보지 않고 버렸다</b><span>냄새·끈적임·변색·날짜 불명은 보수적으로 폐기 (아래 05)</span></span></label></li>
+</ul>
+
+<div class="verdict" id="verdict" role="status" aria-live="polite"></div>
+</section>
+
+<section class="card" id="units">
+<h2><span class="no">02</span> 식품별 소분 단위 — 고기·채소·빵·치즈</h2>
+<p class="lead">공통 원칙은 <b>1회 조리량</b>입니다. 아래는 나누는 방식의 예시이며, 실제 양은 가구 인원과 요리 습관에 맞추세요. 보관기간은 포장 표시와 공식 안내로 확인하세요.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>식품</th><th>소분 단위 잡는 법</th><th>손질·포장 포인트</th><th class="gold">주의</th></tr></thead>
+<tbody>
+<tr><td><b>고기 (덩어리·슬라이스)</b></td><td>한 번 구이·볶음·국에 쓸 양씩. 용도(구이/볶음/국물)를 봉지마다 구분</td><td>키친타월로 표면 수분 제거, 공기 빼고 납작하게 밀봉. 슬라이스는 겹치지 않게 펴기</td><td>생고기는 채소와 도구·보관 위치 구분. 해동 후 재냉동 피하기</td></tr>
+<tr><td><b>다짐육</b></td><td>요리 1회분씩 납작한 판 모양으로</td><td>봉지에 넣고 평평하게 눌러 두께를 고르게. 필요한 만큼 부러뜨려 쓰기 쉬움</td><td>표면적이 넓어 품질 변화가 빠를 수 있어 먼저 먹는 순서로 배치</td></tr>
+<tr><td><b>채소</b></td><td>요리별 손질 크기로 썰어 1회분씩</td><td>씻은 뒤 물기를 충분히 제거. 종류에 따라 데치기가 필요한 경우가 있어 식품별 공식 안내 확인</td><td>생으로 먹는 용도와 익혀 먹는 용도를 라벨에 구분. 해동 후 식감이 달라질 수 있음</td></tr>
+<tr><td><b>빵 (식빵·베이글 등)</b></td><td>한 번 먹을 장수·개수씩</td><td>장마다 분리해 붙지 않게, 공기 빼고 밀봉. 통째로 얼리면 꺼낼 때마다 전체가 녹음</td><td>해동 후에는 바로 먹기. 반복 해동하면 마르고 식감이 떨어짐</td></tr>
+<tr><td><b>치즈 (슬라이스·블록·슈레드)</b></td><td>슬라이스는 장 단위, 블록은 1회 사용량, 슈레드는 한 줌 단위</td><td>슬라이스 사이 분리, 블록은 잘라서 밀봉. 가열용·생식용 용도 구분</td><td>종류에 따라 냉동 후 식감이 달라질 수 있음. 포장 표시의 보관방법 우선</td></tr>
+<tr><td><b>양념·소스류 대용량</b></td><td>한 번 쓸 양씩 작은 용기·봉지로</td><td>납작하게 얼리면 필요한 만큼 떼어 쓰기 쉬움. 라벨에 개봉 날짜 기록</td><td>제품별 개봉 후 보관 기준이 다르므로 포장 표시 확인</td></tr>
+</tbody></table></div>
+<div class="callout info"><b class="title">💡 소분 단위가 애매할 때</b>“우리 집에서 이 요리를 하면 한 번에 얼마나 쓰지?”를 떠올리세요. 부족하면 봉지 두 개를 꺼내면 되지만, 남으면 재냉동 고민이 생깁니다. <b>조금 작게 나누는 쪽</b>이 보수적이고 안전합니다.</div>
+</section>
+
+<section class="card" id="label">
+<h2><span class="no">03</span> 라벨링 — 날짜 없는 봉지는 버려집니다</h2>
+<p class="lead">냉동실 속 봉지는 한 달만 지나도 다 비슷해 보입니다. 라벨 네 가지만 적으면 선입선출이 됩니다.</p>
+<div class="label-demo">
+식품명: 돼지고기 앞다리 (볶음용)<br>
+소분일: 2026-12-17　양: 1회분<br>
+원래 소비기한: (포장 표시 옮겨 적기)<br>
+메모: 먼저 먹기 / 해동 후 재냉동 금지
+</div>
+<ul class="plain">
+<li><b>식품명 + 용도</b> — “고기”가 아니라 “닭가슴살(샐러드용)”처럼 구체적으로</li>
+<li><b>소분 날짜</b> — 먼저 넣은 것부터 먹는 기준</li>
+<li><b>원래 소비기한</b> — 포장 표시를 옮겨 적기. 판단이 애매하면 공식 안내 확인</li>
+<li><b>양</b> — 1회분인지, 몇 인분인지</li>
+</ul>
+<p>마스킹테이프+유성펜이면 충분합니다. 테이프가 잘 떨어지는 봉지라면 봉지 자체에 직접 적으세요. 냉동실 목록(메모앱·냉장고 메모)과 함께 쓰면 중복 구매를 막을 수 있습니다.</p>
+</section>
+
+<section class="card" id="thaw">
+<h2><span class="no">04</span> 해동 원칙</h2>
+<ol class="steps">
+<li><b>냉장 해동을 기본으로</b><span>먹을 전날 냉장실로 옮겨 천천히 녹입니다. 아래에 접시·용기를 받쳐 녹은 물이 다른 식품에 닿지 않게 하세요.</span></li>
+<li><b>실온에 오래 두지 않기</b><span>겉만 녹고 속은 언 상태로 오래 방치하면 품질과 안전 모두 불리합니다. 급하면 밀봉한 채 찬물에 담그거나 전자레인지 해동 기능을 쓰고, 그 경우 지체 없이 조리하세요.</span></li>
+<li><b>해동한 식품은 바로 조리</b><span>해동 후 다시 얼리는 것은 보수적으로 피합니다. 남는 양이 반복되면 소분 단위를 줄이세요.</span></li>
+<li><b>빵·치즈는 용도에 맞게</b><span>빵은 먹을 만큼만 꺼내 바로 굽거나 해동하고, 치즈는 가열 요리에 바로 넣는 등 용도에 맞춰 꺼내세요. 종류별 방법은 포장 표시를 우선합니다.</span></li>
+<li><b>해동 중 냄새·상태 확인</b><span>이상한 냄새, 끈적임, 심한 변색이 있으면 조리로 해결하려 하지 말고 버리세요.</span></li>
+</ol>
+</section>
+
+<section class="card" id="discard">
+<h2><span class="no">05</span> 버리는 신호 — 아까워도 멈추세요</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>신호</th><th>왜 위험한가</th><th class="gold">대응</th></tr></thead>
+<tbody>
+<tr><td><b>언제 얼렸는지 모름</b></td><td>기간 판단 기준이 없음</td><td>라벨 없는 오래된 봉지는 보수적으로 폐기. 다음부터 라벨 필수</td></tr>
+<tr><td><b>이상한 냄새·끈적임</b></td><td>변질 신호일 수 있음</td><td>맛보기로 확인하지 말고 버리기</td></tr>
+<tr><td><b>심한 변색·표면 건조(냉동 화상)</b></td><td>품질 저하. 다른 신호와 겹치면 더 보수적으로</td><td>냄새·날짜와 함께 판단, 애매하면 폐기</td></tr>
+<tr><td><b>포장이 찢어짐·밀봉 풀림</b></td><td>공기·냄새·오염에 노출됐을 수 있음</td><td>노출 기간을 모르면 폐기 쪽으로</td></tr>
+<tr><td><b>해동과 냉동을 반복한 흔적</b></td><td>품질·안전 모두 불리</td><td>다시 얼리지 말고, 상태가 의심되면 폐기</td></tr>
+<tr><td><b>정전·냉동실 고장으로 녹았던 식품</b></td><td>녹은 시간과 온도를 알기 어려움</td><td>공식 안내를 확인하고, 판단이 서지 않으면 폐기</td></tr>
+<tr><td><b>원래 소비기한이 한참 지남</b></td><td>포장 기준을 벗어남</td><td>식품별 공식 안내로 확인하되 보수적으로 판단</td></tr>
+</tbody></table></div>
+<div class="callout danger"><b class="title">🚩 “아까우니까”가 가장 비싼 판단입니다</b>공구로 아낀 금액보다, 상한 식품으로 아픈 비용이 큽니다. 의심되면 버리고, 다음 구매량을 줄이는 쪽으로 조정하세요. 그게 진짜 절약입니다.</div>
+</section>
+
+<section class="card" id="faq">
+<h2><span class="no">06</span> 자주 묻는 질문</h2>
+<details><summary>보관기간을 정확히 알고 싶어요. 이 페이지에 왜 수치가 없나요?</summary><p>식품·제품·개봉 여부에 따라 기준이 달라 하나의 수치로 단정하면 오히려 위험합니다. 제품 포장의 소비기한·보관방법 표시를 먼저 확인하고, 식품 종류별 기준은 식품의약품안전처 등 공식 안내에서 확인하세요. <a href="/food-storage-period">식품 보관기간 페이지</a>도 함께 보세요.</p></details>
+<details><summary>공구로 산 식품이 너무 많아요. 다 얼리면 되나요?</summary><p>냉동이 맞는 식품인지 포장 표시부터 확인하세요. 냉동실 공간과 먹는 속도를 넘어서면 결국 버리게 됩니다. 다음 공구 전에는 <a href="/group-buy-checklist">공동구매 참여 전 체크리스트</a>의 “묶음 수량을 다 쓸 수 있는가” 항목을 먼저 점검하세요.</p></details>
+<details><summary>채소는 씻어서 얼려도 되나요?</summary><p>종류에 따라 손질·데치기 여부가 다릅니다. 공통으로는 물기를 충분히 제거하고 1회분씩 밀봉하는 것이 좋고, 세부 방법은 식품별 공식 안내를 확인하세요. 해동 후 식감이 달라질 수 있어 익혀 먹는 용도로 나누는 편이 무난합니다.</p></details>
+<details><summary>치즈를 얼리면 맛이 달라지나요?</summary><p>종류에 따라 식감이 달라질 수 있습니다. 가열 요리에 쓸 양과 그대로 먹을 양을 구분해 라벨에 적어 두고, 포장 표시의 보관방법을 우선하세요.</p></details>
+<details><summary>해동했는데 요리를 못 하게 됐어요. 다시 얼려도 되나요?</summary><p>보수적으로는 피하는 편이 좋습니다. 가능하다면 그날 조리해 먹고, 상태가 의심되면 버리세요. 반복된다면 소분 단위를 더 작게 나누는 것이 근본 해결입니다.</p></details>
+</section>
+
+<section class="card">
+<h2><span class="no">07</span> 함께 보면 좋은 욱컴퍼니 페이지</h2>
+<div class="links">
+<a href="/group-buy"><b>공동구매 똑똑하게 참여하기</b><span>가격 비교 방법·총비용 계산·비교표</span></a>
+<a href="/group-buy-checklist"><b>공동구매 참여 전 체크리스트</b><span>판매자 확인·입금·배송·환불·사기 신호 18가지</span></a>
+<a href="/food-storage-period"><b>식품 보관기간 확인하기</b><span>식품별 보관 기준과 공식 확인 경로</span></a>
+<a href="/"><b>셀러 마진 계산기</b><span>스마트스토어·쿠팡 판매 마진 계산</span></a>
+</div>
+</section>
+
+<div class="callout warn"><b class="title">안내</b>이 페이지는 소분·라벨링·해동의 일반 방법을 정리한 생활 정보이며, 식품별 보관기간 수치는 단정하지 않았습니다. 제품 포장의 소비기한·보관방법 표시와 식품의약품안전처 등 공식 안내를 우선 확인하세요. 상태가 의심되는 식품은 먹지 않는 쪽이 안전합니다.</div>
+</div>
+
+<footer>욱컴퍼니 · <a href="https://uk-margin-calc.pages.dev/">uk-margin-calc.pages.dev</a> · 인스타그램 <a href="https://www.instagram.com/ukcompany.tools" target="_blank" rel="noopener">@ukcompany.tools</a> · <a href="/privacy">개인정보처리방침</a></footer>
+
+<script>
+(function(){
+var boxes=document.querySelectorAll('.checklist input[type=checkbox]');
+var count=document.getElementById('checkCount');
+var bar=document.getElementById('progressBar');
+var verdict=document.getElementById('verdict');
+function update(){
+  var done=0;
+  boxes.forEach(function(b){ if(b.checked) done++; b.closest('li').classList.toggle('done',b.checked); });
+  count.textContent=done+' / '+boxes.length;
+  bar.style.width=(boxes.length?done/boxes.length*100:0)+'%';
+  verdict.className='verdict show '+(done===boxes.length?'good':'mid');
+  if(done===boxes.length){
+    verdict.textContent='16가지 모두 확인했습니다. 라벨 날짜와 냉동실 목록까지 챙겼다면, 이제 먼저 넣은 것부터 먹는 일만 남았습니다.';
+  }else if(done===0){
+    verdict.textContent='아직 시작 전입니다. 포장 표시 확인(1번)부터 시작하세요.';
+  }else{
+    verdict.textContent=done+'가지 확인, '+(boxes.length-done)+'가지 남았습니다. 특히 라벨 날짜(9번)와 재냉동 금지(15번)는 건너뛰지 마세요.';
+  }
+}
+boxes.forEach(function(b){ b.addEventListener('change',update); });
+update();
+})();
+</script>
+</body>
+</html>
