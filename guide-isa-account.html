@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISA 계좌 가이드 — 비과세 200만·400만 원, 절세액 계산과 가입 체크리스트 | 욱컴퍼니 셀러 도구</title><meta name="description" content="ISA 비과세 한도(일반형 200만 원·서민형 400만 원), 연 2,000만 원 납입한도와 3년 의무기간, 절세액 추정 계산기를 정리했습니다.">
+<link rel="canonical" href="https://uk-margin-calc.pages.dev/guide-isa-account">
+<meta property="og:type" content="article"><meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="ISA 계좌 가이드 — 비과세 200만·400만 원, 절세액 계산과 가입 체크리스트"><meta property="og:description" content="ISA 비과세 한도(일반형 200만 원·서민형 400만 원), 연 2,000만 원 납입한도와 3년 의무기간, 절세액 추정 계산기를 정리했습니다.">
+<meta property="og:url" content="https://uk-margin-calc.pages.dev/guide-isa-account">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ISA 한도를 연말까지 꼭 채워야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. 못 채운 납입 한도는 다음 해로 이월됩니다. 마감 있는 연금저축·IRP를 먼저 챙기는 순서가 합리적입니다."}}, {"@type": "Question", "name": "서민형 기준은 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "직전 과세기간 총급여 5,000만 원 이하 또는 종합소득금액 3,800만 원 이하가 기준입니다. 가입·연장 시점에 판정됩니다."}}, {"@type": "Question", "name": "3년 전에 해지하면요?", "acceptedAnswer": {"@type": "Answer", "text": "받은 세제 혜택이 추징됩니다. 납입 원금 범위 중도 인출과 해지는 다르니 금융사 안내로 구분해 확인하세요."}}, {"@type": "Question", "name": "주식 매매차익도 비과세 혜택이 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "원래 비과세인 소득은 ISA에 담아도 추가 절세가 없을 수 있습니다. 이자·배당 등 과세 소득 중심으로 설계하는 것이 일반적입니다."}}]}</script>
+<style>:root{--green:#113c32;--gold:#d9a441;--ink:#1c2422;--sub:#5d6b66;--line:#e2e8e4;--bg:#f6f8f7;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 56px}
+nav.top{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}nav.top a{font-size:.85rem;color:var(--green);text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px}
+.hero{background:var(--green);color:#fff;border-radius:18px;padding:26px 22px;border-bottom:5px solid var(--gold)}
+.hero .k{color:var(--gold);font-weight:700;font-size:.85rem;letter-spacing:.04em}.hero h1{margin:6px 0 8px;font-size:1.55rem;line-height:1.35}.hero p{margin:0;color:#d8e6e0;font-size:.95rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:16px}
+h2{font-size:1.2rem;margin:0 0 10px;color:var(--green)}h3{font-size:1.02rem;margin:18px 0 6px}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin:10px 0}th,td{border:1px solid var(--line);padding:9px;text-align:left}th{background:#eef4f1}
+.toc a{display:block;color:var(--green);text-decoration:none;padding:7px 0;border-bottom:1px dashed var(--line)}
+.callout{background:#fdf6e7;border-left:5px solid var(--gold);padding:14px 16px;border-radius:10px;margin:14px 0}
+.warn{background:#fdf0ec;border-left:5px solid #c0532f;padding:14px 16px;border-radius:10px;margin:14px 0}
+label{display:block;font-size:.9rem;margin:12px 0 4px;font-weight:600}input,select{width:100%;padding:12px;border:1px solid #c9d4ce;border-radius:10px;font-size:1rem}
+button{width:100%;margin-top:16px;padding:14px;border:0;border-radius:12px;background:var(--green);color:#fff;font-size:1rem;font-weight:700;cursor:pointer}
+.result{margin-top:14px;background:#eef4f1;border-radius:12px;padding:16px;font-weight:700;color:var(--green);white-space:pre-line}
+.check{list-style:none;padding:0;margin:0}.check li{padding:10px 0;border-bottom:1px solid var(--line)}.check input{width:auto;margin-right:10px;transform:scale(1.25)}
+.progress{height:10px;background:#e6ece8;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:var(--gold);transition:.3s}
+details{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:10px;background:#fff}summary{font-weight:700;cursor:pointer;color:var(--green)}
+.rel{display:grid;grid-template-columns:1fr;gap:10px}@media(min-width:560px){.rel{grid-template-columns:1fr 1fr}}
+.rel a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff}.rel b{color:var(--green)}.rel span{display:block;color:var(--sub);font-size:.88rem;margin-top:4px}
+.small{font-size:.85rem;color:var(--sub)}footer{margin-top:24px;color:var(--sub);font-size:.85rem;text-align:center}
+.sticky{position:sticky;bottom:12px;margin-top:18px}.sticky a{display:block;text-align:center;background:var(--gold);color:#231a05;font-weight:800;text-decoration:none;padding:15px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+</style></head><body><div class="wrap">
+<nav class="top"><a href="https://uk-margin-calc.pages.dev/">홈</a><a href="https://uk-margin-calc.pages.dev/guide-yearend-tax">연말정산</a><a href="https://uk-margin-calc.pages.dev/guide-car-tax">자동차세 연납</a><a href="https://uk-margin-calc.pages.dev/hometown-donation">고향사랑기부</a><a href="https://uk-margin-calc.pages.dev/salary">연봉 실수령액</a></nav>
+<header class="hero"><div class="k">셀러·직장인 · 절세 계좌</div><h1>ISA 계좌 가이드 — 비과세 200만·400만 원, 절세액 계산과 가입 체크리스트</h1><p>비과세는 원금이 아니라 순이익에 붙습니다. 숫자 4개부터 확인하세요.</p></header>
+<section class="card toc"><h2>목차 — 눌러서 바로 이동</h2><a href="#s1">1. 핵심 숫자 4개</a><a href="#s2">2. 절세액 추정 계산기</a><a href="#s3">3. 가입 전 따질 것</a><a href="#s4">4. 시작 체크리스트</a><a href="#s5">5. 연말 자금 배분 순서</a></section>
+
+<section class="card" id="s1"><h2>1. ISA 핵심 숫자 4개</h2>
+<table><tr><th>항목</th><th>기준</th></tr>
+<tr><td>비과세 한도 (순이익 기준)</td><td>일반형 <b>200만 원</b> · 서민형/농어민형 <b>400만 원</b></td></tr>
+<tr><td>한도 초과분 세율</td><td>9.9% 분리과세</td></tr>
+<tr><td>납입 한도</td><td>연 2,000만 원 · 총 1억 원 (못 채운 한도 이월)</td></tr>
+<tr><td>의무 기간</td><td>3년 (중도 해지 시 세제 혜택 추징)</td></tr></table>
+<p class="small">근거: 조세특례제한법 제91조의18. 2026-12-17 검색으로 2차 출처 다수 일치 확인. 한도 확대·신규 제도 논의는 확정 전까지 <b>미확인</b>으로 취급하고, 가입 금융사 안내로 현재 적용 한도를 확인하세요.</p>
+<div class="callout"><b>핵심 오해:</b> 비과세는 넣은 돈(원금)이 아니라 계좌 안에서 난 <b>순이익</b>에 붙습니다. 그리고 매년 새로 생기는 한도가 아니라 해지 시점에 한 번 적용됩니다.</div></section>
+<section class="card" id="s2"><h2>2. 절세액 추정 계산기</h2>
+<label>예상 순이익 (만 원)</label><input id="i1" type="number" inputmode="numeric" placeholder="예: 300">
+<label>유형</label><select id="i2"><option value="200">일반형 (비과세 200만 원)</option><option value="400">서민형·농어민형 (비과세 400만 원)</option></select>
+<button onclick="calcI()">ISA 세금 vs 일반 과세 비교</button><div class="result" id="ir">입력 후 버튼을 눌러주세요.</div>
+<script>function calcI(){let p=+document.getElementById('i1').value||0,lim=+document.getElementById('i2').value;
+let isa=Math.max(0,p-lim)*0.099,gen=p*0.154;
+document.getElementById('ir').textContent='ISA 세금: 약 '+Math.round(isa*10000).toLocaleString()+'원\n일반 이자·배당 과세(15.4% 가정): 약 '+Math.round(gen*10000).toLocaleString()+'원\n차이: 약 '+Math.round((gen-isa)*10000).toLocaleString()+'원 절세 추정\n※ 순이익 전액이 과세 대상 소득이라는 단순 가정입니다.';}</script>
+<p class="small">국내 상장주식 매매차익 등 원래 비과세인 소득은 ISA에 담아도 추가 혜택이 없을 수 있습니다. 담을 상품의 과세 여부부터 확인하세요.</p></section>
+<section class="card" id="s3"><h2>3. 가입 전 따질 것</h2>
+<h3>서민형 해당 여부</h3><p>직전 과세기간 총급여 5,000만 원 이하 또는 종합소득금액 3,800만 원 이하이면 서민형으로 비과세 한도가 400만 원입니다. 가입·연장 시점 기준으로 판정되니 소득 확인 서류 절차를 금융사에 물어보세요.</p>
+<h3>3년 묶이는 돈인가</h3><p>납입 원금 범위 중도 인출은 가능하지만, 3년 안에 해지하면 혜택이 추징됩니다. 비상금과 투자금을 분리한 뒤 여유 자금으로 시작하세요.</p>
+<h3>연금계좌 이전 연계</h3><p>의무 기간 후 만기 자금을 연금계좌로 이전하면 추가 세액공제 연계가 거론됩니다(전환액의 일정 비율·상한 조건 있음 — <b>미확인</b>, 이전 시점 국세청 안내로 확인). <a href="https://uk-margin-calc.pages.dev/guide-pension-irp">연금저축·IRP 가이드</a>와 함께 설계하면 좋습니다.</p></section>
+<section class="card" id="s4"><h2>4. ISA 시작 체크리스트</h2><div class="progress"><i id="bar"></i></div><p class="small" id="bartxt">0 / 7 완료</p><ul class="check"><li><label style="margin:0;font-weight:400"><input type="checkbox">서민형 해당 여부 확인 (직전 해 총급여·종합소득금액)</label></li><li><label style="margin:0;font-weight:400"><input type="checkbox">3년 이상 묶어둘 수 있는 여유 자금인지 분리</label></li><li><label style="margin:0;font-weight:400"><input type="checkbox">담을 상품의 과세 여부 확인 (이자·배당 중심인지)</label></li><li><label style="margin:0;font-weight:400"><input type="checkbox">금융사별 수수료·상품 범위 비교 (특정 사 추천 아님)</label></li><li><label style="margin:0;font-weight:400"><input type="checkbox">연 납입 계획 세우기 — 한도는 이월되니 무리한 연말 몰빵 금지</label></li><li><label style="margin:0;font-weight:400"><input type="checkbox">가입일·의무기간 종료일 캘린더 등록</label></li><li><label style="margin:0;font-weight:400"><input type="checkbox">만기 시 연금계좌 이전 여부 미리 메모</label></li></ul></section>
+<section class="card" id="s5"><h2>5. 연말 자금 배분 순서 예시</h2>
+<table><tr><th>순서</th><th>이유</th></tr>
+<tr><td>1. 연금저축·IRP 한도</td><td>12월 31일 마감이 있는 세액공제부터</td></tr>
+<tr><td>2. 고향사랑기부 10만 원</td><td>세액공제+답례품, 역시 연말 마감</td></tr>
+<tr><td>3. ISA 납입</td><td>한도가 이월돼 연말에 쫓기지 않아도 됨</td></tr></table>
+<p>마감 있는 것부터, 이월되는 것은 나중에 — 이 순서만 지켜도 연말 자금 배분 실수가 줄어듭니다.</p></section>
+
+<section class="card"><h2>자주 묻는 질문</h2><details><summary>ISA 한도를 연말까지 꼭 채워야 하나요?</summary><p>아닙니다. 못 채운 납입 한도는 다음 해로 이월됩니다. 마감 있는 연금저축·IRP를 먼저 챙기는 순서가 합리적입니다.</p></details><details><summary>서민형 기준은 무엇인가요?</summary><p>직전 과세기간 총급여 5,000만 원 이하 또는 종합소득금액 3,800만 원 이하가 기준입니다. 가입·연장 시점에 판정됩니다.</p></details><details><summary>3년 전에 해지하면요?</summary><p>받은 세제 혜택이 추징됩니다. 납입 원금 범위 중도 인출과 해지는 다르니 금융사 안내로 구분해 확인하세요.</p></details><details><summary>주식 매매차익도 비과세 혜택이 있나요?</summary><p>원래 비과세인 소득은 ISA에 담아도 추가 절세가 없을 수 있습니다. 이자·배당 등 과세 소득 중심으로 설계하는 것이 일반적입니다.</p></details></section>
+<section class="card"><h2>같이 보면 돈이 되는 글</h2><div class="rel"><a href="https://uk-margin-calc.pages.dev/guide-pension-irp"><b>연금저축·IRP 가이드</b><span>12월 31일 마감 세액공제</span></a><a href="https://uk-margin-calc.pages.dev/hometown-donation"><b>고향사랑기부 비교</b><span>10만 원 기부 세액공제+답례품</span></a><a href="https://uk-margin-calc.pages.dev/guide-yearend-tax"><b>연말정산 가이드</b><span>카드공제·자녀공제 총정리</span></a><a href="https://uk-margin-calc.pages.dev/salary"><b>연봉 실수령액 계산기</b><span>서민형 소득 구간 확인</span></a></div></section>
+<div class="sticky"><a href="#s2">내 절세액 바로 계산하기 ↑</a></div>
+<footer>욱컴퍼니 셀러 도구 · 본 페이지는 일반 정보이며 세무·보험 자문이 아닙니다. 최종 조건은 국세청·금융회사·보험사 공식 안내로 확인하세요.<br>기준일 2026-12-17 · 미확인 수치는 본문에 표시했습니다.</footer>
+</div><script>
+document.querySelectorAll('.check input').forEach(c=>c.addEventListener('change',()=>{
+ const all=[...document.querySelectorAll('.check input')];const done=all.filter(x=>x.checked).length;
+ const bar=document.getElementById('bar'),txt=document.getElementById('bartxt');
+ if(bar){bar.style.width=(all.length?done/all.length*100:0)+'%';txt.textContent=done+' / '+all.length+' 완료'+(done===all.length?' — 전부 챙겼어요!':'');}
+}));
+</script></body></html>
