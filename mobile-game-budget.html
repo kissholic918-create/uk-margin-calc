@@ -1,262 +1,117 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>무과금·소과금 과금 가이드 — 월예산 정하기와 확률표 확인법 | 욱컴퍼니</title>
-<meta name="description" content="모바일게임 무과금·소과금 월예산 정하는 법, 확률형 아이템 확률표 확인 위치와 읽는 법, 뽑기 확률 계산 예시를 정리했습니다. 확률 공개 의무는 문화체육관광부 공식 발표를 근거로 표기합니다.">
-<meta name="keywords" content="무과금, 소과금, 게임 과금 예산, 확률형 아이템, 확률표 확인, 뽑기 확률 계산, 게임산업법">
-<meta name="author" content="욱컴퍼니">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://uk-margin-calc.pages.dev/mobile-game-budget">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="욱컴퍼니">
-<meta property="og:title" content="무과금·소과금 과금 가이드 — 월예산과 확률표 확인법">
-<meta property="og:description" content="월예산 상한 정하기, 확률표 찾는 위치, 확률 읽는 법과 계산 예시. 공식 출처 표기.">
-<meta property="og:url" content="https://uk-margin-calc.pages.dev/mobile-game-budget">
-<meta property="og:locale" content="ko_KR">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="무과금·소과금 과금 가이드 | 욱컴퍼니">
-<meta name="twitter:description" content="월예산 정하기와 확률형 아이템 확률표 확인법, 뽑기 확률 계산 예시.">
-<meta name="theme-color" content="#113c32">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"무과금·소과금 과금 가이드 — 월예산 정하기와 확률표 확인법","author":{"@type":"Organization","name":"욱컴퍼니"},"dateModified":"2026-12-17","inLanguage":"ko-KR","about":"모바일게임 월예산 설정과 확률형 아이템 확률 정보 확인 방법"}
-</script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"확률형 아이템 확률은 어디서 확인할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"2024년 3월 22일부터 게임산업진흥에 관한 법률 제33조 제2항과 시행령 제19조의2 시행으로, 게임 사업자는 확률형 아이템의 종류와 확률정보를 원칙적으로 게임물과 인터넷 홈페이지 등에 검색 가능하고 백분율을 활용하는 등 이용자가 알아보기 쉽게 표시해야 합니다(문화체육관광부 발표). 게임 안 상점·뽑기 화면과 공식 홈페이지를 확인하세요."}},
-{"@type":"Question","name":"소과금 월예산은 얼마가 적당한가요?","acceptedAnswer":{"@type":"Answer","text":"정해진 기준 금액은 없습니다. 생활비에 영향이 없는 여가비 범위에서 상한을 먼저 정하고, 그 안에서 광고 제거·월정액·시즌패스처럼 효용 기간이 긴 상품부터 비교하는 방식을 권합니다. 이 페이지의 금액 예시는 자체 예시일 뿐 권장 기준이 아닙니다."}},
-{"@type":"Question","name":"확률이 1%면 100번 뽑으면 반드시 나오나요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 천장(확정 지급) 장치가 없는 한 각 뽑기는 독립적입니다. 확률 1%인 아이템을 100번 뽑아 한 번 이상 얻을 확률은 약 63.4%입니다. 천장 유무와 횟수는 게임 내 확률표·공지에서 확인하세요."}}
-]}
-</script>
-<style>
-:root{--green:#113c32;--green2:#1a5748;--gold:#d9a441;--gold-d:#b9852e;--ivory:#faf6ec;--paper:#fffdf7;--ink:#22302b;--muted:#6b7a72;--line:#e5dcc4;--chip:#f1e8d2;--warn:#fff3d6;--danger:#fdecea;--radius:16px}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
-body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:var(--ivory);color:var(--ink);line-height:1.65;font-size:16px}
-a{color:var(--green2);text-decoration:none}a:hover{text-decoration:underline}
-.wrap{max-width:960px;margin:0 auto;padding:0 16px 64px}
-.topbar{background:var(--green);color:#fff}.topbar .wrap{padding-top:14px;padding-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.logo{font-weight:800;color:#fff;font-size:17px}.logo span{color:var(--gold)}
-.topnav{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px}.topnav a{color:#e9e2cf}
-.hero{background:linear-gradient(160deg,var(--green) 0%,var(--green2) 78%);color:#fff;border-radius:0 0 24px 24px}
-.hero .wrap{padding-top:34px;padding-bottom:36px}
-.eyebrow{display:inline-block;background:rgba(217,164,65,.18);color:var(--gold);border:1px solid rgba(217,164,65,.55);padding:3px 12px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:.06em}
-.hero h1{font-size:clamp(26px,6vw,40px);line-height:1.28;margin:14px 0 12px;font-weight:800}
-.hero h1 em{font-style:normal;color:var(--gold)}
-.hero p.lead{color:#e6e0cd;max-width:680px;font-size:15.5px}
-.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-.btn{display:inline-block;padding:11px 18px;border-radius:12px;font-weight:700;font-size:14.5px}
-.btn-gold{background:var(--gold);color:#2a1e05}.btn-ghost{border:1px solid rgba(255,255,255,.45);color:#fff}
-section{margin-top:40px}
-h2{font-size:22px;color:var(--green);margin-bottom:6px;display:flex;align-items:center;gap:10px}
-h2::before{content:"";width:6px;height:22px;background:var(--gold);border-radius:3px;flex:none}
-.sub{color:var(--muted);font-size:14.5px;margin-bottom:16px}
-.notice{background:var(--warn);border:1px solid var(--gold);border-radius:var(--radius);padding:16px 18px;font-size:14.5px;margin-top:28px}
-.notice b{color:var(--gold-d)}
-.cards{display:grid;grid-template-columns:1fr;gap:14px}
-@media(min-width:640px){.cards{grid-template-columns:1fr 1fr}}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 2px 10px rgba(17,60,50,.05)}
-.card .tag{display:inline-block;background:var(--chip);color:var(--gold-d);font-size:12px;font-weight:800;padding:2px 10px;border-radius:999px}
-.card h3{font-size:18.5px;color:var(--green);margin:10px 0 6px}
-.card p{font-size:14.5px;color:#3d4a44}
-.card ul{margin:10px 0 0 18px;font-size:14px;color:#3d4a44}.card li{margin:3px 0}
-.unverified{display:inline-block;background:#e9e9e9;color:#555;font-size:12px;font-weight:800;padding:1px 8px;border-radius:999px}
-ol.steps{counter-reset:s;list-style:none;display:grid;gap:12px}
-ol.steps li{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:15px 16px 15px 58px;position:relative;font-size:14.5px;color:#3d4a44}
-ol.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:15px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#2d2105;font-weight:900;display:grid;place-items:center}
-ol.steps b{color:var(--green)}
-.tablebox{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius)}
-table{width:100%;border-collapse:collapse;min-width:600px}
-th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #eee3cb;vertical-align:top;font-size:14.5px}
-th{background:var(--green);color:#fff}tr:last-child td{border-bottom:0}
-.tool{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
-.tool label{display:block;font-size:14px;font-weight:700;color:var(--green);margin:12px 0 6px}
-.tool input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#fff;color:var(--ink)}
-.tool .row{display:grid;grid-template-columns:1fr;gap:0 14px}
-@media(min-width:640px){.tool .row{grid-template-columns:1fr 1fr}}
-.result{margin-top:16px;background:var(--chip);border-radius:12px;padding:14px 16px;font-size:15px}
-.result b{color:var(--green)}
-.check{background:var(--green);color:#fff;border-radius:22px;padding:22px}
-.check h2{color:#fff}.check .sub{color:#dce8df}
-.check label{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px;margin:9px 0;cursor:pointer;font-size:14.5px}
-.check input{width:20px;height:20px;accent-color:var(--gold);flex:none;margin-top:2px}
-.bar{height:12px;background:rgba(255,255,255,.18);border-radius:999px;overflow:hidden;margin:14px 0 8px}
-.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
-#checkResult{font-weight:700;color:var(--gold);font-size:14.5px;min-height:1.4em}
-details{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:10px 0}
-summary{font-weight:800;color:var(--green);cursor:pointer}
-details p{margin-top:8px;font-size:14.5px;color:#3d4a44}
-.src{font-size:14px;color:#3d4a44}.src li{margin:6px 0 6px 18px}
-footer{background:var(--green);color:#e9e2cf;margin-top:56px}
-footer .wrap{padding-top:30px;padding-bottom:36px}
-footer h3{color:#fff;margin-bottom:12px}
-.foot-links{display:flex;gap:10px 18px;flex-wrap:wrap;margin-bottom:16px;font-size:14px}
-.foot-links a{color:var(--gold)}
-footer p{font-size:13px;color:#c9c2ab}
-</style>
-</head>
-<body>
-<div class="topbar"><div class="wrap">
-  <a class="logo" href="https://uk-margin-calc.pages.dev/">욱<span>컴퍼니</span></a>
-  <nav class="topnav">
-    <a href="https://uk-margin-calc.pages.dev/mobile-game">모바일게임 현황</a>
-    <a href="https://uk-margin-calc.pages.dev/game-coupon-check">쿠폰·사전예약 체크법</a>
-    <a href="https://uk-margin-calc.pages.dev/game-preregister">사전예약·출시 일정</a>
-    <a href="https://uk-margin-calc.pages.dev/">마진 계산기</a>
-    <a href="https://uk-margin-calc.pages.dev/about">소개</a>
-  </nav>
-</div></div>
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>무과금·소과금 월예산 계산기 — 천장 비용과 누적확률, 예산 소진 시점 | 욱컴퍼니</title><meta name="description" content="월수입·용돈, 목표 아이템 확률, 1회 가격, 천장 횟수를 넣으면 월예산 상한, 천장까지 총비용, 누적확률과 예산 소진 시점을 계산합니다. 확률형 아이템 정보공개 제도 공식 출처 포함, 게임별 확률은 입력형입니다."><meta name="keywords" content="무과금, 소과금 월예산, 게임 과금 예산, 천장 비용 계산, 뽑기 누적확률, 확률형 아이템 정보공개, 확률표 확인"><meta name="author" content="욱컴퍼니"><meta name="robots" content="index, follow">
+<link rel="canonical" href="https://uk-margin-calc.pages.dev/mobile-game-budget"><meta property="og:type" content="article"><meta property="og:site_name" content="욱컴퍼니"><meta property="og:title" content="무과금·소과금 월예산 계산기 — 천장 비용과 누적확률, 예산 소진 시점 | 욱컴퍼니"><meta property="og:description" content="월수입·용돈, 목표 아이템 확률, 1회 가격, 천장 횟수를 넣으면 월예산 상한, 천장까지 총비용, 누적확률과 예산 소진 시점을 계산합니다. 확률형 아이템 정보공개 제도 공식 출처 포함, 게임별 확률은 입력형입니다."><meta property="og:url" content="https://uk-margin-calc.pages.dev/mobile-game-budget"><meta property="og:locale" content="ko_KR"><meta property="og:image" content="https://uk-margin-calc.pages.dev/og-default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="무과금·소과금 월예산 계산기 — 천장 비용과 누적확률, 예산 소진 시점 | 욱컴퍼니"><meta property="article:modified_time" content="2026-12-17">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="무과금·소과금 월예산 계산기 — 천장 비용과 누적확률, 예산 소진 시점 | 욱컴퍼니"><meta name="twitter:description" content="월수입·용돈, 목표 아이템 확률, 1회 가격, 천장 횟수를 넣으면 월예산 상한, 천장까지 총비용, 누적확률과 예산 소진 시점을 계산합니다. 확률형 아이템 정보공개 제도 공식 출처 포함, 게임별 확률은 입력형입니다."><meta name="twitter:image" content="https://uk-margin-calc.pages.dev/og-default.png"><meta name="theme-color" content="#113c32"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M7M55C7SWH"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-M7M55C7SWH');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1646680746582409" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "무과금·소과금 월예산 계산기 — 천장 비용과 누적확률, 예산 소진 시점 | 욱컴퍼니", "description": "월수입·용돈, 목표 아이템 확률, 1회 가격, 천장 횟수를 넣으면 월예산 상한, 천장까지 총비용, 누적확률과 예산 소진 시점을 계산합니다. 확률형 아이템 정보공개 제도 공식 출처 포함, 게임별 확률은 입력형입니다.", "author": {"@type": "Organization", "name": "욱컴퍼니"}, "publisher": {"@type": "Organization", "name": "욱컴퍼니"}, "dateModified": "2026-12-17", "inLanguage": "ko-KR", "mainEntityOfPage": "https://uk-margin-calc.pages.dev/mobile-game-budget", "image": "https://uk-margin-calc.pages.dev/og-default.png"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "욱컴퍼니", "item": "https://uk-margin-calc.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "무과금·소과금 월예산 계산기 — 천장 비용과 누적확률, 예산 소진 시점 | 욱컴퍼니", "item": "https://uk-margin-calc.pages.dev/mobile-game-budget"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "무과금·소과금 월예산 계산기", "url": "https://uk-margin-calc.pages.dev/mobile-game-budget", "applicationCategory": "UtilityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "inLanguage": "ko-KR"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "확률형 아이템 확률은 어디서 확인할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "2024년 3월 22일부터 게임산업진흥에 관한 법률 제33조 제2항과 시행령 제19조의2 시행으로, 게임 사업자는 확률형 아이템의 종류와 확률정보를 원칙적으로 게임물과 인터넷 홈페이지 등에 검색 가능하고 백분율을 활용하는 등 이용자가 알아보기 쉽게 표시해야 합니다(문화체육관광부 발표). 게임 안 구매·조회·사용 화면과 공식 홈페이지를 확인하세요."}}, {"@type": "Question", "name": "소과금 월예산은 얼마가 적당한가요?", "acceptedAnswer": {"@type": "Answer", "text": "정해진 기준 금액은 없습니다. 생활비·고정비를 제외한 여가비 안에서 상한을 먼저 정하고, 그 안에서 광고 제거·월정액·시즌패스처럼 효용 기간이 긴 상품부터 비교하는 방식을 권합니다. 이 페이지의 비율과 금액 예시는 자체 예시일 뿐 권장 기준이 아닙니다."}}, {"@type": "Question", "name": "확률이 1%면 100번 뽑으면 반드시 나오나요?", "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. 천장(확정 지급) 장치가 없는 한 각 뽑기는 독립적입니다. 확률 1%인 아이템을 100번 뽑아 한 번 이상 얻을 확률은 약 63.4%입니다. 천장 유무와 횟수는 게임 내 확률표·공지에서 확인하세요."}}, {"@type": "Question", "name": "천장이 있으면 최대 비용은 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "1회 가격에 천장 횟수를 곱한 값이 확정 지급까지의 상한입니다. 예를 들어 1회 1,500원에 천장 90회면 최대 135,000원입니다. 다만 이월·픽업 보장·재화 환산 조건은 게임마다 달라 확률표와 공지에서 확인해야 하며, 이 페이지에서는 게임별 조건이 미확인입니다."}}, {"@type": "Question", "name": "월예산 안에서 천장까지 몇 달 걸리나요?", "acceptedAnswer": {"@type": "Answer", "text": "천장 총비용을 월예산 상한으로 나눠 올림한 개월 수가 최소 기간입니다. 월예산 50,000원에 천장 총비용 135,000원이면 3개월입니다. 단, 픽업 기간이 끝나거나 천장 카운트가 이월되지 않으면 그 계획은 성립하지 않으므로 기간과 이월 여부를 먼저 확인하세요."}}, {"@type": "Question", "name": "확률표를 게임 안에서 못 찾겠어요.", "acceptedAnswer": {"@type": "Answer", "text": "공식 홈페이지에서 검색 가능한 형태로 제공되어야 하므로 홈페이지 공지·고객센터를 먼저 확인하세요. 그래도 없으면 공식 고객센터에 문의하고, 게임물관리위원회 신고 전담 창구(grac_lbuser@grac.or.kr, 문화체육관광부 2024년 발표 기준)도 안내되어 있습니다. 창구 운영 현황은 기준일 이후 바뀔 수 있으니 공식 안내를 재확인하세요."}}, {"@type": "Question", "name": "무료 재화로 뽑는 것도 확률 공개 대상인가요?", "acceptedAnswer": {"@type": "Answer", "text": "문화체육관광부 해설서 안내에 따르면 직·간접적으로 유상 구매 가능한 아이템은 모두 확률 정보공개 대상이고, 온전히 무상으로 얻은 아이템만 제외됩니다. 유료 재화와 무료 재화가 섞이는 뽑기는 어느 확률표 기준인지 게임 안에서 대조하세요."}}, {"@type": "Question", "name": "예산을 넘겼을 때 다음 달은 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "스토어 구매 내역으로 실제 지출을 확인하고, 초과분을 다음 달 상한에서 빼는 식으로 조정하는 방법이 있습니다. 결제 수단을 상한만큼만 충전하는 선불·잔액 방식으로 분리하면 충동 결제를 물리적으로 줄일 수 있습니다. 스토어별 한도·보호 설정은 각 스토어 도움말에서 확인하세요."}}]}</script><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;background:#fbf7ec;color:#1e2a26;line-height:1.7}a{color:#1a5748}.wrap{max-width:900px;margin:0 auto;padding:0 16px 64px}header.top{background:#113c32;color:#fff;padding:13px 16px;position:sticky;top:0;z-index:20}.top-in{max-width:900px;margin:0 auto;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.logo{color:#fff;font-weight:900;text-decoration:none}.logo span{color:#d9a441}.top nav{display:flex;gap:12px;flex-wrap:wrap;font-size:.85rem}.top nav a{color:#e8f0ec;text-decoration:none}.hero{background:linear-gradient(150deg,#113c32 55%,#1a5748);color:#fff;border-radius:0 0 24px 24px;padding:36px 24px 30px;margin:0 -16px 18px}.eyebrow{display:inline-block;background:rgba(217,164,65,.18);color:#f3e3bd;border:1px solid rgba(217,164,65,.55);padding:3px 11px;border-radius:999px;font-size:.8rem;font-weight:800}h1{font-size:2rem;line-height:1.28;letter-spacing:-.03em;margin:12px 0}h1 em{color:#d9a441;font-style:normal}.hero p{color:#dce8e1}.answer{background:#fff;color:#113c32;border-radius:14px;padding:16px 18px;margin:18px 0 4px;border-left:6px solid #d9a441}.answer b.big{font-size:1.15rem}.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:800;text-decoration:none;border:0;cursor:pointer;font-size:.95rem;font-family:inherit}.btn-gold{background:#d9a441;color:#231a05}.btn-ghost{border:1px solid rgba(255,255,255,.55);color:#fff;background:transparent}.btn-green{background:#113c32;color:#fff}.btn-line{background:#fff;color:#113c32;border:1.5px solid #113c32}.btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.chip{background:#fff;border:1px solid #e5dcc4;border-radius:999px;padding:7px 14px;font-size:.88rem;font-weight:700;color:#113c32;text-decoration:none;cursor:pointer;font-family:inherit}.chip.on{background:#113c32;color:#fff}section.card{background:#fff;border:1px solid #ece3cd;border-radius:18px;padding:24px;margin:18px 0;box-shadow:0 2px 10px rgba(17,60,50,.05)}section.card h2{margin:0 0 6px;font-size:1.35rem;color:#113c32}section.card h3{margin:20px 0 6px;color:#113c32}.sub{color:#5f6f68;font-size:.93rem}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:1.55rem}section.card{padding:18px}}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:640px){.grid3{grid-template-columns:1fr}}label{display:block;font-weight:700;margin:12px 0 6px;color:#113c32}select,input,textarea{width:100%;padding:12px;font-size:1rem;border:1.5px solid #d8cfb4;border-radius:12px;font-family:inherit;background:#fff}.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}@media(max-width:640px){.kpis{grid-template-columns:1fr}}.kpi{background:#f3efe0;border-radius:14px;padding:14px}.kpi small{display:block;color:#5f6f68}.kpi b{font-size:1.3rem;color:#113c32}.kpi.neg b{color:#b3261e}.result{background:#113c32;color:#fff;border-radius:16px;padding:18px;margin:16px 0}.result b{color:#f3e3bd}table{width:100%;border-collapse:collapse;font-size:.93rem;margin:12px 0}th,td{border-bottom:1px solid #ece3cd;padding:9px 8px;text-align:left;vertical-align:top}th{background:#113c32;color:#fff}.scroll{overflow-x:auto}.note{background:#fff8e6;border:1px solid #ecd9a8;border-radius:12px;padding:12px 14px;font-size:.92rem}.alert{background:#fdecec;border:1px solid #f0b4b4;border-radius:12px;padding:12px 14px}.ok{background:#e9f4ee;border:1px solid #b9d8c4;border-radius:12px;padding:12px 14px}.bar{height:12px;background:#eee5cc;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#113c32,#d9a441);transition:width .3s}.check{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #f0e8d2;font-weight:400;color:#1e2a26}.check input{width:auto;margin-top:5px}details{border:1px solid #ece3cd;border-radius:12px;padding:12px 16px;margin:10px 0;background:#fffdf6}summary{font-weight:800;color:#113c32;cursor:pointer}.svgbox{margin:14px 0;background:#fffdf6;border:1px solid #ece3cd;border-radius:14px;padding:14px}.svgbox figcaption{font-size:.88rem;color:#5f6f68;margin-top:8px}.badge{display:inline-block;background:#fff3d6;color:#7a5410;border:1px solid #d9a441;border-radius:999px;padding:0 8px;font-size:.78rem;font-weight:800}.links{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:640px){.links{grid-template-columns:1fr}}.links a{display:block;background:#f3efe0;border:1px solid #ece3cd;border-radius:12px;padding:13px;text-decoration:none;font-weight:700;color:#113c32}footer{background:#113c32;color:#dce8e1;padding:26px 16px;font-size:.9rem}footer .in{max-width:900px;margin:0 auto}footer a{color:#d9a441}.src li{margin:6px 0}.mono{white-space:pre-wrap;background:#f3efe0;border-radius:12px;padding:14px;font-size:.92rem}.verdict-red{background:#fdecec;border:2px solid #b3261e}.verdict-amber{background:#fff8e6;border:2px solid #d9a441}.verdict-green{background:#e9f4ee;border:2px solid #1a5748}.bigverdict{font-size:1.35rem;font-weight:900;color:#113c32}textarea{min-height:84px}.sym{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #f0e8d2;font-weight:400;color:#1e2a26}.sym input{width:auto;margin-top:5px}.tag{display:inline-block;border-radius:999px;padding:0 8px;font-size:.78rem;font-weight:800;border:1px solid #d9a441;background:#fff3d6;color:#7a5410}.tag.red{background:#fdecec;border-color:#b3261e;color:#b3261e}.tag.green{background:#e9f4ee;border-color:#1a5748;color:#1a5748}</style></head><body><header class="top"><div class="top-in"><a class="logo" href="/">욱<span>컴퍼니</span></a><nav><a href="/margin">마진 계산기</a><a href="/salary">연봉 실수령액 계산기</a><a href="/yearend-tax">연말정산 계산기</a><a href="/weekly-holiday-pay">주휴수당 계산기</a><a href="/hometown-tax-2026">고향사랑기부 2026</a></nav></div></header><div class="wrap"><section class="hero"><span class="eyebrow">모바일게임 가이드 · 기준일 2026-12-17 · 확률형 아이템 정보공개 제도 공식 발표 기준</span><h1>무과금·소과금, <em>월예산 상한</em>부터 정하고 뽑으세요</h1><p>과금에서 후회가 생기는 지점은 대개 두 곳입니다. 상한 없이 결제할 때, 그리고 확률을 모른 채 뽑을 때. 월수입·용돈과 목표 확률, 1회 가격, 천장 횟수를 넣으면 월예산 상한과 천장까지 총비용, 누적확률, 예산이 소진되는 시점을 바로 계산합니다.</p>
+<div class="answer"><b class="big">답 먼저: 월예산 상한을 먼저 고정하고, 천장 총비용(1회 가격×천장 횟수)이 그 몇 배인지 보세요. 확률 1%를 100번 뽑아도 한 번 이상 얻을 확률은 약 63.4%로, 천장이 없으면 확정은 없습니다. 게임별 확률·가격은 이 페이지에 싣지 않으니 게임 안 확률표에서 본 값을 직접 넣으세요.</b><br><span class="sub">입력값은 저장·전송되지 않습니다. 즐겨찾기와 최근 본 도구 이름만 이 기기에 남습니다.</span></div>
+<div class="btns"><button class="btn btn-gold" id="ttsBtn" type="button">🔊 핵심만 듣기</button><button class="btn btn-ghost" id="shareBtn" type="button">공유하기</button><button class="btn btn-ghost" id="favBtn" type="button">☆ 즐겨찾기</button></div><p id="msg" role="status"></p><p id="ttsText" hidden>월예산 상한을 먼저 고정하고 천장 총비용이 그 몇 배인지 보세요. 확률 1퍼센트를 100번 뽑아도 한 번 이상 얻을 확률은 약 63.4퍼센트로, 천장이 없으면 확정은 없습니다. 2024년 3월 22일부터 확률형 아이템 정보는 게임 안과 홈페이지에 표시되어야 합니다. 게임별 확률은 게임 안 확률표에서 확인해 직접 입력하세요.</p></section><nav class="chips" aria-label="검색 바로가기"><a class="chip" href="#today3">오늘 할 일 3가지</a><a class="chip" href="#tool">월예산·천장 계산기</a><a class="chip" href="#scenario">횟수별 누적확률표</a><a class="chip" href="#compare">확률표 확인 비교표</a><a class="chip" href="#checklist">결제 전 체크</a><a class="chip" href="#faq">FAQ 8개</a></nav>
+<section class="card" id="today3"><h2>결제하기 전, 딱 3가지</h2><ol>
+<li><b>월예산 상한 고정</b> — 생활비·고정비를 뺀 여가비 중 게임 몫을 월 단위로 고정합니다. 0원(무과금)도 훌륭한 상한입니다.</li>
+<li><b>확률표에서 세 값 읽기</b> — 목표 아이템의 개별 확률, 천장(확정 지급) 횟수, 1회 가격을 게임 안 확률표와 상점에서 확인합니다. 등급 확률이 아니라 원하는 아이템 하나의 확률입니다.</li>
+<li><b>천장 총비용과 소진 시점 확인</b> — 아래 계산기로 천장까지 총비용과 몇 달 걸리는지, 지금 속도로 뽑으면 예산이 언제 소진되는지 보고 결정합니다.</li></ol>
+<p class="note">이 페이지의 비율·금액 예시는 자체 예시이며 권장 기준이 아닙니다. 특정 게임의 확률 수치·패키지 가격·천장 횟수는 업데이트로 바뀌므로 싣지 않았습니다(<span class="badge">게임별 미확인</span>). 결제 전 게임 내 확률표와 공식 공지의 최신 정보를 직접 확인하세요.</p></section>
+<section class="card" id="tool"><h2>월예산·천장 비용·누적확률 계산기</h2>
+<p class="sub">프리셋은 입력 예시일 뿐 특정 게임의 실제 확률·가격이 아닙니다. 확률표에서 본 목표 아이템 확률과 상점의 1회 가격, 천장 횟수를 직접 넣으세요. 천장이 없으면 천장 횟수를 0으로 두세요.</p>
+<div class="chips" id="presets">
+<button class="chip preset" type="button" data-p="zero">무과금 (월예산 0원)</button>
+<button class="chip preset" type="button" data-p="allowance">용돈 소과금 예시</button>
+<button class="chip preset" type="button" data-p="worker">직장인 소과금 예시</button>
+<button class="chip preset" type="button" data-p="ceiling">천장 확인형 예시</button>
+<button class="chip preset" type="button" data-p="custom">직접 입력</button></div>
+<div class="grid">
+<div><label for="inIncome">월수입 또는 월 용돈(원)</label><input type="number" id="inIncome" value="2500000" min="0" step="10000"></div>
+<div><label for="inRatio">게임 월예산 비율(%, 수입·용돈 대비 자체 예시)</label><input type="number" id="inRatio" value="2" min="0" max="100" step="0.5"></div>
+<div><label for="inProb">목표 아이템 확률(%, 확률표에서 확인)</label><input type="number" id="inProb" value="0.8" min="0" max="100" step="0.01"></div>
+<div><label for="inPrice">1회 뽑기 가격(원, 재화 환산 포함)</label><input type="number" id="inPrice" value="1500" min="0" step="100"></div>
+<div><label for="inCeiling">천장 횟수(회, 없으면 0)</label><input type="number" id="inCeiling" value="90" min="0" step="1"></div>
+<div><label for="inSpent">이번 달 이미 쓴 금액(원)</label><input type="number" id="inSpent" value="0" min="0" step="100"></div>
+<div><label for="inPerDay">하루 뽑기 횟수(회, 소진 시점 계산용)</label><input type="number" id="inPerDay" value="10" min="0" step="1"></div>
+<div><label for="inFixed">고정형 상품 월비용(원, 월정액·시즌패스 등)</label><input type="number" id="inFixed" value="0" min="0" step="100"></div>
+</div>
+<div class="kpis"><div class="kpi"><small>월예산 상한</small><b id="kBudget">-</b></div><div class="kpi"><small>천장까지 총비용</small><b id="kCeiling">-</b></div><div class="kpi"><small>예산 내 누적확률</small><b id="kCum">-</b></div></div>
+<div class="result"><b id="rTitle">계산 결과</b><p id="rBody"></p></div>
+<div class="scroll"><table><thead><tr><th>항목</th><th>값</th><th>계산 근거</th></tr></thead><tbody id="breakdown"></tbody></table></div>
+<p class="note">누적확률은 천장·확률 변동이 없는 독립 시행 가정으로 1-(1-확률)<sup>횟수</sup>로 계산합니다. 실제 게임의 천장, 픽업 보장, 확률 변동 규칙은 반영되지 않으며 게임별 조건은 <span class="badge">미확인</span>입니다. 재화를 패키지로 살 때는 1회 가격에 환산 단가를 넣어 주세요.</p>
+<button class="btn btn-green" id="copyResult" type="button">계산 결과 복사하기</button></section>
+<section class="card" id="scenario"><h2>횟수별 누적확률표</h2>
+<p class="sub">지금 입력한 확률과 1회 가격 기준으로, 뽑는 횟수만 바꿨을 때입니다. 평균 기대 횟수는 확률의 역수이며, 그만큼 뽑아도 확정은 아닙니다.</p>
+<figure class="svgbox"><svg viewBox="0 0 660 200" role="img" aria-label="뽑기 횟수와 누적확률 곡선 개념도" style="width:100%;height:auto"><title>누적확률 곡선 개념도</title>
+<line x1="60" y1="160" x2="620" y2="160" stroke="#113c32" stroke-width="3"/><line x1="60" y1="160" x2="60" y2="20" stroke="#113c32" stroke-width="3"/>
+<path d="M60 160 C 200 90, 340 55, 620 32" fill="none" stroke="#d9a441" stroke-width="4"/>
+<line x1="60" y1="32" x2="620" y2="32" stroke="#1a5748" stroke-dasharray="6 5"/><text x="620" y="24" text-anchor="end" font-size="13" font-weight="700" fill="#1a5748">100% (천장 없이는 닿지 않음)</text>
+<circle cx="300" cy="68" r="8" fill="#113c32"/><text x="300" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#113c32">횟수가 늘수록 완만해짐</text>
+<text x="620" y="185" text-anchor="end" font-size="12" fill="#5f6f68">뽑기 횟수 →</text><text x="20" y="30" font-size="12" fill="#5f6f68">누적확률</text></svg>
+<figcaption>확률 1% 기준 30회 약 26.0%, 50회 약 39.5%, 100회 약 63.4%입니다. 초반에 빠르게 오르다 완만해져, 후반 횟수의 체감 효율은 떨어집니다.</figcaption></figure>
+<div class="scroll"><table><thead><tr><th>뽑기 횟수</th><th>총비용</th><th>한 번 이상 얻을 확률</th><th>못 얻을 확률</th><th>판정</th></tr></thead><tbody id="scenarioBody"></tbody></table></div></section>
+<section class="card" id="compare"><h2>확률표 확인 비교표 — 어디서, 무엇을 보나</h2>
+<figure class="svgbox"><svg viewBox="0 0 660 190" role="img" aria-label="월예산 배분 예시 막대" style="width:100%;height:auto"><title>월예산 배분 예시</title>
+<text x="8" y="34" font-size="13" fill="#113c32">고정형 50%</text><rect x="150" y="18" width="300" height="20" rx="4" fill="#113c32"/>
+<text x="8" y="74" font-size="13" fill="#113c32">이벤트 예비 30%</text><rect x="150" y="58" width="180" height="20" rx="4" fill="#1a5748"/>
+<text x="8" y="114" font-size="13" fill="#113c32">확률형 상한 20%</text><rect x="150" y="98" width="120" height="20" rx="4" fill="#d9a441"/>
+<text x="8" y="160" font-size="13" fill="#5f6f68">자체 예시 비율입니다. 권장 기준이 아니며, 무과금이면 전부 0원입니다.</text></svg>
+<figcaption>효용 기간이 긴 고정형 상품부터, 확률형은 상한을 따로 떼어 두는 배분 예시입니다. 비율은 본인 상황에 맞게 바꾸세요.</figcaption></figure>
+<div class="scroll"><table><thead><tr><th>확인 위치</th><th>무엇을 보나</th><th>근거·상태</th></tr></thead><tbody>
+<tr><td>게임 안 구매·조회·사용 화면</td><td>확률형 아이템 종류와 확률정보, 목표 아이템 개별 확률, 천장 조건</td><td>문화체육관광부 발표(2024-03-22): 원칙적으로 게임물과 홈페이지 등에 표시</td></tr>
+<tr><td>공식 홈페이지</td><td>검색 가능한 확률 안내, 업데이트 후 변경 내역</td><td>문화체육관광부 발표: 검색 가능·백분율 활용 등 알아보기 쉽게 표시</td></tr>
+<tr><td>광고·선전물</td><td>확률형 아이템 포함 문구</td><td>문화체육관광부 해설서 안내(2024-02-19 발표)</td></tr>
+<tr><td>등급 확률 vs 개별 확률</td><td>등급 전체 확률이 아니라 원하는 아이템 하나의 백분율</td><td>읽는 법 안내 — 개별 목록에서 목표 아이템 확인</td></tr>
+<tr><td>천장(확정 지급)</td><td>확정 횟수, 이월 여부, 픽업 보장 조건</td><td>게임별 상이 <span class="badge">미확인</span> — 확률표·공지에서 확인</td></tr>
+<tr><td>유료·무료 재화 구분</td><td>뽑기 재화가 유상 구매 가능한지, 어느 확률표 기준인지</td><td>해설서 안내: 온전히 무상인 아이템만 공개 대상에서 제외</td></tr>
+</tbody></table></div>
+<figure class="svgbox"><svg viewBox="0 0 660 190" role="img" aria-label="예산 소진 흐름도" style="width:100%;height:auto"><title>예산 소진 흐름</title>
+<rect x="20" y="62" width="140" height="54" rx="10" fill="#113c32"/><text x="90" y="86" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">월예산 상한</text><text x="90" y="106" text-anchor="middle" font-size="12" fill="#dce8e1">먼저 고정</text>
+<text x="172" y="94" font-size="20" fill="#113c32">→</text>
+<rect x="200" y="62" width="140" height="54" rx="10" fill="#f3efe0" stroke="#d9a441"/><text x="270" y="86" text-anchor="middle" font-size="14" font-weight="700" fill="#113c32">고정형 먼저</text><text x="270" y="106" text-anchor="middle" font-size="12" fill="#5f6f68">월정액·패스</text>
+<text x="352" y="94" font-size="20" fill="#113c32">→</text>
+<rect x="380" y="62" width="140" height="54" rx="10" fill="#f3efe0" stroke="#d9a441"/><text x="450" y="86" text-anchor="middle" font-size="14" font-weight="700" fill="#113c32">확률형 상한</text><text x="450" y="106" text-anchor="middle" font-size="12" fill="#5f6f68">남은 금액만</text>
+<text x="532" y="94" font-size="20" fill="#113c32">→</text>
+<rect x="556" y="62" width="92" height="54" rx="10" fill="#d9a441"/><text x="602" y="86" text-anchor="middle" font-size="14" font-weight="800" fill="#231a05">소진 시점</text><text x="602" y="106" text-anchor="middle" font-size="12" fill="#231a05">날짜 확인</text></svg>
+<figcaption>상한을 먼저 정하고 고정형을 뺀 나머지만 확률형에 쓰면, 예산이 언제 바닥나는지 날짜로 볼 수 있습니다.</figcaption></figure>
+<p class="note">확률형 아이템이란 이용자가 직·간접적으로 유상 구매할 수 있는 아이템 중 구체적 종류·효과·성능 등이 우연적 요소에 의해 결정되는 것을 말합니다(문화체육관광부 발표). 위반 시 게임물관리위원회의 시정요청, 문화체육관광부의 시정 권고·시정명령 순으로 조치되며, 시정명령을 이행하지 않으면 게임산업법 제45조에 따라 2년 이하의 징역 또는 2,000만 원 이하의 벌금에 처하게 된다고 안내했습니다.</p></section>
+<section class="card" id="official"><h2>출처와 미확인 항목</h2><ul class="src">
+<li>대한민국 정책브리핑(문화체육관광부 발표), 「확률형 아이템 정보 22일부터 공개…위반 시 시정조치」(2024-03-22): <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148927317" rel="noopener">korea.kr 원문</a> — 게임산업법 제33조 제2항·시행령 제19조의2 시행, 표시 방법, 모니터링단·신고 창구(grac_lbuser@grac.or.kr), 벌칙 안내 확인</li>
+<li>대한민국 정책브리핑(문화체육관광부 발표), 「3월부터 확률형 아이템 정보 공개 의무화…해설서 나왔다」(2024-02-19): <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148926013" rel="noopener">korea.kr 원문</a> — 공개 범위(온전히 무상인 아이템만 제외), 유형 구분, 표시 위치, 광고 문구 안내 확인</li>
+<li><b>미확인:</b> 개별 게임의 확률 수치, 패키지 가격, 천장 횟수·이월 조건, 신고 창구의 현재 운영 현황. 게임마다 다르고 업데이트로 바뀌어 확인하지 못했습니다. 결제 전 각 게임의 확률표와 공식 공지를 확인하세요.</li></ul></section>
+<section class="card" id="checklist"><h2>결제 전 체크 진행률</h2><label class="check"><input type="checkbox" class="chk" data-label="월예산 상한 확정"> 이번 달 과금 상한을 정했고, 이번 결제가 상한 안에 있다</label><label class="check"><input type="checkbox" class="chk" data-label="확률표 확인"> 확률형 상품이라면 게임 안 또는 공식 홈페이지에서 확률표를 확인했다</label><label class="check"><input type="checkbox" class="chk" data-label="개별 확률·천장 확인"> 목표 아이템의 개별 확률과 천장 유무·이월 조건을 확인했다</label><label class="check"><input type="checkbox" class="chk" data-label="천장 총비용 계산"> 천장까지 총비용과 몇 달 걸리는지 계산기로 확인했다</label><label class="check"><input type="checkbox" class="chk" data-label="고정형 상품 비교"> 효용 기간이 긴 상품(광고 제거·월정액 등)과 먼저 비교했다</label><label class="check"><input type="checkbox" class="chk" data-label="무료 수령분 챙김"> 쿠폰·사전예약 보상 등 무료 수령분을 먼저 챙겼다</label><label class="check"><input type="checkbox" class="chk" data-label="영수증 기록 예정"> 결제 후 스토어 영수증으로 지출을 기록할 예정이다</label><div class="bar"><i id="barFill"></i></div><p id="progressMsg" aria-live="polite"></p>
+<div class="btns"><button class="btn btn-green" id="copyCheck" type="button">체크 결과 복사</button><button class="btn btn-line" id="resetCheck" type="button">체크 초기화</button></div></section><section class="card" id="faq"><h2>자주 묻는 질문</h2><details><summary>확률형 아이템 확률은 어디서 확인할 수 있나요?</summary><p>2024년 3월 22일부터 게임산업진흥에 관한 법률 제33조 제2항과 시행령 제19조의2 시행으로, 게임 사업자는 확률형 아이템의 종류와 확률정보를 원칙적으로 게임물과 인터넷 홈페이지 등에 검색 가능하고 백분율을 활용하는 등 이용자가 알아보기 쉽게 표시해야 합니다(문화체육관광부 발표). 게임 안 구매·조회·사용 화면과 공식 홈페이지를 확인하세요.</p></details><details><summary>소과금 월예산은 얼마가 적당한가요?</summary><p>정해진 기준 금액은 없습니다. 생활비·고정비를 제외한 여가비 안에서 상한을 먼저 정하고, 그 안에서 광고 제거·월정액·시즌패스처럼 효용 기간이 긴 상품부터 비교하는 방식을 권합니다. 이 페이지의 비율과 금액 예시는 자체 예시일 뿐 권장 기준이 아닙니다.</p></details><details><summary>확률이 1%면 100번 뽑으면 반드시 나오나요?</summary><p>아닙니다. 천장(확정 지급) 장치가 없는 한 각 뽑기는 독립적입니다. 확률 1%인 아이템을 100번 뽑아 한 번 이상 얻을 확률은 약 63.4%입니다. 천장 유무와 횟수는 게임 내 확률표·공지에서 확인하세요.</p></details><details><summary>천장이 있으면 최대 비용은 어떻게 계산하나요?</summary><p>1회 가격에 천장 횟수를 곱한 값이 확정 지급까지의 상한입니다. 예를 들어 1회 1,500원에 천장 90회면 최대 135,000원입니다. 다만 이월·픽업 보장·재화 환산 조건은 게임마다 달라 확률표와 공지에서 확인해야 하며, 이 페이지에서는 게임별 조건이 미확인입니다.</p></details><details><summary>월예산 안에서 천장까지 몇 달 걸리나요?</summary><p>천장 총비용을 월예산 상한으로 나눠 올림한 개월 수가 최소 기간입니다. 월예산 50,000원에 천장 총비용 135,000원이면 3개월입니다. 단, 픽업 기간이 끝나거나 천장 카운트가 이월되지 않으면 그 계획은 성립하지 않으므로 기간과 이월 여부를 먼저 확인하세요.</p></details><details><summary>확률표를 게임 안에서 못 찾겠어요.</summary><p>공식 홈페이지에서 검색 가능한 형태로 제공되어야 하므로 홈페이지 공지·고객센터를 먼저 확인하세요. 그래도 없으면 공식 고객센터에 문의하고, 게임물관리위원회 신고 전담 창구(grac_lbuser@grac.or.kr, 문화체육관광부 2024년 발표 기준)도 안내되어 있습니다. 창구 운영 현황은 기준일 이후 바뀔 수 있으니 공식 안내를 재확인하세요.</p></details><details><summary>무료 재화로 뽑는 것도 확률 공개 대상인가요?</summary><p>문화체육관광부 해설서 안내에 따르면 직·간접적으로 유상 구매 가능한 아이템은 모두 확률 정보공개 대상이고, 온전히 무상으로 얻은 아이템만 제외됩니다. 유료 재화와 무료 재화가 섞이는 뽑기는 어느 확률표 기준인지 게임 안에서 대조하세요.</p></details><details><summary>예산을 넘겼을 때 다음 달은 어떻게 하나요?</summary><p>스토어 구매 내역으로 실제 지출을 확인하고, 초과분을 다음 달 상한에서 빼는 식으로 조정하는 방법이 있습니다. 결제 수단을 상한만큼만 충전하는 선불·잔액 방식으로 분리하면 충동 결제를 물리적으로 줄일 수 있습니다. 스토어별 한도·보호 설정은 각 스토어 도움말에서 확인하세요.</p></details></section><section class="card" id="related"><h2>함께 보면 좋은 욱컴퍼니 도구</h2><div class="links"><a href="/margin">마진 계산기</a><a href="/salary">연봉 실수령액 계산기</a><a href="/yearend-tax">연말정산 계산기</a><a href="/weekly-holiday-pay">주휴수당 계산기</a><a href="/hometown-tax-2026">고향사랑기부 2026</a><a href="/mobile-game">모바일게임 현황</a><a href="/game-coupon-check">쿠폰·사전예약 체크법</a></div><h3>최근 본 도구</h3><div id="recent" class="chips"></div></section></div><footer><div class="in">욱컴퍼니 · 인스타그램 <a href="https://www.instagram.com/ukcompany.tools/" rel="noopener">@ukcompany.tools</a> · 기준일 2026-12-17 · 확인하지 못한 항목은 미확인으로 표시합니다. 이 페이지는 정보 제공용이며 특정 게임의 보상·수익을 보장하지 않습니다. 과금은 본인 예산 안에서 신중히 결정하세요. · <a href="/">홈으로</a></div></footer><script>
+function $(id){return document.getElementById(id)}function won(n){return Math.round(n).toLocaleString('ko-KR')+'원'}
+function copyText(t,msg){function done(){if(msg)msg.textContent='복사했습니다.'}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(function(){fallback()})}else fallback();function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){if(msg)msg.textContent='복사에 실패했습니다. 길게 눌러 직접 복사하세요.'}ta.remove()}}
+function setupCommon(slug,name){var msg=$('msg');$('ttsBtn').addEventListener('click',function(){if(!('speechSynthesis' in window)){msg.textContent='이 브라우저는 음성 읽기를 지원하지 않습니다.';return}speechSynthesis.cancel();var u=new SpeechSynthesisUtterance($('ttsText').textContent);u.lang='ko-KR';u.rate=1;speechSynthesis.speak(u);msg.textContent='핵심 내용을 읽고 있습니다. 다시 누르면 처음부터 읽습니다.'});
+$('shareBtn').addEventListener('click',function(){var d={title:document.title,text:document.title,url:location.href};if(navigator.share){navigator.share(d).catch(function(){})}else copyText(location.href,msg)});
+function favs(){try{return JSON.parse(localStorage.getItem('uk-favs')||'[]')}catch(e){return[]}}function drawFav(){$('favBtn').textContent=favs().indexOf(slug)>=0?'★ 즐겨찾기 됨':'☆ 즐겨찾기'}drawFav();
+$('favBtn').addEventListener('click',function(){var f=favs(),i=f.indexOf(slug);if(i>=0)f.splice(i,1);else f.push(slug);try{localStorage.setItem('uk-favs',JSON.stringify(f))}catch(e){}drawFav();msg.textContent=i>=0?'즐겨찾기에서 뺐습니다.':'즐겨찾기에 넣었습니다.'});
+try{var r=JSON.parse(localStorage.getItem('uk-recent')||'[]');r=r.filter(function(x){return x.slug!==slug});r.unshift({slug:slug,name:name});r=r.slice(0,5);localStorage.setItem('uk-recent',JSON.stringify(r));
+$('recent').innerHTML=r.map(function(x){return '<a class="chip" href="/'+x.slug+'">'+x.name+'</a>'}).join('')}catch(e){$('recent').innerHTML='<span class="sub">최근 본 도구를 표시할 수 없습니다.</span>'}}
+function setupCheck(){var boxes=[].slice.call(document.querySelectorAll('.chk'));function upd(){var d=boxes.filter(function(b){return b.checked}).length,p=boxes.length?Math.round(d/boxes.length*100):0;$('barFill').style.width=p+'%';$('progressMsg').textContent=d+'/'+boxes.length+' 완료 ('+p+'%)'+(d===boxes.length?' — 전부 확인했습니다.':' — 남은 항목: '+boxes.filter(function(b){return !b.checked}).map(function(b){return b.dataset.label}).join(', '))}boxes.forEach(function(b){b.addEventListener('change',upd)});upd();
+$('copyCheck').addEventListener('click',function(){copyText(boxes.map(function(b){return (b.checked?'[x] ':'[ ] ')+b.dataset.label}).join('\n'),$('msg'))});
+$('resetCheck').addEventListener('click',function(){boxes.forEach(function(b){b.checked=false});upd()})}
+function num(id){var v=parseFloat($(id).value);return isNaN(v)?0:v}
 
-<header class="hero"><div class="wrap">
-  <span class="eyebrow">모바일게임 가이드 · 기준일 2026-12-17</span>
-  <h1>무과금·소과금,<br><em>예산부터 정하고</em> 확률표부터 보세요</h1>
-  <p class="lead">과금에서 후회가 생기는 지점은 대개 두 곳입니다. 상한 없이 결제할 때, 그리고 확률을 모른 채 뽑을 때. 이 페이지는 월예산 상한을 정하는 순서와, 법으로 공개하게 되어 있는 확률 정보를 찾는 위치·읽는 법을 정리했습니다.</p>
-  <div class="hero-cta">
-    <a class="btn btn-gold" href="#budget">월예산 정하기</a>
-    <a class="btn btn-ghost" href="#odds">확률표 확인법</a>
-  </div>
-</div></header>
-
-<main class="wrap">
-  <div class="notice"><b>먼저 밝혀둡니다.</b> 이 페이지의 금액 예시는 자체 예시이며 권장 기준이 아닙니다. 특정 게임의 확률 수치·패키지 가격은 업데이트로 바뀌므로 싣지 않았습니다. 결제 전 게임 내 확률표와 공식 공지의 최신 정보를 직접 확인하세요. 장르 선택 기준은 <a href="https://uk-margin-calc.pages.dev/mobile-game">모바일게임 현황 가이드</a>를 보세요.</div>
-
-  <section id="budget">
-    <h2>월예산, 상한부터 정하는 순서</h2>
-    <p class="sub">"소과금"의 기준 금액은 사람마다 다릅니다. 금액 자체보다 순서가 중요합니다.</p>
-    <ol class="steps">
-      <li><b>여가비 안에서 상한을 먼저 정하세요.</b> 생활비·고정비를 제외한 여가비 중 게임에 쓸 몫을 월 단위 상한으로 고정합니다. 0원(무과금)도 훌륭한 상한입니다.</li>
-      <li><b>효용 기간이 긴 상품부터 비교하세요.</b> 광고 제거, 월정액, 시즌패스처럼 한 번 사면 오래 쓰는 상품이, 한 번 쓰고 사라지는 재화보다 예산 관리가 쉽습니다. 단, 상품 구성과 가격은 게임마다 다르니 <span class="unverified">게임별 미확인</span> — 상점 화면에서 직접 비교하세요.</li>
-      <li><b>확률형 상품은 확률표를 본 뒤에만 판단하세요.</b> 아래 확률표 확인법을 먼저 거치고, 기대 횟수와 천장 유무를 계산한 뒤 결정합니다.</li>
-      <li><b>결제 수단을 분리하면 상한이 지켜집니다.</b> 스토어 잔액·선불 수단 등 상한만큼만 충전해 두면 충동 결제를 물리적으로 막을 수 있습니다. 스토어별 결제 한도·자녀 보호 설정은 각 스토어 도움말에서 확인하세요.</li>
-      <li><b>한 달에 한 번 영수증을 모아 보세요.</b> 스토어 구매 내역에서 실제 지출을 확인하고, 상한을 넘겼다면 다음 달 상한을 그만큼 줄이는 식으로 조정합니다.</li>
-    </ol>
-
-    <div class="tool" aria-labelledby="budget-tool">
-      <h3 id="budget-tool" style="color:var(--green)">월예산 배분 예시 계산기</h3>
-      <p style="font-size:14px;color:#3d4a44">월 상한을 입력하면 자체 예시 비율(고정형 50% · 이벤트 예비 30% · 확률형 상한 20%)로 나눠 보여줍니다. 비율은 예시일 뿐이며, 입력값은 이 기기에서만 계산되고 저장·전송되지 않습니다.</p>
-      <label for="monthlyBudget">월 과금 상한 (원)</label>
-      <input id="monthlyBudget" type="number" min="0" step="1000" value="30000" inputmode="numeric">
-      <div class="result" id="budgetResult" aria-live="polite"></div>
-    </div>
-  </section>
-
-  <section id="odds">
-    <h2>확률형 아이템 확률표, 어디서 보나요</h2>
-    <p class="sub">국내에서는 확률 공개가 법으로 정해져 있습니다. 아래는 문화체육관광부 공식 발표 내용입니다.</p>
-    <div class="cards">
-      <article class="card"><span class="tag">공식 발표</span><h3>2024년 3월 22일부터 공개 의무 시행</h3>
-        <p>문화체육관광부는 게임산업진흥에 관한 법률 제33조 제2항 및 동법 시행령 제19조의2가 시행됨에 따라 확률형 아이템의 확률이 공개된다고 밝혔습니다. 확률형 아이템이란 이용자가 직·간접적으로 유상 구매할 수 있는 아이템 중 구체적 종류·효과·성능 등이 우연적 요소에 의해 결정되는 것을 말합니다.</p></article>
-      <article class="card"><span class="tag">공식 발표</span><h3>게임 안과 홈페이지에 표시</h3>
-        <p>게임 사업자는 확률형 아이템의 종류와 확률정보를 원칙적으로 게임물과 인터넷 누리집(홈페이지) 등에 이용자가 알아보기 쉽도록(검색 가능·백분율 활용 등) 표시해야 합니다. 즉 상점·뽑기 화면과 공식 홈페이지 두 곳에서 찾을 수 있어야 합니다.</p></article>
-      <article class="card"><span class="tag">공식 발표</span><h3>위반하면 시정조치</h3>
-        <p>게임물관리위원회는 모니터링단과 신고 전담 창구(신고 이메일 grac_lbuser@grac.or.kr)를 운영한다고 발표했습니다. 의무 위반이 적발되면 게임위의 시정요청, 문화체육관광부의 시정 권고·시정명령 순으로 조치되며, 시정명령을 이행하지 않으면 게임산업법 제45조에 따라 2년 이하의 징역 또는 2,000만 원 이하의 벌금에 처하게 된다고 안내했습니다.</p></article>
-      <article class="card"><span class="tag">확인 팁</span><h3>찾는 위치 체크</h3>
-        <ul>
-          <li>뽑기·상점 화면 근처의 "확률 정보" 버튼이나 물음표 아이콘</li>
-          <li>공식 홈페이지 공지·고객센터의 확률 안내 페이지 (검색 가능해야 함)</li>
-          <li>업데이트 후 확률이 바뀌었다면 공지에서 변경 내역 확인 <span class="unverified">게임별 미확인</span></li>
-          <li>확률표를 못 찾으면 결제 전에 공식 고객센터에 문의</li>
-        </ul></article>
-    </div>
-  </section>
-
-  <section id="read-odds">
-    <h2>확률표 읽는 법 — 세 가지만 보세요</h2>
-    <div class="tablebox"><table>
-      <thead><tr><th>확인 항목</th><th>왜 중요한가</th><th>보는 법</th></tr></thead>
-      <tbody>
-        <tr><td><b>개별 아이템 확률</b></td><td>등급 확률과 개별 아이템 확률은 다릅니다. 원하는 아이템 하나의 확률이 실제 체감 확률입니다.</td><td>등급별 확률 아래 개별 목록에서 목표 아이템의 백분율을 찾으세요.</td></tr>
-        <tr><td><b>천장(확정 지급) 유무</b></td><td>천장이 있으면 최대 비용을 계산할 수 있고, 없으면 비용 상한이 없습니다.</td><td>확률표·공지에서 확정 지급 횟수, 이월 여부, 픽업 보장 조건을 확인하세요.</td></tr>
-        <tr><td><b>유료·무료 재화 구분</b></td><td>유상 구매 가능한 아이템이 공개 대상입니다. 무료 재화 전용 뽑기는 표기 방식이 다를 수 있습니다.</td><td>뽑기에 쓰는 재화가 유료 구매 가능한지, 확률표가 어느 뽑기 기준인지 대조하세요.</td></tr>
-      </tbody>
-    </table></div>
-
-    <div class="tool" style="margin-top:16px" aria-labelledby="odds-tool">
-      <h3 id="odds-tool" style="color:var(--green)">뽑기 확률 계산 예시</h3>
-      <p style="font-size:14px;color:#3d4a44">확률표에서 본 목표 아이템 확률과 뽑을 횟수를 넣으면, 한 번 이상 얻을 확률과 평균 기대 횟수를 계산합니다. 천장이 없는 독립 시행을 가정한 수학 계산이며, 실제 게임의 천장·확률 변동 규칙은 반영되지 않습니다.</p>
-      <div class="row">
-        <div><label for="prob">목표 아이템 확률 (%)</label>
-        <input id="prob" type="number" min="0" max="100" step="0.001" value="1" inputmode="decimal"></div>
-        <div><label for="draws">뽑을 횟수 (회)</label>
-        <input id="draws" type="number" min="0" step="1" value="100" inputmode="numeric"></div>
-      </div>
-      <div class="result" id="oddsResult" aria-live="polite"></div>
-    </div>
-  </section>
-
-  <section id="checklist" class="check">
-    <h2>결제 전 최종 체크</h2>
-    <p class="sub">결제 버튼을 누르기 전에 눌러서 확인하세요.</p>
-    <label><input type="checkbox" class="chk"> 이번 달 과금 상한을 정했고, 이번 결제가 상한 안에 있다</label>
-    <label><input type="checkbox" class="chk"> 확률형 상품이라면 게임 안 또는 공식 홈페이지에서 확률표를 확인했다</label>
-    <label><input type="checkbox" class="chk"> 목표 아이템의 개별 확률과 천장 유무를 확인했다</label>
-    <label><input type="checkbox" class="chk"> 효용 기간이 긴 상품(광고 제거·월정액 등)과 먼저 비교했다</label>
-    <label><input type="checkbox" class="chk"> 쿠폰·사전예약 보상 등 무료 수령분을 먼저 챙겼다</label>
-    <label><input type="checkbox" class="chk"> 결제 후 스토어 영수증으로 지출을 기록할 예정이다</label>
-    <div class="bar"><i id="progressBar"></i></div>
-    <p id="checkResult" aria-live="polite"></p>
-  </section>
-
-  <section id="faq">
-    <h2>자주 묻는 질문</h2>
-    <details><summary>확률형 아이템 확률은 어디서 확인할 수 있나요?</summary><p>2024년 3월 22일부터 게임산업진흥에 관한 법률 제33조 제2항과 시행령 제19조의2 시행으로, 게임 사업자는 확률형 아이템의 종류와 확률정보를 원칙적으로 게임물과 인터넷 홈페이지 등에 검색 가능하고 백분율을 활용하는 등 이용자가 알아보기 쉽게 표시해야 합니다(문화체육관광부 발표). 게임 안 상점·뽑기 화면과 공식 홈페이지를 확인하세요.</p></details>
-    <details><summary>소과금 월예산은 얼마가 적당한가요?</summary><p>정해진 기준 금액은 없습니다. 생활비에 영향이 없는 여가비 범위에서 상한을 먼저 정하고, 그 안에서 광고 제거·월정액·시즌패스처럼 효용 기간이 긴 상품부터 비교하는 방식을 권합니다. 이 페이지의 금액 예시는 자체 예시일 뿐 권장 기준이 아닙니다.</p></details>
-    <details><summary>확률이 1%면 100번 뽑으면 반드시 나오나요?</summary><p>아닙니다. 천장(확정 지급) 장치가 없는 한 각 뽑기는 독립적입니다. 확률 1%인 아이템을 100번 뽑아 한 번 이상 얻을 확률은 약 63.4%입니다. 천장 유무와 횟수는 게임 내 확률표·공지에서 확인하세요.</p></details>
-    <details><summary>확률표를 게임 안에서 못 찾겠어요.</summary><p>공식 홈페이지에서 검색 가능한 형태로 제공되어야 하므로 홈페이지 공지·고객센터를 먼저 확인하세요. 그래도 없으면 공식 고객센터에 문의하고, 게임물관리위원회 신고 전담 창구(grac_lbuser@grac.or.kr, 문화체육관광부 발표 기준)도 안내되어 있습니다. 창구 운영 현황은 기준일 이후 바뀔 수 있으니 공식 안내를 재확인하세요.</p></details>
-  </section>
-
-  <section id="sources">
-    <h2>출처와 미확인 항목</h2>
-    <ul class="src">
-      <li>대한민국 정책브리핑(문화체육관광부 발표), 「확률형 아이템 정보 22일부터 공개…위반 시 시정조치」(2024-03-22) — 게임산업법 제33조 제2항·시행령 제19조의2 시행, 표시 방법, 모니터링단·신고 창구, 벌칙 안내. <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148927317" rel="noopener">원문 보기</a></li>
-      <li>대한민국 정책브리핑(문화체육관광부 발표), 「3월부터 확률형 아이템 정보 공개 의무화…해설서 나왔다」(2024-02-19) — 공개 범위, 표시 방법, 해설서 배포 안내. <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148926013" rel="noopener">원문 보기</a></li>
-      <li><b>미확인:</b> 개별 게임의 확률 수치, 패키지 가격, 천장 횟수는 게임마다 다르고 업데이트로 바뀌어 확인하지 못했습니다. 결제 전 각 게임의 확률표와 공식 공지를 확인하세요.</li>
-    </ul>
-  </section>
-</main>
-
-<footer><div class="wrap">
-  <h3>욱컴퍼니 다른 도구·가이드</h3>
-  <div class="foot-links">
-    <a href="https://uk-margin-calc.pages.dev/mobile-game">모바일게임 현황</a>
-    <a href="https://uk-margin-calc.pages.dev/game-coupon-check">쿠폰·사전예약 체크법</a>
-    <a href="https://uk-margin-calc.pages.dev/game-preregister">사전예약·신작 출시 일정 체크법</a>
-    <a href="https://uk-margin-calc.pages.dev/gimhae-food">김해 맛집 가이드</a>
-    <a href="https://uk-margin-calc.pages.dev/">마진 계산기</a>
-    <a href="https://uk-margin-calc.pages.dev/vat">부가세·간이과세 비교</a>
-    <a href="https://uk-margin-calc.pages.dev/about">소개</a>
-    <a href="https://uk-margin-calc.pages.dev/privacy">개인정보처리방침</a>
-  </div>
-  <p>© 욱컴퍼니 · 기준일 2026-12-17. 이 페이지는 정보 제공용이며 특정 게임의 보상·수익을 보장하지 않습니다. 과금은 본인 예산 안에서 신중히 결정하세요.</p>
-</div></footer>
-
-<script>
-(function(){
-  function won(n){return Math.round(n).toLocaleString('ko-KR')+'원';}
-  var budget=document.getElementById('monthlyBudget'),bOut=document.getElementById('budgetResult');
-  function calcBudget(){
-    var v=parseFloat(budget.value);
-    if(isNaN(v)||v<0){bOut.textContent='월 상한을 0 이상의 숫자로 입력하세요.';return;}
-    if(v===0){bOut.innerHTML='<b>무과금 상한 0원.</b> 무료 재화·쿠폰·이벤트 중심으로 즐기는 계획입니다. <a href="https://uk-margin-calc.pages.dev/game-coupon-check">쿠폰 체크법</a>을 함께 보세요.';return;}
-    bOut.innerHTML='월 상한 <b>'+won(v)+'</b> 예시 배분 — 고정형(광고 제거·월정액 등) <b>'+won(v*0.5)+'</b> · 이벤트 예비 <b>'+won(v*0.3)+'</b> · 확률형 상한 <b>'+won(v*0.2)+'</b>. 비율은 자체 예시이며, 확률형은 확률표 확인 후에만 사용하세요.';
-  }
-  budget.addEventListener('input',calcBudget);calcBudget();
-
-  var prob=document.getElementById('prob'),draws=document.getElementById('draws'),oOut=document.getElementById('oddsResult');
-  function calcOdds(){
-    var p=parseFloat(prob.value),n=parseFloat(draws.value);
-    if(isNaN(p)||isNaN(n)||p<=0||p>100||n<0){oOut.textContent='확률은 0보다 크고 100 이하, 횟수는 0 이상으로 입력하세요.';return;}
-    var rate=p/100, atLeast=1-Math.pow(1-rate,n), expected=1/rate;
-    oOut.innerHTML='확률 <b>'+p+'%</b>인 아이템을 <b>'+n+'회</b> 뽑아 한 번 이상 얻을 확률은 약 <b>'+(atLeast*100).toFixed(1)+'%</b>입니다. 평균 기대 횟수는 약 <b>'+expected.toFixed(1)+'회</b>이며, 이는 보장이 아닙니다. 천장이 있는 게임은 확정 횟수까지의 최대 비용을 따로 계산하세요.';
-  }
-  prob.addEventListener('input',calcOdds);draws.addEventListener('input',calcOdds);calcOdds();
-
-  var chks=document.querySelectorAll('.chk'),bar=document.getElementById('progressBar'),result=document.getElementById('checkResult');
-  function update(){var done=0;chks.forEach(function(c){if(c.checked)done++;});
-    bar.style.width=(chks.length?Math.round(done/chks.length*100):0)+'%';
-    result.textContent=done===0?'':(done<chks.length?done+'/'+chks.length+' 확인 완료 — 나머지도 마저 확인하세요.':'전부 확인 완료. 상한 안에서만 결제하세요.');}
-  chks.forEach(function(c){c.addEventListener('change',update);});
-})();
-</script>
-</body>
-</html>
+var PRESETS={zero:{income:0,ratio:0,prob:1,price:1500,ceiling:0,spent:0,perDay:0,fixed:0,label:'무과금'},allowance:{income:300000,ratio:10,prob:0.6,price:1200,ceiling:180,spent:0,perDay:5,fixed:9900,label:'용돈 소과금 예시'},worker:{income:2500000,ratio:2,prob:0.8,price:1500,ceiling:90,spent:0,perDay:10,fixed:0,label:'직장인 소과금 예시'},ceiling:{income:3000000,ratio:3,prob:1,price:3000,ceiling:100,spent:20000,perDay:20,fixed:14900,label:'천장 확인형 예시'}};
+var curLabel='직장인 소과금 예시';
+function cum(p,n){if(p<=0||n<=0)return 0;if(p>=1)return 1;return 1-Math.pow(1-p,n)}
+function pct(x){return (x*100).toFixed(1)+'%'}
+function update(){var income=num('inIncome'),ratio=num('inRatio'),p=num('inProb')/100,price=num('inPrice'),ceilN=Math.floor(num('inCeiling')),spent=num('inSpent'),perDay=num('inPerDay'),fixed=num('inFixed');
+var budget=income*ratio/100;var remain=Math.max(budget-spent-fixed,0);var draws=price>0?Math.floor(remain/price):0;
+var ceilCost=ceilN>0?price*ceilN:null;var c=cum(p,draws);var expN=p>0?1/p:null;var expCost=(p>0&&price>0)?price/p:null;
+var months=(ceilCost!==null&&budget>0)?Math.ceil(ceilCost/budget):null;
+var days=(perDay>0&&draws>0)?Math.ceil(draws/perDay):(draws===0?0:null);
+var dateTxt='-';if(days!==null){var d=new Date();d.setDate(d.getDate()+days);dateTxt=(d.getMonth()+1)+'월 '+d.getDate()+'일경'}
+$('kBudget').textContent=won(budget);$('kCeiling').textContent=ceilCost===null?'천장 없음':won(ceilCost);$('kCum').textContent=pct(c);
+$('rTitle').textContent=budget<=0?'무과금 상한입니다. 확률형 결제는 0원이 기준입니다.':'월예산 '+won(budget)+' 중 남은 금액으로 '+draws.toLocaleString('ko-KR')+'회 뽑을 수 있습니다';
+$('rBody').textContent='기준: '+curLabel+'. 남은 예산 '+won(remain)+' 기준 누적확률은 '+pct(c)+'이고, '+(ceilCost===null?'천장이 없어 최대 비용 상한이 없습니다.':'천장까지 최대 '+won(ceilCost)+(months?'이며 월예산 기준 최소 '+months+'개월이 걸립니다.':'.'))+' 하루 '+perDay+'회 속도로 뽑으면 예산 소진 시점은 약 '+dateTxt+'입니다.';
+var rows=[['월예산 상한',won(budget),'월수입·용돈 × 비율 '+ratio+'% (자체 예시)'],['이미 쓴 금액+고정형',won(spent+fixed),'입력값 합계'],['남은 예산',won(remain),'상한에서 차감 (음수면 0)'],['예산 내 뽑기 횟수',draws.toLocaleString('ko-KR')+'회','남은 예산 ÷ 1회 가격, 내림'],['예산 내 누적확률',pct(c),'1-(1-확률)^횟수, 독립 시행 가정'],['평균 기대 횟수',expN?expN.toFixed(1)+'회':'계산 불가','1 ÷ 확률 (확정 아님)'],['평균 기대 비용',expCost?won(expCost):'계산 불가','1회 가격 ÷ 확률'],['천장까지 총비용',ceilCost===null?'천장 없음 (상한 없음)':won(ceilCost),'1회 가격 × 천장 횟수'],['천장까지 최소 기간',months?months+'개월':'계산 불가','천장 총비용 ÷ 월예산, 올림'],['예산 소진 시점',days===null?'계산 불가':('약 '+days+'일 뒤 ('+dateTxt+')'),'예산 내 횟수 ÷ 하루 횟수, 올림']];
+$('breakdown').innerHTML=rows.map(function(x){return '<tr><td>'+x[0]+'</td><td>'+x[1]+'</td><td>'+x[2]+'</td></tr>'}).join('');
+var ns=[10,30,50,100];if(ceilN>0&&ns.indexOf(ceilN)<0)ns.push(ceilN);ns.sort(function(a,b){return a-b});
+$('scenarioBody').innerHTML=ns.map(function(n){var cc=cum(p,n);var judge=(ceilN>0&&n>=ceilN)?'천장 도달 (확정 조건 확인)':(cc>=0.9?'높지만 확정 아님':(cc>=0.5?'반반 이상':'못 얻을 쪽이 큼'));
+return '<tr><td>'+n.toLocaleString('ko-KR')+'회'+(n===ceilN?' (천장)':'')+'</td><td>'+won(price*n)+'</td><td>'+pct(cc)+'</td><td>'+pct(1-cc)+'</td><td>'+judge+'</td></tr>'}).join('')}
+document.querySelectorAll('.preset').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('.preset').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+var p=PRESETS[b.dataset.p];if(p){$('inIncome').value=p.income;$('inRatio').value=p.ratio;$('inProb').value=p.prob;$('inPrice').value=p.price;$('inCeiling').value=p.ceiling;$('inSpent').value=p.spent;$('inPerDay').value=p.perDay;$('inFixed').value=p.fixed;curLabel=p.label}else curLabel='직접 입력';
+update()})});
+['inIncome','inRatio','inProb','inPrice','inCeiling','inSpent','inPerDay','inFixed'].forEach(function(id){$(id).addEventListener('input',update);$(id).addEventListener('change',update)});
+$('copyResult').addEventListener('click',function(){copyText('[무과금·소과금 월예산] '+$('rTitle').textContent+' / 천장 총비용 '+$('kCeiling').textContent+' / 예산 내 누적확률 '+$('kCum').textContent+' / 기준 '+curLabel+' / https://uk-margin-calc.pages.dev/mobile-game-budget',$('msg'))});
+setupCommon('mobile-game-budget','무과금·소과금 월예산 계산기');setupCheck();update();
+</script></body></html>
