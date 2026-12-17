@@ -1,3 +1,4 @@
+<!-- 벤치마킹 양질화 2026-12-17 benchmark-2129: 상위 3개 구조(요일별 입력·부족시간·경계사례·퇴사주·체크리스트)만 참고, 문장 전부 자체 재작성. 분석: weekly-holiday-pay-analysis.md -->
 <!--
 ====================================================================
 욱컴퍼니 수익형 웹사이트 11호 — 주휴수당·최저임금 계산기
@@ -61,49 +62,30 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://uk-margin-calc.pages.dev/weekly-holiday-pay">
 <style>
-  :root{--ink:#1a1d21;--sub:#5b6470;--line:#e3e7ec;--bg:#f6f8fa;--card:#fff;--accent:#0b6e4f;--accent-bg:#e7f4ee;--warn:#b42318;--warn-bg:#fef3f2}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
-  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
-  nav.menu{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-  nav.menu a{font-size:.85rem;color:var(--sub);text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px}
-  nav.menu a.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
-  h1{font-size:1.55rem;line-height:1.35;margin:12px 0 6px}
-  .lead{color:var(--sub);margin:0 0 20px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
-  .card h2{font-size:1.1rem;margin:0 0 14px}
-  .tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
-  .tabs button{flex:1;min-width:100px;padding:10px;border:1px solid var(--line);background:#fff;border-radius:10px;font-size:.98rem;cursor:pointer}
-  .tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
-  label{display:block;font-size:.92rem;font-weight:600;margin:14px 0 6px}
-  label:first-of-type{margin-top:0}
-  .hint{font-size:.82rem;color:var(--sub);font-weight:400}
-  input[type=number],select{width:100%;padding:12px;font-size:1.05rem;border:1px solid var(--line);border-radius:10px;background:#fff}
-  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  @media(max-width:560px){.row{grid-template-columns:1fr}}
-  .result{background:var(--accent-bg);border:1px solid #bfe0d1;border-radius:14px;padding:20px;margin-bottom:16px;text-align:center}
-  .result .cap{font-size:.92rem;color:var(--sub)}
-  .result .net{font-size:2rem;font-weight:800;color:var(--accent);margin:4px 0}
-  .result .sub{font-size:.9rem;color:var(--sub)}
-  .warnbox{background:var(--warn-bg);border:1px solid #f5c6c0;border-radius:14px;padding:14px 18px;margin-bottom:16px;color:var(--warn);font-size:.93rem;display:none}
-  .scroll{overflow-x:auto}
-  table{width:100%;border-collapse:collapse;font-size:.95rem;white-space:nowrap}
-  th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right}
-  th:first-child,td:first-child{text-align:left}
-  thead th{border-bottom:2px solid var(--line);color:var(--sub);font-size:.85rem}
-  tr.total td{font-weight:800;border-top:2px solid var(--line)}
-  tr.pick td{background:var(--accent-bg);font-weight:700}
-  .note{font-size:.85rem;color:var(--sub)}
-  .links{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  @media(max-width:560px){.links{grid-template-columns:1fr}}
-  .links a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink)}
-  .links a b{display:block;margin-bottom:4px}
-  .links a span{font-size:.88rem;color:var(--sub)}
-  footer{font-size:.82rem;color:var(--sub);margin-top:24px}
-  ol,ul{padding-left:20px}
-  h3{font-size:1rem;margin:18px 0 6px}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Malgun Gothic',sans-serif;background:#eef2ff;color:#17202b;line-height:1.65}
+.wrap{max-width:920px;margin:0 auto;padding:22px 16px 64px}
+.menu,.top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}.menu a,.top a{text-decoration:none;color:#4338ca;background:#fff;border:1px solid #f59e0b55;padding:6px 11px;border-radius:999px;font-size:13px;font-weight:600}.menu a.on,.top a.on{background:#4338ca;color:#fff}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.2;margin:8px 0 10px;letter-spacing:-.02em;color:#4338ca}
+.lead{font-size:16px;color:#3d4a5c;background:linear-gradient(120deg,#fff,#f59e0b22);border-left:6px solid #f59e0b;padding:16px 18px;border-radius:0 18px 18px 0}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}.hero div{background:#4338ca;color:#fff;border-radius:18px;padding:14px}.hero b{display:block;font-size:20px;color:#f59e0b;filter:brightness(1.7)}.hero span{font-size:13px;opacity:.92}
+.bars{background:#fff;border-radius:18px;padding:16px 18px;margin:14px 0;box-shadow:0 4px 18px #0001}.bars h2{margin-top:0}
+.bar{display:grid;grid-template-columns:86px 1fr 92px;gap:10px;align-items:center;margin:8px 0;font-size:14px}.bar i{display:block;height:16px;border-radius:99px;background:linear-gradient(90deg,#4338ca,#f59e0b)}
+.card{background:#fff;border:1px solid #e2e8f0;border-top:4px solid #4338ca;border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 3px 14px #0f172a0d}
+.card h2{margin:0 0 12px;font-size:21px;color:#4338ca}h3{color:#4338ca}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}.row>div,.row label{flex:1;min-width:180px}
+label{font-weight:700;font-size:14px}input,select{width:100%;padding:12px;margin-top:6px;border:2px solid #cbd5e1;border-radius:10px;font-size:17px;background:#fff}input:focus,select:focus{outline:3px solid #f59e0b66;border-color:#4338ca}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button,.pick{cursor:pointer;border:2px solid #4338ca;background:#fff;color:#4338ca;padding:9px 14px;border-radius:999px;font-weight:700}.tabs button.on{background:#4338ca;color:#fff}
+.result{background:linear-gradient(135deg,#4338ca,#111827);color:#fff;border-radius:24px;padding:26px;margin:18px 0;text-align:center;box-shadow:0 10px 28px #0003}
+.result .cap{font-size:14px;letter-spacing:.08em;opacity:.85}.result .net{font-size:clamp(34px,7vw,54px);font-weight:900;line-height:1.15;color:#fff}.result .sub{opacity:.92}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:15px}th,td{border-bottom:1px solid #e2e8f0;padding:10px;text-align:left}th{background:#4338ca;color:#fff}tr:nth-child(even) td{background:#eef2ff}
+details{border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;margin:8px 0;background:#fff}summary{cursor:pointer;font-weight:700;color:#4338ca}
+.note,.hint{font-size:13px;color:#64748b}.warnbox{color:#991b1b;font-weight:700}a{color:#4338ca;font-weight:600}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.links a{background:#fff;border:1px solid #f59e0b;padding:9px 13px;border-radius:999px;text-decoration:none}
+.uk-rich{max-width:920px;margin:0 auto;padding:0 16px 50px}.uk-rich table{background:#fff}.uk-rich .case{background:#fff7ed;border:2px dashed #f59e0b;border-radius:18px;padding:16px}.uk-share{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.uk-share button,.uk-share a{cursor:pointer;border:0;background:#4338ca;color:#fff;border-radius:999px;padding:11px 17px;font-weight:700;text-decoration:none}
+@media(max-width:560px){.card{padding:15px}.bar{grid-template-columns:64px 1fr 74px}}
 </style>
 <meta property="og:image" content="https://uk-margin-calc.pages.dev/og-default.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"주휴수당은 주 몇 시간부터 받나요?","acceptedAnswer":{"@type":"Answer","text":"4주 평균 1주 소정근로시간이 15시간 이상이고 그 주 소정근로일을 개근하면 받습니다."}},{"@type":"Question","name":"지각하면 주휴수당이 사라지나요?","acceptedAnswer":{"@type":"Answer","text":"지각·조퇴는 출근한 것이므로 결근과 다릅니다. 결근한 주에만 주휴수당이 생기지 않습니다."}},{"@type":"Question","name":"퇴사하는 주에도 주휴수당이 나오나요?","acceptedAnswer":{"@type":"Answer","text":"1주 동안 근로관계가 이어지고 소정근로일을 개근했다면 다음 주 근무 예정이 없어도 발생할 수 있습니다. 퇴직일 처리 방식을 확인하세요."}}]}</script>
 </head>
 <body>
 <div class="wrap">
@@ -121,9 +103,15 @@
   </nav>
 
   <h1>주휴수당 · 최저임금 계산기</h1>
-  <p class="lead">1주 소정근로시간이 15시간 이상이고 그 주에 개근하면, 쉬는 날 하루치 임금을 주휴수당으로 받아요. 시급과 주 근무시간을 넣으면 주휴시간과 1주 주휴수당, 주급, 월 평균 환산액을 계산합니다. 2026년 최저시급 10,320원과 2027년 10,700원을 반영했고, 입력값은 서버로 전송되지 않습니다.</p>
+  <p class="lead">1주 소정근로시간이 15시간 이상이고 그 주에 개근하면, 쉬는 날 하루치 임금을 주휴수당으로 받아요. 시급과 주 근무시간을 넣으면 주휴시간과 1주 주휴수당, 주급, 월 평균 환산액을 계산합니다. 2026년 최저시급 10,320원과 2027년 10,700원을 반영했고, 입력값은 서버로 전송되지 않습니다.</p><div class="hero"><div><b>15시간</b><span>주휴가 시작되는 경계</span></div><div><b>41,280원</b><span>주 20시간·2026 최저시급 예시</span></div><div><b>최대 8시간</b><span>주휴시간 상한</span></div></div><div class="bars"><h2>최저시급, 최근 흐름만 짧게</h2><div class="bar"><span>2024년</span><i style="width:92%"></i><b>9,860원</b></div><div class="bar"><span>2025년</span><i style="width:94%"></i><b>10,030원</b></div><div class="bar"><span>2026년</span><i style="width:96%"></i><b>10,320원</b></div><div class="bar"><span>2027년</span><i style="width:100%"></i><b>10,700원</b></div><p class="note">막대는 상대 길이로 그린 참고 그림입니다. 연도별 전체 표는 아래 본문에서 확인하세요.</p></div>
 
-  <div class="card">
+  <div class="card"><h2>한눈에 보기</h2><div class="scroll"><table><tbody>
+<tr><td>받는 조건</td><td>4주 평균 주 15시간 이상 + 그 주 개근 (둘 다 필요)</td></tr>
+<tr><td>계산식</td><td>주휴시간 = 주 소정근로시간 ÷ 40 × 8 (최대 8시간), 주휴수당 = 주휴시간 × 시급</td></tr>
+<tr><td>최저시급</td><td>2026년 10,320원 · 2027년 10,700원</td></tr>
+<tr><td>주 20시간 예시</td><td>2026년 최저시급 기준 주휴수당 41,280원, 주급 247,680원</td></tr>
+</tbody></table></div><p class="note">바로 가기: <a href="#calc">계산기</a> · <a href="#boundary">14시간 vs 15시간</a> · <a href="#checklist">급여명세서 체크</a></p></div>
+<div class="card" id="calc">
     <h2>근무 조건</h2>
     <div class="tabs">
       <button type="button" id="tab2026" class="on">2026년 최저임금 10,320원</button>
@@ -160,7 +148,11 @@
         </select>
       </div>
     </div>
-    <p class="note">소정근로시간은 실제로 일한 시간이 아니라 근로계약으로 정한 시간이에요. 주마다 근무시간이 다르면 4주 평균으로 15시간 이상인지 판단합니다. 이 계산기는 입력한 주 소정근로시간을 4주 평균으로 보고 계산해요.</p>
+    <details><summary>요일마다 근무시간이 다르면 여기에 나눠 넣기</summary>
+<p class="note">휴게시간을 뺀 소정근로시간을 요일별로 넣으면 합계가 위 주 소정근로시간과 근무일수에 자동으로 반영돼요. 쉬는 날은 0으로 두세요.</p>
+<div class="row" id="dayRow"></div>
+<p class="note" id="daySum">요일 합계 0시간</p></details>
+<p class="note">소정근로시간은 실제로 일한 시간이 아니라 근로계약으로 정한 시간이에요. 주마다 근무시간이 다르면 4주 평균으로 15시간 이상인지 판단합니다. 이 계산기는 입력한 주 소정근로시간을 4주 평균으로 보고 계산해요.</p>
   </div>
 
   <div class="warnbox" id="warnBox"></div>
@@ -238,7 +230,39 @@
     <p>1년 이상 근로계약을 맺고 수습을 시작한 날부터 3개월 이내인 경우에만 최저임금의 90%까지 감액할 수 있어요(2026년 9,288원, 2027년 9,630원). 계약 기간이 1년 미만이거나 단순노무 직종이면 감액할 수 없고 최저임금 100%를 받아야 합니다.</p>
   </div>
 
-  <div class="links">
+  <div class="card" id="boundary"><h2>14시간과 15시간, 한 시간 차이로 갈리는 금액</h2>
+<p>경계선 바로 아래와 위를 나란히 보면 왜 계약 시간을 먼저 확인해야 하는지 분명해져요. 아래는 2026년 최저시급 10,320원, 개근한 주 기준입니다.</p>
+<div class="scroll"><table><thead><tr><th>주 소정근로시간</th><th>주휴시간</th><th>주급</th><th>월 평균 환산</th></tr></thead><tbody>
+<tr><td>14시간</td><td>0시간</td><td>144,480원</td><td>627,800원</td></tr>
+<tr class="pick"><td>15시간</td><td>3시간</td><td>185,760원</td><td>807,171원</td></tr>
+</tbody></table></div>
+<p>일한 시간은 1시간 차이인데 주급은 41,280원, 월 평균 환산으로는 약 179,371원이 벌어집니다. 주마다 시간이 오르내리는 근무라면 한 주만 보지 말고 4주 평균이 15시간을 넘는지 따로 계산해 보세요.</p>
+<h3>근무 패턴별로 보면</h3>
+<div class="scroll"><table><thead><tr><th>패턴</th><th>주 시간</th><th>주휴수당</th><th>주급</th><th>월 평균 환산</th></tr></thead><tbody>
+<tr><td>주 3일 × 6시간</td><td>18시간</td><td>37,152원</td><td>222,912원</td><td>968,606원</td></tr>
+<tr><td>주 4일 × 5시간</td><td>20시간</td><td>41,280원</td><td>247,680원</td><td>1,076,229원</td></tr>
+<tr><td>주 5일 × 4시간</td><td>20시간</td><td>41,280원</td><td>247,680원</td><td>1,076,229원</td></tr>
+</tbody></table></div>
+<p class="note">주휴시간은 근무일수가 아니라 주 총 소정근로시간에 비례해요. 그래서 주 4일×5시간과 주 5일×4시간의 주휴수당이 같습니다.</p></div>
+
+<div class="card"><h2>헷갈리기 쉬운 세 가지</h2>
+<h3>지각·조퇴와 결근은 달라요</h3>
+<p>개근은 약속한 근무일에 출근했다는 뜻이라, 늦게 오거나 일찍 가도 그날 출근 자체를 했다면 결근으로 보지 않는 것이 일반적입니다. 반대로 하루를 통째로 빠진 주는 그 주의 주휴수당이 생기지 않아요. 회사 규정으로 다르게 처리하고 있다면 취업규칙과 계약서를 함께 확인하세요.</p>
+<h3>그만두는 마지막 주도 따져 봐야 해요</h3>
+<p>고용노동부 행정해석(임금근로시간과-1736, 2021년)에 따르면, 한 주 동안 근로관계가 이어지고 그 주의 소정근로일을 개근했다면 다음 주에 일할 예정이 없어도 주휴수당이 발생할 수 있습니다. 마지막 주 금액이 빠져 있다면 실제 마지막 근무일과 퇴직일이 각각 언제로 처리됐는지부터 확인하는 것이 순서예요.</p>
+<h3>5인 미만 사업장도 제외되지 않아요</h3>
+<p>주휴일 규정은 상시근로자 5명 미만 사업장에도 적용됩니다. 인원이 적다는 이유만으로 주휴수당이 없다고 안내받았다면 계약 시간과 개근 여부를 기준으로 다시 확인해 보세요.</p></div>
+
+<div class="card" id="checklist"><h2>급여명세서 대조 체크리스트</h2><ul>
+<li>☐ 계약서의 주 소정근로시간이 15시간 이상인지 (주마다 다르면 4주 평균)</li>
+<li>☐ 결근한 주가 아닌데도 주휴수당 항목이 비어 있지 않은지</li>
+<li>☐ 시급에 주휴수당이 포함됐다면, 분리해 봐도 최저임금 이상인지</li>
+<li>☐ 연장·야간·휴일 가산이 주휴수당과 섞여 있지 않은지</li>
+<li>☐ 월 환산액이 고시 월급(209시간)과 다른 이유가 평균 주 수 때문인지</li></ul>
+<details><summary><b>요일마다 시간이 다르면 어떻게 넣나요?</b></summary><p>위 계산기의 요일별 입력란에 휴게시간을 뺀 시간을 나눠 넣으면 합계로 계산해요. 예를 들어 화·목 5시간, 토 6시간이면 주 16시간이라 주휴시간은 3.2시간입니다.</p></details>
+<details><summary><b>3.3%를 떼는 알바도 주휴수당이 있나요?</b></summary><p>3.3% 원천징수는 사업소득으로 처리한다는 뜻이라, 근로자인지 여부가 먼저 갈립니다. 실제로는 정해진 시간·장소에서 지휘를 받으며 일하는 근로자라면 계약 명칭과 무관하게 주휴 규정이 문제 될 수 있으니 고용노동부 상담(1350)에서 근로자성부터 확인하세요. 이 계산기는 세금 공제 전 근로자 기준입니다.</p></details>
+</div>
+<div class="links">
     <a href="/salary"><b>연봉 실수령액 계산기</b><span>4대보험·세금을 빼고 통장에 들어오는 월급 계산</span></a>
     <a href="/retirement"><b>퇴직금·실업급여 계산기</b><span>근속연수와 평균임금으로 퇴직금과 구직급여 계산</span></a>
     <a href="/freelancer"><b>프리랜서 세금 계산기</b><span>3.3% 원천징수와 종합소득세 환급액 계산</span></a>
@@ -335,7 +359,7 @@ var WeeklyHolidayCalc = (function(){
     $("holidayPay").textContent = won(r.holidayPay);
     var sub;
     if (!r.eligible){
-      sub = "주 소정근로시간이 15시간 미만이라 주휴수당이 생기지 않아요 (4주 평균 기준).";
+      sub = "주 소정근로시간이 15시간 미만이라 주휴수당이 생기지 않아요 (4주 평균 기준). 기준까지 " + (Math.round((15-weekly)*10)/10) + "시간 부족합니다.";
     } else if (!perfect){
       sub = "결근한 주는 주휴수당이 생기지 않아요. 개근한 다른 주는 그대로 받을 수 있습니다.";
     } else {
@@ -384,7 +408,7 @@ var WeeklyHolidayCalc = (function(){
   render();
 })();
 </script>
-<style>.uk-rich{max-width:860px;margin:36px auto;padding:0 16px}.uk-rich h2{margin:28px 0 12px}.uk-rich table{width:100%;border-collapse:collapse;background:#fff}.uk-rich th,.uk-rich td{border:1px solid #e4e0d4;padding:10px;text-align:left;font-size:15px}.uk-rich th{background:#113c32;color:#fff}.uk-rich .case{background:#fffdf6;border:2px solid #d9a441;border-radius:14px;padding:16px}.uk-rich details{background:#fff;border:1px solid #e4e0d4;border-radius:12px;padding:14px 16px;margin:8px 0}.uk-share{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}.uk-share button,.uk-share a{cursor:pointer;border:1px solid #d9a441;background:#113c32;color:#f3e3c2;border-radius:999px;padding:10px 18px;font-weight:700;text-decoration:none}</style><section class="uk-rich"><h2>2027년 최저임금 기준 주휴수당</h2><p>2027년 최저임금은 시간당 10,700원, 월 환산 2,236,300원(고용노동부 고시)으로 확인됐습니다. 주 40시간 근무라면 주휴수당은 8시간 × 10,700원 = <b>85,600원/주</b>가 기준 계산이에요.</p>
+<section class="uk-rich"><h2>2027년 최저임금 기준 주휴수당</h2><p>2027년 최저임금은 시간당 10,700원, 월 환산 2,236,300원(고용노동부 고시)으로 확인됐습니다. 주 40시간 근무라면 주휴수당은 8시간 × 10,700원 = <b>85,600원/주</b>가 기준 계산이에요.</p>
 <table><tr><th>주 근무시간</th><th>주휴시간(비례)</th><th>2027 최저임금 기준 주휴수당</th></tr>
 <tr><td>40시간</td><td>8시간</td><td>85,600원</td></tr>
 <tr><td>30시간</td><td>6시간</td><td>64,200원</td></tr>
@@ -393,5 +417,12 @@ var WeeklyHolidayCalc = (function(){
 <p>주 15시간 미만은 주휴수당 대상이 아니며, 소정근로일을 개근해야 발생합니다. 시급이 최저임금보다 높으면 본인 시급으로 계산하세요.</p>
 <div class="case"><b>사례로 보기.</b> 주 20시간 알바, 시급 11,000원이면 주휴수당은 4시간 × 11,000원 = 44,000원/주. 월급에 포함됐는지 급여명세서에서 따로 확인하세요.</div>
 <details><summary>주휴수당이 월급에 포함될 수 있나요?</summary><p>포괄임금 등으로 포함 약정이 있을 수 있으나, 명세서에 구분 표시되는지 확인이 필요합니다. 분쟁 시 근로계약서가 기준입니다.</p></details>
-<p>함께 보기: <a href="/salary">연봉 실수령액</a> · <a href="/four-insurance">4대보험</a> · <a href="/retirement">퇴직금·실업급여</a></p><div class="uk-share"><button onclick="navigator.share?navigator.share({title:document.title,url:location.href}):navigator.clipboard.writeText(location.href).then(()=>alert('링크가 복사됐어요'))">📤 이 페이지 공유하기</button><a href="/">🏠 다른 도구 206종 보기</a></div></section></body>
+<p>함께 보기: <a href="/salary">연봉 실수령액</a> · <a href="/four-insurance">4대보험</a> · <a href="/retirement">퇴직금·실업급여</a></p><div class="uk-share"><button onclick="navigator.share?navigator.share({title:document.title,url:location.href}):navigator.clipboard.writeText(location.href).then(()=>alert('링크가 복사됐어요'))">📤 이 페이지 공유하기</button><a href="/">🏠 다른 도구 206종 보기</a></div></section><script>(function(){var names=["월","화","수","목","금","토","일"],row=document.getElementById("dayRow");if(!row)return;
+names.forEach(function(n){var d=document.createElement("div");d.innerHTML='<label>'+n+'요일 (시간)</label><input type="number" class="dayHour" min="0" max="24" step="0.5" value="0" inputmode="decimal">';row.appendChild(d);});
+function sync(){var sum=0,days=0;document.querySelectorAll(".dayHour").forEach(function(i){var v=Math.min(24,Math.max(0,parseFloat(i.value)||0));sum+=v;if(v>0)days++;});
+document.getElementById("daySum").textContent="요일 합계 "+(Math.round(sum*10)/10)+"시간 · 근무 "+days+"일"+(sum<15?" · 15시간까지 "+(Math.round((15-sum)*10)/10)+"시간 부족":" · 주휴 조건 시간 충족");
+var w=document.getElementById("weeklyHours");w.value=Math.round(sum*10)/10;var sel=document.getElementById("days");if(days>=1&&days<=7)sel.value=String(days);
+w.dispatchEvent(new Event("input",{bubbles:true}));}
+row.addEventListener("input",sync);})();</script>
+</body>
 </html>

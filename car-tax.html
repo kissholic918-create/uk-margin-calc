@@ -1,3 +1,4 @@
+<!-- 벤치마킹 양질화 2026-12-17 benchmark-2129: 상위 3개 구조(한눈에·시기별 표·신청경로·연혁·체크리스트)만 참고, 문장 전부 자체 재작성. 분석: car-tax-analysis.md -->
 <!--
 ====================================================================
 욱컴퍼니 수익형 웹사이트 8호 — 자동차세·연납 할인 계산기
@@ -43,47 +44,30 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://uk-margin-calc.pages.dev/car-tax">
 <style>
-  :root{--ink:#1a1d21;--sub:#5b6470;--line:#e3e7ec;--bg:#f6f8fa;--card:#fff;--accent:#0b6e4f;--accent-bg:#e7f4ee;--warn:#b42318;--warn-bg:#fef3f2}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
-  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
-  nav.menu{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-  nav.menu a{font-size:.85rem;color:var(--sub);text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px}
-  nav.menu a.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
-  h1{font-size:1.55rem;line-height:1.35;margin:12px 0 6px}
-  .lead{color:var(--sub);margin:0 0 20px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
-  .card h2{font-size:1.1rem;margin:0 0 14px}
-  .tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
-  .tabs button{flex:1;min-width:100px;padding:10px;border:1px solid var(--line);background:#fff;border-radius:10px;font-size:.98rem;cursor:pointer}
-  .tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
-  label{display:block;font-size:.92rem;font-weight:600;margin:14px 0 6px}
-  label:first-of-type{margin-top:0}
-  .hint{font-size:.82rem;color:var(--sub);font-weight:400}
-  input[type=number],select{width:100%;padding:12px;font-size:1.05rem;border:1px solid var(--line);border-radius:10px;background:#fff}
-  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  @media(max-width:560px){.row{grid-template-columns:1fr}}
-  .result{background:var(--accent-bg);border:1px solid #bfe0d1;border-radius:14px;padding:20px;margin-bottom:16px;text-align:center}
-  .result .cap{font-size:.92rem;color:var(--sub)}
-  .result .net{font-size:2rem;font-weight:800;color:var(--accent);margin:4px 0}
-  .result .sub{font-size:.9rem;color:var(--sub)}
-  .scroll{overflow-x:auto}
-  table{width:100%;border-collapse:collapse;font-size:.95rem;white-space:nowrap}
-  th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right}
-  th:first-child,td:first-child{text-align:left}
-  thead th{border-bottom:2px solid var(--line);color:var(--sub);font-size:.85rem}
-  tr.total td{font-weight:800;border-top:2px solid var(--line)}
-  tr.pick td{background:var(--accent-bg);font-weight:700}
-  .note{font-size:.85rem;color:var(--sub)}
-  .links{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  @media(max-width:560px){.links{grid-template-columns:1fr}}
-  .links a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink)}
-  .links a b{display:block;margin-bottom:4px}
-  .links a span{font-size:.88rem;color:var(--sub)}
-  footer{font-size:.82rem;color:var(--sub);margin-top:24px}
-  ol,ul{padding-left:20px}
-  h3{font-size:1rem;margin:18px 0 6px}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Malgun Gothic',sans-serif;background:#eff6ff;color:#17202b;line-height:1.65}
+.wrap{max-width:840px;margin:0 auto;padding:22px 16px 64px}
+.menu,.top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}.menu a,.top a{text-decoration:none;color:#0f4c81;background:#fff;border:1px solid #ea580c55;padding:6px 11px;border-radius:999px;font-size:13px;font-weight:600}.menu a.on,.top a.on{background:#0f4c81;color:#fff}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.2;margin:8px 0 10px;letter-spacing:-.02em;color:#0f4c81}
+.lead{font-size:16px;color:#3d4a5c;background:linear-gradient(120deg,#fff,#ea580c22);border-left:6px solid #ea580c;padding:16px 18px;border-radius:0 10px 10px 0}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}.hero div{background:#0f4c81;color:#fff;border-radius:10px;padding:14px}.hero b{display:block;font-size:20px;color:#ea580c;filter:brightness(1.7)}.hero span{font-size:13px;opacity:.92}
+.bars{background:#fff;border-radius:10px;padding:16px 18px;margin:14px 0;box-shadow:0 4px 18px #0001}.bars h2{margin-top:0}
+.bar{display:grid;grid-template-columns:86px 1fr 92px;gap:10px;align-items:center;margin:8px 0;font-size:14px}.bar i{display:block;height:16px;border-radius:99px;background:linear-gradient(90deg,#0f4c81,#ea580c)}
+.card{background:#fff;border:1px solid #e2e8f0;border-top:4px solid #0f4c81;border-radius:10px;padding:20px;margin:16px 0;box-shadow:0 3px 14px #0f172a0d}
+.card h2{margin:0 0 12px;font-size:21px;color:#0f4c81}h3{color:#0f4c81}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}.row>div,.row label{flex:1;min-width:180px}
+label{font-weight:700;font-size:14px}input,select{width:100%;padding:12px;margin-top:6px;border:2px solid #cbd5e1;border-radius:10px;font-size:17px;background:#fff}input:focus,select:focus{outline:3px solid #ea580c66;border-color:#0f4c81}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button,.pick{cursor:pointer;border:2px solid #0f4c81;background:#fff;color:#0f4c81;padding:9px 14px;border-radius:999px;font-weight:700}.tabs button.on{background:#0f4c81;color:#fff}
+.result{background:linear-gradient(135deg,#0f4c81,#111827);color:#fff;border-radius:16px;padding:26px;margin:18px 0;text-align:center;box-shadow:0 10px 28px #0003}
+.result .cap{font-size:14px;letter-spacing:.08em;opacity:.85}.result .net{font-size:clamp(34px,7vw,54px);font-weight:900;line-height:1.15;color:#fff}.result .sub{opacity:.92}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:15px}th,td{border-bottom:1px solid #e2e8f0;padding:10px;text-align:left}th{background:#0f4c81;color:#fff}tr:nth-child(even) td{background:#eff6ff}
+details{border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;margin:8px 0;background:#fff}summary{cursor:pointer;font-weight:700;color:#0f4c81}
+.note,.hint{font-size:13px;color:#64748b}.warnbox{color:#991b1b;font-weight:700}a{color:#0f4c81;font-weight:600}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.links a{background:#fff;border:1px solid #ea580c;padding:9px 13px;border-radius:999px;text-decoration:none}
+.uk-rich{max-width:840px;margin:0 auto;padding:0 16px 50px}.uk-rich table{background:#fff}.uk-rich .case{background:#fff7ed;border:2px dashed #ea580c;border-radius:10px;padding:16px}.uk-share{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.uk-share button,.uk-share a{cursor:pointer;border:0;background:#0f4c81;color:#fff;border-radius:999px;padding:11px 17px;font-weight:700;text-decoration:none}
+@media(max-width:560px){.card{padding:15px}.bar{grid-template-columns:64px 1fr 74px}}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"자동차세 연납은 정말 5% 할인인가요?","acceptedAnswer":{"@type":"Answer","text":"5%는 남은 기간 세액에 적용되는 이자율입니다. 1월 연납이면 연세액 대비 약 4.58%가 줄어듭니다."}},{"@type":"Question","name":"연납 기간을 놓치면 불이익이 있나요?","acceptedAnswer":{"@type":"Answer","text":"불이익은 없습니다. 6월과 12월 정기분으로 내면 되고, 3월·6월·9월 연납도 가능합니다."}},{"@type":"Question","name":"연납 후 차를 팔면 환급되나요?","acceptedAnswer":{"@type":"Answer","text":"소유하지 않은 남은 기간만큼 일할 계산해 환급받을 수 있습니다."}}]}</script>
+<meta property="og:image" content="https://uk-margin-calc.pages.dev/og-default.png">
 </head>
 <body>
 <div class="wrap">
@@ -98,9 +82,15 @@
   </nav>
 
   <h1>자동차세 · 연납 할인 계산기</h1>
-  <p class="lead">자동차세는 차 가격이 아니라 배기량으로 매기고, 오래된 차는 차령 경감으로 해마다 줄어요. 배기량과 최초등록 연도를 넣으면 연세액과 6월·12월 정기분 금액, 그리고 1월에 한 번에 낼 때(연납) 얼마가 빠지는지 한 번에 비교합니다. 입력값은 서버로 전송되지 않습니다.</p>
+  <p class="lead">자동차세는 차 가격이 아니라 배기량으로 매기고, 오래된 차는 차령 경감으로 해마다 줄어요. 배기량과 최초등록 연도를 넣으면 연세액과 6월·12월 정기분 금액, 그리고 1월에 한 번에 낼 때(연납) 얼마가 빠지는지 한 번에 비교합니다. 입력값은 서버로 전송되지 않습니다.</p><div class="hero"><div><b>1월 약 4.58%</b><span>가장 큰 실효 절감</span></div><div><b>16일~말일</b><span>1·3·6·9월 신고납부</span></div><div><b>신청+납부</b><span>둘 다 끝나야 할인 적용</span></div></div><div class="bars"><h2>늦게 낼수록 줄어드는 절감 폭</h2><div class="bar"><span>1월 연납</span><i style="width:100%"></i><b>약 4.58%</b></div><div class="bar"><span>3월 연납</span><i style="width:82%"></i><b>약 3.77%</b></div><div class="bar"><span>6월 연납</span><i style="width:55%"></i><b>약 2.50%</b></div><div class="bar"><span>9월 연납</span><i style="width:27%"></i><b>약 1.25%</b></div><p class="note">연세액 대비 비율입니다. 공제 이자율 연 5%가 남은 기간에만 붙기 때문입니다.</p></div>
 
-  <div class="card">
+  <div class="card"><h2>한눈에 보기</h2><div class="scroll"><table><tbody>
+<tr><td>연납 시기</td><td>1월·3월·6월·9월 각 16일부터 말일까지 신고납부</td></tr>
+<tr><td>공제 이자율</td><td>연 5% (지방세법 시행령 제125조 제6항) — 연세액 전체의 5%가 아님</td></tr>
+<tr><td>실효 절감</td><td>1월 약 4.58% · 3월 약 3.77% · 6월 2.5% · 9월 1.25% (연세액 대비)</td></tr>
+<tr><td>신청 경로</td><td>위택스(전국) · 서울 이택스/STAX · 차량 등록지 시·군·구청 세무부서</td></tr>
+</tbody></table></div><p class="note">바로 가기: <a href="#calc">계산기</a> · <a href="#when">시기별 비교</a> · <a href="#how">신청 방법</a> · <a href="#checklist">연납 전 체크</a></p></div>
+<div class="card" id="calc">
     <h2>차량 정보</h2>
     <div class="tabs">
       <button type="button" id="tabEngine" class="on">내연기관·하이브리드</button>
@@ -195,7 +185,48 @@
     <p>소유하지 않은 기간의 세액은 일할 계산해 돌려받을 수 있어요. 이전등록 후 관할 시·군·구청에 환급을 신청하면 됩니다. 이 계산기는 일할·환급 계산을 반영하지 않았습니다.</p>
   </div>
 
-  <div class="links">
+  <div class="card" id="when"><h2>언제 내느냐에 따라 달라지는 절감 비율</h2>
+<p>공제는 이미 지나간 기간을 빼고, 납부기한 다음 날부터 12월 31일까지 남은 기간의 세액에만 붙어요. 그래서 같은 5%라도 일찍 낼수록 실제 절감 비율이 커집니다.</p>
+<div class="scroll"><table><thead><tr><th>연납 시기</th><th>신고납부 기간</th><th>공제 대상</th><th>연세액 대비</th></tr></thead><tbody>
+<tr class="pick"><td>1월</td><td>1월 16~31일</td><td>2월 1일~12월 31일 (334일)</td><td>약 4.58%</td></tr>
+<tr><td>3월</td><td>3월 16~31일</td><td>4월 1일~12월 31일 (275일)</td><td>약 3.77%</td></tr>
+<tr><td>6월</td><td>6월 16~30일</td><td>제2기분(하반기) 세액</td><td>2.5%</td></tr>
+<tr><td>9월</td><td>9월 16~30일</td><td>제2기분 중 10월 1일~12월 31일</td><td>1.25%</td></tr>
+</tbody></table></div>
+<p class="note">일수는 평년 기준입니다. 일부 안내에서 1월을 약 4.57%로 적는 것은 절사·반올림 방식 차이이며, 이 계산기는 334÷365×5%=4.575…%를 약 4.58%로 표시합니다. 2027년 1월 31일은 일요일이라 실제 마감은 지자체 공지로 확인하세요(미확인).</p>
+<h3>흔한 배기량, 1월 연납이면 얼마가 빠지나 (새 차·교육세 포함)</h3>
+<div class="scroll"><table><thead><tr><th>구분</th><th>자동차세</th><th>교육세 포함 연세액</th><th>1월 연납 절감(약)</th></tr></thead><tbody>
+<tr><td>998cc 경차</td><td>79,840원</td><td>103,792원</td><td>약 4,750원</td></tr>
+<tr><td>1,598cc</td><td>223,720원</td><td>290,836원</td><td>약 13,310원</td></tr>
+<tr><td>1,998cc</td><td>399,600원</td><td>519,480원</td><td>약 23,770원</td></tr>
+<tr><td>2,497cc</td><td>499,400원</td><td>649,220원</td><td>약 29,700원</td></tr>
+<tr><td>전기차</td><td>100,000원</td><td>130,000원</td><td>약 5,950원</td></tr>
+</tbody></table></div>
+<p class="note">차령 3년차부터는 경감으로 연세액 자체가 줄어 절감액도 비례해 작아져요. 자동차세가 10만 원 이하인 경차·전기차는 6월에 1년치가 한 번에 부과될 수 있어, 그 경우 고지 방식부터 확인하세요.</p>
+<h3>공제율이 줄어든 흐름</h3>
+<p>연납 공제 이자율은 2022년까지 10%, 2023년 7%를 거쳐 2024년 이후 5%입니다. 오래된 글의 "10% 할인"을 지금 기준으로 읽으면 절감액을 두 배로 착각하게 돼요.</p></div>
+
+<div class="card" id="how"><h2>신청 방법 — 신청만으로는 끝나지 않아요</h2>
+<ol>
+<li><b>위택스·스마트위택스 앱</b> — 전국 차량 모두 가능해요. 로그인 후 연세액납부 신청 메뉴에서 차량번호로 조회해 신청하고, 같은 화면에서 기간 안에 납부까지 마쳐야 합니다.</li>
+<li><b>서울 이택스·STAX 앱</b> — 서울에 등록된 차량은 서울시 채널로도 신고·납부할 수 있어요.</li>
+<li><b>시·군·구청 세무부서 전화·방문</b> — 차량 등록지 관할 부서에서 연납 금액과 가상계좌를 안내받을 수 있습니다.</li>
+</ol>
+<p>주의할 점은 두 가지예요. 첫째, 정기분 자동이체를 걸어 뒀어도 연납 금액은 자동으로 빠져나가지 않으니 직접 내야 합니다. 둘째, 전년도 연납자에게 다음 해 1월 신고납부서가 발송될 수 있지만, 받았다고 납부가 끝난 것은 아니고 기간 안에 내야 공제가 붙어요. 신청할 때 환급계좌를 함께 등록해 두면 나중에 매도·폐차 환급이 생길 때 처리가 수월합니다.</p>
+<h3>연납한 뒤 차를 팔거나 이사하면</h3>
+<p>매도(이전등록)나 폐차(말소등록)를 하면 소유하지 않은 남은 기간만큼 일할 계산해 돌려받을 수 있어요. 양도인이 동의하면 양수인이 낸 것으로 처리하는 방법도 있어, 차값을 정할 때 이 부분을 함께 셈하면 됩니다. 다른 시·군·구로 이사해도 그해 자동차세를 새 주소지에서 다시 내지는 않아요.</p></div>
+
+<div class="card" id="checklist"><h2>연납 전 체크리스트</h2><ul>
+<li>☐ 올해 공제 이자율과 실제 마감일을 위택스·지자체 공지로 확인했는지</li>
+<li>☐ 1월 기간(16~31일)을 달력에 적어 뒀는지 — 놓쳐도 3월 연납이 남아 있음</li>
+<li>☐ 자동이체가 아닌 직접 납부로 기간 안에 냈는지</li>
+<li>☐ 자동차세 10만 원 이하 차량이라 6월 일괄 부과 대상은 아닌지</li>
+<li>☐ 매도·폐차 계획이 있어도 남은 기간 환급이 된다는 점을 알고 있는지</li></ul>
+<details><summary><b>작년에 연납했는데 올해도 다시 신청해야 하나요?</b></summary><p>다음 해 1월에 신고납부서가 먼저 발송될 수 있어요. 받은 서류로 기간 안에 내면 되고, 오지 않았다면 위택스에서 새로 신청하세요. 지자체마다 운영이 다를 수 있습니다.</p></details>
+<details><summary><b>연납 기간을 놓치면 불이익이 있나요?</b></summary><p>없어요. 원래대로 6월·12월 정기분 고지서를 받아 내면 되고 할인만 받지 못합니다. 1월을 놓쳤다면 3월 연납이 6월·9월보다 절감액이 큽니다.</p></details>
+<details><summary><b>지방교육세도 함께 줄어드나요?</b></summary><p>네. 지방교육세는 내야 할 자동차세액의 30%로 계산되므로, 연납 공제로 자동차세가 줄면 교육세도 같은 비율로 줄어듭니다. 이 계산기의 절감액은 교육세까지 합친 금액이에요.</p></details>
+</div>
+<div class="links">
     <a href="/loan"><b>대출 이자·전월세 전환 계산기</b><span>차 할부 이자까지 합친 유지비, 상환 방식별 월 상환액 비교</span></a>
     <a href="/salary"><b>연봉 실수령액 계산기</b><span>2026년 4대보험·세금을 빼고 통장에 들어오는 월급 계산</span></a>
     <a href="/retirement"><b>퇴직금·실업급여 계산기</b><span>근속연수와 평균임금으로 퇴직금과 구직급여 계산</span></a>

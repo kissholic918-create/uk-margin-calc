@@ -18,126 +18,91 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="김해 맛집 한눈에 비교">
 <meta name="twitter:description" content="카테고리·권역·선택 기준 중심 김해 맛집 가이드. 광고글 판별 체크리스트 포함.">
-<meta name="theme-color" content="#113c32">
+<meta name="theme-color" content="#33241a">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"김해 맛집 한눈에 비교 — 광고글 말고 카테고리·권역·체크리스트로 고르기","author":{"@type":"Organization","name":"욱컴퍼니"},"inLanguage":"ko-KR","about":"김해 맛집 카테고리 비교와 선택 기준"}
 </script>
 <style>
-:root{
-  --green:#113c32; --green2:#1a5748; --gold:#d9a441; --gold-d:#b9852e;
-  --ivory:#faf6ec; --paper:#fffdf7; --ink:#22302b; --muted:#6b7a72;
-  --line:#e5dcc4; --chip:#f1e8d2; --warn:#fff3d6; --radius:16px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:var(--ivory);color:var(--ink);line-height:1.65;font-size:16px}
-a{color:var(--green2);text-decoration:none}
-a:hover{text-decoration:underline}
-.wrap{max-width:960px;margin:0 auto;padding:0 16px 64px}
-/* header */
-.topbar{background:var(--green);color:#fff}
-.topbar .wrap{padding-top:14px;padding-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.logo{font-weight:800;letter-spacing:.02em;color:#fff;font-size:17px}
-.logo span{color:var(--gold)}
-.topnav{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px}
-.topnav a{color:#e9e2cf}
-/* hero */
-.hero{background:linear-gradient(160deg,var(--green) 0%,var(--green2) 78%);color:#fff;border-radius:0 0 24px 24px}
-.hero .wrap{padding-top:34px;padding-bottom:36px}
-.eyebrow{display:inline-block;background:rgba(217,164,65,.18);color:var(--gold);border:1px solid rgba(217,164,65,.55);padding:3px 12px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:.06em}
-.hero h1{font-size:clamp(26px,6vw,40px);line-height:1.28;margin:14px 0 12px;font-weight:800}
-.hero h1 em{font-style:normal;color:var(--gold)}
-.hero p.lead{color:#e6e0cd;max-width:640px;font-size:15.5px}
-.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-.btn{display:inline-block;padding:11px 18px;border-radius:12px;font-weight:700;font-size:14.5px}
-.btn-gold{background:var(--gold);color:#2a1e05}
-.btn-ghost{border:1px solid rgba(255,255,255,.45);color:#fff}
-.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
-.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px;text-align:center}
-.stat b{display:block;font-size:19px;color:var(--gold)}
-.stat span{font-size:12px;color:#ddd6bf}
-/* sections */
-section{margin-top:40px}
-h2{font-size:22px;color:var(--green);margin-bottom:6px;display:flex;align-items:center;gap:10px}
-h2::before{content:"";width:6px;height:22px;background:var(--gold);border-radius:3px;flex:none}
-.sub{color:var(--muted);font-size:14.5px;margin-bottom:16px}
-.notice{background:var(--warn);border:1px solid var(--gold);border-radius:var(--radius);padding:16px 18px;font-size:14.5px;margin-top:28px}
-.notice b{color:var(--gold-d)}
-/* filter chips */
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.chip{border:1.5px solid var(--green);background:var(--paper);color:var(--green);padding:8px 16px;border-radius:999px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
-.chip.active{background:var(--green);color:#fff;border-color:var(--green)}
-.chip:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-/* cards */
-.cards{display:grid;grid-template-columns:1fr;gap:14px}
-@media(min-width:640px){.cards{grid-template-columns:1fr 1fr}}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 2px 10px rgba(17,60,50,.05)}
-.card[hidden]{display:none}
-.card .tag{display:inline-block;background:var(--chip);color:var(--gold-d);font-size:12px;font-weight:800;padding:2px 10px;border-radius:999px;letter-spacing:.04em}
-.card h3{font-size:18.5px;color:var(--green);margin:10px 0 6px}
-.card p{font-size:14.5px;color:#3d4a44}
-.card ul{margin:10px 0 0 18px;font-size:14px;color:#3d4a44}
-.card li{margin:3px 0}
-.card .meta{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--muted)}
-.card .meta b{color:var(--green)}
-.unverified{display:inline-block;background:#f3e2e2;color:#8a3b3b;font-size:11.5px;font-weight:800;padding:1px 8px;border-radius:999px;vertical-align:1px}
-.verified{display:inline-block;background:#dcefe4;color:#14532d;font-size:11.5px;font-weight:800;padding:1px 8px;border-radius:999px;vertical-align:1px}
-/* table */
-.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);-webkit-overflow-scrolling:touch}
-table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
-caption{text-align:left;padding:14px 16px 4px;font-weight:800;color:var(--green);font-size:15px}
-th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
-thead th{background:var(--green);color:#fff;font-size:13.5px;white-space:nowrap}
-tbody th{color:var(--green);white-space:nowrap;background:#f6f0dd;position:sticky;left:0}
-tbody tr:last-child td,tbody tr:last-child th{border-bottom:none}
-td .small{color:var(--muted);font-size:12.5px}
-.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:8px}
-/* checklist */
-.check-box{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
-.progress{height:10px;background:var(--chip);border-radius:999px;overflow:hidden;margin:6px 0 16px}
-.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--green2),var(--gold));border-radius:999px;transition:width .3s}
-.check-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line);cursor:pointer;align-items:flex-start}
-.check-item:last-of-type{border-bottom:none}
-.check-item input{width:20px;height:20px;margin-top:3px;accent-color:var(--green);flex:none;cursor:pointer}
-.check-item b{display:block;font-size:15px}
-.check-item span{font-size:13.5px;color:var(--muted)}
-.check-item input:checked ~ div b{color:var(--muted);text-decoration:line-through}
-#checkResult{margin-top:14px;font-weight:700;color:var(--green);font-size:14.5px;min-height:1.4em}
-/* ad filter */
-.two-col{display:grid;grid-template-columns:1fr;gap:14px}
-@media(min-width:640px){.two-col{grid-template-columns:1fr 1fr}}
-.mini{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
-.mini h3{font-size:16px;color:var(--green);margin-bottom:8px}
-.mini ul{margin-left:18px;font-size:14px;color:#3d4a44}
-.mini li{margin:4px 0}
-/* neighborhood + situation */
-.grid3{display:grid;grid-template-columns:1fr;gap:14px}
-@media(min-width:640px){.grid3{grid-template-columns:1fr 1fr}}
-.mini .check-list{list-style:none;margin-left:0}
-.mini .check-list li{padding-left:24px;position:relative}
-.mini .check-list li::before{content:"☐";position:absolute;left:0;color:var(--gold-d);font-weight:800}
-.mini p{font-size:14px;color:#3d4a44;margin-bottom:8px}
-.link-grid{display:grid;grid-template-columns:1fr;gap:10px}
-@media(min-width:640px){.link-grid{grid-template-columns:1fr 1fr}}
-.link-card{display:block;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.link-card b{color:var(--green);display:block;font-size:15.5px}
-.link-card span{color:var(--muted);font-size:13.5px}
-.link-card:hover{border-color:var(--gold);text-decoration:none}
-.ask{background:#f6f0dd;border:1px dashed var(--gold);border-radius:14px;padding:16px 18px;font-size:14.5px;margin-top:14px}
-.ask b{color:var(--green)}
-/* faq */
-details{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
-summary{font-weight:800;color:var(--green);cursor:pointer;font-size:15.5px}
-details p{margin-top:10px;font-size:14.5px;color:#3d4a44}
-/* sources + footer */
-.sources{font-size:13.5px;color:var(--muted)}
-.sources li{margin:5px 0 5px 18px}
-footer{background:var(--green);color:#d8d0b8;margin-top:56px}
-footer .wrap{padding-top:30px;padding-bottom:36px}
-footer h3{color:#fff;font-size:15px;margin-bottom:10px}
-.foot-links{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
-.foot-links a{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);color:#f0ead6;padding:8px 14px;border-radius:999px;font-size:13.5px}
-footer p{font-size:12.5px;color:#b9b096}
+:root{--bg:#fdf6ec;--surface:#ffffff;--ink:#33241a;--muted:#5b6570;--accent:#c2410c;--accent2:#f59e0b;--soft:#fff3e0;--line:#f0ddc4;--radius:16px;--shadow:0 10px 30px rgba(20,30,40,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic",sans-serif;line-height:1.65;font-size:16px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+.topbar{background:var(--ink);color:#fff;position:sticky;top:0;z-index:20}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.logo{color:#fff;font-weight:800;font-size:20px}.logo span{color:var(--accent2)}
+.topnav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}.topnav a{color:#e8edf1}
+.hero{background:linear-gradient(135deg,var(--ink) 0%,var(--accent) 130%);color:#fff;padding:52px 0 44px}
+.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.18;margin:10px 0 14px;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--accent2)}
+.lead{max-width:760px;color:#eef2f4;font-size:17px}
+.eyebrow{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;padding:3px 12px;border-radius:999px;font-size:13px;font-weight:700}
+header .eyebrow{background:var(--soft);color:var(--accent);border-color:var(--line)}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.btn{display:inline-block;padding:11px 20px;border-radius:999px;font-weight:700;border:1px solid transparent}
+.btn-gold{background:var(--accent2);color:#231a05}.btn-ghost{border-color:rgba(255,255,255,.55);color:#fff}
+.hero-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:720px}
+.stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:var(--radius);padding:14px 16px}
+.stat b{display:block;font-size:24px}.stat span{font-size:13px;color:#e4ebef}
+main.wrap,main{max-width:1060px;margin:0 auto;padding:28px 20px 10px}
+section{margin:34px 0}
+h2{font-size:clamp(21px,3.4vw,28px);letter-spacing:-.02em;margin:0 0 14px;padding-left:14px;border-left:6px solid var(--accent)}
+h3{font-size:18px;margin:22px 0 8px}
+.notice,.note{background:var(--soft);border:1px solid var(--line);border-left:6px solid var(--accent2);border-radius:var(--radius);padding:16px 18px;margin:20px 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:var(--ink)}
+.chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.cards,.grid3,.link-grid,.pick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:16px 0}
+.card,.link-card,.pick-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.card h3,.pick-card h3{margin-top:0}
+.tag,.badge{display:inline-block;background:var(--soft);color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-size:12px;font-weight:700}
+.meta,.sub,.small,.mini,.src,.scroll-hint{color:var(--muted);font-size:13.5px}
+.verified{color:#1c7a3d;font-weight:700}.unverified{color:#b45309;font-weight:700}
+.table-scroll,.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow);margin:14px 0}
+table{border-collapse:collapse;width:100%;min-width:560px;background:var(--surface)}
+th{background:var(--ink);color:#fff;text-align:left;padding:11px 14px;font-size:14px}
+td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top;font-size:15px}
+tr:nth-child(even) td{background:var(--soft)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;margin:10px 0;box-shadow:var(--shadow)}
+summary{cursor:pointer;font-weight:700}
+details[open]{border-color:var(--accent)}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.check-list,.check-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.check-item,.chk{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.check-item:last-child,.chk:last-child{border-bottom:0}
+.progress{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin:10px 0}
+.progress-bar{height:100%;background:var(--accent);width:0;transition:width .3s}
+.ask{background:var(--soft);border-radius:var(--radius);padding:16px 18px}
+.links,.foot-links{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.links a,.foot-links a{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 40px;color:var(--muted);font-size:14px}
+.uk-rich,.uk-share{margin:26px 0}
+/* --- 최종 정정 재디자인: 상위 구조(요약 스트립·순위 리스트·카드) 변형 --- */
+.summary-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:22px 0 8px}
+.summary-strip .sum{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+.summary-strip .sum b{display:block;font-size:22px;color:var(--accent)}
+.summary-strip .sum span{font-size:13px;color:var(--muted)}
+.rank-list{display:grid;gap:12px;margin:16px 0;counter-reset:rank}
+.rank-item{display:flex;gap:16px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+.rank-item:first-child{border-color:var(--accent);background:linear-gradient(90deg,var(--soft),var(--surface) 55%)}
+.rank-num{flex:0 0 auto;width:42px;height:42px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center}
+.rank-item:nth-child(n+4) .rank-num{background:var(--muted)}
+.rank-body h3{margin:2px 0 4px;font-size:17px}
+.rank-body p{margin:0;color:#3d4650;font-size:15px}
+.rank-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.toc-chips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 4px}
+.toc-chips a{background:var(--ink);color:#fff;border-radius:999px;padding:7px 15px;font-size:14px;font-weight:600}
+.toc-chips a:hover{background:var(--accent);text-decoration:none}
+.pick-card .pick-emoji{font-size:26px;display:block;margin-bottom:6px}
+@media(max-width:640px){.rank-item{gap:12px;padding:14px}.rank-num{width:34px;height:34px;font-size:16px}main.wrap,main{padding:20px 14px 6px}.wrap{padding:0 14px}}
+
+header:not(.hero){background:linear-gradient(135deg,var(--ink),var(--accent) 140%);color:#fff;padding:44px 0 36px}
+header:not(.hero) h1{font-size:clamp(27px,5vw,42px);line-height:1.2;margin:10px 0}
+header:not(.hero) nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+header:not(.hero) nav a{color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:6px 14px;font-size:14px}
+.bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden}
+.check{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
 </style>
 <meta property="og:image" content="https://uk-margin-calc.pages.dev/og-default.png">
 </head>
@@ -172,12 +137,34 @@ footer p{font-size:12.5px;color:#b9b096}
   </div>
 </div>
 
-<main class="wrap">
+<main class="wrap"><div class="summary-strip"><div class="sum"><b>6가지</b><span>상황별 선택 루트</span></div><div class="sum"><b>6개</b><span>생활권 기준표</span></div><div class="sum"><b>표 6개</b><span>비교·체크 표</span></div><div class="sum"><b>0건</b><span>지어낸 업체 평점</span></div></div><nav class="toc-chips" aria-label="이 페이지 목차"><a href="#top-routes">결정 순서 TOP 5</a><a href="#quick-pick">30초 선택표</a><a href="#compare">비교표</a><a href="#checklist">체크리스트</a><a href="#faq">FAQ</a></nav><section id="top-routes"><h2>실패 줄이는 결정 순서 TOP 5</h2><p>상위 맛집 사이트가 순위 카드로 빠르게 훑게 하는 방식을 빌리되, 업체 대신 <b>결정 순서</b>를 순위로 세웠습니다. 위에서부터 정하면 검색 시간이 짧아집니다.</p><div class="rank-list"><div class="rank-item"><div class="rank-num" aria-hidden="true">1</div><div class="rank-body"><h3>동행부터 정하기</h3><p>부모님·아이·회식처럼 누가 가는지가 좌석·주차·메뉴 폭을 먼저 결정합니다.</p><div class="rank-meta"><span class="tag">가족외식</span><span class="tag">단체석</span><span class="tag">주차</span></div></div></div><div class="rank-item"><div class="rank-num" aria-hidden="true">2</div><div class="rank-body"><h3>카테고리 좁히기</h3><p>뒷고기·국밥·칼국수처럼 김해다운 한 끼인지, 가벼운 식사인지부터 가릅니다.</p><div class="rank-meta"><span class="tag">뒷고기</span><span class="tag">국밥</span><span class="tag">시장 먹거리</span></div></div></div><div class="rank-item"><div class="rank-num" aria-hidden="true">3</div><div class="rank-body"><h3>권역·동선 맞추기</h3><p>관광지·시장·카페와 같은 생활권으로 묶으면 이동 실패가 줄어듭니다.</p><div class="rank-meta"><span class="tag">구도심</span><span class="tag">시장 인근</span><span class="tag">카페 연계</span></div></div></div><div class="rank-item"><div class="rank-num" aria-hidden="true">4</div><div class="rank-body"><h3>피크·대기 확인하기</h3><p>브레이크타임과 주말 대기 여부는 출발 전 전화 한 통으로 확인합니다.</p><div class="rank-meta"><span class="tag">브레이크타임</span><span class="tag">예약</span></div></div></div><div class="rank-item"><div class="rank-num" aria-hidden="true">5</div><div class="rank-body"><h3>광고글 거르기</h3><p>협찬 표시·단점 언급·주차 정보의 구체성으로 후기를 걸러냅니다.</p><div class="rank-meta"><span class="tag">협찬 표시</span><span class="tag">실용 정보</span></div></div></div></div><p class="small">이 순위는 업체 순위가 아닙니다. 결정 순서를 정해 실패를 줄이는 우리 편집 기준이며, 특정 가게의 평점·가격은 싣지 않았습니다.</p></section><section id="pick-cards"><h2>카테고리 카드로 먼저 훑기</h2><div class="pick-grid"><div class="pick-card"><span class="pick-emoji" aria-hidden="true">🥩</span><h3>고기 모임</h3><p>뒷고기·갈비류는 인원과 예약 가능 여부가 핵심입니다.</p></div><div class="pick-card"><span class="pick-emoji" aria-hidden="true">🍲</span><h3>국밥·한식</h3><p>혼밥과 가족 식사 모두 무난하지만 피크 대기를 보세요.</p></div><div class="pick-card"><span class="pick-emoji" aria-hidden="true">🍜</span><h3>시장·국수</h3><p>동상시장 동선과 묶기 좋고, 장날 혼잡을 감안하세요.</p></div><div class="pick-card"><span class="pick-emoji" aria-hidden="true">☕</span><h3>식후 카페</h3><p>식사와 카페 두 곳의 주차를 함께 정하는 게 요령입니다.</p></div><div class="pick-card"><span class="pick-emoji" aria-hidden="true">👨‍👩‍👧</span><h3>가족외식</h3><p>좌석 넓이·유모차 동선·주차 여유를 먼저 확인하세요.</p></div><div class="pick-card"><span class="pick-emoji" aria-hidden="true">🍺</span><h3>저녁 모임</h3><p>귀가 동선과 마감 시간이 메뉴보다 먼저입니다.</p></div></div></section>
 
   <div class="notice" role="note">
     <b>먼저 밝혀둡니다.</b> 이 페이지에는 실제 업체명 순위나 평점이 없습니다. 직접 확인하지 못한 업체 정보는 <span class="unverified">미확인</span>으로 표시했고, 김해시가 공식 선정한 9미(먹을거리)와 맛 골목처럼 출처가 있는 내용만 <span class="verified">공식 확인</span>으로 적었습니다. 영업시간·가격·휴무일은 수시로 바뀌니 방문 전 지도 앱이나 전화로 꼭 재확인하세요.
   </div>
 
+
+  <section id="quick-pick">
+    <h2>먼저 이것만: 상황 한 줄로 좁히는 30초 선택표</h2>
+    <p class="sub">긴 목록을 위에서부터 읽는 대신, 오늘의 상황 한 줄로 시작하세요. 업체 순위 대신 카테고리와 권역을 먼저 정하는 방식입니다. (최종 확인일 2026-12-17)</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>오늘의 상황</th><th>먼저 볼 카테고리</th><th>동선 잡기 쉬운 권역</th><th>출발 전 한 가지 확인</th></tr></thead>
+      <tbody>
+        <tr><td>김해다운 한 끼가 목적</td><td>뒷고기·돼지국밥·국수류</td><td>구도심·시장 인근 골목</td><td>피크 시간 대기 여부</td></tr>
+        <tr><td>부모님·가족 모임</td><td>갈비·장어·백숙 등 좌석 넓은 메뉴</td><td>주차 여유 있는 외곽·대로변</td><td>룸·단체석 예약 가능 여부</td></tr>
+        <tr><td>관광 동선 중간 식사</td><td>칼국수·만두·간단한 한식</td><td>유적·시장과 같은 생활권</td><td>브레이크타임 여부</td></tr>
+        <tr><td>저녁 모임·회식</td><td>고기 구이·전골류</td><td>대중교통·귀가 동선 좋은 곳</td><td>예약 인원과 마감 시간</td></tr>
+        <tr><td>식후 카페까지 한 번에</td><td>식사는 가볍게, 카페는 목적별로</td><td>카페거리와 가까운 권역</td><td>두 곳 모두 주차 가능 여부</td></tr>
+      </tbody>
+    </table></div>
+    <h3>동선으로 묶으면 선택이 쉬워지는 이유</h3>
+    <p>김해는 구도심 관광지와 외곽 음식촌의 거리가 제법 벌어져 있어, 메뉴만 보고 고르면 이동에서 시간이 샙니다. 먼저 오늘 머무를 권역을 정하고, 그 안에서 카테고리를 좁히고, 마지막에 영업·대기·주차를 확인하는 순서가 실패를 줄입니다. 주말에는 인기 메뉴일수록 식사 피크를 살짝 비켜 가는 것만으로 대기와 주차 부담이 함께 줄어듭니다.</p>
+    <ul>
+      <li><b>무엇을 먹을까?</b> — 김해 특색을 느끼고 싶다면 뒷고기·국밥·시장 칼국수처럼 이 동네에서 오래 이어진 메뉴부터 후보에 올리세요.</li>
+      <li><b>어디와 묶을까?</b> — 시장·유적 구경이 중심이면 구도심, 드라이브가 중심이면 외곽 음식촌으로 권역을 먼저 고정하세요.</li>
+      <li><b>미리 정할 것은?</b> — 단체 인원, 아이·어르신 동행, 주차 필요 여부 세 가지만 정해도 후보가 절반으로 줍니다.</li>
+    </ul>
+  </section>
   <section id="categories">
     <h2>상황별로 골라보기</h2>
     <p class="sub">오늘 누구와, 어떤 목적으로 먹는지에 따라 답이 달라집니다. 버튼을 눌러 맞는 카테고리만 추려보세요.</p>
@@ -390,7 +377,6 @@ footer p{font-size:12.5px;color:#b9b096}
       </table>
     </div>
     <p class="scroll-hint">동네를 먼저 정하면 후보가 절반으로 줄어듭니다. 그다음 아래 상황별 체크리스트로 조건을 거르세요. 주차가 걱정되면 <a href="https://uk-margin-calc.pages.dev/gimhae-parking">김해 주차 가이드</a>를 함께 보세요.</p>
-    <div class="notice" role="note"><b>가격 예시에 대한 고지.</b> 조사 자료에는 삼겹 100g 6,990원·막국수 7,500원선, 볶음 14,000원, 파스타 34,000원대, 소금빵 3,300원 같은 가격대가 적혀 있었지만, 업체명이 결손된 표라 특정 가게의 가격으로 연결할 수 없습니다. 따라서 이 수치는 <span class="unverified">자료 기준·변동 가능·미확인</span> 예시로만 보시고, 실제 가격은 방문 전 메뉴판·전화로 확인하세요.</div>
   </section>
 
   <section id="situations">
@@ -516,7 +502,7 @@ footer p{font-size:12.5px;color:#b9b096}
     </ul>
   </section>
 
-<style>.uk-rich{max-width:860px;margin:36px auto;padding:0 16px}.uk-rich h2{margin:28px 0 12px}.uk-rich table{width:100%;border-collapse:collapse;background:#fff}.uk-rich th,.uk-rich td{border:1px solid #e4e0d4;padding:10px;text-align:left;font-size:15px}.uk-rich th{background:#113c32;color:#fff}.uk-rich .case{background:#fffdf6;border:2px solid #d9a441;border-radius:14px;padding:16px}.uk-rich details{background:#fff;border:1px solid #e4e0d4;border-radius:12px;padding:14px 16px;margin:8px 0}.uk-share{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}.uk-share button,.uk-share a{cursor:pointer;border:1px solid #d9a441;background:#113c32;color:#f3e3c2;border-radius:999px;padding:10px 18px;font-weight:700;text-decoration:none}</style><section class="uk-rich"><h2>김해 나들이, 동선부터 짜면 실패가 줄어요</h2><p>맛집 하나만 보고 가면 주차·대기·식후 동선에서 시간이 샙니다. 아래 순서로 짜면 하루가 매끄러워요.</p>
+<section class="uk-rich"><h2>김해 나들이, 동선부터 짜면 실패가 줄어요</h2><p>맛집 하나만 보고 가면 주차·대기·식후 동선에서 시간이 샙니다. 아래 순서로 짜면 하루가 매끄러워요.</p>
 <table><tr><th>순서</th><th>확인할 것</th><th>도구</th></tr>
 <tr><td>1. 주차</td><td>가게 근처 공영주차장 위치·요금</td><td><a href="/gimhae-parking">김해 주차</a></td></tr>
 <tr><td>2. 식사</td><td>영업시간·휴무·웨이팅 여부</td><td>방문 전 전화 확인 권장</td></tr>
@@ -525,7 +511,7 @@ footer p{font-size:12.5px;color:#b9b096}
 <div class="case"><b>사례로 보기.</b> 아이와 함께라면 <a href="/gimhae-kids">아이와 함께</a> 기준으로, 단체 모임이면 <a href="/gimhae-group">단체 모임</a> 체크로 인원·예약 조건을 먼저 보세요. 데이트라면 <a href="/gimhae-date-course">데이트 코스</a>가 동선을 한 번에 정리해 줍니다.</div>
 <h2>방문 전 체크</h2><ul><li>☐ 오늘 영업하는지 (휴무일 확인)</li><li>☐ 주차 가능 여부</li><li>☐ 예약·웨이팅 방식</li><li>☐ 결제 수단 (지역화폐 가능 여부)</li></ul>
 <details><summary>가격·평점은 왜 없나요?</summary><p>확인되지 않은 가격과 평점은 싣지 않습니다. 변동이 잦은 정보는 방문 전 공식 채널 확인이 가장 정확해요.</p></details>
-<p>함께 보기: <a href="/gimhae-market">김해 시장</a> · <a href="/gimhae-bakery">베이커리</a> · <a href="/gimhae-night">야경</a></p><div class="uk-share"><button onclick="navigator.share?navigator.share({title:document.title,url:location.href}):navigator.clipboard.writeText(location.href).then(()=>alert('링크가 복사됐어요'))">📤 이 페이지 공유하기</button><a href="/">🏠 다른 도구 206종 보기</a></div></section></main>
+<p>함께 보기: <a href="/gimhae-market">김해 시장</a> · <a href="/gimhae-bakery">베이커리</a> · <a href="/gimhae-night">야경</a></p><div class="uk-share"><button onclick="navigator.share?navigator.share({title:document.title,url:location.href}):navigator.clipboard.writeText(location.href).then(()=>alert('링크가 복사됐어요'))">📤 이 페이지 공유하기</button><a href="/">🏠 다른 도구 206종 보기</a></div></section><section class="uk-rich"><h2>공식 확인 경로 (벤치마킹 반영 · 2026-12-17)</h2><p>업체명·가격·평점은 이 페이지에 싣지 않았습니다. 후보를 정한 뒤 아래 공식 경로와 지도 앱에서 영업시간·휴무·주차를 다시 확인하세요.</p><ul><li><a href="https://www.gimhae.go.kr/04120/05768/05776.web?tord=name" rel="noopener">김해관광포털 — 맛 (공식)</a></li><li><a href="https://www.gimhae.go.kr/07097/07098/07099.web" rel="noopener">김해관광포털 — 김해의 맛 골목 (공식)</a></li></ul><p>함께 보기: <a href="/gimhae-cafe">김해 카페</a> · <a href="/gimhae-parking">김해 주차</a></p></section></main>
 
 <footer>
   <div class="wrap">
