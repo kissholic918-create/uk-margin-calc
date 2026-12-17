@@ -1,0 +1,334 @@
+<!--
+====================================================================
+욱컴퍼니 수익형 웹사이트 — 공동구매(공구) 똑똑하게 참여하기
+작성: 2026-12-17 (뮤즈) / 배포 예정 경로: https://uk-margin-calc.pages.dev/group-buy
+상태: 미배포 (제작만 완료, 배포·로그인 금지 지시 준수)
+[기준 확인]
+- 환불·청약철회: 전자상거래법 제17조·제18조 국가법령정보센터 조문 검색 확인
+  https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1029561577
+  · 계약 서면 수령일(공급이 늦으면 공급받거나 시작된 날)부터 7일
+  · 표시·광고/계약과 다르면 공급받은 날부터 3개월, 안 날부터 30일
+  · 판매자 환급: 반환받은 날 등부터 3영업일 이내
+  · 단순 변심 반환비용 소비자, 광고·계약과 다른 경우 판매자 부담
+[미확인·주의]
+- 특정 업체·공구 가격·할인율 수치는 확인하지 않아 본문에 넣지 않았다.
+  예시 숫자가 필요한 계산기는 사용자가 직접 입력하는 방식이다.
+- 개인 판매자·SNS 공구의 전자상거래법 적용 여부는 판매자 형태에 따라
+  달라질 수 있어 단정하지 않고 상담 확인으로 안내했다.
+====================================================================
+-->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>공동구매(공구) 똑똑하게 참여하기 — 가격 비교·사기 예방·환불 기준 체크리스트</title>
+<meta name="description" content="공구 가격을 최저가와 제대로 비교하는 방법, 사기·먹튀 예방 체크리스트, 전자상거래법 환불·교환 기준(7일 청약철회), 공구 vs 최저가 비교표와 참여 전 확인 순서를 한 페이지에 정리했습니다.">
+<link rel="canonical" href="https://uk-margin-calc.pages.dev/group-buy">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#113c32">
+<meta property="og:type" content="article">
+<meta property="og:title" content="공동구매(공구) 똑똑하게 참여하기 — 가격 비교·사기 예방·환불 기준">
+<meta property="og:description" content="싸 보인다고 바로 입금하지 마세요. 총비용 비교, 판매자 확인, 환불 기준까지 참여 전 체크리스트로 확인하세요.">
+<meta property="og:url" content="https://uk-margin-calc.pages.dev/group-buy">
+<meta property="og:site_name" content="욱컴퍼니 계산기">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="공동구매(공구) 똑똑하게 참여하기">
+<meta name="twitter:description" content="공구 가격 비교 방법, 사기·먹튀 예방 체크리스트, 환불·교환 기준, 공구 vs 최저가 비교표.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"공동구매(공구) 똑똑하게 참여하기","description":"공구 가격 비교 방법, 사기·먹튀 예방 체크리스트, 환불·교환 기준, 공구 vs 최저가 비교표와 참여 전 확인 순서","inLanguage":"ko","mainEntityOfPage":"https://uk-margin-calc.pages.dev/group-buy"}
+</script>
+<style>
+:root{--green:#113c32;--green2:#1a5748;--gold:#d9a441;--gold-soft:#f3e3bd;--ivory:#fbf7ec;--paper:#fffdf7;--ink:#1e2a26;--muted:#66736d;--line:#e5dcc4;--danger:#b42318;--danger-bg:#fef3f2;--ok:#067647;--ok-bg:#ecfdf3;--radius:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;background:var(--ivory);color:var(--ink);line-height:1.65;font-size:16px;-webkit-text-size-adjust:100%}
+a{color:var(--green2);text-underline-offset:3px}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 64px}
+header.top{background:var(--green);color:#fff;padding:14px 16px;position:sticky;top:0;z-index:10}
+.top-in{max-width:880px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-weight:800;letter-spacing:-.02em;color:#fff;text-decoration:none}
+.logo span{color:var(--gold)}
+.top nav{display:flex;gap:14px;font-size:.86rem}
+.top nav a{color:#e8f0ec;text-decoration:none}
+.hero{background:linear-gradient(150deg,var(--green) 55%,var(--green2));color:#fff;border-radius:0 0 24px 24px;padding:34px 22px 28px;margin:0 -16px 20px}
+.eyebrow{display:inline-block;background:rgba(217,164,65,.18);color:var(--gold-soft);border:1px solid rgba(217,164,65,.55);padding:3px 10px;border-radius:999px;font-size:.8rem;font-weight:700;margin-bottom:12px}
+h1{font-size:1.75rem;line-height:1.25;letter-spacing:-.03em;margin-bottom:10px}
+h1 em{color:var(--gold);font-style:normal}
+.hero p{color:#dce8e1;font-size:.98rem;max-width:640px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:800;text-decoration:none;font-size:.95rem}
+.btn-gold{background:var(--gold);color:#231a05}
+.btn-ghost{border:1px solid rgba(255,255,255,.5);color:#fff}
+section.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px 18px;margin:16px 0;box-shadow:0 2px 10px rgba(17,60,50,.05)}
+h2{font-size:1.28rem;letter-spacing:-.02em;color:var(--green);margin-bottom:6px;display:flex;gap:8px;align-items:baseline}
+h2 .no{color:var(--gold);font-size:.95rem;font-weight:900}
+.lead{color:var(--muted);font-size:.94rem;margin-bottom:14px}
+h3{font-size:1.02rem;color:var(--green);margin:16px 0 6px}
+p{margin:8px 0}
+ol.steps{list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:12px 0 12px 48px;border-bottom:1px dashed var(--line)}
+ol.steps li:last-child{border-bottom:0}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:12px;width:32px;height:32px;border-radius:50%;background:var(--green);color:var(--gold);font-weight:900;display:grid;place-items:center}
+ol.steps b{display:block}
+ol.steps span{color:var(--muted);font-size:.92rem}
+.formula{background:var(--green);color:#fff;border-radius:12px;padding:16px;text-align:center;font-weight:800;margin:14px 0;line-height:1.5}
+.formula small{display:block;color:var(--gold-soft);font-weight:500;font-size:.85rem;margin-top:4px}
+ul.plain{padding-left:20px}
+ul.plain li{margin:6px 0}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px -4px}
+table{border-collapse:collapse;width:100%;min-width:540px;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+th{background:var(--green);color:#fff;font-weight:700}
+th.gold{background:var(--gold);color:#231a05}
+tr:nth-child(even) td{background:#f7f1de}
+td.win{font-weight:800;color:var(--ok)}
+.calc{display:grid;gap:12px}
+.calc label{font-size:.9rem;font-weight:700;color:var(--green);display:block}
+.calc input{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:10px;font-size:1rem;background:#fff;margin-top:4px}
+.calc input:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.calc-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:640px){.calc-grid{grid-template-columns:1fr 1fr}h1{font-size:2.2rem}.hero{padding:44px 34px 36px}section.card{padding:28px 26px}}
+.result{border-radius:12px;padding:16px;font-weight:700;display:none}
+.result.show{display:block}
+.result.good{background:var(--ok-bg);color:var(--ok);border:1px solid #a6f4c5}
+.result.bad{background:var(--danger-bg);color:var(--danger);border:1px solid #fecdca}
+.result.same{background:#fffaeb;color:#b54708;border:1px solid #fedf89}
+.check-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.progress{height:10px;background:#eee3c8;border-radius:999px;overflow:hidden;margin:12px 0}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--green2));transition:width .3s}
+.checklist{list-style:none}
+.checklist li{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#fff}
+.checklist label{display:flex;gap:12px;padding:13px 14px;cursor:pointer;align-items:flex-start}
+.checklist input{width:22px;height:22px;accent-color:var(--green);flex:none;margin-top:2px}
+.checklist b{display:block}
+.checklist span{color:var(--muted);font-size:.9rem}
+.checklist li.done{border-color:var(--gold);background:#fdf6e0}
+.callout{border-radius:12px;padding:15px 16px;margin:14px 0;font-size:.94rem}
+.callout.danger{background:var(--danger-bg);border:1px solid #fecdca}
+.callout.warn{background:#fffaeb;border:1px solid #fedf89}
+.callout.info{background:#eef6f2;border:1px solid #b9d8ca}
+.callout b.title{display:block;margin-bottom:4px}
+.tag{display:inline-block;font-size:.75rem;font-weight:800;padding:2px 8px;border-radius:999px;vertical-align:middle}
+.tag.unverified{background:#eee;color:#555;border:1px dashed #999}
+.tag.law{background:var(--gold-soft);color:#7a5a12}
+details{border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin:8px 0;background:#fff}
+summary{font-weight:800;color:var(--green);cursor:pointer}
+details p{color:var(--muted);font-size:.94rem}
+.links{display:grid;gap:10px}
+@media(min-width:640px){.links{grid-template-columns:1fr 1fr}}
+.links a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.links a b{color:var(--green);display:block}
+.links a span{color:var(--muted);font-size:.88rem}
+footer{color:var(--muted);font-size:.85rem;text-align:center;padding:24px 16px 8px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.toc a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:.87rem;font-weight:700;text-decoration:none;color:var(--green)}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+<a class="logo" href="https://uk-margin-calc.pages.dev/">욱<span>컴퍼니</span> 계산기</a>
+<nav><a href="https://uk-margin-calc.pages.dev/">마진 계산기</a><a href="https://uk-margin-calc.pages.dev/vat">부가세 계산기</a></nav>
+</div></header>
+
+<div class="wrap">
+<div class="hero">
+<span class="eyebrow">공동구매 가이드</span>
+<h1>공구, 싸 보인다고<br><em>바로 입금</em>하지 마세요</h1>
+<p>공동구매가 진짜 싼지 확인하는 가격 비교 방법부터 사기·먹튀 예방 체크리스트, 환불·교환 기준까지 — 참여 버튼을 누르기 전 5분만 확인하면 돈과 시간을 지킬 수 있습니다.</p>
+<div class="hero-cta">
+<a class="btn btn-gold" href="#checklist">사기 예방 체크리스트</a>
+<a class="btn btn-ghost" href="#compare">공구 vs 최저가 비교</a>
+</div>
+</div>
+
+<nav class="toc" aria-label="목차">
+<a href="#order">참여 전 순서</a><a href="#price">가격 비교 방법</a><a href="#calculator">총비용 계산</a><a href="#compare">비교표</a><a href="#checklist">사기 예방</a><a href="#refund">환불·교환</a><a href="#faq">자주 묻는 질문</a>
+</nav>
+
+<section class="card" id="order">
+<h2><span class="no">01</span> 참여 전 확인 순서</h2>
+<p class="lead">순서가 중요합니다. 가격부터 보면 마감 압박에 끌려가기 쉽습니다. 판매자 → 조건 → 가격 순으로 보세요.</p>
+<ol class="steps">
+<li><b>판매자가 누구인지 확인</b><span>상호·대표자·연락처·사업자 정보가 공개돼 있는지 봅니다. 없으면 다음 단계로 넘어가지 마세요.</span></li>
+<li><b>상품이 정확히 무엇인지 확인</b><span>모델명·용량·수량·옵션·구성품을 적어 둡니다. “비슷한 상품”과 비교하면 가격 비교가 무의미해집니다.</span></li>
+<li><b>배송 조건 확인</b><span>배송비, 출고 예정일, 묶음배송 가능 여부. “순차 배송”만 있고 날짜가 없으면 지연 시 기준이 없습니다.</span></li>
+<li><b>환불·교환 조건 확인</b><span>단순 변심 가능 여부, 반품 배송비 부담자, 불량·오배송 처리 방법을 결제 전에 캡처합니다.</span></li>
+<li><b>최저가와 총비용 비교</b><span>아래 계산기처럼 상품가+배송비−확실한 할인으로 비교합니다.</span></li>
+<li><b>결제 수단 선택</b><span>가능하면 기록과 분쟁 절차가 남는 카드·플랫폼 결제를 우선합니다. 개인 계좌 선입금은 위험도가 높습니다.</span></li>
+<li><b>증거 저장 후 결제</b><span>상품 페이지, 가격·옵션, 배송·환불 안내, 대화 내용을 캡처한 뒤 결제합니다.</span></li>
+</ol>
+</section>
+
+<section class="card" id="price">
+<h2><span class="no">02</span> 공구 가격 비교 방법</h2>
+<p class="lead">“정가 대비 ○○% 할인”은 비교 기준이 아닙니다. 정가는 판매자가 정할 수 있기 때문입니다. 실제 살 수 있는 최저 총비용과 비교하세요.</p>
+<div class="formula">실제 총비용 = 상품가 + 배송비 − 확실히 받을 할인·포인트<small>조건부 쿠폰, 추첨, 후기 적립처럼 확실하지 않은 혜택은 빼지 않는 것이 안전합니다.</small></div>
+<h3>비교할 때 맞출 것</h3>
+<ul class="plain">
+<li><b>같은 상품인지:</b> 모델명, 용량·개수, 옵션, 구성품, 정품·병행수입 여부까지 같아야 합니다.</li>
+<li><b>단위가격:</b> 묶음 상품은 개당·100g당 가격으로 나눠 비교합니다. 개수가 늘면 총액은 커져도 단위가격은 비쌀 수 있습니다.</li>
+<li><b>배송비 포함:</b> 공구가 무료배송인지, 최저가 쪽은 얼마 이상 무료인지까지 포함합니다.</li>
+<li><b>필요한 수량만:</b> 싸게 사도 다 쓰지 못하고 버리면 절약이 아닙니다. 유통기한·보관 공간을 함께 봅니다.</li>
+<li><b>기다리는 비용:</b> 공구는 마감·제작·배송까지 오래 걸릴 수 있습니다. 급한 물건이면 빠른 배송의 가치가 가격 차이를 넘을 수 있습니다.</li>
+<li><b>비교 시점 기록:</b> 가격은 수시로 바뀝니다. 특정 업체의 현재 가격·할인율은 이 페이지에서 확인하지 않았습니다. <span class="tag unverified">업체·가격 미확인</span></li>
+</ul>
+<div class="callout warn"><b class="title">⚠ 이런 할인 표시는 한 번 더 의심하세요</b>
+비교 기준인 “정상가”의 출처가 없거나, 옵션을 바꾸면 가격이 크게 오르거나, 배송비가 결제 마지막 단계에서야 보이는 경우입니다.</div>
+</section>
+
+<section class="card" id="calculator">
+<h2><span class="no">03</span> 총비용 간이 계산</h2>
+<p class="lead">확인한 실제 금액을 직접 입력하세요. 이 페이지는 특정 업체 가격을 제시하지 않습니다.</p>
+<div class="calc">
+<div class="calc-grid">
+<div>
+<label for="gPrice">공구 상품가 (원)</label><input id="gPrice" type="number" inputmode="numeric" min="0" placeholder="예: 29000">
+<label for="gShip" style="margin-top:10px">공구 배송비 (원)</label><input id="gShip" type="number" inputmode="numeric" min="0" placeholder="무료면 0">
+<label for="gQty" style="margin-top:10px">공구 수량 (개)</label><input id="gQty" type="number" inputmode="numeric" min="1" value="1">
+</div>
+<div>
+<label for="mPrice">최저가 상품가 (원)</label><input id="mPrice" type="number" inputmode="numeric" min="0" placeholder="예: 32000">
+<label for="mShip" style="margin-top:10px">최저가 배송비 (원)</label><input id="mShip" type="number" inputmode="numeric" min="0" placeholder="무료면 0">
+<label for="mQty" style="margin-top:10px">최저가 수량 (개)</label><input id="mQty" type="number" inputmode="numeric" min="1" value="1">
+</div>
+</div>
+<button class="btn btn-gold" type="button" id="calcBtn" style="border:0;cursor:pointer">총비용·개당 가격 비교하기</button>
+<div class="result" id="result" role="status" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="card" id="compare">
+<h2><span class="no">04</span> 공구 vs 최저가 비교표</h2>
+<p class="lead">어느 쪽이 항상 싸다고 단정할 수 없습니다. 아래 항목별로 내 상황에 맞는 쪽을 고르세요.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>비교 항목</th><th>공동구매</th><th class="gold">일반 최저가 구매</th></tr></thead>
+<tbody>
+<tr><td><b>가격</b></td><td>조건이 맞으면 쌀 수 있으나, 정가 부풀리기·배송비로 실제 차이가 줄 수 있음</td><td class="win">여러 판매처를 즉시 비교 가능</td></tr>
+<tr><td><b>배송 속도</b></td><td>마감 후 발주·제작이면 오래 걸릴 수 있음</td><td class="win">재고가 있으면 빠른 편</td></tr>
+<tr><td><b>수량</b></td><td>묶음·최소 수량이 정해진 경우가 많음</td><td class="win">필요한 만큼만 구매 가능</td></tr>
+<tr><td><b>옵션 선택</b></td><td>색상·사이즈가 제한될 수 있음</td><td class="win">옵션 폭이 넓은 편</td></tr>
+<tr><td><b>환불·교환</b></td><td>판매자 형태와 안내 조건을 먼저 확인해야 함</td><td>플랫폼 정책이 있는 경우 절차가 정해져 있음</td></tr>
+<tr><td><b>판매자 확인</b></td><td>SNS·개인 진행이면 사업자 여부 확인이 핵심</td><td>사업자 정보·후기 확인이 상대적으로 쉬움</td></tr>
+<tr><td><b>이런 경우 유리</b></td><td class="win">급하지 않고, 많이 쓰며, 총비용이 확실히 쌀 때</td><td class="win">급하거나, 적게 필요하거나, 가격 차이가 작을 때</td></tr>
+</tbody></table></div>
+<div class="callout info"><b class="title">판단 기준</b>가격 차이가 작다면 배송 속도, 환불 편의, 판매자 신뢰도가 더 중요할 수 있습니다. 얼마 차이부터 공구를 택할지는 상품과 상황에 따라 달라 이 페이지에서 일괄 기준을 제시하지 않습니다. <span class="tag unverified">기준 미확인</span></div>
+</section>
+
+<section class="card" id="checklist">
+<div class="check-head">
+<div><h2><span class="no">05</span> 사기·먹튀 예방 체크리스트</h2>
+<p class="lead" style="margin-bottom:0">결제 전에 하나씩 눌러 확인하세요. 체크 상태는 이 기기에만 표시됩니다.</p></div>
+<strong id="checkCount">0 / 10</strong>
+</div>
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+<ul class="checklist" id="checklistUl">
+<li><label><input type="checkbox"><span><b>판매자 정보가 공개돼 있다</b><span>상호·대표자·연락처·주소 등 연락 가능한 정보가 있는지 확인</span></span></label></li>
+<li><label><input type="checkbox"><span><b>사업자·통신판매 관련 정보를 확인할 수 있다</b><span>사업자인지 개인인지에 따라 적용 규정과 상담 경로가 달라질 수 있음</span></span></label></li>
+<li><label><input type="checkbox"><span><b>입금 계좌 명의가 판매자와 자연스럽게 연결된다</b><span>전혀 다른 개인 명의, 자주 바뀌는 계좌는 주의</span></span></label></li>
+<li><label><input type="checkbox"><span><b>카드·플랫폼 등 기록 남는 결제가 가능하다</b><span>현금·계좌 선입금만 요구하면 분쟁 시 절차가 어려워질 수 있음</span></span></label></li>
+<li><label><input type="checkbox"><span><b>배송 예정일이 날짜·기간으로 적혀 있다</b><span>“순차 배송”만 있고 기준일이 없으면 지연 판단이 어려움</span></span></label></li>
+<li><label><input type="checkbox"><span><b>환불·교환 조건이 결제 전에 안내돼 있다</b><span>단순 변심, 불량, 오배송, 배송 지연 시 처리 방법 확인</span></span></label></li>
+<li><label><input type="checkbox"><span><b>이전 공구 후기에서 반복 문제가 보이지 않는다</b><span>배송·환불 지연 후기가 반복되는지, 부정 후기가 삭제되는지 확인</span></span></label></li>
+<li><label><input type="checkbox"><span><b>가격이 비현실적으로 싸지 않다</b><span>이유 없이 지나치게 싸고 재촉하면 미끼일 수 있음</span></span></label></li>
+<li><label><input type="checkbox"><span><b>마감 압박 없이 비교할 시간이 있다</b><span>“지금 안 사면 끝”이라는 재촉만으로 결정하지 않기</span></span></label></li>
+<li><label><input type="checkbox"><span><b>상품·가격·조건 화면을 캡처했다</b><span>게시글이 수정·삭제돼도 약속 내용을 증명할 자료 확보</span></span></label></li>
+</ul>
+<div class="callout danger"><b class="title">🚩 하나라도 강하게 걸리면 멈추세요</b>
+판매자 정보를 숨김 · 개인 계좌 선입금만 요구 · 연락 수단이 DM뿐 · 배송일·환불 조건 없음 · 후기 삭제 정황. 이 경우 금액이 작아도 참여를 미루는 편이 안전합니다.</div>
+</section>
+
+<section class="card" id="refund">
+<h2><span class="no">06</span> 환불·교환 기준</h2>
+<p class="lead">아래는 통신판매업자와 거래한 경우의 전자상거래법 기준입니다. <span class="tag law">전자상거래법 제17조·제18조</span> 판매자가 개인이거나 거래 형태가 다르면 적용 여부가 달라질 수 있어, 단정하지 말고 상담으로 확인하세요.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>상황</th><th>기준</th><th>반품 비용</th></tr></thead>
+<tbody>
+<tr><td><b>단순 변심</b></td><td>계약 내용 서면을 받은 날부터 7일 이내 청약철회 가능. 상품 공급이 더 늦으면 공급받거나 공급이 시작된 날부터 7일</td><td>원칙적으로 소비자 부담. 판매자는 위약금·손해배상을 청구할 수 없음</td></tr>
+<tr><td><b>광고·계약과 다른 상품</b></td><td>공급받은 날부터 3개월 이내, 그 사실을 안 날(알 수 있었던 날)부터 30일 이내</td><td>판매자 부담</td></tr>
+<tr><td><b>환급 기한</b></td><td>판매자는 상품을 반환받은 날 등 법이 정한 날부터 3영업일 이내 환급</td><td>—</td></tr>
+<tr><td><b>청약철회가 제한될 수 있는 경우</b></td><td>소비자 책임으로 상품이 멸실·훼손된 경우, 용역·디지털콘텐츠 제공이 개시된 경우 등 법이 정한 예외</td><td>사안별로 다름</td></tr>
+<tr><td><b>교환</b></td><td>교환 자체의 세부 조건은 상품·판매자 정책에 따라 달라질 수 있음 <span class="tag unverified">개별 조건 미확인</span></td><td>불량·오배송인지, 단순 변심인지에 따라 달라질 수 있음</td></tr>
+</tbody></table></div>
+<p style="font-size:.9rem;color:var(--muted)">출처: <a href="https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1029561577" target="_blank" rel="noopener">국가법령정보센터 전자상거래법 조문</a> (2026-12-17 확인). 개별 공구의 약관이 법보다 소비자에게 불리한지는 사안별로 판단이 필요하므로, 거부당하면 기록을 남기고 상담하세요.</p>
+
+<h3>문제가 생겼을 때 순서</h3>
+<ol class="steps">
+<li><b>증거 정리</b><span>상품 페이지, 주문·결제 내역, 대화, 배송 안내, 입금 내역을 한곳에 모읍니다.</span></li>
+<li><b>판매자에게 기록 남는 방식으로 요청</b><span>환불·교환 의사와 사유, 기한을 문자·메일 등 남는 방식으로 보냅니다.</span></li>
+<li><b>사업자 여부 확인 후 상담</b><span>1372 소비자상담센터 등 공식 상담 창구에 판매자 형태와 증거를 갖고 문의합니다.</span></li>
+<li><b>연락 두절·사기 의심 시 신고 검토</b><span>이체 내역과 대화 기록을 준비해 경찰 신고 경로를 확인합니다.</span></li>
+</ol>
+</section>
+
+<section class="card" id="faq">
+<h2><span class="no">07</span> 자주 묻는 질문</h2>
+<details><summary>공구가 최저가보다 조금 싸면 참여할 만한가요?</summary><p>가격 차이만으로 판단하기 어렵습니다. 배송 대기 시간, 묶음 수량을 다 쓸 수 있는지, 환불 편의와 판매자 신뢰도를 함께 보세요. 차이가 작을수록 일반 구매의 편의가 더 클 수 있습니다.</p></details>
+<details><summary>“환불 불가”라고 적혀 있으면 정말 환불이 안 되나요?</summary><p>통신판매업자와의 거래라면 전자상거래법상 청약철회 기준이 있어 안내 문구만으로 결론이 정해지지 않을 수 있습니다. 다만 판매자 형태와 상품 종류에 따라 달라지므로, 기록을 남기고 1372 등 공식 창구에 확인하세요.</p></details>
+<details><summary>개인 계좌로 입금하라고 하면 무조건 사기인가요?</summary><p>단정할 수는 없습니다. 다만 계좌 명의와 판매자 정보가 연결되지 않거나, 사업자 정보를 확인할 수 없거나, 카드 결제를 거부하며 재촉한다면 위험 신호로 보고 참여를 미루는 편이 안전합니다.</p></details>
+<details><summary>배송이 늦어지면 언제부터 문제로 봐야 하나요?</summary><p>결제 전 안내된 출고·배송 예정일을 기준으로 보세요. 예정일이 지났다면 기록이 남는 방식으로 구체적인 출고일과 지연 사유를 묻고, 답이 모호하면 환불 의사를 명확히 남기는 것이 좋습니다.</p></details>
+</section>
+
+<section class="card">
+<h2><span class="no">08</span> 함께 보면 좋은 욱컴퍼니 페이지</h2>
+<p class="lead">판매자라면 마진과 세금부터, 구매자라면 총비용부터 확인하세요.</p>
+<div class="links">
+<a href="https://uk-margin-calc.pages.dev/"><b>스마트스토어·쿠팡 마진 계산기</b><span>수수료·배송비·원가를 넣어 실제 남는 금액 계산</span></a>
+<a href="https://uk-margin-calc.pages.dev/vat"><b>부가세·간이과세 비교 계산기</b><span>일반과세와 간이과세 부담 비교</span></a>
+<a href="https://uk-margin-calc.pages.dev/guide-smartstore"><b>스마트스토어 가이드</b><span>판매 시작 전 확인할 기본 정리</span></a>
+<a href="https://uk-margin-calc.pages.dev/guide-coupang"><b>쿠팡 판매 가이드</b><span>쿠팡 수수료와 판매 구조 이해하기</span></a>
+<a href="https://uk-margin-calc.pages.dev/guide-vat"><b>부가세 가이드</b><span>부가세 신고 전 기본 개념 정리</span></a>
+<a href="https://uk-margin-calc.pages.dev/about"><b>욱컴퍼니 소개</b><span>이 사이트를 만든 이유와 운영 원칙</span></a>
+</div>
+</section>
+
+<div class="callout warn"><b class="title">안내</b>이 페이지는 일반적인 정보 정리이며 법률 자문이 아닙니다. 특정 업체·상품의 가격과 할인율은 확인하지 않아 제시하지 않았고, 개별 거래의 환불 가능 여부는 판매자 형태·상품·약관에 따라 달라질 수 있습니다. 분쟁이 생기면 증거를 갖추어 공식 상담 창구에 확인하세요.</div>
+</div>
+
+<footer>욱컴퍼니 · <a href="https://uk-margin-calc.pages.dev/">uk-margin-calc.pages.dev</a> · <a href="https://uk-margin-calc.pages.dev/privacy">개인정보처리방침</a></footer>
+
+<script>
+(function(){
+  var boxes=document.querySelectorAll('#checklistUl input[type=checkbox]');
+  var count=document.getElementById('checkCount');
+  var bar=document.getElementById('progressBar');
+  function update(){
+    var done=0;
+    boxes.forEach(function(b){ if(b.checked) done++; b.closest('li').classList.toggle('done',b.checked); });
+    count.textContent=done+' / '+boxes.length;
+    bar.style.width=(boxes.length?done/boxes.length*100:0)+'%';
+  }
+  boxes.forEach(function(b){ b.addEventListener('change',update); });
+  update();
+
+  function num(id){ var v=parseFloat(document.getElementById(id).value); return isNaN(v)?null:v; }
+  function won(n){ return Math.round(n).toLocaleString('ko-KR')+'원'; }
+  document.getElementById('calcBtn').addEventListener('click',function(){
+    var gp=num('gPrice'),gs=num('gShip')||0,gq=num('gQty')||1;
+    var mp=num('mPrice'),ms=num('mShip')||0,mq=num('mQty')||1;
+    var box=document.getElementById('result');
+    box.className='result show';
+    if(gp===null||mp===null||gq<1||mq<1){
+      box.classList.add('same');
+      box.textContent='공구 상품가와 최저가 상품가를 입력해 주세요. 배송비가 무료면 비워 두거나 0을 입력하면 됩니다.';
+      return;
+    }
+    var gTotal=gp+gs, mTotal=mp+ms;
+    var gUnit=gTotal/gq, mUnit=mTotal/mq;
+    var diff=Math.abs(gUnit-mUnit);
+    var head='공구 총 '+won(gTotal)+' (개당 '+won(gUnit)+') · 최저가 총 '+won(mTotal)+' (개당 '+won(mUnit)+'). ';
+    if(diff<1){
+      box.classList.add('same');
+      box.textContent=head+'개당 총비용이 사실상 같습니다. 배송 속도·환불 편의·판매자 신뢰도로 고르세요.';
+    }else if(gUnit<mUnit){
+      box.classList.add('good');
+      box.textContent=head+'개당 기준 공구가 '+won(diff)+' 쌉니다. 단, 배송 대기·묶음 수량을 다 쓸 수 있는지·판매자 체크리스트를 통과했는지 확인한 뒤 결정하세요.';
+    }else{
+      box.classList.add('bad');
+      box.textContent=head+'개당 기준 최저가가 '+won(diff)+' 쌉니다. 공구 마감 압박에 끌리지 말고 일반 구매를 먼저 검토하세요.';
+    }
+  });
+})();
+</script>
+</body>
+</html>
