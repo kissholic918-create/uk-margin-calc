@@ -1,192 +1,131 @@
-<!-- 욱컴퍼니 신규 페이지: 김해 도서관 이용·휴관·대출 체크 / 분야=김해/생활정보 / 기준일 2026-12-17 / 배포 예정: https://uk-margin-calc.pages.dev/gimhae-library / 확인 못 한 운영시간·대출기간 단정 금지, 공식 출처 확인분만 명시 -->
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>김해 도서관 이용·휴관·대출 체크 — 헛걸음 막는 확인 순서 | 욱컴퍼니</title>
-<meta name="description" content="김해시립도서관(장유도서관 등) 휴관일·이용시간, 대출 10권 확대, 스마트도서관 조건, 경상남도교육청 김해도서관과의 차이를 공식 출처로 확인한 범위만 정리했습니다. 확인 못 한 항목은 미확인으로 표시했습니다.">
-<link rel="canonical" href="https://uk-margin-calc.pages.dev/gimhae-library">
-<meta property="og:title" content="김해 도서관 이용·휴관·대출 체크 — 헛걸음 막는 확인 순서">
-<meta property="og:description" content="도서관 헛걸음의 절반은 휴관일 착각입니다. 시립·교육청·스마트도서관 조건을 공식 출처 기준으로 나눠 확인하세요.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="욱컴퍼니">
-<meta property="og:url" content="https://uk-margin-calc.pages.dev/gimhae-library">
-<meta property="og:image" content="https://uk-margin-calc.pages.dev/og-default.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:locale" content="ko_KR">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://uk-margin-calc.pages.dev/og-default.png">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#113c32">
-<meta name="author" content="욱컴퍼니">
-<meta name="robots" content="index, follow">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"김해시립도서관 휴관일은 언제인가요?","acceptedAnswer":{"@type":"Answer","text":"장유도서관은 김해관광포털 안내 기준 매월 두번째 월요일 및 법정공휴일이 휴관일로 표시돼 있습니다. 도서관마다 다를 수 있고 임시 휴관이 있을 수 있어 방문 전 김해통합도서관 공식 안내에서 해당 도서관 휴관일을 확인하세요."}},{"@type":"Question","name":"김해시립도서관 대출은 몇 권까지 되나요?","acceptedAnswer":{"@type":"Answer","text":"김해시보 2024년 5월 21일 기사 기준 2024년 5월 16일부터 시립도서관 자료 대출 권수가 7권에서 10권으로 확대됐고, 작은도서관과 상호대차도 10권으로 상향됐습니다. 대출 기간은 이 기사에서 확인하지 못해 미확인으로 표시했습니다."}},{"@type":"Question","name":"스마트도서관 대출 조건은 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"김해시보 2025년 12월 1일 기사 기준 1인당 2권, 대출 기간 14일, 연장은 불가하며 김해통합도서관 총 대출 권수에 포함됩니다. 김해시청역은 매일 5시부터 24시까지, 이마트김해점은 매일 10시부터 23시까지로 안내됐으나 변동될 수 있어 방문 전 확인이 필요합니다."}},{"@type":"Question","name":"경상남도교육청 김해도서관과 김해시립도서관은 같은 곳인가요?","acceptedAnswer":{"@type":"Answer","text":"운영 주체가 다릅니다. 경상남도교육청 김해도서관 운영 규정(2026년 1월 1일) 기준 휴관일은 매월 세 번째 월요일로, 장유도서관 안내의 매월 두번째 월요일과 다릅니다. 어느 도서관인지 먼저 확인하세요."}}]}
-</script>
-<style>
-:root{--green:#113c32;--gold:#d9a441;--ink:#1a1d21;--sub:#5b6470;--line:#e3e7ec;--bg:#f6f8fa;--card:#fff}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
-.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
-nav.menu{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-nav.menu a{font-size:.85rem;color:var(--sub);text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px}
-nav.menu a.on{background:var(--green);color:#fff;border-color:var(--green);font-weight:700}
-.hero{background:var(--green);color:#fff;border-radius:16px;padding:24px 20px;margin:12px 0 16px;border-bottom:4px solid var(--gold)}
-.hero h1{font-size:1.5rem;line-height:1.35;margin:0 0 8px}.hero p{margin:0;color:#d8e6e0;font-size:.95rem}
-.hero .date{display:inline-block;margin-top:12px;font-size:.8rem;color:#3a2a05;background:var(--gold);border-radius:999px;padding:3px 12px;font-weight:700}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
-.tabs a{font-size:.88rem;text-decoration:none;color:var(--green);border:1px solid var(--gold);background:#fdf6e7;border-radius:999px;padding:6px 14px;font-weight:700}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
-.card h2{font-size:1.1rem;margin:0 0 6px;color:var(--green)}
-.card .desc{font-size:.88rem;color:var(--sub);margin:0 0 12px}
-.route{background:#fdf6e7;border:1px solid var(--gold);border-radius:12px;padding:14px 16px;font-weight:700;color:var(--green);margin-bottom:12px;word-break:keep-all}
-.card ul,.card ol{margin:8px 0 0 18px;padding:0}.card li{margin:5px 0}
-.tip{background:#eef5f1;border-radius:12px;padding:12px 16px;font-size:.92rem;margin-top:12px}
-.notice{background:#fff3d6;border:1px solid var(--gold);border-radius:14px;padding:16px 18px;font-size:.92rem;margin-bottom:16px}
-table{width:100%;border-collapse:collapse;font-size:.92rem}
-th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
-th{background:var(--green);color:#fff}.scroll{overflow-x:auto}
-.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.78rem;font-weight:800;background:#dff2e6;color:#17623f}
-.badge.unknown{background:#e9e9e9;color:#555}
-.check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line);cursor:pointer}
-.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--green);flex:none}
-.check input:checked+span{color:var(--sub);text-decoration:line-through}
-#result{font-weight:700;color:var(--green);min-height:1.4em}
-details{border-bottom:1px solid var(--line);padding:12px 0}details summary{font-weight:700;cursor:pointer}
-.links{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.links{grid-template-columns:1fr}}
-.links a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink)}
-.links a b{display:block;margin-bottom:4px;color:var(--green)}.links a span{font-size:.88rem;color:var(--sub)}
-footer{font-size:.82rem;color:var(--sub);margin-top:24px}a{color:var(--green)}
-</style>
-</head>
-<body>
-<div class="wrap">
-
-<nav class="menu"><a href="/">홈</a><a href="/gimhae-winter">김해 겨울 나들이</a><a href="/gimhae-rainy-day">김해 비 오는 날</a><a href="/gimhae-kids">김해 아이와 함께</a><a href="/gimhae-family-weekend">김해 가족 주말</a><a href="/gimhae-walk">김해 걷기 코스</a><a href="/gimhae-library" class="on">김해 도서관 체크</a></nav>
-<div class="hero">
-<h1>김해 도서관 이용·휴관·대출 체크</h1>
-<p>도서관 헛걸음의 절반은 <b>휴관일 착각</b>입니다. 김해에는 김해시립도서관, 경상남도교육청 김해도서관, 무인 스마트도서관이 따로 있고 <b>휴관일과 대출 조건이 서로 다릅니다.</b> 이 페이지는 공식 출처로 확인한 것만 적고, 확인 못 한 운영시간·대출 기간은 미확인으로 솔직히 표시했습니다.</p>
-<span class="date">기준일 2026-12-17 · 분야 김해/생활정보 · Instagram @ukcompany.tools</span>
-</div>
-<div class="notice"><b>먼저 밝혀둡니다.</b> 아래 시간·휴관일은 각 공식 안내에 표시된 값이며, <b>도서관별·자료실별로 다를 수 있고</b> 임시 휴관·점검으로 바뀔 수 있습니다. 출발 전에는 김해통합도서관(lib.gimhae.go.kr) 공지와 해당 도서관 안내에서 <b>그날 운영 여부</b>를 한 번 더 확인하세요. 이 페이지에서 확인하지 못한 항목은 <b>미확인</b>으로 표시했습니다.</div>
-<div class="tabs"><a href="#which">어느 도서관인가</a><a href="#hours">휴관·이용시간</a><a href="#loan">대출 조건</a><a href="#smart">스마트도서관</a><a href="#check">출발 전 체크</a><a href="#faq">FAQ</a><a href="#sources">출처·미확인</a></div>
-
-<div class="card" id="which">
-<h2>1단계 — 내가 가는 곳이 어느 도서관인지부터</h2>
-<p class="desc">이름이 비슷해서 가장 많이 헷갈리는 지점입니다. 운영 주체가 다르면 휴관일도 다릅니다.</p>
-<div class="scroll"><table>
-<tr><th>구분</th><th>확인된 예</th><th>휴관일(공식 안내 기준)</th></tr>
-<tr><td><b>김해시립도서관</b></td><td>장유·율하·김해기적의·칠암·화정글샘·진영한빛도서관 등 6개소(김해시보 스마트도서관 기사에서 확인)</td><td>장유도서관: 매월 <b>두번째</b> 월요일 및 법정공휴일 <span class="badge">공식 확인</span><br>나머지 5개소 휴관일 <span class="badge unknown">미확인</span></td></tr>
-<tr><td><b>경상남도교육청 김해도서관</b></td><td>교육청 소속 공공도서관(시립과 별개)</td><td>매월 <b>세 번째</b> 월요일 <span class="badge">운영 규정 확인</span></td></tr>
-<tr><td><b>스마트도서관(무인)</b></td><td>부산김해경전철 김해시청역, 이마트김해점</td><td>김해시청역 연중무휴 안내 / 이마트김해점은 마트 휴점일 제한 <span class="badge">공식 확인</span></td></tr>
-</table></div>
-<div class="tip">한 줄 요약: “두번째 월요일”과 “세 번째 월요일”이 둘 다 맞는 말일 수 있습니다. 가는 도서관의 운영 주체를 먼저 확인하세요.</div>
-</div>
-
-<div class="card" id="hours">
-<h2>휴관일·이용시간 — 확인한 것만</h2>
-<h3>장유도서관 <span class="badge">김해관광포털 안내 확인</span></h3>
-<ul>
-<li><b>이용시간:</b> 주중 09:00~22:00, 주말 09:00~18:00으로 표시돼 있습니다. 자료실·어린이실 등 공간별 시간이 다를 수 있는지는 <b>미확인</b>입니다.</li>
-<li><b>휴관일:</b> 매월 두번째 월요일 및 법정공휴일(임시공휴일 포함: 신정, 삼일절, 어린이날, 석가탄신일, 현충일, 광복절, 개천절, 성탄절, 설연휴, 추석연휴, 한글날). 주말과 법정공휴일이 겹치면 휴관, 그 밖에 관장이 필요하다고 인정하는 날도 휴관할 수 있다고 안내돼 있습니다.</li>
-<li><b>주소·전화:</b> 대청로176번길 7(대청동), 055-330-7451. 이용료·주차정보는 “전화문의 또는 홈페이지 참고”로 표시돼 있어 이 페이지에서는 단정하지 않습니다.</li>
-</ul>
-<h3>경상남도교육청 김해도서관 <span class="badge">운영 규정 확인</span></h3>
-<ul>
-<li><b>휴관일:</b> 운영 규정(2026년 1월 1일) 제5조 기준 매월 세 번째 월요일. 도서 점검 등 필요에 따라 추가로 휴관할 수 있으며, 이 경우 누리집 등에 사전 공고하도록 규정돼 있습니다.</li>
-<li><b>이용시간:</b> 규정에 공간별 표가 있으나 이번 확인에서 시간 값을 확정하지 못해 <b>미확인</b>입니다. 방문 전 공식 누리집에서 확인하세요.</li>
-</ul>
-<h3>나머지 시립도서관 <span class="badge unknown">미확인</span></h3>
-<p>율하·김해기적의·칠암·화정글샘·진영한빛도서관의 개별 이용시간·휴관일은 이번 확인에서 공식 안내를 확정하지 못했습니다. 장유도서관과 같다고 가정하지 말고, 김해통합도서관 홈페이지에서 도서관별 안내를 확인하세요.</p>
-</div>
-
-<div class="card" id="loan">
-<h2>대출 조건 — 권수는 확인, 기간은 구분해서</h2>
-<h3>김해시립도서관·작은도서관 <span class="badge">김해시보 확인</span></h3>
-<ul>
-<li><b>대출 권수 10권:</b> 김해시보(2024년 5월 21일 기사)에 따르면 2024년 5월 16일부터 시립도서관 자료 대출 권수가 기존 7권에서 10권으로 확대됐고, 김해통합도서관 시스템 참여 작은도서관도 1인당 10권, 다른 도서관 자료를 가까운 도서관에서 빌리는 상호대차도 10권으로 상향됐습니다.</li>
-<li><b>비도서:</b> 1인당 1점으로 제한했던 비도서 자료 대출 제한을 없앴다고 같은 기사에서 안내합니다.</li>
-<li><b>가족회원:</b> 주민등록상 동거하지 않아도 가족관계를 증명할 수 있는 서류를 제출하면 가족회원 등록이 가능하고, 본인 회원증으로 등록된 가족 구성원을 대신해 대출할 수 있다고 안내합니다.</li>
-<li><b>회원가입 자격:</b> 2024년 1월부터 김해시민에서 경남도민으로 확대됐다고 안내합니다. 필요한 서류의 세부 목록은 <b>미확인</b>입니다.</li>
-<li><b>대출 기간·연장·예약·연체 제재:</b> 이번 확인에서 시립도서관 기준을 확정하지 못해 <b>미확인</b>입니다. 아래 교육청 도서관의 14일을 시립에도 그대로 적용해 단정하지 마세요.</li>
-</ul>
-<h3>경상남도교육청 김해도서관 <span class="badge">운영 규정 확인</span></h3>
-<ul>
-<li><b>도서:</b> 1인 10권(점) 14일, 1회 7일간 연기 가능(단, 예약자료 제외). 총 대출자료 수 10권(점) 범위 안에서 연속간행물·DVD 등 자료별 제한이 따로 규정돼 있습니다.</li>
-<li><b>대출 시:</b> 회원증(모바일 회원증)을 지참하고 본인이 방문하는 것이 원칙이며, 가족회원은 대출자 본인의 회원증으로 가족을 대신해 대리 대출할 수 있다고 규정돼 있습니다.</li>
-<li><b>희망도서:</b> 1인 월 3권, 단행본에 한한다고 규정돼 있습니다.</li>
-</ul>
-<div class="tip">권수가 둘 다 10권이라 같아 보이지만, 기간·연장 조건은 운영 주체별로 따로 확인해야 합니다. 반납일이 헷갈리면 대출 영수증·앱의 반납 예정일을 기준으로 삼으세요.</div>
-</div>
-
-<div class="card" id="smart">
-<h2>스마트도서관 — 문 닫힌 날의 대안</h2>
-<p class="desc">김해시보 2025년 12월 1일 기사 기준입니다. 설치 장소·시간은 바뀔 수 있어 방문 전 확인이 필요합니다.</p>
-<div class="route">김해시청역: 매일 05:00~24:00 연중무휴 안내 · 이마트김해점: 매일 10:00~23:00, 매월 2·4주 일요일 마트 휴점일 이용 제한</div>
-<ul>
-<li><b>대출 조건:</b> 1인당 2권, 대출 기간 14일, 연장 불가. 스마트도서관 대출 도서는 김해통합도서관 총 대출 권수에도 포함됩니다.</li>
-<li><b>반납:</b> 스마트도서관에서 빌린 책은 시립도서관 6개소에서도 반납할 수 있고, 반대로 6개 시립도서관에서 빌린 책도 스마트도서관에서 반납할 수 있다고 안내합니다. 다만 작은도서관에서 대출한 도서는 반납할 수 없습니다.</li>
-<li><b>이용 자격:</b> 김해통합도서관 회원 또는 스마트도서관 전용 회원. 비회원은 모바일 앱 ‘리브로피아’에서 전용 회원으로 가입할 수 있고, 통합도서관 정회원은 신분증 또는 관련 증빙서류를 지참해 시립도서관을 방문해 가입 절차를 밟아야 한다고 안내합니다.</li>
-<li><b>장서:</b> 약 500권의 신간·베스트셀러가 비치되고 매월 구성이 교체된다고 안내합니다. 원하는 책이 있는지는 앱 검색으로 먼저 확인하세요.</li>
-</ul>
-</div>
-
-<div class="card">
-<h2>헛걸음 패턴 4가지</h2>
-<ul>
-<li><b>월요일 착각:</b> “월요일은 도서관 쉬는 날”로 외우면 틀립니다. 장유는 두번째, 교육청 김해도서관은 세 번째 월요일이 기준입니다.</li>
-<li><b>공휴일 겹침:</b> 장유도서관은 주말과 법정공휴일이 겹치면 휴관으로 안내돼 있습니다. 연휴 주말 방문은 특히 확인이 필요합니다.</li>
-<li><b>자료실 시간 차이:</b> 건물 이용시간과 어린이실·자료실·학습실 시간이 다를 수 있습니다. 공간별 시간은 <b>미확인</b>이니 목적 공간 기준으로 확인하세요.</li>
-<li><b>반납 장소 착각:</b> 작은도서관 대출 도서는 스마트도서관 반납이 안 된다고 안내돼 있습니다. 빌린 곳 기준으로 반납 가능 장소를 확인하세요.</li>
-</ul>
-<p class="desc" style="margin-top:10px">비 오는 날 실내 동선은 <a href="/gimhae-rainy-day">김해 비 오는 날</a>, 아이와 가는 코스는 <a href="/gimhae-kids">김해 아이와 함께</a>, 겨울 실내 조합은 <a href="/gimhae-winter">김해 겨울 나들이</a>에서 이어서 볼 수 있습니다.</p>
-</div>
-
-<div class="card" id="check">
-<h2>출발 전 체크리스트</h2>
-<p class="desc">집 나서기 전에 한 번씩 눌러 보세요.</p>
-<label class="check"><input type="checkbox" class="chk"><span><b>가는 곳이 시립·교육청·스마트도서관 중 어디인지 확인했나요?</b></span></label>
-<label class="check"><input type="checkbox" class="chk"><span><b>오늘이 그 도서관의 정기 휴관일(두번째/세 번째 월요일 등)이 아닌가요?</b></span></label>
-<label class="check"><input type="checkbox" class="chk"><span><b>법정공휴일·임시 휴관 공지를 김해통합도서관에서 확인했나요?</b></span></label>
-<label class="check"><input type="checkbox" class="chk"><span><b>목적 공간(자료실·어린이실·학습실)의 이용시간을 확인했나요? (미확인 상태로 출발 금지)</b></span></label>
-<label class="check"><input type="checkbox" class="chk"><span><b>회원증(모바일 회원증)과, 신규 가입이면 신분증·증빙서류를 챙겼나요?</b></span></label>
-<label class="check"><input type="checkbox" class="chk"><span><b>빌리려는 책이 그 도서관에 있는지, 대출 중이면 예약·상호대차가 되는지 검색했나요?</b></span></label>
-<label class="check"><input type="checkbox" class="chk"><span><b>반납이라면 빌린 곳 기준으로 반납 가능 장소를 확인했나요?</b></span></label>
-<p id="result" aria-live="polite"></p>
-</div>
-
-<div class="card" id="faq">
-<h2>자주 묻는 질문</h2>
-<details><summary>김해시립도서관 휴관일은 언제인가요?</summary><p>장유도서관은 김해관광포털 안내 기준 매월 두번째 월요일 및 법정공휴일이 휴관일로 표시돼 있습니다. 도서관마다 다를 수 있고 임시 휴관이 있을 수 있어, 방문 전 김해통합도서관 공식 안내에서 해당 도서관 휴관일을 확인하세요.</p></details>
-<details><summary>대출은 몇 권까지 되나요?</summary><p>김해시보 2024년 5월 21일 기사 기준 2024년 5월 16일부터 시립도서관 대출 권수가 7권에서 10권으로 확대됐고, 작은도서관·상호대차도 10권으로 상향됐습니다. 시립도서관 대출 기간은 이 기사에서 확인하지 못해 미확인으로 표시했습니다.</p></details>
-<details><summary>교육청 김해도서관과 시립도서관은 같은 곳인가요?</summary><p>운영 주체가 다릅니다. 경상남도교육청 김해도서관 운영 규정(2026년 1월 1일) 기준 휴관일은 매월 세 번째 월요일로, 장유도서관 안내의 매월 두번째 월요일과 다릅니다.</p></details>
-<details><summary>휴관일에 책을 빌릴 방법이 있나요?</summary><p>스마트도서관(김해시청역·이마트김해점)이 대안이 될 수 있습니다. 김해시보 안내 기준 1인 2권·14일·연장 불가이며, 장소별 운영시간과 휴점 제한을 먼저 확인하세요.</p></details>
-<details><summary>회원가입은 김해시민만 되나요?</summary><p>김해시보 안내 기준 2024년 1월부터 회원가입 자격이 김해시민에서 경남도민으로 확대됐습니다. 필요한 서류 세부 목록은 미확인이라, 가입 전 공식 안내를 확인하세요.</p></details>
-</div>
-
-<div class="card" id="sources">
-<h2>출처와 미확인 항목</h2>
-<ul>
-<li>김해관광포털 — 장유도서관 안내(이용시간·휴관일·주소·전화): <a href="https://www.gimhae.go.kr/07058/07063/07075.web?amode=view&amp;idx=451&amp;tord=hit" rel="noopener">gimhae.go.kr</a></li>
-<li>김해시보 — 도서관 대출 권수 확대(2024년 5월 21일, 10권·상호대차·가족회원·경남도민 확대): <a href="https://www.gimhae.go.kr/03641.web?cno=25258&amp;amode=view&amp;sstring=%EA%B9%80%ED%95%B4&amp;cpage=6" rel="noopener">gimhae.go.kr</a></li>
-<li>김해시보 — 스마트도서관(2025년 12월 1일, 장소·시간·2권 14일·반납 범위): <a href="https://www.gimhae.go.kr/00001.web?amode=view&amp;sno=1095&amp;cno=26565&amp;syear=2025" rel="noopener">gimhae.go.kr</a></li>
-<li>경상남도교육청 김해도서관 운영 규정(2026년 1월 1일, 세 번째 월요일 휴관·도서 10권 14일 등): <a href="https://ghlib.gne.go.kr/download.es?filename=17701935_board_02474.pdf&amp;filenameOrg=%EA%B2%BD%EC%83%EB%82%A8%EB%8F%84%EA%B5%90%EC%9C%A1%EC%B2%AD+%EA%B9%80%ED%95%B4%EB%8F%84%EC%84%9C%EA%B4%80+%EC%9A%B4%EC%98%81+%EA%B7%9C%EC%A0%95+%EA%B0%9C%EC%A0%95%282026%EB%85%84+1%EC%9B%94+1%EC%9D%BC%29.pdf&amp;f_path=board&amp;bid=A3_1160698441&amp;type=board&amp;bid=A3_1160698441&amp;list_no=16&amp;seq=1" rel="noopener">ghlib.gne.go.kr</a></li>
-</ul>
-<p><b>미확인:</b> 장유 외 시립도서관 5개소의 개별 이용시간·휴관일, 공간별(자료실·어린이실·학습실) 시간, 시립도서관 대출 기간·연장·예약·연체 제재, 회원가입 필요 서류 세부 목록, 교육청 김해도서관 공간별 이용시간, 주차·이용료 세부. 확인 못 한 항목은 단정하지 않았습니다.</p>
-</div>
-
-<div class="links"><a href="/gimhae-rainy-day"><b>김해 비 오는 날</b><span>실내 동선 고르는 기준</span></a><a href="/gimhae-kids"><b>김해 아이와 함께</b><span>아이 동반 코스 체크</span></a><a href="/gimhae-winter"><b>김해 겨울 나들이</b><span>실내·야경·카페 동선 조합</span></a><a href="/gimhae-family-weekend"><b>김해 가족 주말</b><span>아이·부모님과 무리 없는 동선</span></a><a href="/gimhae-walk"><b>김해 걷기 코스</b><span>목적별 산책·걷기 동선</span></a><a href="/gimhae-parking"><b>김해 주차 확인 팁</b><span>출발 전 주차 체크 방법</span></a></div>
-<footer>
-이 페이지는 도서관 이용 전 확인 순서 정리이며, 특정 날짜의 개관·대출 가능 여부를 보장하지 않습니다. 휴관·시간·대출 조건은 김해통합도서관과 해당 도서관 공식 안내에서 재확인하세요.<br>
-<a href="/">욱컴퍼니 홈으로</a> · © 욱컴퍼니 · Instagram @ukcompany.tools · 기준일 2026-12-17
-</footer>
-</div>
-<script>
-(function(){var chks=document.querySelectorAll('.chk'),r=document.getElementById('result');
-function up(){var d=0;chks.forEach(function(c){if(c.checked)d++});
-r.textContent=d===0?'':(d<chks.length?d+'/'+chks.length+' 확인 완료 — 나머지도 마저 확인하세요.':'전부 확인 완료. 수고하셨습니다.');}
-chks.forEach(function(c){c.addEventListener('change',up)});})();
-</script>
-</body>
-</html>
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>김해 도서관 총정리 — 휴관일·이용시간·대출 권수와 스마트도서관 확인 순서 | 욱컴퍼니</title><meta name="description" content="김해 도서관 헛걸음을 막는 확인 순서. 장유·화정글샘·교육청 김해도서관 휴관일과 이용시간, 시립 대출 10권, 스마트도서관 2권 14일 등 공식 출처로 확인한 것만 정리했습니다."><meta name="keywords" content="김해 도서관, 장유도서관 휴관일, 화정글샘도서관, 김해통합도서관, 스마트도서관 김해, 김해도서관 대출, 율하도서관">
+<meta name="author" content="욱컴퍼니"><meta name="robots" content="index, follow"><link rel="canonical" href="https://uk-margin-calc.pages.dev/gimhae-library">
+<meta property="og:type" content="article"><meta property="og:site_name" content="욱컴퍼니"><meta property="og:title" content="김해 도서관 총정리 — 휴관일·이용시간·대출 권수와 스마트도서관 확인 순서">
+<meta property="og:description" content="김해 도서관 헛걸음을 막는 확인 순서. 장유·화정글샘·교육청 김해도서관 휴관일과 이용시간, 시립 대출 10권, 스마트도서관 2권 14일 등 공식 출처로 확인한 것만 정리했습니다."><meta property="og:url" content="https://uk-margin-calc.pages.dev/gimhae-library"><meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://uk-margin-calc.pages.dev/og-default.png"><meta property="og:image:alt" content="김해 도서관 총정리 — 휴관일·이용시간·대출 권수와 스마트도서관 확인 순서">
+<meta property="article:modified_time" content="2026-12-17"><meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="김해 도서관 총정리 — 휴관일·이용시간·대출 권수와 스마트도서관 확인 순서"><meta name="twitter:description" content="김해 도서관 헛걸음을 막는 확인 순서. 장유·화정글샘·교육청 김해도서관 휴관일과 이용시간, 시립 대출 10권, 스마트도서관 2권 14일 등 공식 출처로 확인한 것만 정리했습니다.">
+<meta name="twitter:image" content="https://uk-margin-calc.pages.dev/og-default.png"><meta name="theme-color" content="#113c32">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M7M55C7SWH"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-M7M55C7SWH');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1646680746582409" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "김해 도서관 총정리 — 휴관일·이용시간·대출 권수와 스마트도서관 확인 순서", "description": "김해 도서관 헛걸음을 막는 확인 순서. 장유·화정글샘·교육청 김해도서관 휴관일과 이용시간, 시립 대출 10권, 스마트도서관 2권 14일 등 공식 출처로 확인한 것만 정리했습니다.", "author": {"@type": "Organization", "name": "욱컴퍼니"}, "publisher": {"@type": "Organization", "name": "욱컴퍼니"}, "dateModified": "2026-12-17", "inLanguage": "ko-KR", "mainEntityOfPage": "https://uk-margin-calc.pages.dev/gimhae-library", "image": "https://uk-margin-calc.pages.dev/og-default.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "욱컴퍼니", "item": "https://uk-margin-calc.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "김해 로컬 가이드", "item": "https://uk-margin-calc.pages.dev/gimhae-library"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "김해 도서관 휴관일은 언제인가요?", "acceptedAnswer": {"@type": "Answer", "text": "도서관마다 다릅니다. 장유는 매월 두번째 월요일, 경상남도교육청 김해도서관은 세 번째 월요일, 화정글샘·율하는 마지막 월요일 및 법정공휴일로 안내돼 있습니다. 임시 휴관이 있을 수 있어 방문 전 공식 안내를 확인하세요."}}, {"@type": "Question", "name": "장유도서관 이용시간은 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "김해관광포털 안내 기준 주중 09:00~22:00, 주말 09:00~18:00으로 표시돼 있습니다. 공간별 시간이 다를 수 있는지는 미확인이라 목적 공간 기준으로 다시 확인하세요."}}, {"@type": "Question", "name": "대출은 몇 권까지 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "김해시보 안내 기준 시립도서관 대출 권수는 10권으로 확대됐고 작은도서관·상호대차도 10권입니다. 시립 대출 기간은 확인하지 못해 미확인으로 표시했습니다. 교육청 김해도서관은 규정상 10권 14일입니다."}}, {"@type": "Question", "name": "교육청 김해도서관과 시립도서관은 같은 곳인가요?", "acceptedAnswer": {"@type": "Answer", "text": "운영 주체가 다릅니다. 교육청 김해도서관 휴관일은 매월 세 번째 월요일로, 장유도서관의 두번째 월요일과 다릅니다."}}, {"@type": "Question", "name": "휴관일에 책을 빌릴 방법이 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "스마트도서관(김해시청역·이마트김해점)이 대안이 될 수 있습니다. 안내 기준 1인 2권·14일·연장 불가이며 장소별 운영시간과 휴점 제한을 먼저 확인하세요."}}, {"@type": "Question", "name": "회원가입은 김해시민만 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "김해시보 안내 기준 2024년 1월부터 회원가입 자격이 김해시민에서 경남도민으로 확대됐습니다. 필요한 서류 세부 목록은 미확인이라 가입 전 공식 안내를 확인하세요."}}, {"@type": "Question", "name": "화정글샘도서관 아이 공간은 몇 시까지인가요?", "acceptedAnswer": {"@type": "Answer", "text": "김해관광포털 안내 기준 유아자료(1F)는 09:00~18:00으로 별도 표시돼 있습니다. 다른 공간과 시간이 다르니 목적 공간 기준으로 확인하세요."}}]}</script>
+<style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#faf6ec;color:#1d2b26;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;line-height:1.68;padding-bottom:84px}
+a{color:#113c32}:focus-visible{outline:3px solid #d9a441;outline-offset:2px}.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+#readbar{position:fixed;top:0;left:0;height:4px;background:#d9a441;width:0;z-index:99}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#d9a441;padding:10px 16px;z-index:100;font-weight:800}
+.topbar{background:#113c32;color:#fff;position:sticky;top:0;z-index:30}.topbar .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.logo{color:#fff;font-weight:800;font-size:20px;text-decoration:none}.logo span{color:#d9a441}.topnav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}.topnav a{color:#f3ead2;text-decoration:none}
+.hero{background:linear-gradient(135deg,#113c32,#1c5a4a 130%);color:#fff;padding:48px 0 40px}.eyebrow{display:inline-block;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);padding:3px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.18;margin:12px 0}.hero h1 em{font-style:normal;color:#d9a441}.lead{max-width:800px;color:#f7f1de;font-size:17px}
+.answer{background:#fff;color:#1d2b26;border-left:6px solid #d9a441;border-radius:14px;padding:16px 18px;max-width:820px;margin:20px 0}.answer b{color:#113c32}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.btn{display:inline-block;padding:11px 20px;border-radius:999px;font-weight:700;text-decoration:none;border:1px solid #113c32;cursor:pointer;font-size:15px;background:#fff;color:#113c32}
+.btn-gold{background:#d9a441;color:#231a05;border-color:#d9a441}.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}.btn-acc{background:#113c32;color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:800px}.stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:14px}.stat b{display:block;font-size:23px}.stat span{font-size:13px;color:#f3ead2}
+.toc{position:sticky;top:52px;z-index:20;background:#faf6ec;padding:12px 0 4px}.toc .row{display:flex;gap:8px;flex-wrap:wrap}.toc a{background:#fff;border:1px solid #e2d9bf;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:#113c32;text-decoration:none}
+main{padding:10px 0}section{margin:38px 0;scroll-margin-top:125px}h2{font-size:clamp(21px,3.4vw,28px);margin:0 0 12px;padding-left:14px;border-left:6px solid #d9a441;color:#113c32}h3{font-size:18px;margin:20px 0 8px}.sub,.small{color:#5f6a63}.small{font-size:13.5px}
+.notice{background:#fff;border:1px solid #e2d9bf;border-left:6px solid #d9a441;border-radius:14px;padding:16px 18px;margin:20px 0}
+.cards,.steps,.linkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:14px;margin:16px 0}
+.card,.step{background:#fff;border:1px solid #e2d9bf;border-radius:16px;padding:18px;box-shadow:0 10px 30px rgba(17,60,50,.08)}.card[hidden]{display:none}.card h3,.step h3{margin-top:4px}
+.step .n{display:inline-flex;width:30px;height:30px;border-radius:50%;background:#113c32;color:#d9a441;align-items:center;justify-content:center;font-weight:800}
+.tag{display:inline-block;background:#f3ead2;color:#113c32;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:700;margin:2px}
+.ok{color:#14663d;font-weight:700}.un{color:#b45309;font-weight:700}
+.tw{overflow-x:auto;border:1px solid #e2d9bf;border-radius:16px;background:#fff;margin:14px 0}table{border-collapse:collapse;width:100%;min-width:620px}caption{text-align:left;font-weight:700;padding:12px 14px 4px}
+th{background:#113c32;color:#fff;text-align:left;padding:11px 14px;font-size:14px}td{padding:11px 14px;border-top:1px solid #e2d9bf;vertical-align:top}tr:nth-child(even) td{background:#fbf7ea}
+.chips,.recipe{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.chip,.recipe button{background:#fff;border:1px solid #e2d9bf;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer;color:#113c32}
+.chip[aria-pressed="true"]{background:#113c32;color:#fff}figure{margin:16px 0;background:#fff;border:1px solid #e2d9bf;border-radius:16px;padding:18px;overflow-x:auto}figcaption{font-size:13.5px;color:#5f6a63;margin-top:10px}svg{width:100%;height:auto;display:block;min-width:560px}
+details{background:#fff;border:1px solid #e2d9bf;border-radius:14px;padding:14px 18px;margin:10px 0}summary{cursor:pointer;font-weight:700}
+.check{list-style:none;padding:0}.check li{background:#fff;border:1px solid #e2d9bf;border-radius:12px;padding:12px 16px;margin:8px 0}.check label{display:flex;gap:10px;cursor:pointer}.check input{width:20px;height:20px;flex:none;margin-top:3px}
+.progress{height:12px;background:#f3ead2;border-radius:999px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:#113c32;transition:width .3s}
+.calc,.scorecard,.srcbox{background:#fff;border:1px solid #e2d9bf;border-radius:16px;padding:20px;box-shadow:0 10px 30px rgba(17,60,50,.08)}
+.calc .grid,.scoregrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:14px 0}
+.calc label,.scorecard label{font-weight:700;font-size:14px;display:block;margin:8px 0}.calc select,.scorecard select,.scorecard input{width:100%;padding:10px;border:1px solid #d8cdaa;border-radius:10px;font-size:15px;margin-top:6px;background:#fff}
+.toolout{background:#fbf7ea;border-left:6px solid #113c32;border-radius:12px;padding:14px 16px;margin-top:16px}.scoreout{font-size:17px;font-weight:800}
+.linkgrid a{background:#fff;border:1px solid #e2d9bf;border-radius:16px;padding:18px;text-decoration:none;color:#1d2b26}.linkgrid b{display:block;color:#113c32}
+.srcbox li{margin:8px 0;word-break:break-all}footer{background:#113c32;color:#f3ead2;margin-top:44px;padding:30px 0}footer a{color:#fff}footer .cols{display:flex;gap:28px;flex-wrap:wrap}
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:60;display:flex;gap:6px;background:rgba(17,60,50,.95);padding:8px;border-radius:999px;box-shadow:0 12px 32px rgba(0,0,0,.28);max-width:97vw;flex-wrap:wrap;justify-content:center}
+.dock button{background:#faf6ec;border:0;border-radius:999px;padding:9px 13px;font-weight:700;font-size:13px;cursor:pointer;color:#113c32}
+.recent{font-size:13px}
+@media(max-width:640px){.toc{top:96px}section{scroll-margin-top:175px}.hero{padding:36px 0 30px}svg{min-width:520px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.progress i{transition:none}}
+@media print{.topbar,.toc,.cta,footer,.dock,#readbar{display:none!important}body{background:#fff;padding-bottom:0}}
+</style></head>
+<body data-slug="gimhae-library" data-summary="김해 도서관은 운영 주체부터 확인하세요. 장유는 매월 두번째 월요일, 교육청 김해도서관은 세 번째 월요일, 화정글샘과 율하는 마지막 월요일 휴관으로 안내됩니다. 시립 대출은 10권, 스마트도서관은 2권 14일입니다."><div id="readbar" aria-hidden="true"></div><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="topbar"><div class="wrap"><a class="logo" href="https://uk-margin-calc.pages.dev/">욱<span>컴퍼니</span></a>
+<nav class="topnav" aria-label="김해 가이드"><a href="https://uk-margin-calc.pages.dev/gimhae-food">김해 맛집</a><a href="https://uk-margin-calc.pages.dev/gimhae-cafe">김해 카페</a><a href="https://uk-margin-calc.pages.dev/gimhae-parking">김해 주차</a><a href="https://uk-margin-calc.pages.dev/gimhae-transport">김해 교통</a><a href="https://uk-margin-calc.pages.dev/gimhae-library">김해 도서관</a><a href="https://uk-margin-calc.pages.dev/about">소개</a></nav></div></header>
+<div class="hero"><div class="wrap"><span class="eyebrow">김해 로컬 가이드 · 최종 확인 2026-12-17</span><h1>김해 도서관,<br><em>휴관일 착각</em>부터 막기</h1>
+<p class="lead">김해에는 김해시립도서관, 경상남도교육청 김해도서관, 무인 스마트도서관이 따로 있고 휴관일과 대출 조건이 서로 다릅니다. 공식 출처로 확인한 것만 적고, 확인 못 한 항목은 미확인으로 솔직히 표시했습니다.</p><div class="answer"><b>답 먼저.</b> “두번째 월요일”과 “세 번째 월요일”과 “마지막 월요일”이 모두 맞는 말일 수 있습니다. 가는 도서관의 운영 주체를 먼저 확인하고, 그날 공지를 한 번 더 본 뒤 출발하세요.</div>
+<div class="cta"><a class="btn btn-gold" href="#quick">30초 선택표</a><a class="btn btn-ghost" href="#tool">3문항 결정 도구</a><a class="btn btn-ghost" href="#checklist">출발 전 체크리스트</a></div>
+<div class="stats"><div class="stat"><b>3종</b><span>시립·교육청·스마트</span></div><div class="stat"><b>10권</b><span>시립 대출 권수</span></div><div class="stat"><b>2권·14일</b><span>스마트도서관 대출</span></div><div class="stat"><b>2026-12-17</b><span>최종 확인일</span></div></div>
+<p class="recent" id="recent-line" style="color:#f3ead2"></p></div></div>
+<nav class="toc"><div class="wrap"><div class="row"><a href="#todo">딱 3개 할일</a><a href="#quick">30초 선택표</a><a href="#tool">3문항 도구</a><a href="#pick">상황별 카드</a><a href="#detail">휴관·대출 상세</a><a href="#compare">후보 3 점수표</a><a href="#checklist">체크리스트</a><a href="#faq">FAQ</a><a href="#sources">출처</a></div></div></nav>
+<main id="main"><div class="wrap"><div class="notice"><b>먼저 밝혀둡니다.</b> 아래 시간·휴관일은 각 공식 안내에 표시된 값이며 도서관별·자료실별로 다를 수 있고 임시 휴관으로 바뀔 수 있습니다. 출발 전 김해통합도서관 공지와 해당 도서관 안내에서 그날 운영 여부를 한 번 더 확인하세요. 비 오는 날 동선은 <a href="https://uk-margin-calc.pages.dev/gimhae-cafe">김해 카페 가이드</a>와 함께 보세요.</div>
+<section id="todo"><h2>오늘 할 일은 딱 3개</h2><p class="sub">지도 앱의 필터, 블로그 총정리의 체크리스트, 공식 포털의 원문 확인을 한 흐름으로 합쳤습니다.</p><div class="steps"><div class="step"><span class="n">1</span><h3>운영 주체 확정</h3><p>시립인지, 교육청인지, 스마트도서관인지부터 정하세요. 휴관일이 여기서 갈립니다.</p></div><div class="step"><span class="n">2</span><h3>후보 3곳·대안 남기기</h3><p>갈 곳 1곳과 휴관일 때의 대안(다른 도서관·스마트도서관)을 함께 정하세요.</p></div><div class="step"><span class="n">3</span><h3>공식 공지로 검증·실행</h3><p>임시 휴관·공간별 시간·책 소장 여부를 공식 안내와 검색으로 확정하고 출발하세요.</p></div></div><figure><svg viewBox="0 0 990 130" role="img" aria-label="결정 흐름 — 주체 확인부터 대안까지"><text x="10" y="20" font-size="15" font-weight="700" fill="#113c32">결정 흐름 — 주체 확인부터 대안까지</text><g><rect x="10" y="28" width="172" height="74" rx="14" fill="#fbf7ea" stroke="#113c32" stroke-width="2"/><circle cx="36" cy="52" r="13" fill="#113c32"/><text x="36" y="57" text-anchor="middle" font-size="13" font-weight="bold" fill="#d9a441">1</text><text x="102" y="74" text-anchor="middle" font-size="15" font-weight="bold" fill="#113c32">운영 주체 확정</text></g><text x="190" y="72" font-size="20" fill="#d9a441">›</text><g><rect x="206" y="28" width="172" height="74" rx="14" fill="#fbf7ea" stroke="#113c32" stroke-width="2"/><circle cx="232" cy="52" r="13" fill="#113c32"/><text x="232" y="57" text-anchor="middle" font-size="13" font-weight="bold" fill="#d9a441">2</text><text x="298" y="74" text-anchor="middle" font-size="15" font-weight="bold" fill="#113c32">휴관일 대조</text></g><text x="386" y="72" font-size="20" fill="#d9a441">›</text><g><rect x="402" y="28" width="172" height="74" rx="14" fill="#fbf7ea" stroke="#113c32" stroke-width="2"/><circle cx="428" cy="52" r="13" fill="#113c32"/><text x="428" y="57" text-anchor="middle" font-size="13" font-weight="bold" fill="#d9a441">3</text><text x="494" y="74" text-anchor="middle" font-size="15" font-weight="bold" fill="#113c32">후보 3곳</text></g><text x="582" y="72" font-size="20" fill="#d9a441">›</text><g><rect x="598" y="28" width="172" height="74" rx="14" fill="#fbf7ea" stroke="#113c32" stroke-width="2"/><circle cx="624" cy="52" r="13" fill="#113c32"/><text x="624" y="57" text-anchor="middle" font-size="13" font-weight="bold" fill="#d9a441">4</text><text x="690" y="74" text-anchor="middle" font-size="15" font-weight="bold" fill="#113c32">공식 공지 검증</text></g><text x="778" y="72" font-size="20" fill="#d9a441">›</text><g><rect x="794" y="28" width="172" height="74" rx="14" fill="#fbf7ea" stroke="#113c32" stroke-width="2"/><circle cx="820" cy="52" r="13" fill="#113c32"/><text x="820" y="57" text-anchor="middle" font-size="13" font-weight="bold" fill="#d9a441">5</text><text x="886" y="74" text-anchor="middle" font-size="15" font-weight="bold" fill="#113c32">대안 확정</text></g></svg><figcaption>왼쪽부터 하나씩 확정하는 결정 흐름입니다. 순서를 건너뛰면 광고·옛 정보에 끌려가기 쉽습니다.</figcaption></figure></section><section id="quick"><h2>30초 선택표</h2><div class="tw"><table><caption>목적별 30초 선택표 (최종 확인일 2026-12-17)</caption><thead><tr><th scope="col">오늘 목적</th><th scope="col">먼저 볼 조건</th><th scope="col">우선 검토</th><th scope="col">출발 전 한 가지 확인</th></tr></thead><tbody><tr><th scope="row">책 대출</th><td>소장 여부와 대출 권수</td><td>시립 10권 / 스마트 2권</td><td>그 도서관에 책이 있는지 검색</td></tr><tr><th scope="row">공부·열람</th><td>공간별 이용시간</td><td>주중 늦게까지 여는 곳</td><td>자료실·학습실 시간 구분</td></tr><tr><th scope="row">아이와 방문</th><td>어린이·유아 공간 시간</td><td>화정글샘 등 공간 안내 확인</td><td>유아자료 시간과 휴관일</td></tr><tr><th scope="row">휴관일·늦은 시간</th><td>무인 이용 가능 여부</td><td>스마트도서관</td><td>장소별 시간·휴점 제한</td></tr><tr><th scope="row">반납만</th><td>빌린 곳 기준 반납 범위</td><td>스마트 반납 가능 여부</td><td>작은도서관 대출은 스마트 반납 불가 안내</td></tr></tbody></table></div><figure><svg viewBox="0 0 760 300" role="img" aria-label="김해 도서관 권역 개념도 개념도"><text x="8" y="26" font-size="16" font-weight="700" fill="#113c32">김해 도서관 권역 개념도</text><text x="752" y="26" text-anchor="end" font-size="12" fill="#777">개념도(실제 거리·방위 아님)</text><path d="M95 155 L245 210 L395 115 L550 185 L685 105" fill="none" stroke="#d9a441" stroke-width="3" stroke-dasharray="7 6"/><a href="#detail"><circle cx="95" cy="155" r="34" fill="#113c32" opacity="0.12"/><circle cx="95" cy="155" r="9" fill="#113c32"/><text x="95" y="139" text-anchor="middle" font-size="15" font-weight="700" fill="#113c32">진영한빛</text><text x="95" y="189" text-anchor="middle" font-size="12" fill="#555">진영 생활권</text></a><a href="#detail"><circle cx="245" cy="210" r="34" fill="#113c32" opacity="0.12"/><circle cx="245" cy="210" r="9" fill="#113c32"/><text x="245" y="194" text-anchor="middle" font-size="15" font-weight="700" fill="#113c32">장유</text><text x="245" y="244" text-anchor="middle" font-size="12" fill="#555">두번째 월요일</text></a><a href="#detail"><circle cx="395" cy="115" r="34" fill="#113c32" opacity="0.12"/><circle cx="395" cy="115" r="9" fill="#113c32"/><text x="395" y="99" text-anchor="middle" font-size="15" font-weight="700" fill="#113c32">화정글샘</text><text x="395" y="149" text-anchor="middle" font-size="12" fill="#555">마지막 월요일</text></a><a href="#detail"><circle cx="550" cy="185" r="34" fill="#113c32" opacity="0.12"/><circle cx="550" cy="185" r="9" fill="#113c32"/><text x="550" y="169" text-anchor="middle" font-size="15" font-weight="700" fill="#113c32">율하·기적의</text><text x="550" y="219" text-anchor="middle" font-size="12" fill="#555">율하 생활권</text></a><a href="#detail"><circle cx="685" cy="105" r="34" fill="#113c32" opacity="0.12"/><circle cx="685" cy="105" r="9" fill="#113c32"/><text x="685" y="89" text-anchor="middle" font-size="15" font-weight="700" fill="#113c32">교육청·스마트</text><text x="685" y="139" text-anchor="middle" font-size="12" fill="#555">세 번째 월요일</text></a></svg><figcaption>점을 누르면 해당 설명으로 이동합니다. 실제 위치·이동 시간은 지도 앱과 공식 안내로 확인하세요.</figcaption></figure></section><section id="tool"><h2>3문항 결정 도구</h2><p class="sub">목적·요일·회원 여부만 고르면 먼저 확인할 것과 대안을 좁혀 드립니다. 특정 날짜 개관을 보장하지 않습니다.</p>
+<div class="calc"><div class="grid">
+<label>오늘 목적은요<select id="q1"><option value="borrow">책 대출</option><option value="study">공부·열람</option><option value="kids">아이와 방문</option><option value="return">반납만</option></select></label>
+<label>언제 가나요<select id="q2"><option value="weekday">평일</option><option value="weekend">주말</option><option value="monday">월요일</option><option value="holiday">공휴일·연휴</option></select></label>
+<label>회원은요<select id="q3"><option value="member">통합도서관 회원</option><option value="new">신규 가입 필요</option><option value="smart">스마트도서관 전용</option></select></label></div>
+<p><button class="btn btn-acc" type="button" id="tool-go">결과 보기</button></p>
+<div class="toolout" id="tool-out" aria-live="polite">세 가지를 고르고 결과 보기를 누르세요.</div></div>
+<figure><svg viewBox="0 0 760 240" role="img" aria-label="헛걸음 방지에서 먼저 볼 비중 (편집 기준)"><text x="0" y="22" font-size="16" font-weight="700" fill="#113c32">헛걸음 방지에서 먼저 볼 비중 (편집 기준)</text><text x="0" y="57" font-size="14" fill="#333">운영 주체·휴관일 대조</text><rect x="205" y="42" width="418" height="20" rx="6" fill="#113c32"/><rect x="205" y="42" width="90" height="20" rx="6" fill="#d9a441"/><text x="633" y="57" font-size="13" fill="#555">95</text><text x="0" y="93" font-size="14" fill="#333">그날 임시 휴관 공지</text><rect x="205" y="78" width="396" height="20" rx="6" fill="#113c32"/><rect x="205" y="78" width="90" height="20" rx="6" fill="#d9a441"/><text x="611" y="93" font-size="13" fill="#555">90</text><text x="0" y="129" font-size="14" fill="#333">공간별 이용시간</text><rect x="205" y="114" width="369" height="20" rx="6" fill="#113c32"/><rect x="205" y="114" width="90" height="20" rx="6" fill="#d9a441"/><text x="584" y="129" font-size="13" fill="#555">84</text><text x="0" y="165" font-size="14" fill="#333">책 소장·대출 상태</text><rect x="205" y="150" width="352" height="20" rx="6" fill="#113c32"/><rect x="205" y="150" width="90" height="20" rx="6" fill="#d9a441"/><text x="567" y="165" font-size="13" fill="#555">80</text><text x="0" y="201" font-size="14" fill="#333">주차·주변 동선</text><rect x="205" y="186" width="220" height="20" rx="6" fill="#113c32"/><rect x="205" y="186" width="90" height="20" rx="6" fill="#d9a441"/><text x="435" y="201" font-size="13" fill="#555">50</text></svg><figcaption>수치는 실측 통계가 아니라 이 가이드의 편집 가중치입니다. 무엇을 먼저 확인할지 정하는 용도로만 보세요.</figcaption></figure></section><section id="pick"><h2>상황별로 골라보기</h2><p class="sub">버튼을 눌러 내 상황만 골라 보세요. 지도 앱 필터처럼 좁히되, 평점·가격 숫자는 옮겨 적지 않았습니다.</p><div data-filter-group="#pickcards"><div class="chips" role="group" aria-label="상황 필터"><button class="chip" data-filter="all" aria-pressed="true">전체</button><button class="chip" data-filter="borrow" aria-pressed="false">대출</button><button class="chip" data-filter="study" aria-pressed="false">공부·열람</button><button class="chip" data-filter="kids" aria-pressed="false">아이 동반</button><button class="chip" data-filter="smart" aria-pressed="false">스마트도서관</button><button class="chip" data-filter="return" aria-pressed="false">반납</button></div></div><div class="cards" id="pickcards"><article class="card" data-tags="borrow"><span class="tag">대출</span><h3>권수는 10권, 기간은 구분해서</h3><p>시립도서관 대출 권수는 10권으로 확대 안내됐지만, 시립 대출 기간은 확인하지 못해 미확인입니다. 교육청의 14일을 그대로 적용하지 마세요.</p><p class="small">상호대차·작은도서관도 10권 안내 · 기간·연장은 주체별 확인</p></article><article class="card" data-tags="study"><span class="tag">공부·열람</span><h3>건물 시간과 공간 시간은 다릅니다</h3><p>장유는 주중 09:00~22:00, 주말 09:00~18:00으로 표시돼 있고, 화정글샘은 공간별로 시간이 나뉩니다.</p><p class="small">목적 공간 기준으로 확인 · 공간별 시간 일부 미확인</p></article><article class="card" data-tags="kids"><span class="tag">아이 동반</span><h3>유아 공간 시간을 따로 보세요</h3><p>화정글샘은 유아자료(1F) 09:00~18:00으로 별도 표시돼 있습니다. 건물 시간만 보고 가면 헛걸음할 수 있습니다.</p><p class="small">어린이·유아 공간 시간과 휴관일 동시 확인</p></article><article class="card" data-tags="smart"><span class="tag">스마트도서관</span><h3>문 닫힌 날의 대안</h3><p>김해시청역과 이마트김해점 스마트도서관이 안내돼 있고, 대출은 1인 2권·14일·연장 불가입니다.</p><p class="small">장소별 시간·마트 휴점일 제한 확인</p></article><article class="card" data-tags="return"><span class="tag">반납</span><h3>빌린 곳이 기준입니다</h3><p>스마트도서관 대출 도서는 시립 6개소 반납이 가능하고 반대도 가능하지만, 작은도서관 대출 도서는 스마트 반납이 안 된다고 안내돼 있습니다.</p><p class="small">반납 가능 장소를 빌린 곳 기준으로 확인</p></article><article class="card" data-tags="borrow smart"><span class="tag">회원가입</span><h3>경남도민까지 확대 안내</h3><p>회원가입 자격이 김해시민에서 경남도민으로 확대됐다고 안내합니다. 필요한 서류 세부 목록은 미확인입니다.</p><p class="small">가입 전 공식 안내에서 서류 확인</p></article></div></section><section id="detail"><h2>휴관일·이용시간·대출 — 확인한 것만</h2>
+<div class="tw"><table><caption>운영 주체별 핵심 차이 (공식 안내 기준)</caption><thead><tr><th scope="col">구분</th><th scope="col">확인된 예</th><th scope="col">휴관일</th><th scope="col">이용시간</th></tr></thead><tbody>
+<tr><th scope="row">장유도서관 (시립)</th><td>대청로176번길 7(대청동), 055-330-7451</td><td>매월 두번째 월요일 및 법정공휴일 <span class="ok">공식 확인</span></td><td>주중 09:00~22:00, 주말 09:00~18:00</td></tr>
+<tr><th scope="row">화정글샘도서관 (시립)</th><td>삼계중앙로13번길 19(삼계동), 055-330-2991</td><td>매월 마지막 월요일 및 법정공휴일 <span class="ok">공식 확인</span></td><td>공간별 상이: 함께·생각·글샘이음 주중 09:00~22:00·주말 09:00~18:00, 창의이음·유아자료 09:00~18:00</td></tr>
+<tr><th scope="row">율하도서관 (시립)</th><td>김해통합도서관 율하 안내 연결</td><td>매월 마지막 월요일 및 법정공휴일 <span class="ok">공식 확인</span></td><td><span class="un">미확인</span> — 도서관별 안내 확인</td></tr>
+<tr><th scope="row">경상남도교육청 김해도서관</th><td>교육청 소속 공공도서관(시립과 별개)</td><td>매월 세 번째 월요일 (운영 규정 2026-01-01)</td><td>1·2·3층 자료실 월~금 09:00~21:00, 토~일 09:00~18:00 (규정 표)</td></tr>
+<tr><th scope="row">스마트도서관 (무인)</th><td>부산김해경전철 김해시청역, 이마트김해점</td><td>김해시청역 연중무휴 안내 / 이마트김해점은 마트 휴점일 제한</td><td>김해시청역 매일 05:00~24:00, 이마트김해점 매일 10:00~23:00 안내</td></tr>
+</tbody></table></div>
+<p class="small">장유·화정글샘 모두 주말과 법정공휴일이 겹치면 휴관, 그 밖에 관장이 필요하다고 인정하는 날도 휴관할 수 있다고 안내돼 있습니다. 나머지 시립도서관(김해기적의·칠암·진영한빛 등)의 개별 시간·휴관일은 <span class="un">미확인</span>이니 같다고 가정하지 마세요. 이동 동선은 <a href="https://uk-margin-calc.pages.dev/gimhae-transport">김해 교통 가이드</a>를 함께 보세요.</p>
+<h3>대출 조건 — 권수는 확인, 기간은 구분해서</h3>
+<p><b>김해시립도서관·작은도서관:</b> 김해시보(2024년 5월 21일 기사)에 따르면 2024년 5월 16일부터 시립도서관 자료 대출 권수가 기존 7권에서 10권으로 확대됐고, 작은도서관과 상호대차도 1인당 10권으로 상향됐습니다. 비도서 1인 1점 제한을 없앴고, 가족관계 증명 서류를 제출하면 가족회원 등록과 대리 대출이 가능하며, 회원가입 자격은 2024년 1월부터 경남도민으로 확대됐다고 안내합니다. 시립 대출 기간·연장·예약·연체 제재는 <span class="un">미확인</span>입니다.</p>
+<p><b>경상남도교육청 김해도서관:</b> 운영 규정 기준 도서 1인 10권(점) 14일, 1회 7일간 연기 가능(예약자료 제외), 희망도서 1인 월 3권(단행본)입니다. 권수가 둘 다 10권이라 같아 보이지만 기간·연장 조건은 운영 주체별로 따로 확인해야 합니다.</p>
+<h3>스마트도서관 — 문 닫힌 날의 대안</h3>
+<p>김해시보 2025년 12월 1일 기사 기준, 대출은 1인당 2권·14일·연장 불가이며 스마트도서관 대출 도서는 김해통합도서관 총 대출 권수에도 포함됩니다. 약 500권의 신간·베스트셀러가 비치되고 매월 구성이 교체된다고 안내하니, 원하는 책이 있는지는 앱 검색으로 먼저 확인하세요. 이용 자격은 김해통합도서관 회원 또는 스마트도서관 전용 회원입니다.</p>
+<h3>헛걸음 패턴 4가지</h3>
+<p>① 월요일 착각 — 장유는 두번째, 교육청은 세 번째, 화정글샘·율하는 마지막 월요일이 기준입니다. ② 공휴일 겹침 — 주말과 법정공휴일이 겹치면 휴관 안내가 있습니다. ③ 자료실 시간 차이 — 건물 시간과 어린이실·자료실 시간이 다를 수 있습니다. ④ 반납 장소 착각 — 작은도서관 대출 도서는 스마트도서관 반납이 안 된다고 안내돼 있습니다.</p></section><section id="compare"><h2>후보 3곳 점수표 — 확인한 만큼만 점수</h2><p class="sub">지도 앱의 장소 비교 구조를 가져오되, 평점 대신 독자가 확인한 조건만 점수화했습니다. 확인하지 않은 항목은 0점이 원칙입니다.</p><div class="scoregrid"><div class="scorecard"><h3>후보 1</h3><label>후보 이름 (직접 입력)<input type="text" class="scname" data-card="1" placeholder="예: 장유도서관 후보 1"></label><label>오늘 휴관 아님 확인<select class="sc" data-card="1"><option value="0">미확인 (0점)</option><option value="1">보통·애매 (1점)</option><option value="2">확인 완료·좋음 (2점)</option></select></label><label>공간별 이용시간 확인<select class="sc" data-card="1"><option value="0">미확인 (0점)</option><option value="1">보통·애매 (1점)</option><option value="2">확인 완료·좋음 (2점)</option></select></label><label>책 소장·대출 상태 확인<select class="sc" data-card="1"><option value="0">미확인 (0점)</option><option value="1">보통·애매 (1점)</option><option value="2">확인 완료·좋음 (2점)</option></select></label><label>회원증·서류 준비 확인<select class="sc" data-card="1"><option value="0">미확인 (0점)</option><option value="1">보통·애매 (1점)</option><option value="2">확인 완료·좋음 (2점)</option></select></label><label>휴관일 때 대안 확정<select class="sc" data-card="1"><option value="0">미확인 (0점)</option><option value="1">보통·애매 (1점)</option><option value="2">확인 완료·좋음 (2점)</option></select></label><p class="scoreout" id="score-1">0 / 10점</p></div><div class="scorecard"><h3>후보 2</h3><label>후보 이름 (직접 입력)<input type="text" class="scname" data-card="2" placeholder="예: 장유도서관 후보 2"></label><label>오늘 휴관 아님 확인<select class="sc" data-card="2"><option value="0">미확인 (0점)</option><option value="1">보통·애매 (1점)</option><option value="2">확인 완료·좋음 (2점)</option></select></label><label>공간별 이용시간 확인<select class="sc" data-card="2"><option value="0">미확인 (0점)</option><option value="1">보통·애매 (1점)</option><option value="2">확인 완료·좋음 (2점)</option></select></label><label>책 소장·대출 상태 확인<select class="sc" data-card="2"><option value="0">미확인 (0점)</option><option value="1">보통·애매 (1점)</option><option value="2">확인 완료·좋음 (2점)</option></select></label><label>회원증·서류 준비 확인<select class="sc" data-card="2"><option value="0">미확인 (0점)</option><option value="1">보통·애매 (1점)</option><option value="2">확인 완료·좋음 (2점)</option></select></label><label>휴관일 때 대안 확정<select class="sc" data-card="2"><option value="0">미확인 (0점)</option><option value="1">보통·애매 (1점)</option><option value="2">확인 완료·좋음 (2점)</option></select></label><p class="scoreout" id="score-2">0 / 10점</p></div><div class="scorecard"><h3>후보 3</h3><label>후보 이름 (직접 입력)<input type="text" class="scname" data-card="3" placeholder="예: 장유도서관 후보 3"></label><label>오늘 휴관 아님 확인<select class="sc" data-card="3"><option value="0">미확인 (0점)</option><option value="1">보통·애매 (1점)</option><option value="2">확인 완료·좋음 (2점)</option></select></label><label>공간별 이용시간 확인<select class="sc" data-card="3"><option value="0">미확인 (0점)</option><option value="1">보통·애매 (1점)</option><option value="2">확인 완료·좋음 (2점)</option></select></label><label>책 소장·대출 상태 확인<select class="sc" data-card="3"><option value="0">미확인 (0점)</option><option value="1">보통·애매 (1점)</option><option value="2">확인 완료·좋음 (2점)</option></select></label><label>회원증·서류 준비 확인<select class="sc" data-card="3"><option value="0">미확인 (0점)</option><option value="1">보통·애매 (1점)</option><option value="2">확인 완료·좋음 (2점)</option></select></label><label>휴관일 때 대안 확정<select class="sc" data-card="3"><option value="0">미확인 (0점)</option><option value="1">보통·애매 (1점)</option><option value="2">확인 완료·좋음 (2점)</option></select></label><p class="scoreout" id="score-3">0 / 10점</p></div></div><p><button type="button" class="btn btn-acc" id="sc-go">후보 비교 결과 보기</button> <button type="button" class="btn" id="sc-copy">결과 복사하기</button></p><div class="notice" id="sc-out" aria-live="polite">각 항목을 공식 안내·지도 앱·전화로 확인한 만큼만 점수를 주세요.</div><h3>그대로 붙여넣는 검색어 레시피</h3><p>버튼을 누르면 검색어가 복사됩니다. 네이버지도·카카오맵 또는 공식 사이트 검색창에 붙여넣으세요.</p><div class="recipe"><button type="button" class="copyq" data-q="김해통합도서관 휴관일">김해통합도서관 휴관일</button><button type="button" class="copyq" data-q="장유도서관 이용시간 휴관일">장유도서관 이용시간 휴관일</button><button type="button" class="copyq" data-q="화정글샘도서관 휴관일">화정글샘도서관 휴관일</button><button type="button" class="copyq" data-q="김해 스마트도서관 김해시청역">김해 스마트도서관 김해시청역</button><button type="button" class="copyq" data-q="경상남도교육청 김해도서관 대출">경상남도교육청 김해도서관 대출</button></div></section><section id="checklist"><h2>출발 전 체크리스트</h2><p class="sub">눌러서 확인하세요. 하단 도구바에서 복사해 메모 앱에 붙여넣을 수도 있습니다.</p><div data-checklist><div class="progress" aria-hidden="true"><i></i></div><p class="small" data-progress-text></p><ul class="check"><li><label><input type="checkbox"><span>가는 곳이 시립·교육청·스마트도서관 중 어디인지 확인했다</span></label></li><li><label><input type="checkbox"><span>오늘이 그 도서관의 정기 휴관일이 아닌지 대조했다</span></label></li><li><label><input type="checkbox"><span>법정공휴일·임시 휴관 공지를 공식 안내에서 확인했다</span></label></li><li><label><input type="checkbox"><span>목적 공간(자료실·어린이실·학습실)의 이용시간을 확인했다</span></label></li><li><label><input type="checkbox"><span>회원증(모바일 회원증)과 신규 가입 서류를 챙겼다</span></label></li><li><label><input type="checkbox"><span>빌리려는 책이 그 도서관에 있는지 검색했다</span></label></li><li><label><input type="checkbox"><span>반납이라면 빌린 곳 기준으로 반납 가능 장소를 확인했다</span></label></li></ul></div></section><section id="faq"><h2>자주 묻는 질문</h2><details><summary>김해 도서관 휴관일은 언제인가요?</summary><p>도서관마다 다릅니다. 장유는 매월 두번째 월요일, 경상남도교육청 김해도서관은 세 번째 월요일, 화정글샘·율하는 마지막 월요일 및 법정공휴일로 안내돼 있습니다. 임시 휴관이 있을 수 있어 방문 전 공식 안내를 확인하세요.</p></details><details><summary>장유도서관 이용시간은 어떻게 되나요?</summary><p>김해관광포털 안내 기준 주중 09:00~22:00, 주말 09:00~18:00으로 표시돼 있습니다. 공간별 시간이 다를 수 있는지는 미확인이라 목적 공간 기준으로 다시 확인하세요.</p></details><details><summary>대출은 몇 권까지 되나요?</summary><p>김해시보 안내 기준 시립도서관 대출 권수는 10권으로 확대됐고 작은도서관·상호대차도 10권입니다. 시립 대출 기간은 확인하지 못해 미확인으로 표시했습니다. 교육청 김해도서관은 규정상 10권 14일입니다.</p></details><details><summary>교육청 김해도서관과 시립도서관은 같은 곳인가요?</summary><p>운영 주체가 다릅니다. 교육청 김해도서관 휴관일은 매월 세 번째 월요일로, 장유도서관의 두번째 월요일과 다릅니다.</p></details><details><summary>휴관일에 책을 빌릴 방법이 있나요?</summary><p>스마트도서관(김해시청역·이마트김해점)이 대안이 될 수 있습니다. 안내 기준 1인 2권·14일·연장 불가이며 장소별 운영시간과 휴점 제한을 먼저 확인하세요.</p></details><details><summary>회원가입은 김해시민만 되나요?</summary><p>김해시보 안내 기준 2024년 1월부터 회원가입 자격이 김해시민에서 경남도민으로 확대됐습니다. 필요한 서류 세부 목록은 미확인이라 가입 전 공식 안내를 확인하세요.</p></details><details><summary>화정글샘도서관 아이 공간은 몇 시까지인가요?</summary><p>김해관광포털 안내 기준 유아자료(1F)는 09:00~18:00으로 별도 표시돼 있습니다. 다른 공간과 시간이 다르니 목적 공간 기준으로 확인하세요.</p></details></section><section id="more"><h2>함께 보면 좋은 김해 가이드</h2><div class="linkgrid"><a href="https://uk-margin-calc.pages.dev/gimhae-transport"><b>김해 교통 고르기</b>도서관 가는 길·막차 확인 기준</a><a href="https://uk-margin-calc.pages.dev/gimhae-cafe"><b>김해 카페 고르기</b>공부·작업 카페 목적별 기준</a><a href="https://uk-margin-calc.pages.dev/gimhae-parking"><b>김해 주차 체크리스트</b>자가용 방문 전 주차 확인</a><a href="https://uk-margin-calc.pages.dev/gimhae-food"><b>김해 맛집 고르기</b>도서관 동선과 묶는 식사 기준</a></div></section><section id="sources"><h2>출처와 미확인 항목</h2><div class="srcbox"><ul><li><span class="ok">공식 확인</span> 김해관광포털 장유도서관 안내(이용시간·두번째 월요일 휴관·주소·전화): https://www.gimhae.go.kr/07058/07063/07075.web?amode=view&amp;idx=451&amp;tord=hit</li><li><span class="ok">공식 확인</span> 김해관광포털 화정글샘도서관 안내(공간별 시간·마지막 월요일 휴관·주소·전화): https://www.gimhae.go.kr/00224/00227/00232.web?amode=view&amp;idx=455</li><li><span class="ok">공식 확인</span> 김해시 위치기반 서비스 율하도서관(마지막 월요일 휴관): https://www.gimhae.go.kr/here/04380.web?amode=view&amp;idx=736</li><li><span class="ok">공식 확인</span> 경상남도교육청 김해도서관 운영 규정 2026-01-01(세 번째 월요일 휴관·자료실 시간·10권 14일): https://ghlib.gne.go.kr/download.es?filename=17701935_board_02474.pdf&amp;f_path=board&amp;bid=A3_1160698441&amp;type=board&amp;list_no=16&amp;seq=1</li><li><span class="ok">공식 확인</span> 김해시보 도서관 대출 권수 확대·스마트도서관 기사(원본 확인 경로): https://www.gimhae.go.kr/00001.web?amode=view&amp;sno=1095&amp;cno=26565&amp;syear=2025</li><li><span class="ok">구조 참고</span> 네이버지도·카카오맵 장소 비교와 토스·뱅크샐러드식 딱 3개 할일 구조를 변형했습니다. 문장과 평점 데이터는 가져오지 않았습니다.</li></ul><p><span class="un">미확인</span> 김해기적의·칠암·진영한빛 등 일부 시립도서관 개별 시간·휴관일, 시립 대출 기간·연장·예약·연체 제재, 회원가입 서류 세부 목록, 주차·이용료 세부는 확인하지 못해 단정하지 않았습니다.</p></div></section></div></main><footer><div class="wrap"><div class="cols">
+<div><b>김해 로컬 가이드</b><br><a href="https://uk-margin-calc.pages.dev/gimhae-food">김해 맛집</a><br><a href="https://uk-margin-calc.pages.dev/gimhae-cafe">김해 카페</a><br><a href="https://uk-margin-calc.pages.dev/gimhae-parking">김해 주차</a><br><a href="https://uk-margin-calc.pages.dev/gimhae-transport">김해 교통</a><br><a href="https://uk-margin-calc.pages.dev/gimhae-library">김해 도서관</a></div>
+<div><b>욱컴퍼니 도구</b><br><a href="https://uk-margin-calc.pages.dev/">마진 계산기</a><br><a href="https://uk-margin-calc.pages.dev/vat">부가세·간이과세 비교</a><br><a href="https://uk-margin-calc.pages.dev/about">소개</a><br><a href="https://uk-margin-calc.pages.dev/privacy">개인정보처리방침</a></div></div>
+<p class="small" style="color:#e8dcc0">© 욱컴퍼니. 정보 제공용 페이지이며 특정 업체·노선을 추천·보증하지 않습니다. 변동 정보는 출발 전 공식 채널에서 다시 확인하세요. 최종 확인일 2026-12-17.</p></div></footer>
+<nav class="dock" aria-label="빠른 도구"><button type="button" id="dock-tts">핵심 듣기</button><button type="button" id="dock-fav">즐겨찾기</button><button type="button" id="dock-share">공유</button><button type="button" id="dock-check">체크리스트 복사</button><button type="button" id="dock-top">맨 위</button></nav>
+<script>window.TOOLMAP={"borrow": ["소장 검색부터", "대출 권수·예약·상호대차 가능 여부"], "study": ["공간별 시간부터", "자료실·학습실 이용시간 구분"], "kids": ["어린이 공간 시간부터", "유아자료 시간·휴관일"], "return": ["빌린 곳 기준 반납 범위부터", "스마트 반납 가능 여부"], "_": ["운영 주체부터", "공식 공지 확인"]};window.TOOLMAP2={"weekday": "평일에는 주중 이용시간 기준으로 보되 공간별 차이를 확인하세요.", "weekend": "주말은 이용시간이 짧아지는 곳이 많으니 주말 시간을 따로 확인하세요.", "monday": "월요일은 도서관마다 휴관 기준이 다릅니다. 두번째·세 번째·마지막 월요일 중 어디에 해당하는지 먼저 대조하세요.", "holiday": "공휴일·연휴는 휴관 안내와 겹치는지 공식 공지를 꼭 확인하세요."};window.TOOLMAP3={"member": "회원증(모바일 회원증)을 챙기세요.", "new": "신규 가입이면 신분증·증빙서류가 필요할 수 있습니다. 세부 목록은 미확인이라 공식 안내를 먼저 보세요.", "smart": "스마트도서관은 장소별 시간과 휴점 제한을 먼저 확인하세요."};</script>
+<script>(function(){function ev(n,p){if(typeof gtag==='function')gtag('event',n,p||{})}
+function copyText(t,msg){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){alert(msg)},function(){prompt('아래 내용을 복사하세요',t)})}else prompt('아래 내용을 복사하세요',t)}
+var bar=document.getElementById('readbar');addEventListener('scroll',function(){var h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100)+'%'},{passive:true});
+document.querySelectorAll('[data-filter-group]').forEach(function(g){var btns=g.querySelectorAll('.chip'),cards=document.querySelectorAll(g.dataset.filterGroup+' .card');
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');var f=b.dataset.filter;cards.forEach(function(c){c.hidden=!(f==='all'||(c.dataset.tags||'').split(' ').indexOf(f)>-1)});ev('filter_click',{filter:f})})})});
+document.querySelectorAll('[data-checklist]').forEach(function(box){var items=box.querySelectorAll('input[type=checkbox]'),b=box.querySelector('.progress i'),txt=box.querySelector('[data-progress-text]');
+function upd(){var n=0;items.forEach(function(i){if(i.checked)n++});var p=items.length?Math.round(n/items.length*100):0;if(b)b.style.width=p+'%';if(txt)txt.textContent=n+' / '+items.length+' 완료 ('+p+'%)'+(p===100?' — 출발 준비 끝!':'')}
+items.forEach(function(i){i.addEventListener('change',function(){upd();ev('checklist_toggle',{})})});upd()});
+document.querySelectorAll('.copyq').forEach(function(b){b.addEventListener('click',function(){copyText(b.dataset.q,'검색어가 복사됐습니다. 지도 앱이나 공식 사이트 검색창에 붙여넣으세요.');ev('copy_click',{kind:'recipe'})})});
+var go=document.getElementById('tool-go');
+if(go)go.addEventListener('click',function(){var a=document.getElementById('q1').value,b=document.getElementById('q2').value,c=document.getElementById('q3').value;
+var r=(window.TOOLMAP[a]||window.TOOLMAP._);var extra=(window.TOOLMAP2[b]||'')+' '+(window.TOOLMAP3[c]||'');
+document.getElementById('tool-out').innerHTML='<b>먼저 할 일:</b> '+r[0]+'<br><b>확인할 것:</b> '+r[1]+'<br>'+extra;ev('tool_use',{})});
+function totals(){var t=[0,0,0];document.querySelectorAll('.sc').forEach(function(s){t[+s.dataset.card-1]+=+s.value});t.forEach(function(v,i){var e=document.getElementById('score-'+(i+1));if(e)e.textContent=v+' / 10점'});return t}
+document.querySelectorAll('.sc').forEach(function(s){s.addEventListener('change',totals)});
+function verdict(){var t=totals();var names=[1,2,3].map(function(n){var i=document.querySelector('.scname[data-card="'+n+'"]');return (i&&i.value.trim())||('후보 '+n)});
+var best=Math.max.apply(null,t);var win=names.filter(function(_,i){return t[i]===best});
+var msg='가장 앞선 후보: '+win.join(', ')+' — '+best+'/10점. '+(best>=8?'확인 항목이 충분합니다. 마지막으로 공식 안내 한 번만 더 대조하세요.':best>=6?'방향은 잡혔습니다. 0점 항목만 채우면 결정할 수 있습니다.':'아직 결정 단계가 아닙니다. 점수가 낮은 게 아니라 정보가 부족한 상태입니다.');
+return{text:msg,names:names,t:t}}
+var sg=document.getElementById('sc-go');if(sg)sg.addEventListener('click',function(){document.getElementById('sc-out').textContent=verdict().text;ev('score_use',{})});
+var sc=document.getElementById('sc-copy');if(sc)sc.addEventListener('click',function(){var v=verdict();copyText(v.names.map(function(n,i){return n+': '+v.t[i]+'/10점'}).join('\n')+'\n'+v.text,'비교 결과가 복사됐습니다.')});
+var slug=document.body.dataset.slug;
+try{var rec=JSON.parse(localStorage.getItem('uk-recent')||'[]');rec=[slug].concat(rec.filter(function(x){return x!==slug})).slice(0,5);localStorage.setItem('uk-recent',JSON.stringify(rec));
+var favs=JSON.parse(localStorage.getItem('uk-favs')||'[]');var fb=document.getElementById('dock-fav');
+function favLabel(){fb.textContent=favs.indexOf(slug)>-1?'즐겨찾기 해제':'즐겨찾기'}
+fb.addEventListener('click',function(){var i=favs.indexOf(slug);if(i>-1)favs.splice(i,1);else favs.push(slug);localStorage.setItem('uk-favs',JSON.stringify(favs));favLabel();ev('favorite_click',{})});favLabel();
+var rl=document.getElementById('recent-line');if(rl&&rec.length>1)rl.textContent='최근 본 김해 가이드: '+rec.slice(1).join(', ');}catch(e){}
+var tts=document.getElementById('dock-tts'),speaking=false;
+tts.addEventListener('click',function(){if(!('speechSynthesis' in window)){alert('이 브라우저는 음성 읽기를 지원하지 않습니다.');return}
+if(speaking){speechSynthesis.cancel();speaking=false;tts.textContent='핵심 듣기';return}
+var u=new SpeechSynthesisUtterance(document.body.dataset.summary||document.title);u.lang='ko-KR';
+u.onend=function(){speaking=false;tts.textContent='핵심 듣기'};speechSynthesis.speak(u);speaking=true;tts.textContent='음성 멈추기';ev('tts_click',{})});
+document.getElementById('dock-share').addEventListener('click',function(){var d={title:document.title,url:location.href};
+if(navigator.share)navigator.share(d).catch(function(){});else copyText(location.href,'페이지 주소가 복사됐습니다.');ev('share_click',{})});
+document.getElementById('dock-check').addEventListener('click',function(){var e=document.getElementById('checklist');copyText(e?e.innerText.replace(/\n{2,}/g,'\n'):'','체크리스트가 복사됐습니다.')});
+document.getElementById('dock-top').addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'})});
+})();
+</script></body></html>
