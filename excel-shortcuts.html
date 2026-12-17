@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>직장인 엑셀 단축키 기준표 | 욱컴퍼니</title>
+<meta name="description" content="실무에서 바로 쓰는 엑셀 단축키를 카테고리별로 정리했습니다. 검색으로 빠르게 찾고, 인쇄해서 책상에 붙여두세요.">
+<style>
+:root{
+  --green:#113c32; --green2:#10503c; --green3:#e8f2ee;
+  --gold:#d9a441; --gold2:#f3e5b8; --ink:#1a2420; --muted:#5b6b64;
+  --line:#dce5e0; --bg:#f7f8f7; --card:#fff; --radius:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:var(--green2)}
+header{background:linear-gradient(135deg,var(--green) 0%,var(--green2) 100%);color:#fff;padding:44px 20px 36px;border-bottom:4px solid var(--gold)}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+.brand{font-size:13px;letter-spacing:.18em;color:var(--gold2);font-weight:700;text-transform:uppercase}
+h1{margin:10px 0 8px;font-size:clamp(28px,5vw,42px);line-height:1.15}
+.lead{margin:0;color:#d8e8e0;max-width:720px;font-size:16px}
+.lead strong{color:#fff}
+.badges{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap}
+.badge{font-size:13px;padding:5px 12px;border:1px solid rgba(255,255,255,.35);border-radius:999px;color:#eef6f2}
+.badge b{color:var(--gold2)}
+main{padding:28px 0 56px}
+.toolbar{position:sticky;top:0;z-index:10;background:rgba(247,248,247,.96);backdrop-filter:blur(6px);padding:14px 0 12px;border-bottom:1px solid var(--line)}
+.searchrow{display:flex;gap:10px;flex-wrap:wrap}
+.searchbox{flex:1;min-width:240px;display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--green);border-radius:12px;padding:0 14px}
+.searchbox span{color:var(--gold);font-weight:800}
+.searchbox input{flex:1;border:0;outline:0;font-size:16px;padding:13px 0;background:transparent;color:var(--ink)}
+.btn{border:1px solid var(--green);background:var(--green);color:#fff;border-radius:12px;padding:0 18px;font-size:15px;font-weight:700;cursor:pointer;min-height:48px}
+.btn.secondary{background:#fff;color:var(--green)}
+.btn:hover{opacity:.92}
+.chips{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;color:var(--muted);padding:6px 14px;border-radius:999px;font-size:14px;cursor:pointer;font-weight:600}
+.chip.active{background:var(--green);border-color:var(--green);color:#fff}
+.chip.active::before{content:"● ";color:var(--gold);font-size:10px;vertical-align:2px}
+.meta{margin-top:10px;font-size:13px;color:var(--muted)}
+.meta b{color:var(--green2)}
+section{margin-top:30px}
+section h2{display:flex;align-items:center;gap:10px;font-size:21px;margin:0 0 6px;color:var(--green)}
+section h2::before{content:"";width:6px;height:22px;background:var(--gold);border-radius:3px;display:inline-block}
+section .desc{margin:0 0 14px;color:var(--muted);font-size:14px}
+.tablecard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;background:var(--green3);color:var(--green);font-size:13px;letter-spacing:.04em;padding:11px 16px;border-bottom:2px solid var(--gold)}
+td{padding:11px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#fbf7e8}
+td.keys{width:34%;white-space:nowrap}
+kbd{display:inline-block;background:#fff;border:1px solid #c8d2cc;border-bottom-width:3px;border-radius:6px;padding:2px 8px;font-family:inherit;font-size:13px;font-weight:700;color:var(--green);margin:1px 0}
+.plus{color:var(--muted);font-size:12px;margin:0 2px}
+td .tip{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.star{color:var(--gold);font-size:13px}
+.empty{display:none;text-align:center;padding:48px 20px;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:var(--radius);margin-top:30px}
+.empty strong{color:var(--green);display:block;font-size:18px;margin-bottom:6px}
+.cta{margin-top:40px;background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;border-radius:18px;padding:30px 28px;border-top:4px solid var(--gold)}
+.cta h2{margin:0 0 8px;font-size:22px}
+.cta h2 em{color:var(--gold2);font-style:normal}
+.cta p{margin:0 0 6px;color:#d8e8e0;max-width:760px}
+.cta .small{font-size:13px;color:#a9c4b8}
+.note{margin-top:22px;background:#fff8e1;border:1px solid var(--gold2);border-radius:12px;padding:16px 18px;font-size:14px;color:#5c4d12}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:640px){
+  td.keys{width:42%;white-space:normal}
+  td,th{padding:10px 12px}
+  table{font-size:14px}
+  .btn{flex:1}
+}
+@media print{
+  .toolbar,.cta .btn{display:none}
+  header{padding:24px 20px}
+  body{background:#fff}
+  section{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">UK Company · 욱컴퍼니</div>
+    <h1>직장인 엑셀 단축키 기준표</h1>
+    <p class="lead">마우스로 메뉴를 헤매는 시간을 줄여주는 <strong>실무 단축키만</strong> 모았습니다.
+    위 검색창에 &lsquo;복사&rsquo;, &lsquo;필터&rsquo;, &lsquo;Ctrl&rsquo;처럼 입력하면 바로 찾을 수 있어요.</p>
+    <div class="badges">
+      <span class="badge">기준 <b>Windows 엑셀</b></span>
+      <span class="badge"><span class="star">★</span> = 매일 쓰는 핵심</span>
+      <span class="badge">인쇄해서 책상에 붙여두기 좋게 구성</span>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="toolbar" role="search">
+    <div class="searchrow">
+      <label class="searchbox">
+        <span aria-hidden="true">⌕</span>
+        <input id="q" type="search" placeholder="단축키·기능 검색 (예: 붙여넣기, 필터, F4)" autocomplete="off" aria-label="단축키 검색">
+      </label>
+      <button class="btn secondary" id="clearBtn" type="button">초기화</button>
+      <button class="btn" type="button" onclick="window.print()">인쇄하기</button>
+    </div>
+    <div class="chips" id="chips" aria-label="카테고리 필터"></div>
+    <p class="meta" id="meta" aria-live="polite"></p>
+  </div>
+
+  <div id="sections"></div>
+
+  <div class="empty" id="empty">
+    <strong>검색 결과가 없어요</strong>
+    다른 단어로 검색하거나, 위 카테고리를 &lsquo;전체&rsquo;로 바꿔보세요.
+  </div>
+
+  <div class="note">
+    <strong>읽는 법:</strong> <kbd>Ctrl</kbd><span class="plus">+</span><kbd>C</kbd>는 두 키를 함께 누른다는 뜻입니다.
+    일부 단축키는 엑셀 버전·설정에 따라 다르게 동작할 수 있으니, 안 되면 리본 메뉴에서 같은 기능을 확인해 보세요.
+  </div>
+
+  <aside class="cta">
+    <h2>단축키로도 안 줄어드는 반복 작업이 있다면, <em>버튼 하나로</em> 만드세요</h2>
+    <p>매일 같은 정산·발주 취합, 여러 파일 합치기, 양식 맞추기를 손으로 반복하고 있다면 단축키보다 자동화가 빠릅니다.
+    욱컴퍼니는 엑셀 VBA·파워쿼리로 그런 반복 업무를 자동화하는 서비스를 크몽에서 운영하고 있어요.
+    크몽에서 <strong style="color:#fff">&lsquo;만능강대리&rsquo;</strong>를 검색해 엑셀 자동화 상품을 확인해 보세요.</p>
+    <p class="small">지금 쓰는 파일 구조를 알려주시면, 자동화가 가능한 범위부터 솔직하게 안내드립니다.</p>
+  </aside>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>욱컴퍼니 · 직장인 업무 자동화</span>
+    <span>Windows용 Microsoft Excel 기준 · Mac은 Ctrl 대신 대체로 ⌘(Command)를 사용합니다</span>
+  </div>
+</footer>
+
+<script>
+const DATA = [
+{cat:"기본 편집", desc:"복사·붙여넣기부터 실행 취소까지, 하루에도 수십 번 쓰는 기본기", items:[
+  ["Ctrl + C","복사",1],["Ctrl + X","잘라내기",1],["Ctrl + V","붙여넣기",1],
+  ["Ctrl + Alt + V","선택하여 붙여넣기 창 열기 (값만·서식만 붙여넣을 때)",1],
+  ["Ctrl + Z","실행 취소",1],["Ctrl + Y","다시 실행",0],
+  ["Ctrl + S","저장",1],["Ctrl + N","새 통합 문서",0],["Ctrl + O","파일 열기",0],
+  ["Ctrl + P","인쇄",0],["Ctrl + W","현재 통합 문서 닫기",0],
+  ["Delete","선택한 셀 내용 지우기 (서식은 남음)",0],
+  ["F2","선택한 셀 편집 모드 들어가기",1],
+  ["Esc","입력·편집 취소",0],
+  ["Alt + Enter","셀 안에서 줄 바꾸기",1,"셀 편집 중에 사용"],
+  ["Ctrl + Enter","선택한 범위에 같은 값 한 번에 입력",1,"값을 입력한 뒤 이 키로 확정"],
+  ["Ctrl + D","위 셀 내용을 아래로 채우기",1],
+  ["Ctrl + R","왼쪽 셀 내용을 오른쪽으로 채우기",0],
+  ["Ctrl + ;","오늘 날짜 입력",0],["Ctrl + Shift + ;","현재 시간 입력",0],
+  ["Ctrl + '","바로 위 셀의 수식·값 복사해 입력",0]
+]},
+{cat:"이동 · 선택", desc:"큰 표에서 헤매지 않는 법. 데이터 끝까지 한 번에 이동하고 선택하기", items:[
+  ["Ctrl + 방향키","데이터 영역의 끝으로 이동",1],
+  ["Ctrl + Shift + 방향키","데이터 영역 끝까지 한 번에 선택",1],
+  ["Ctrl + Home","시트 맨 처음(A1)으로 이동",1],
+  ["Ctrl + End","사용된 범위의 마지막 셀로 이동",0],
+  ["Ctrl + A","현재 데이터 영역 전체 선택 (한 번 더 누르면 시트 전체)",1],
+  ["Ctrl + Space","선택한 셀의 열 전체 선택",0],
+  ["Shift + Space","선택한 셀의 행 전체 선택",0],
+  ["Ctrl + PageDown","다음 시트로 이동",1],
+  ["Ctrl + PageUp","이전 시트로 이동",1],
+  ["Ctrl + G","이동 창 열기 (F5도 동일)",0],
+  ["Tab / Shift + Tab","오른쪽 / 왼쪽 셀로 이동",0],
+  ["Enter / Shift + Enter","아래 / 위 셀로 이동",0],
+  ["Home","현재 행의 첫 열로 이동",0],
+  ["Ctrl + 마우스 클릭","떨어진 셀·범위를 함께 선택",0,"키보드와 마우스 조합"]
+]},
+{cat:"서식", desc:"보고서 표를 빠르게 다듬는 서식 단축키", items:[
+  ["Ctrl + B","굵게",1],["Ctrl + I","기울임꼴",0],["Ctrl + U","밑줄",0],
+  ["Ctrl + 1","셀 서식 창 열기",1],
+  ["Ctrl + Shift + $","통화 서식 적용",0],
+  ["Ctrl + Shift + %","백분율 서식 적용",1],
+  ["Ctrl + Shift + #","날짜 서식 적용",0],
+  ["Ctrl + Shift + !","숫자 서식 (천 단위 구분, 소수점 2자리)",0],
+  ["Alt + H + O + I","열 너비를 내용에 맞게 자동 조정",1,"리본 메뉴 단축키를 순서대로"],
+  ["Alt + H + O + A","행 높이를 내용에 맞게 자동 조정",0,"리본 메뉴 단축키를 순서대로"],
+  ["Ctrl + Shift + &","선택 범위에 바깥쪽 테두리 적용",0],
+  ["Ctrl + Shift + _","선택 범위 테두리 모두 제거",0],
+  ["F4","마지막 작업 반복 (서식 적용 등)",1,"수식 입력 중에는 참조 방식 전환"]
+]},
+{cat:"행 · 열 · 시트", desc:"삽입·삭제·숨기기와 시트 관리", items:[
+  ["Ctrl + Shift + +","셀·행·열 삽입 창 열기",1,"행/열 전체 선택 후 누르면 바로 삽입"],
+  ["Ctrl + -","셀·행·열 삭제 창 열기",1,"행/열 전체 선택 후 누르면 바로 삭제"],
+  ["Ctrl + 9","선택한 행 숨기기",0],
+  ["Ctrl + Shift + 9","숨긴 행 다시 표시",0],
+  ["Ctrl + 0","선택한 열 숨기기",0],
+  ["Ctrl + Shift + 0","숨긴 열 다시 표시",0,"일부 환경에서는 동작이 다를 수 있음"],
+  ["Shift + F11","새 워크시트 삽입",0],
+  ["Alt + Shift + F1","새 워크시트 삽입",0],
+  ["Ctrl + 마우스 드래그","시트 탭을 끌어 복사 (탭 위에서)",0,"키보드와 마우스 조합"]
+]},
+{cat:"수식 · 데이터", desc:"합계·함수 입력부터 필터·표 만들기까지", items:[
+  ["Alt + =","자동 합계 (SUM) 입력",1],
+  ["Shift + F3","함수 마법사 열기",0],
+  ["F4","수식에서 셀 참조를 절대/상대 참조로 전환 ($A$1 등)",1,"수식 편집 중 셀 참조에 커서를 두고 사용"],
+  ["Ctrl + `","수식 표시 / 결과 표시 전환",0],
+  ["Ctrl + Shift + L","필터 켜기 / 끄기",1],
+  ["Ctrl + T","선택 범위를 표(테이블)로 만들기",1],
+  ["Alt + ↓","필터·유효성 검사 드롭다운 열기",0],
+  ["Ctrl + Shift + U","수식 입력줄 펼치기 / 접기",0],
+  ["F9","통합 문서 다시 계산",0]
+]},
+{cat:"찾기 · 화면", desc:"찾기·바꾸기와 화면 보기 전환", items:[
+  ["Ctrl + F","찾기",1],["Ctrl + H","찾기 및 바꾸기",1],
+  ["Ctrl + 마우스 휠","화면 확대 / 축소",0,"키보드와 마우스 조합"],
+  ["Ctrl + F1","리본 메뉴 표시 / 숨기기",0],
+  ["F6","리본·시트 등 영역 사이 이동",0],
+  ["Ctrl + Tab","열려 있는 통합 문서 사이 전환",0],
+  ["Alt + Tab","열려 있는 프로그램 사이 전환",0,"윈도우 공통"],
+  ["Windows + D","바탕화면 보기",0,"윈도우 공통"],
+  ["Windows + L","PC 잠금 (자리 비울 때)",1,"윈도우 공통"]
+]}
+];
+
+const sectionsEl=document.getElementById('sections');
+const chipsEl=document.getElementById('chips');
+const qEl=document.getElementById('q');
+const metaEl=document.getElementById('meta');
+const emptyEl=document.getElementById('empty');
+let activeCat='전체';
+
+function keysHtml(s){
+  return s.split(' + ').map(k=>'<kbd>'+k+'</kbd>').join('<span class="plus">+</span>');
+}
+function render(){
+  sectionsEl.innerHTML='';
+  const cats=['전체',...DATA.map(d=>d.cat)];
+  chipsEl.innerHTML=cats.map(c=>'<button type="button" class="chip'+(c===activeCat?' active':'')+'" data-cat="'+c+'">'+c+'</button>').join('');
+  chipsEl.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{activeCat=b.dataset.cat;render();}));
+  const q=qEl.value.trim().toLowerCase();
+  let total=0, shown=0;
+  DATA.forEach(group=>{
+    total+=group.items.length;
+    if(activeCat!=='전체' && group.cat!==activeCat) return;
+    const rows=group.items.filter(it=>{
+      if(!q) return true;
+      return (group.cat+' '+it[0]+' '+it[1]+' '+(it[2]&&it[3]?it[3]:'')).toLowerCase().includes(q);
+    });
+    if(!rows.length) return;
+    shown+=rows.length;
+    const sec=document.createElement('section');
+    sec.innerHTML='<h2>'+group.cat+'</h2><p class="desc">'+group.desc+'</p>'+
+      '<div class="tablecard"><table><thead><tr><th>단축키</th><th>기능</th></tr></thead><tbody>'+
+      rows.map(it=>'<tr><td class="keys">'+keysHtml(it[0])+'</td><td>'+(it[2]?'<span class="star" title="핵심 단축키">★</span> ':'')+it[1]+(it[3]?'<span class="tip">'+it[3]+'</span>':'')+'</td></tr>').join('')+
+      '</tbody></table></div>';
+    sectionsEl.appendChild(sec);
+  });
+  emptyEl.style.display=shown?'none':'block';
+  metaEl.innerHTML='전체 <b>'+total+'개</b> 중 <b>'+shown+'개</b> 표시 중'+(q?' · 검색어 &lsquo;'+qEl.value.trim()+'&rsquo;':'')+(activeCat!=='전체'?' · 카테고리 &lsquo;'+activeCat+'&rsquo;':'');
+}
+qEl.addEventListener('input',render);
+document.getElementById('clearBtn').addEventListener('click',()=>{qEl.value='';activeCat='전체';render();qEl.focus();});
+render();
+</script>
+</body>
+</html>

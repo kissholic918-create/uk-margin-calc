@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>대형 세일 시즌 체크리스트 — 진짜 할인·쿠폰 중복·가격변동 확인법 | 욱컴퍼니</title>
+<meta name="description" content="블랙프라이데이·광군제·연말 세일 등 대형 세일 시즌에 가짜 할인에 속지 않는 법. 평소 가격 기록, 쿠폰 중복 적용 순서, 가격변동·재고 체크, 결제 전 최종 체크리스트와 실효 할인율 계산기.">
+<link rel="canonical" href="https://uk-margin-calc.pages.dev/sale-season-check">
+<style>
+:root{--g:#113c32;--g2:#175544;--gold:#d9a441;--bg:#f7f5ef;--card:#fff;--ink:#1c2a26;--mut:#5b6b64;--line:#e3ddd0;--warn:#fff3d6}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+header{background:var(--g);color:#fff;padding:28px 18px 22px}header .wrap,main,footer .wrap{max-width:840px;margin:0 auto}
+.eyebrow{color:var(--gold);font-weight:800;font-size:13px;letter-spacing:.08em}h1{font-size:27px;line-height:1.3;margin:8px 0}header p{color:#d8e6df;margin:0}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}nav a{color:#fff;text-decoration:none;border:1px solid #ffffff55;padding:6px 11px;border-radius:999px;font-size:13px}nav a:hover{border-color:var(--gold);color:var(--gold)}
+main{padding:18px 14px 36px}section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+h2{font-size:20px;margin:0 0 10px;color:var(--g)}h3{font-size:16px;margin:16px 0 6px;color:var(--g)}
+.badge{display:inline-block;background:var(--warn);color:#7a5410;border:1px solid var(--gold);border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700;vertical-align:middle;white-space:nowrap}
+.ok{background:#e6f2ec;color:var(--g);border-color:#9fc4b2}
+.note{background:#fffaf0;border-left:4px solid var(--gold);padding:12px 14px;border-radius:8px}
+.small{font-size:13px;color:var(--mut)}a{color:var(--g);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}th,td{border:1px solid var(--line);padding:9px;text-align:left;vertical-align:top}th{background:#eef4f1;color:var(--g)}
+/* 체크리스트 */
+.progress-wrap{position:sticky;top:0;z-index:5;background:var(--g);color:#fff;border-radius:14px;padding:14px 16px;margin:14px 0;box-shadow:0 4px 16px rgba(17,60,50,.25)}
+.progress-wrap .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.progress-wrap b{color:var(--gold)}
+.bar{height:12px;background:#ffffff33;border-radius:999px;overflow:hidden;margin-top:10px}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#f0c56a);transition:width .3s}
+.btn{background:var(--gold);color:#2a1d05;border:0;border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer;font-size:13px}
+.btn.ghost{background:transparent;color:#fff;border:1px solid #ffffff77}
+.btn:hover{filter:brightness(1.06)}
+ul.check{list-style:none;padding:0;margin:8px 0}
+ul.check li{border-top:1px solid var(--line)}
+ul.check label{display:flex;gap:10px;align-items:flex-start;padding:11px 8px;cursor:pointer;border-radius:8px}
+ul.check label:hover{background:#f3f7f4}
+ul.check input{width:20px;height:20px;accent-color:var(--g);flex:0 0 auto;margin-top:2px;cursor:pointer}
+ul.check li.done label{color:var(--mut);text-decoration:line-through}
+.tag{font-size:11px;font-weight:800;color:var(--g);background:#e6f2ec;border-radius:999px;padding:1px 7px;white-space:nowrap}
+/* 계산기 */
+.calc{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:640px){.calc{grid-template-columns:1fr 1fr}h1{font-size:34px}.links{grid-template-columns:1fr 1fr}}
+.calc label{display:block;font-size:13px;font-weight:700;color:var(--g);margin-bottom:4px}
+.calc input{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#fcfbf7}
+.result{background:var(--g);color:#fff;border-radius:14px;padding:16px;margin-top:14px}
+.result .big{font-size:26px;font-weight:900;color:var(--gold)}
+.result p{margin:4px 0;color:#d8e6df}
+.links{display:grid;grid-template-columns:1fr;gap:10px}
+.links a{display:block;background:#eef4f1;border:1px solid var(--line);border-radius:12px;padding:13px;text-decoration:none}
+footer{background:var(--g);color:#d8e6df;padding:22px 18px;font-size:13px}footer a{color:var(--gold)}
+@media print{.progress-wrap,nav,.btn{display:none}section{break-inside:avoid}}
+</style></head><body>
+<header><div class="wrap">
+<div class="eyebrow">공구·쇼핑 · 세일 시즌</div>
+<h1>대형 세일 시즌 체크리스트</h1>
+<p>“70% 할인” 문구보다 <b>평소 가격과 최종 결제액</b>을 보세요. 진짜 할인 확인법, 쿠폰 중복 순서, 가격변동 체크를 한 번에 정리했습니다. 유쾌하게 지르되, 지갑은 냉정하게.</p>
+<nav>
+<a href="https://uk-margin-calc.pages.dev/">홈·마진 계산기</a>
+<a href="https://uk-margin-calc.pages.dev/vat">부가세 계산기</a>
+<a href="https://uk-margin-calc.pages.dev/group-buy">공동구매</a>
+<a href="https://uk-margin-calc.pages.dev/gimhae-food">김해 맛집</a>
+<a href="https://uk-margin-calc.pages.dev/mobile-game">모바일게임</a>
+<a href="https://uk-margin-calc.pages.dev/about">소개</a>
+</nav></div></header>
+
+<main>
+<div class="progress-wrap" aria-live="polite">
+<div class="row"><span>결제 전 체크 진행률 <b id="pct">0%</b> · <span id="cnt">0 / 0</span> 완료</span>
+<span><button class="btn ghost" id="resetBtn" type="button">초기화</button>
+<button class="btn" id="copyBtn" type="button">미완료 항목 복사</button></span></div>
+<div class="bar"><i id="barFill"></i></div>
+<p class="small" style="color:#d8e6df;margin:8px 0 0" id="verdict">항목을 체크하면 진행률이 올라갑니다. 100%가 되기 전엔 결제 버튼을 누르지 않는 게 규칙입니다.</p>
+</div>
+
+<section>
+<h2>1. 진짜 할인인지 확인하는 법</h2>
+<p>세일 시즌의 할인율은 <b>기준 가격</b>을 무엇으로 잡느냐에 따라 달라집니다. 정가(소비자가) 대비 할인율과, 평소 실제 판매가 대비 할인율은 전혀 다른 숫자입니다. 특정 쇼핑몰의 할인 표기·가격 정책 수치는 이 페이지에서 단정하지 않으며 <span class="badge">미확인</span> — 각 쇼핑몰 공식 안내와 상품 페이지 표기를 직접 확인하세요.</p>
+<table>
+<tr><th>확인 포인트</th><th>어떻게 보나</th><th>신호</th></tr>
+<tr><td>기준 가격의 정체</td><td>“정가”인지 “평소 판매가”인지, 취소선 가격 옆 표기를 읽기</td><td>정가 대비만 크고 평소가와 비슷하면 체감 할인은 작음</td></tr>
+<tr><td>세일 전 가격 기록</td><td>세일 시작 전 장바구니·찜 가격을 캡처해 두기</td><td>세일 직전에 가격이 올랐다가 내린 흔적이 보임</td></tr>
+<tr><td>옵션별 가격</td><td>대표 옵션 가격이 아닌, 내가 고른 색상·용량·사이즈 가격 확인</td><td>인기 옵션만 비싸거나 품절인 경우 많음</td></tr>
+<tr><td>구성 차이</td><td>구성품·보증기간·모델명이 평소 판매분과 같은지 비교</td><td>세일 전용 구성은 비교 기준이 다를 수 있음 <span class="badge">미확인</span></td></tr>
+<tr><td>최종 결제액</td><td>배송비·쿠폰·포인트·카드 혜택까지 반영한 총액으로 비교</td><td>상품가만 싸고 배송비에서 역전되는 경우 방지</td></tr>
+</table>
+<ul class="check" data-group="진짜 할인">
+<li><label><input type="checkbox"><span><span class="tag">필수</span> 세일 전 평소 가격을 기록해 두었거나, 다른 판매처의 현재 가격과 비교했다</span></label></li>
+<li><label><input type="checkbox"><span>할인율의 기준(정가 / 평소 판매가)이 무엇인지 상품 페이지에서 확인했다</span></label></li>
+<li><label><input type="checkbox"><span>내가 고른 옵션의 실제 가격이 대표 가격과 같은지 확인했다</span></label></li>
+<li><label><input type="checkbox"><span>모델명·구성품·보증 조건이 비교 대상과 같은지 확인했다</span></label></li>
+<li><label><input type="checkbox"><span>배송비를 포함한 최종 결제액 기준으로 다른 곳과 비교했다</span></label></li>
+</ul>
+</section>
+
+<section>
+<h2>2. 실효 할인율 계산기</h2>
+<p>광고 할인율이 아니라 <b>평소 가격 대비 실제로 얼마 아끼는지</b> 계산해 보세요. 아래 금액은 직접 입력하는 값이며, 특정 쇼핑몰의 정책 수치가 아닙니다.</p>
+<div class="calc">
+<div><label for="usual">평소 가격 (원) — 세일 전 실제 판매가</label><input id="usual" type="number" inputmode="numeric" min="0" placeholder="예: 100000"></div>
+<div><label for="sale">세일 표시 가격 (원)</label><input id="sale" type="number" inputmode="numeric" min="0" placeholder="예: 70000"></div>
+<div><label for="coupon">쿠폰·포인트 할인 합계 (원)</label><input id="coupon" type="number" inputmode="numeric" min="0" placeholder="예: 5000"></div>
+<div><label for="ship">배송비·추가 비용 (원)</label><input id="ship" type="number" inputmode="numeric" min="0" placeholder="예: 3000"></div>
+</div>
+<div class="result" aria-live="polite">
+<p>최종 결제액 <span class="big" id="finalAmt">—</span></p>
+<p id="effRate">평소 가격과 세일 가격을 입력하면 실효 할인율이 계산됩니다.</p>
+<p class="small" style="color:#bcd2c7">카드 청구할인·캐시백은 조건(전월 실적·한도 등)이 쇼핑몰·카드사마다 달라 <span class="badge">미확인</span>입니다. 확정 혜택만 넣어 계산하세요.</p>
+</div>
+</section>
+
+<section>
+<h2>3. 쿠폰 중복, 순서가 돈이다</h2>
+<p>쿠폰은 종류마다 적용 순서와 중복 가능 여부가 다릅니다. 아래는 일반적인 확인 순서이며, 특정 쇼핑몰의 쿠폰 정책·한도·최소 주문금액 수치는 <span class="badge">미확인</span>이므로 각 쇼핑몰 쿠폰 상세 안내를 확인하세요.</p>
+<ol>
+<li><b>상품 쿠폰</b> — 특정 상품·브랜드에만 적용되는지, 옵션 변경 시 유지되는지 확인</li>
+<li><b>장바구니·주문 쿠폰</b> — 최소 주문금액 기준이 쿠폰 적용 전인지 후인지 확인</li>
+<li><b>배송비 쿠폰</b> — 무료배송 기준과 겹치는지, 묶음배송에만 되는지 확인</li>
+<li><b>포인트·적립금</b> — 사용 한도와 유효기간, 쿠폰 적용 후 금액 기준인지 확인</li>
+<li><b>카드·간편결제 혜택</b> — 청구할인인지 즉시할인인지, 한도와 실적 조건 확인 <span class="badge">미확인</span></li>
+</ol>
+<p class="note">쿠폰을 채우려고 필요 없는 상품을 더 담으면 할인보다 지출이 커질 수 있습니다. “쿠폰 최소금액까지 남은 금액”과 “쿠폰 할인액”을 비교해, 남은 금액이 할인액보다 크면 과감히 포기하는 편이 낫습니다.</p>
+<ul class="check" data-group="쿠폰 중복">
+<li><label><input type="checkbox"><span><span class="tag">필수</span> 보유 쿠폰마다 최소 주문금액·최대 할인 한도·유효기간을 확인했다</span></label></li>
+<li><label><input type="checkbox"><span>상품 쿠폰과 장바구니 쿠폰이 중복 적용되는지 결제 화면에서 실제로 확인했다</span></label></li>
+<li><label><input type="checkbox"><span>쿠폰 적용 후 금액이 무료배송 기준 아래로 떨어지지 않는지 확인했다</span></label></li>
+<li><label><input type="checkbox"><span>포인트 사용 한도와 소멸 예정 포인트를 확인했다</span></label></li>
+<li><label><input type="checkbox"><span>카드 혜택이 즉시할인인지 청구할인인지, 조건을 충족하는지 확인했다 <span class="badge">미확인</span></span></label></li>
+<li><label><input type="checkbox"><span>쿠폰 최소금액을 채우기 위한 추가 구매가 할인액보다 크지 않은지 따져봤다</span></label></li>
+</ul>
+</section>
+
+<section>
+<h2>4. 가격변동·재고 체크</h2>
+<p>대형 세일 기간에는 가격이 시간대·쿠폰 발급 시점에 따라 움직이기도 합니다. 변동 폭이나 재고 정책은 쇼핑몰마다 달라 <span class="badge">미확인</span>이며, 아래는 스스로 기록하며 확인하는 방법입니다.</p>
+<table>
+<tr><th>시점</th><th>할 일</th></tr>
+<tr><td>세일 시작 전</td><td>찜·장바구니에 담고 평소 가격과 옵션을 캡처해 기준선 만들기</td></tr>
+<tr><td>세일 시작 직후</td><td>기준선과 비교해 실제 인하폭 확인, 쿠폰 발급 여부 확인</td></tr>
+<tr><td>쿠폰 발급·타임딜 시간대</td><td>추가 쿠폰이 열리는지, 가격이 다시 움직이는지 확인 <span class="badge">미확인</span></td></tr>
+<tr><td>결제 직전</td><td>장바구니 가격이 담을 때와 달라지지 않았는지 최종 확인</td></tr>
+<tr><td>결제 후</td><td>주문 내역·쿠폰 사용 내역 캡처, 가격 인하 시 보상 정책이 있는지 확인 <span class="badge">미확인</span></td></tr>
+</table>
+<ul class="check" data-group="가격변동">
+<li><label><input type="checkbox"><span>세일 전 기준 가격을 캡처해 두었다</span></label></li>
+<li><label><input type="checkbox"><span>결제 직전 장바구니 가격이 처음 본 가격과 같은지 확인했다</span></label></li>
+<li><label><input type="checkbox"><span>품절 임박·한정 수량 문구를 재고 압박으로만 받아들이지 않고 필요성을 먼저 따졌다</span></label></li>
+<li><label><input type="checkbox"><span>반품·교환 조건과 반품 배송비 부담을 확인했다 <span class="badge">미확인</span></span></label></li>
+<li><label><input type="checkbox"><span>해외직구라면 관세·부가세 등 총비용(landed cost) 기준으로 비교했다</span></label></li>
+</ul>
+</section>
+
+<section>
+<h2>5. 결제 버튼 누르기 전 최종 점검</h2>
+<ul class="check" data-group="최종 점검">
+<li><label><input type="checkbox"><span><span class="tag">필수</span> 이 상품이 세일이 아니어도 살 만큼 필요한지 스스로에게 물었다</span></label></li>
+<li><label><input type="checkbox"><span>최종 결제액(상품+배송−쿠폰−포인트)을 숫자로 확인했다</span></label></li>
+<li><label><input type="checkbox"><span>배송 예정일과 선물·사용 일정이 맞는지 확인했다</span></label></li>
+<li><label><input type="checkbox"><span>할부·무이자 조건이 있다면 기간과 조건을 확인했다 <span class="badge">미확인</span></span></label></li>
+<li><label><input type="checkbox"><span>주문 후 취소·반품 가능 기간을 확인했다 <span class="badge">미확인</span></span></label></li>
+</ul>
+<p class="note">세일 시즌 최고의 할인은 <b>안 사는 것</b>일 때가 많습니다. 체크가 다 끝나도 마음이 흔들리면, 장바구니에 하루 묵혀 두는 것도 방법입니다. 단, 재고·가격 유지는 보장되지 않으니 <span class="badge">미확인</span> 그 점은 감안하세요.</p>
+</section>
+
+<section>
+<h2>욱컴퍼니 다른 체크리스트</h2>
+<div class="links">
+<a href="https://uk-margin-calc.pages.dev/group-buy">공동구매 똑똑하게 참여하기</a>
+<a href="https://uk-margin-calc.pages.dev/">셀러 마진 계산기 — 수수료·배송비 반영해 남는 돈 계산</a>
+<a href="https://uk-margin-calc.pages.dev/vat">부가세·간이과세 비교 계산기</a>
+<a href="https://uk-margin-calc.pages.dev/guide-coupang">쿠팡 가이드</a>
+<a href="https://uk-margin-calc.pages.dev/guide-smartstore">스마트스토어 가이드</a>
+<a href="https://uk-margin-calc.pages.dev/about">욱컴퍼니 소개</a>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">욱컴퍼니 · 확인되지 않은 쇼핑몰 정책·수치는 <span class="badge">미확인</span>으로 표시합니다. 결제 전 각 쇼핑몰 공식 안내와 결제 화면을 다시 확인하세요. 인스타그램 @ukcompany.tools</div></footer>
+
+<script>
+(function(){
+  var boxes=[].slice.call(document.querySelectorAll('ul.check input[type="checkbox"]'));
+  var pct=document.getElementById('pct'),cnt=document.getElementById('cnt'),
+      bar=document.getElementById('barFill'),verdict=document.getElementById('verdict');
+  var KEY='uk-sale-season-check-v1';
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(boxes.map(function(b){return b.checked})))}catch(e){}}
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||'[]');
+    boxes.forEach(function(b,i){b.checked=!!v[i]})}catch(e){}}
+  function render(){
+    var done=boxes.filter(function(b){return b.checked}).length;
+    var p=boxes.length?Math.round(done/boxes.length*100):0;
+    pct.textContent=p+'%';cnt.textContent=done+' / '+boxes.length;bar.style.width=p+'%';
+    boxes.forEach(function(b){b.closest('li').classList.toggle('done',b.checked)});
+    verdict.textContent = p===100 ? '전부 확인했습니다. 이제 결제해도 되는 상태입니다. 최종 결제액만 한 번 더 보세요.'
+      : p>=70 ? '거의 다 왔습니다. 남은 항목, 특히 “필수” 표시부터 확인하세요.'
+      : p>0 ? '좋은 시작입니다. 진짜 할인 확인부터 순서대로 체크해 보세요.'
+      : '항목을 체크하면 진행률이 올라갑니다. 100%가 되기 전엔 결제 버튼을 누르지 않는 게 규칙입니다.';
+  }
+  boxes.forEach(function(b){b.addEventListener('change',function(){save();render()})});
+  document.getElementById('resetBtn').addEventListener('click',function(){
+    boxes.forEach(function(b){b.checked=false});save();render();});
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var left=boxes.filter(function(b){return !b.checked}).map(function(b){
+      var g=b.closest('ul.check').getAttribute('data-group')||'';
+      return '- ['+g+'] '+b.closest('label').textContent.replace(/\s+/g,' ').trim();});
+    var text=left.length?('대형 세일 체크리스트 — 아직 확인 안 한 항목\n'+left.join('\n'))
+                         :'대형 세일 체크리스트 — 전부 확인 완료';
+    var btn=this;
+    function ok(){btn.textContent='복사 완료';setTimeout(function(){btn.textContent='미완료 항목 복사'},1600)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(ok).catch(function(){fallback()});
+    }else fallback();
+    function fallback(){var t=document.createElement('textarea');t.value=text;document.body.appendChild(t);
+      t.select();try{document.execCommand('copy');ok()}catch(e){}t.remove();}
+  });
+  load();render();
+
+  // 실효 할인율 계산기
+  var ids=['usual','sale','coupon','ship'];
+  var els={};ids.forEach(function(id){els[id]=document.getElementById(id)});
+  var finalAmt=document.getElementById('finalAmt'),eff=document.getElementById('effRate');
+  function num(el){var v=parseFloat(el.value);return isNaN(v)||v<0?0:v}
+  function won(n){return Math.round(n).toLocaleString('ko-KR')+'원'}
+  function calc(){
+    var usual=num(els.usual),sale=num(els.sale),coupon=num(els.coupon),ship=num(els.ship);
+    if(!sale&&!usual){finalAmt.textContent='—';
+      eff.textContent='평소 가격과 세일 가격을 입력하면 실효 할인율이 계산됩니다.';return}
+    var final=Math.max(sale-coupon,0)+ship;
+    finalAmt.textContent=won(final);
+    if(usual>0){
+      var rate=(1-final/usual)*100, saveAmt=usual-final;
+      eff.textContent='평소 가격 대비 실효 할인율 '+rate.toFixed(1)+'% · 실제로 아끼는 금액 '+won(saveAmt)
+        +(rate<=0?' — 평소보다 싸지 않습니다. 다시 확인하세요.':'');
+    }else{
+      eff.textContent='평소 가격을 입력하면 실효 할인율이 계산됩니다.';
+    }
+  }
+  ids.forEach(function(id){els[id].addEventListener('input',calc)});
+  calc();
+})();
+</script>
+</body></html>

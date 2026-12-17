@@ -1,0 +1,179 @@
+<!--
+욱컴퍼니 웹사이트 신규 페이지 — 크리스마스 인사말 모음
+작성: 2026-12-17 / 배포 예정 경로: https://uk-margin-calc.pages.dev/christmas-greeting
+- 받는 사람별(상사/동료/거래처/가족/친구/연인) 각 6개, 복사 버튼 JS.
+- 수치·사실 주장 없음(인사 문구 창작). [이름] 등 자리표시자는 사용자가 바꿔 쓰도록 안내.
+- 내부링크는 ~/workspace/proactivity/에 존재하는 파일만 사용(newyear-greeting, congrats-money, holiday-2026, text-counter).
+-->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>크리스마스 인사말 모음 — 상사·동료·거래처·가족·친구·연인 복사 문구</title>
+<meta name="description" content="크리스마스 인사말을 받는 사람별로 모았습니다. 직장 상사, 동료, 거래처, 가족, 친구, 연인에게 보낼 문구 각 6개씩, 버튼 하나로 복사해 바로 보내세요. 정중함부터 설렘까지 톤별로 골랐습니다.">
+<link rel="canonical" href="https://uk-margin-calc.pages.dev/christmas-greeting">
+<meta property="og:title" content="크리스마스 인사말 모음 — 받는 사람별 복사 문구">
+<meta property="og:description" content="상사·동료·거래처·가족·친구·연인 상황별 크리스마스 인사말. 복사 버튼으로 바로 사용하세요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://uk-margin-calc.pages.dev/christmas-greeting">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"크리스마스 인사는 언제 보내는 게 좋나요?","acceptedAnswer":{"@type":"Answer","text":"12월 24일 저녁부터 25일 오전 사이가 무난합니다. 상사·거래처에게는 휴일 이른 새벽이나 늦은 밤을 피하고, 전날 업무 시간에 미리 전하는 경우도 많습니다."}},
+{"@type":"Question","name":"상사나 거래처에 크리스마스 인사를 보내도 되나요?","acceptedAnswer":{"@type":"Answer","text":"연말 감사 인사와 함께 전하면 자연스럽습니다. 종교적 표현은 가볍게 하고, 건강과 가정의 평안을 기원하는 정중한 문구가 무난합니다."}},
+{"@type":"Question","name":"문구를 그대로 복사해 써도 되나요?","acceptedAnswer":{"@type":"Answer","text":"네. 복사 버튼을 눌러 붙여넣은 뒤, 이름 등 자리표시자만 본인 상황에 맞게 바꾸면 됩니다."}}
+]}
+</script>
+<style>
+:root{--green:#113c32;--gold:#d9a441;--ink:#1a1d21;--sub:#5b6470;--line:#e3e7ec;--bg:#f6f8fa;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+nav.menu{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+nav.menu a{font-size:.85rem;color:var(--sub);text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px}
+nav.menu a.on{background:var(--green);color:#fff;border-color:var(--green);font-weight:700}
+.hero{background:var(--green);color:#fff;border-radius:16px;padding:24px 20px;margin:12px 0 16px;border-bottom:4px solid var(--gold)}
+.hero h1{font-size:1.5rem;line-height:1.35;margin:0 0 8px}
+.hero p{margin:0;color:#d8e6e0;font-size:.95rem}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.tabs a{font-size:.88rem;text-decoration:none;color:var(--green);border:1px solid var(--gold);background:#fdf6e7;border-radius:999px;padding:6px 14px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+.card h2{font-size:1.1rem;margin:0 0 6px;color:var(--green)}
+.card .desc{font-size:.88rem;color:var(--sub);margin:0 0 12px}
+.msg{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;background:#fff}
+.msg p{margin:0 0 10px;white-space:pre-line}
+.msg button{padding:8px 16px;border-radius:8px;border:1px solid var(--green);background:var(--green);color:#fff;font-size:.88rem;font-weight:700;cursor:pointer}
+.msg button.done{background:var(--gold);border-color:var(--gold);color:#3a2a05}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+details summary{font-weight:700;cursor:pointer}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.links{grid-template-columns:1fr}}
+.links a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink)}
+.links a b{display:block;margin-bottom:4px;color:var(--green)}
+.links a span{font-size:.88rem;color:var(--sub)}
+footer{font-size:.82rem;color:var(--sub);margin-top:24px}
+a{color:var(--green)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="menu">
+<a href="/christmas-greeting" class="on">크리스마스 인사말</a><a href="/newyear-greeting">새해 인사말</a><a href="/congrats-money">축의금·조의금</a><a href="/holiday-2026">공휴일</a><a href="/text-counter">글자수세기</a>
+</nav>
+
+<div class="hero">
+<h1>크리스마스 인사말 모음</h1>
+<p>받는 사람별로 골라 복사 버튼만 누르면 바로 보낼 수 있습니다. 상사에게는 정중하게, 친구에게는 유쾌하게, 연인에게는 설레게 — 톤을 나눠 모았습니다. [이름] 같은 자리표시자는 본인 상황에 맞게 바꿔 주세요.</p>
+</div>
+
+<div class="tabs">
+<a href="#boss">직장 상사</a><a href="#coworker">동료</a><a href="#partner">거래처</a><a href="#family">가족</a><a href="#friend">친구</a><a href="#lover">연인</a>
+</div>
+
+<div class="card" id="boss">
+<h2>직장 상사에게</h2>
+<p class="desc">연말 감사와 함께 전하면 가장 자연스럽습니다. 종교적 표현은 가볍게, 건강 기원이 핵심입니다.</p>
+<div class="msg"><p>부장님, 메리 크리스마스입니다. 한 해 동안 이끌어 주셔서 감사했습니다. 연휴 동안 푹 쉬시고, 가족과 따뜻한 시간 보내시길 바랍니다.</p><button type="button">복사하기</button></div>
+<div class="msg"><p>팀장님, 즐거운 크리스마스 보내세요. 바쁘게 달려온 한 해, 오늘만큼은 일 생각 내려놓고 편히 쉬셨으면 합니다. 늘 감사합니다.</p><button type="button">복사하기</button></div>
+<div class="msg"><p>과장님, 메리 크리스마스입니다. 올해도 챙겨 주신 덕분에 많이 배웠습니다. 가정에 웃음 가득한 연휴 되시길 기원합니다.</p><button type="button">복사하기</button></div>
+<div class="msg"><p>크리스마스를 맞아 인사드립니다. 지난 한 해의 지도와 격려에 감사드리며, 남은 연말도 건강하고 평안하게 보내시길 바랍니다.</p><button type="button">복사하기</button></div>
+<div class="msg"><p>대표님, 메리 크리스마스입니다. 회사를 위해 애써 주신 한 해였습니다. 연휴 동안 재충전하시고, 새해에도 큰 도약 이루시길 응원합니다.</p><button type="button">복사하기</button></div>
+<div class="msg"><p>[이름]님, 즐거운 크리스마스 보내십시오. 늘 방향을 잡아 주셔서 든든했습니다. 가족과 함께 따뜻하고 행복한 시간 되시길 바랍니다.</p><button type="button">복사하기</button></div>
+</div>
+
+<div class="card" id="coworker">
+<h2>동료에게</h2>
+<p class="desc">같은 배를 탄 사이, 고생했다는 한마디가 최고의 선물입니다.</p>
+<div class="msg"><p>메리 크리스마스! 올해 우리 정말 고생 많았다. 연휴엔 업무 메신저 알림 끄고 푹 쉬자. 내년에도 잘 부탁해!</p><button type="button">복사하기</button></div>
+<div class="msg"><p>[이름]님, 즐거운 크리스마스 보내세요. 바쁜 날마다 도와주셔서 감사했어요. 맛있는 거 많이 드시고 푹 쉬는 연휴 되세요!</p><button type="button">복사하기</button></div>
+<div class="msg"><p>크리스마스다! 산타가 우리한테는 조기 퇴근을 선물해 주면 좋겠다. 연휴 잘 보내고, 새해에 건강한 얼굴로 보자.</p><button type="button">복사하기</button></div>
+<div class="msg"><p>메리 크리스마스입니다. 함께 일해서 든든한 한 해였어요. 남은 연말, 가족·친구와 따뜻한 시간 보내시길 바랍니다.</p><button type="button">복사하기</button></div>
+<div class="msg"><p>올해 마지막까지 고생 많았어. 크리스마스엔 케이크 한 조각의 여유 꼭 챙기길! 즐거운 연휴 보내.</p><button type="button">복사하기</button></div>
+<div class="msg"><p>[이름]님, 메리 크리스마스! 힘든 프로젝트 같이 버텨 줘서 고마웠어요. 내년엔 우리 조금 더 수월하게 일합시다.</p><button type="button">복사하기</button></div>
+</div>
+
+<div class="card" id="partner">
+<h2>거래처·고객에게</h2>
+<p class="desc">신뢰에 감사하고, 새해 협력을 부드럽게 예고하는 문구입니다.</p>
+<div class="msg"><p>안녕하세요, [회사명] [이름]입니다. 메리 크리스마스입니다. 한 해 동안 보내 주신 신뢰와 협력에 감사드리며, 따뜻한 연휴 보내시길 바랍니다.</p><button type="button">복사하기</button></div>
+<div class="msg"><p>즐거운 크리스마스 보내세요. 함께 일하며 배운 점이 많은 한 해였습니다. 남은 연말 평안하시고, 새해에도 좋은 파트너로 함께하길 바랍니다.</p><button type="button">복사하기</button></div>
+<div class="msg"><p>크리스마스를 맞아 인사드립니다. 맡겨 주신 일, 믿어 주신 만큼 보답하려 노력한 한 해였습니다. 가정에 건강과 웃음이 가득하시길 기원합니다.</p><button type="button">복사하기</button></div>
+<div class="msg"><p>메리 크리스마스입니다. 바쁘신 와중에도 늘 신속히 응대해 주셔서 감사했습니다. 연휴 동안 푹 쉬시고, 새해에 밝은 모습으로 뵙겠습니다.</p><button type="button">복사하기</button></div>
+<div class="msg"><p>고객님, 메리 크리스마스입니다. 지난 한 해 저희를 찾아 주셔서 감사했습니다. 따뜻하고 행복한 연휴 보내시길 바랍니다.</p><button type="button">복사하기</button></div>
+<div class="msg"><p>안녕하십니까. 크리스마스 인사와 함께 한 해의 성원에 감사드립니다. 귀사의 번창과 담당자님의 건강을 기원하며, 새해에도 잘 부탁드립니다.</p><button type="button">복사하기</button></div>
+</div>
+
+<div class="card" id="family">
+<h2>가족에게</h2>
+<p class="desc">가까울수록 먼저 건네는 한마디가 큰 선물이 됩니다.</p>
+<div class="msg"><p>엄마, 아빠 메리 크리스마스! 올해도 건강히 계셔 주셔서 감사해요. 연휴에 맛있는 거 사 들고 찾아뵐게요. 두 분 다 사랑해요.</p><button type="button">복사하기</button></div>
+<div class="msg"><p>메리 크리스마스! 우리 가족 모두 올해 고생 많았어. 오늘은 케이크 나눠 먹으면서 웃는 날 만들자.</p><button type="button">복사하기</button></div>
+<div class="msg"><p>할머니, 메리 크리스마스예요. 추운 날씨에 건강 조심하시고, 맛있는 거 많이 드세요. 조만간 찾아뵐게요!</p><button type="button">복사하기</button></div>
+<div class="msg"><p>여보, 메리 크리스마스. 올해도 우리 참 열심히 살았다. 오늘은 집에서 따뜻하게, 맛있는 거 먹으면서 쉬자. 늘 고마워.</p><button type="button">복사하기</button></div>
+<div class="msg"><p>형/누나, 메리 크리스마스! 티격태격해도 제일 든든한 내 편인 거 알지? 연휴 잘 보내고 조만간 밥 먹자.</p><button type="button">복사하기</button></div>
+<div class="msg"><p>우리 가족 모두 메리 크리스마스! 아픈 사람 없이 한 해를 마무리할 수 있어 감사한 마음입니다. 따뜻하고 행복한 연휴 보내세요.</p><button type="button">복사하기</button></div>
+</div>
+
+<div class="card" id="friend">
+<h2>친구에게</h2>
+<p class="desc">가볍고 유쾌하게, 그래도 진심 한 줄은 꼭 넣어 보세요.</p>
+<div class="msg"><p>메리 크리스마스! 산타한테 올해 착하게 살았다고 전해 놨으니 선물 기대해도 좋다. 연휴 잘 보내고 조만간 보자!</p><button type="button">복사하기</button></div>
+<div class="msg"><p>크리스마스다! 오늘만큼은 다이어트 휴무. 케이크 먹고, 영화 보고, 푹 쉬어라. 메리 크리스마스!</p><button type="button">복사하기</button></div>
+<div class="msg"><p>메리 크리스마스. 올해 내 하소연 들어줘서 고마웠어. 내년엔 좋은 소식만 들고 갈게. 따뜻한 연휴 보내!</p><button type="button">복사하기</button></div>
+<div class="msg"><p>야, 메리 크리스마스. 올해 우리 둘 다 고생 많았다. 연휴 끝나면 맛있는 거 먹으러 가자, 내가 살게(아마도).</p><button type="button">복사하기</button></div>
+<div class="msg"><p>메리 크리스마스, 친구님. 오늘은 고민도 업무도 잠시 로그아웃하고, 행복만 로그인하길 바랍니다.</p><button type="button">복사하기</button></div>
+<div class="msg"><p>해피 크리스마스! 추운 날씨에 감기 조심하고, 따뜻한 거 많이 마시고, 웃을 일 많은 연휴 보내자.</p><button type="button">복사하기</button></div>
+</div>
+
+<div class="card" id="lover">
+<h2>연인에게</h2>
+<p class="desc">설렘 반, 진심 반. 이름 한 글자만 바꿔 넣어도 훨씬 특별해집니다.</p>
+<div class="msg"><p>[이름]아/야, 메리 크리스마스. 올해 가장 큰 선물은 너를 만난 거야. 오늘도, 내년에도 옆에 있어 줘.</p><button type="button">복사하기</button></div>
+<div class="msg"><p>메리 크리스마스, 내 사랑. 추운 겨울인데 너랑 있으면 마음이 따뜻해져. 오늘은 우리만의 크리스마스 만들자.</p><button type="button">복사하기</button></div>
+<div class="msg"><p>산타한테 소원 빌었어. 내년 크리스마스에도 너랑 같이 있게 해 달라고. 메리 크리스마스!</p><button type="button">복사하기</button></div>
+<div class="msg"><p>[이름]님, 메리 크리스마스입니다. 바쁜 한 해 속에서도 함께해 줘서 고마워요. 오늘은 맛있는 거 먹으면서 천천히 쉬어요, 우리.</p><button type="button">복사하기</button></div>
+<div class="msg"><p>메리 크리스마스! 트리보다 반짝이는 건 네 웃음인 거 알지? 오늘 하루, 내가 제일 행복하게 해 줄게.</p><button type="button">복사하기</button></div>
+<div class="msg"><p>올해도 내 옆에서 웃어 줘서 고마워. 메리 크리스마스, 그리고 미리 해피 뉴 이어. 내년에도 잘 부탁해, 사랑해.</p><button type="button">복사하기</button></div>
+</div>
+
+<div class="card">
+<h2>자주 묻는 질문</h2>
+<details><summary>크리스마스 인사는 언제 보내는 게 좋나요?</summary><p>12월 24일 저녁부터 25일 오전 사이가 무난합니다. 상사·거래처에게는 휴일 이른 새벽이나 늦은 밤을 피하고, 전날 업무 시간에 연말 인사와 함께 미리 전하는 경우도 많습니다.</p></details>
+<details><summary>상사·거래처에 보내도 괜찮을까요?</summary><p>연말 감사 인사와 함께 전하면 자연스럽습니다. 종교적 표현은 가볍게 하고, 건강과 가정의 평안을 기원하는 정중한 문구가 무난합니다. 이 페이지의 상사·거래처 문구가 그 톤으로 맞춰져 있습니다.</p></details>
+<details><summary>복사 버튼이 동작하지 않으면요?</summary><p>문구를 길게 눌러(모바일) 또는 드래그해(PC) 직접 복사하시면 됩니다. 브라우저 설정에 따라 자동 복사가 막힐 수 있습니다.</p></details>
+</div>
+
+<div class="links">
+<a href="/newyear-greeting"><b>새해 인사말 모음</b><span>크리스마스 다음은 새해 인사 준비</span></a>
+<a href="/congrats-money"><b>축의금·조의금 가이드</b><span>연말 모임·경조사 금액 고민 해결</span></a>
+<a href="/holiday-2026"><b>공휴일 캘린더</b><span>연말·연초 휴일 한눈에 보기</span></a>
+<a href="/text-counter"><b>글자수세기</b><span>카드·메시지 문구 길이 확인</span></a>
+</div>
+
+<footer>문구는 자유롭게 수정해 사용하실 수 있습니다.</footer>
+</div>
+<script>
+(function(){
+function copyText(text,btn){
+function done(){var old=btn.textContent;btn.textContent='복사됨!';btn.classList.add('done');
+setTimeout(function(){btn.textContent=old;btn.classList.remove('done');},1500);}
+function fail(){btn.textContent='직접 복사해 주세요';
+setTimeout(function(){btn.textContent='복사하기';},1500);}
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(done).catch(function(){fallback();});
+}else{fallback();}
+function fallback(){
+var tmp=document.createElement('textarea');tmp.value=text;tmp.style.position='fixed';tmp.style.opacity='0';
+document.body.appendChild(tmp);tmp.select();
+try{document.execCommand('copy')?done():fail();}catch(e){fail();}
+document.body.removeChild(tmp);}
+}
+document.querySelectorAll('.msg').forEach(function(box){
+var btn=box.querySelector('button'),p=box.querySelector('p');
+btn.addEventListener('click',function(){copyText(p.textContent.trim(),btn);});
+});
+})();
+</script>
+</body>
+</html>
