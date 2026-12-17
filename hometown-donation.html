@@ -23,7 +23,9 @@
     {"@type":"Question","name":"10만 원을 기부하면 정말 13만 원을 받나요?","acceptedAnswer":{"@type":"Answer","text":"인용 출처 기준으로 세액공제 약 10만 원(지방소득세 포함 표기)과 기부액의 30% 이내인 답례품 최대 3만 원어치를 합친 설명입니다. 세액공제는 내야 할 세금이 있을 때 그 범위에서 적용되므로 현금 13만 원을 그대로 받는다는 뜻은 아닙니다."}},
     {"@type":"Question","name":"내가 사는 지역에도 기부할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 주민등록상 주소지의 광역지자체(시·도)와 기초지자체(시·군·구)에는 기부할 수 없습니다. 그 외 지역이면 태어난 고향이 아니어도 기부할 수 있는 것으로 인용 출처에 안내돼 있습니다."}},
     {"@type":"Question","name":"2026년 연말정산에 반영하려면 언제까지 기부해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"2026년 12월 31일까지 기부를 마쳐야 하는 것으로 인용 출처에 안내돼 있습니다. 결제 가능 시각은 출처마다 표기가 달라 공식 원문 미확인 상태이니 마감일 자정에 임박해 결제하지 말고 여유를 두세요."}},
-    {"@type":"Question","name":"답례품은 기부한 지역에서만 고를 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 기부액의 30% 이내로 쌓이는 포인트는 기부한 지자체의 답례품몰에서만 쓰는 것으로 인용 출처에 안내돼 있습니다. 그래서 답례품을 먼저 정하고 그 품목을 파는 지자체를 고르는 순서가 실수를 줄입니다."}}
+    {"@type":"Question","name":"답례품은 기부한 지역에서만 고를 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 기부액의 30% 이내로 쌓이는 포인트는 기부한 지자체의 답례품몰에서만 쓰는 것으로 인용 출처에 안내돼 있습니다. 그래서 답례품을 먼저 정하고 그 품목을 파는 지자체를 고르는 순서가 실수를 줄입니다."}},
+    {"@type":"Question","name":"배우자 명의로 대신 결제해도 되나요?","acceptedAnswer":{"@type":"Answer","text":"세액공제는 기부자 본인 기준으로 적용되는 것으로 안내돼 있어, 공제받을 사람 본인 명의로 기부하는 것이 원칙입니다. 맞벌이라면 각자 본인 명의로 나눠 기부하는 방식이 거론되지만, 본인 결정세액과 공식 안내를 먼저 확인하세요."}},
+    {"@type":"Question","name":"낼 세금이 없으면 공제액을 다음 해로 넘길 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"세액공제는 내야 할 세금 범위에서 적용되므로 결정세액이 적으면 혜택도 줄어들 수 있습니다. 이월 가능 여부는 공식 원문 미확인 상태이니 기부 전 고향사랑e음·국세청 공식 안내 확인이 필요합니다."}}
   ]
 }
 </script>
@@ -74,6 +76,15 @@
   ol.steps input{width:18px;height:18px;vertical-align:-3px;accent-color:var(--green);margin-right:6px}
   ol.steps .sub{display:block;font-size:.88rem;color:var(--sub);margin-top:2px}
   .progress{font-size:.9rem;color:var(--green);font-weight:700;margin-top:14px}
+  .precheck{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .precheck label{display:block;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--ivory);cursor:pointer}
+  .precheck input{width:18px;height:18px;vertical-align:-3px;accent-color:var(--green);margin-right:6px}
+  .precheck b{color:var(--green)}
+  .precheck span{display:block;font-size:.88rem;color:var(--sub);margin-top:4px}
+  .criteria{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .criteria div{border-left:5px solid var(--gold);background:var(--ivory);border-radius:0 14px 14px 0;padding:13px 15px}
+  .criteria b{display:block;color:var(--green);margin-bottom:3px}
+  .criteria span{font-size:.9rem;color:var(--sub)}
   details{border-bottom:1px solid var(--line);padding:12px 0}
   details:last-child{border-bottom:0;padding-bottom:0}
   summary{font-weight:700;cursor:pointer;color:var(--green)}
@@ -94,7 +105,7 @@
   footer nav a{color:var(--sub);text-decoration:none;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 11px}
   a{color:var(--green2)}
   @media(max-width:560px){
-    h1{font-size:1.32rem}.card{padding:17px 15px}.pick,.links{grid-template-columns:1fr}
+    h1{font-size:1.32rem}.card{padding:17px 15px}.pick,.links,.precheck,.criteria{grid-template-columns:1fr}
     .formula{grid-template-columns:1fr;gap:6px}.formula .op{transform:rotate(90deg);line-height:1}
     table{min-width:620px}
   }
@@ -126,6 +137,21 @@
   </header>
 
   <section class="card">
+    <h2>기부 전 1분 체크리스트 — 결제 버튼 누르기 전에</h2>
+    <p>고향사랑기부는 <strong>지역을 먼저 고르는 기부가 아니라, 답례품과 내 세금 상황을 먼저 확인하는 기부</strong>에 가깝습니다. 아래 여섯 가지 중 하나라도 걸리면 결제부터 하지 말고 그 항목부터 확인하세요.</p>
+    <div class="precheck">
+      <label><input type="checkbox" class="prechk"><b>내 주소지가 아닌 지역인가</b><span>주민등록상 주소지의 광역지자체(시·도)와 기초지자체(시·군·구) 모두 기부 불가로 안내돼 있습니다. 이사 직후라면 주민등록 주소 기준으로 다시 보세요.</span></label>
+      <label><input type="checkbox" class="prechk"><b>공제받을 본인 명의인가</b><span>배우자·가족 명의로 대신 결제하면 공제 대상이 어긋날 수 있습니다. 맞벌이라면 각자 본인 명의로 나눌지 먼저 정하세요.</span></label>
+      <label><input type="checkbox" class="prechk"><b>낼 세금(결정세액)이 있는가</b><span>세액공제는 내야 할 세금 범위에서 적용됩니다. 소득이 적거나 이미 공제가 많으면 체감 혜택이 줄 수 있어 공식 안내 확인이 필요합니다.</span></label>
+      <label><input type="checkbox" class="prechk"><b>12월 31일 마감 전에 여유가 있는가</b><span>올해 연말정산 반영은 2026년 12월 31일까지 기부 완료가 기준입니다. 마감일 결제 가능 시각은 공식 원문 미확인이라 당일 밤 결제는 피하세요.</span></label>
+      <label><input type="checkbox" class="prechk"><b>받을 답례품을 먼저 정했는가</b><span>포인트는 기부한 지자체의 답례품몰에서만 쓰는 것으로 안내돼 있습니다. 품목 재고·구성·발송 일정을 결제 직전에 확인하세요.</span></label>
+      <label><input type="checkbox" class="prechk"><b>시중가와 비교했는가</b><span>같은 포인트라도 중량·구성·배송비 포함 여부가 다릅니다. 자주 먹는 것인지, 보관·사용 기한 안에 쓸 수 있는지도 함께 보세요.</span></label>
+    </div>
+    <p class="progress" id="pre-progress">기부 전 체크 0 / 6 완료</p>
+    <a class="cta" href="/yearend-checklist">→ <b>연말 체크리스트</b>에서 기부 외 12월 31일 전 마감 항목까지 한 번에 점검하기</a>
+  </section>
+
+  <section class="card">
     <h2>금액별로 보면 — 10만 원이 기준점인 이유</h2>
     <p>10만 원까지는 기부액 전액 수준이 세액공제되는 구조라, 답례품 3만 원어치가 사실상 추가 혜택으로 남습니다. 10만 원을 넘기면 초과분의 공제율은 낮아지므로, 처음이라면 10만 원부터 계산해 보는 편이 단순합니다.</p>
     <div class="tbl"><table>
@@ -137,6 +163,19 @@
       </tbody>
     </table></div>
     <p>* 2026년 기부분부터 10만 원 초과~20만 원 이하 구간 공제율이 올랐다는 인용 출처가 여럿 있으나, 소득세 기준 40%와 지방소득세 포함 44% 표기가 섞여 있고 공식 원문 직접 대조는 <strong>미확인</strong>입니다. 20만 원 이상 기부할 계획이면 결제 전 고향사랑e음·국세청 안내에서 본인 구간을 다시 확인하세요. 연간 기부 한도는 개인별 2,000만 원으로 인용돼 있습니다(공식 원문 미확인).</p>
+
+    <h3>금액 구간별 공제 개념 — 숫자보다 구조로 읽기</h3>
+    <p>핵심은 기부액이 커질수록 <strong>추가로 기부한 금액에 붙는 공제율이 달라진다</strong>는 점입니다. 아래 표는 기존 인용 수치를 개념으로 풀어쓴 것으로, 구간 경계와 표기 방식은 결제 전 <strong>공식 안내 확인 필요</strong>입니다.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>구간</th><th>공제 개념</th><th>답례품 개념</th><th>실부담을 보는 법</th><th>이런 경우에 검토</th></tr></thead>
+      <tbody>
+        <tr><th>10만 원까지</th><td>기부액 전액 수준 공제(인용 기준)</td><td>기부액의 30% 이내 포인트</td><td>낼 세금이 충분하면 기부액 대부분이 세금에서 줄고 답례품이 남는 구조</td><td>처음 기부, 결정세액을 정확히 모를 때</td></tr>
+        <tr><th>10만 원 초과~20만 원</th><td>초과분에 중간 구간 공제율 적용으로 인용됨(표기 혼재, 공식 안내 확인 필요)</td><td>기부액의 30% 이내 포인트</td><td>추가 기부액 전부가 돌아오지는 않으므로 답례품 실사용 가치가 중요</td><td>받고 싶은 답례품이 크고 결정세액이 충분할 때</td></tr>
+        <tr><th>20만 원 초과분</th><td>초과분 공제율이 더 낮아지는 구조로 인용됨(공식 안내 확인 필요)</td><td>기부액의 30% 이내 포인트</td><td>기부 자체의 의미와 답례품 가치가 실부담을 정당화하는지 따져야 함</td><td>특정 지역 응원 목적이 분명할 때</td></tr>
+        <tr><th>맞벌이 각자 기부</th><td>각자 본인 명의·본인 결정세액 기준(공식 안내 확인 필요)</td><td>각 기부액의 30% 이내 포인트</td><td>한 사람이 몰아 기부하는 것과 구간 적용이 달라질 수 있어 비교 필요</td><td>부부 모두 소득과 결정세액이 있을 때</td></tr>
+      </tbody>
+    </table></div>
+    <p>특별재난지역 기부처럼 별도 규정이 거론되는 경우도 있으나 적용 조건은 이 페이지에서 확정하지 않았습니다. 해당 지역 기부를 검토한다면 고향사랑e음 공식 안내에서 대상·기간·공제 방식을 먼저 확인하세요. 개인사업자는 근로소득자와 처리 방식이 다를 수 있다는 안내도 있어, 사업소득이 있으면 세무 기준 확인이 필요합니다(공식 안내 확인 필요).</p>
     <a class="cta" href="/guide-yearend-tax">→ <b>연말정산 가이드</b>에서 기부금 외 12월 31일 전 세액공제 체크리스트 함께 보기</a>
   </section>
 
@@ -189,6 +228,13 @@
           <td><span class="tag easy">보관 쉬움</span></td>
         </tr>
         <tr>
+          <th>숙박·체험 할인권</th><td>기부 지역 숙박·체험·관광 할인권(제공 여부는 지자체별 상이)</td>
+          <td>여행 일정과 맞으면 현금 지출을 직접 줄일 수 있음</td>
+          <td>사용 가능 기간·예약 조건·제외 날짜 확인 필요(미확인). 일정이 바뀌면 쓰기 어려움</td>
+          <td>기부 지역 여행 날짜가 확정된 사람</td>
+          <td><span class="tag hard">기한 확인</span></td>
+        </tr>
+        <tr>
           <th>가공식품·생필품</th><td>젓갈·김·떡·화장지·세제 세트 등</td>
           <td>보관이 쉽고 1인 가구도 부담이 적음. 선택지가 가장 많은 유형으로 인용됨</td>
           <td>시중가 대비 이득인지 비교가 필요. 유통기한·구성 확인</td>
@@ -207,6 +253,15 @@
       <div><b>부모님 선물용이다</b><span>한우·과일 — 등급·중량·발송 일정 확인</span></div>
       <div><b>아무 계획이 없다</b><span>매일 쓰는 햅쌀이나 생필품이 남을 확률이 가장 낮음</span></div>
     </div>
+
+    <h3>답례품 선택 기준 4가지</h3>
+    <div class="criteria">
+      <div><b>1. 소모 속도</b><span>쌀·고기·과일처럼 원래 사던 것인지 보세요. 안 먹던 특산품은 포인트를 써도 만족도가 낮을 수 있습니다.</span></div>
+      <div><b>2. 보관과 수령일</b><span>냉장·냉동 식품은 배송일과 냉동고 공간이 맞아야 합니다. 부재가 잦으면 상온 보관·상품권 쪽이 안전합니다.</span></div>
+      <div><b>3. 사용처와 기한</b><span>상품권·할인권은 어디서, 언제까지 쓸 수 있는지가 가치입니다. 지류/모바일 구분과 유효기간을 상품 페이지에서 확인하세요(미확인 항목).</span></div>
+      <div><b>4. 시중가·배송비·중량</b><span>같은 3만 포인트라도 중량과 배송비 포함 여부가 다릅니다. 평소 사는 가격과 비교해 실제 이득인지 계산해 보세요.</span></div>
+    </div>
+    <p style="margin-top:12px">포인트 유효기간은 5년으로 인용돼 있으나 공식 원문 미확인입니다. 당장 쓸 품목이 없으면 포인트를 남겨두는 선택지도 거론되지만, 기부한 지역 안에서만 쓸 수 있다는 점과 기한을 함께 확인한 뒤 결정하세요.</p>
   </section>
 
   <section class="warn">
@@ -239,6 +294,10 @@
     <details><summary>답례품은 기부한 지역에서만 고를 수 있나요?</summary><p>네. 기부액의 30% 이내로 쌓이는 포인트는 기부한 지자체의 답례품몰에서만 쓰는 것으로 인용 출처에 안내돼 있습니다. 그래서 답례품을 먼저 정하고 그 품목을 파는 지자체를 고르는 순서가 실수를 줄입니다.</p></details>
     <details><summary>여러 지역에 나눠 기부해도 되나요?</summary><p>연간 한도 안에서 나눠 기부하는 방식이 일반적으로 안내되지만, 지역별 최소 기부액·포인트 합산 가능 여부는 공식 원문 미확인입니다. 10만 원을 한곳에 기부해 3만 포인트로 한 품목을 고르는 쪽이 관리가 단순합니다.</p></details>
     <details><summary>직장인이 아닌데도 세액공제를 받나요?</summary><p>세액공제는 종합소득세 산출세액 범위에서 적용되는 것으로 인용돼 있어, 소득이 없어 낼 세금이 없으면 공제 혜택도 없을 수 있습니다. 본인 소득·신고 형태에 따라 다르니 기부 전 확인하세요(개별 사안 미확인).</p></details>
+    <details><summary>배우자 명의로 대신 결제해도 되나요?</summary><p>세액공제는 기부자 본인 기준으로 적용되는 것으로 안내돼 있어, 공제받을 사람 본인 명의로 기부하는 것이 원칙입니다. 맞벌이라면 각자 본인 명의로 나눠 기부하는 방식이 거론되지만, 각자의 결정세액이 충분한지와 공식 안내를 먼저 확인하세요.</p></details>
+    <details><summary>낼 세금이 없으면 공제액을 다음 해로 넘길 수 있나요?</summary><p>세액공제는 내야 할 세금 범위에서 적용되므로 결정세액이 적으면 혜택도 줄어들 수 있습니다. 남은 공제액의 이월 가능 여부는 공식 원문 미확인 상태이니, 기부 전 고향사랑e음·국세청 공식 안내 확인이 필요합니다.</p></details>
+    <details><summary>원하던 답례품이 품절이면 어떻게 하나요?</summary><p>인기 품목은 연말에 품절될 수 있어 기부 전에 재고를 확인하는 순서가 안전합니다. 이미 기부한 뒤라면 같은 지자체의 다른 품목을 고르거나 포인트를 남겨두는 방법이 거론되지만, 포인트 유효기간과 사용 범위는 공식 원문 미확인이라 답례품몰 안내를 확인하세요.</p></details>
+    <details><summary>개인사업자도 직장인과 같은 방식으로 공제받나요?</summary><p>개인사업자는 근로소득자와 처리 방식이 다를 수 있다는 안내가 있어 이 페이지의 직장인 기준 설명을 그대로 적용하면 안 됩니다. 사업소득이 있으면 기부 전 세무 기준과 공식 안내를 확인하세요(개별 사안 미확인).</p></details>
   </section>
 
   <section class="card src">
@@ -259,6 +318,7 @@
 
   <h2 class="rel">관련 계산기·가이드</h2>
   <div class="links">
+    <a href="/yearend-checklist"><b>연말 체크리스트</b><span>12월 31일 전 기부·공제·마감 항목을 한 페이지에서 점검</span></a>
     <a href="/guide-yearend-tax"><b>연말정산 가이드</b><span>카드공제·자녀세액공제·월세 등 12월 31일 전 체크리스트</span></a>
     <a href="/yearend-tax"><b>연말정산 환급금 계산기</b><span>총급여·카드·월세를 넣으면 환급액·추가납부액 추정</span></a>
     <a href="/salary"><b>연봉 실수령액 계산기</b><span>총급여와 매달 떼이는 세금·4대보험 확인</span></a>
@@ -273,6 +333,7 @@
       <a href="/yearend-tax">연말정산 환급</a>
       <a href="/guide-yearend-tax">연말정산 가이드</a>
       <a href="/hometown-donation">고향사랑기부 답례품</a>
+      <a href="/yearend-checklist">연말 체크리스트</a>
       <a href="/about">소개</a>
       <a href="/privacy">개인정보처리방침</a>
     </nav>
@@ -288,6 +349,13 @@
     }
     boxes.forEach(function(b){b.addEventListener('change',update);});
     update();
+    var pre=document.querySelectorAll('.prechk'),preOut=document.getElementById('pre-progress');
+    function updatePre(){
+      var done=0;pre.forEach(function(b){if(b.checked)done++;});
+      preOut.textContent='기부 전 체크 '+done+' / '+pre.length+' 완료'+(done===pre.length?' — 이제 아래 절차 체크리스트로 진행하세요.':'');
+    }
+    pre.forEach(function(b){b.addEventListener('change',updatePre);});
+    updatePre();
   })();
 </script>
 </body>
