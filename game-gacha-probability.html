@@ -1,174 +1,89 @@
-<!doctype html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>확률형 아이템 확률표 읽는 법 | 천장·픽업·누적 확률 계산 - 욱컴퍼니</title>
-<meta name="description" content="모바일게임 확률형 아이템 확률표 읽는 법. 게임산업법 확률 공개 의무, 천장·픽업 비중, 1% 확률 100회 누적 63.40% 등 검산한 계산 예시를 정리했습니다.">
-<meta name="keywords" content="확률형 아이템,가챠 확률,천장,픽업 확률,누적 확률 계산,게임산업법,욱컴퍼니">
-<meta name="robots" content="index,follow">
-<meta name="author" content="욱컴퍼니">
-<link rel="canonical" href="https://uk-margin-calc.pages.dev/game-gacha-probability">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="욱컴퍼니">
-<meta property="og:title" content="확률형 아이템 확률표 읽는 법 — 천장·픽업·누적 확률 계산">
-<meta property="og:description" content="1%를 100번 뽑아도 63.40%입니다. 천장·픽업·누적 확률을 검산 예시로 읽는 법.">
-<meta property="og:url" content="https://uk-margin-calc.pages.dev/game-gacha-probability">
-<meta property="og:locale" content="ko_KR">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="확률형 아이템 확률표 읽는 법 — 천장·픽업·누적 확률 계산 | 욱컴퍼니">
-<meta name="twitter:description" content="1%를 100번 뽑아도 63.40%입니다. 천장·픽업·누적 확률을 검산 예시로 읽는 법.">
-<meta name="theme-color" content="#113c32">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"확률형 아이템 확률표 읽는 법 — 천장·픽업·누적 확률 계산","description":"모바일게임 확률형 아이템 확률표 읽는 법. 게임산업법 확률 공개 의무, 천장·픽업 비중, 1% 확률 100회 누적 63.40% 등 검산한 계산 예시를 정리했습니다.","author":{"@type":"Organization","name":"욱컴퍼니"},"dateModified":"2026-12-17","inLanguage":"ko-KR"}</script>
-<style>
-:root{--green:#113c32;--green2:#0b2c24;--gold:#d9a441;--gold2:#f2d492;--ivory:#fbf6ea;--paper:#fffdf7;--ink:#20302b;--muted:#68766f;--line:#e7dcc4;--radius:18px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:var(--ivory);color:var(--ink);line-height:1.65}
-a{color:#0f6b52}header{background:linear-gradient(150deg,var(--green2),var(--green) 62%,#1a5a49);color:#fff;padding:18px 18px 34px}
-.wrap{max-width:1080px;margin:auto}.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-weight:900;letter-spacing:.02em}.brand span{color:var(--gold2)}
-.nav a{color:#fff;text-decoration:none;font-size:.92rem;margin-left:14px;opacity:.92}.nav a:hover{opacity:1;text-decoration:underline}
-.eyebrow{color:var(--gold2);font-weight:800;font-size:.85rem;letter-spacing:.12em;margin:34px 0 8px}h1{font-size:clamp(1.9rem,6vw,3.4rem);line-height:1.15;margin:0 0 14px;max-width:820px}
-.lead{max-width:760px;color:#eef3ec;font-size:1.05rem;margin:0}.meta{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap}.pill{border:1px solid #ffffff55;border-radius:999px;padding:5px 11px;font-size:.85rem;color:#fff}
-main{padding:22px 16px 48px}section{margin:30px 0}h2{font-size:clamp(1.35rem,4vw,2rem);color:var(--green);margin:0 0 8px}h3{color:var(--green);margin:.2em 0 .45em}.sub{color:var(--muted);margin:0 0 16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 6px 20px #113c3210}
-.card .tag{display:inline-block;background:#113c3212;color:var(--green);font-weight:800;font-size:.78rem;padding:3px 9px;border-radius:999px}
-.note{background:#fff4d9;border-left:5px solid var(--gold);border-radius:12px;padding:14px 16px}.warn{background:#fff;border:1px dashed #c99a3c;border-radius:12px;padding:14px 16px}
-.tablebox{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius)}table{width:100%;border-collapse:collapse;min-width:680px}th,td{padding:13px 14px;text-align:left;border-bottom:1px solid #eee3cb;vertical-align:top}th{background:var(--green);color:#fff}tr:last-child td{border-bottom:0}
-.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.8rem;font-weight:800}.good{background:#dff2e6;color:#17623f}.mid{background:#fff0c7;color:#7a5510}.hard{background:#ffe1d8;color:#8b3a24}.unknown{background:#e9e9e9;color:#555}
-ol.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:12px}ol.steps li{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:15px 16px 15px 58px;position:relative}ol.steps li:before{counter-increment:s;content:counter(s);position:absolute;left:15px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#2d2105;font-weight:900;display:grid;place-items:center}
-.check{background:var(--green);color:#fff;border-radius:22px;padding:22px}.check h2{color:#fff}.check .sub{color:#dce8df}.check h3{color:var(--gold2);margin:22px 0 4px}
-.check label{display:flex;gap:10px;align-items:flex-start;background:#ffffff14;border:1px solid #ffffff2a;border-radius:12px;padding:12px;margin:9px 0;cursor:pointer}.check input{width:20px;height:20px;accent-color:var(--gold);flex:0 0 auto;margin-top:2px}
-.check label.done{background:#ffffff26;border-color:var(--gold)}
-progress{width:100%;height:14px;accent-color:var(--gold)}#score{font-weight:900;color:var(--gold2);font-size:1.1rem}
-.btn{border:1px solid var(--gold);background:transparent;color:#fff;border-radius:999px;padding:8px 16px;font-weight:800;cursor:pointer}.btn:hover{background:#ffffff1f}
-.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.links a{display:block;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink)}.links a:hover{border-color:var(--gold)}.links b{color:var(--green)}
-footer{background:var(--green2);color:#dfe9e1;padding:28px 18px;font-size:.92rem}footer a{color:var(--gold2)}small{color:var(--muted)}
-@media(max-width:640px){.nav a{margin-left:0;margin-right:12px}th,td{padding:11px}.check{padding:17px}}
-.formula{background:#113c32;color:#fff;border-radius:14px;padding:16px;font-weight:700}.formula span{color:var(--gold2)}code{background:#113c3212;padding:2px 6px;border-radius:6px}
-</style>
-</head>
-<body>
-<header><div class="wrap">
-<nav class="nav" aria-label="주요 메뉴"><div class="brand">욱컴퍼니 <span>UK COMPANY</span></div>
-<div><a href="https://uk-margin-calc.pages.dev/mobile-game">모바일게임 현황</a><a href="https://uk-margin-calc.pages.dev/">마진 계산기</a><a href="#checklist">체크리스트</a></div></nav>
-<p class="eyebrow">GAME GACHA PROBABILITY · 2026-12-17 정리</p>
-<h1>확률형 아이템 확률표 읽는 법,<br>“1%면 100번에 확정”이 아닙니다</h1>
-<p class="lead">확률표는 공개 의무가 됐지만, 읽는 법을 모르면 숫자에 속습니다. 등급 확률과 개별 확률, 픽업 비중, 천장 카운터, 그리고 누적 확률 계산까지 한 번에 정리했습니다.</p>
-<div class="meta"><span class="pill">공식 근거: 문체부 정책브리핑(2024 시행)</span><span class="pill">누적 확률: 공식 검산 예시</span><span class="pill">특정 게임 확률: 미확인 — 본인 게임 표 확인</span></div>
-</div></header>
-<main class="wrap">
-
-<section>
-<h2>먼저, 확률은 공개 의무입니다</h2>
-<p class="sub">문화체육관광부 정책브리핑에 따르면 2024년 3월 22일부터 「게임산업진흥에 관한 법률」 제33조 제2항과 시행령 제19조의2가 시행되어, 확률형 아이템의 종류와 확률정보를 원칙적으로 게임물과 인터넷 홈페이지 등에 이용자가 알아보기 쉽게(검색 가능·백분율 활용 등) 표시해야 합니다. 확률형 아이템은 직·간접적으로 유상 구매할 수 있는 아이템 중 종류·효과·성능 등이 우연적 요소에 의해 결정되는 것을 말합니다.</p>
-<div class="grid">
-<article class="card"><span class="tag">어디서 보나</span><h3>뽑기 화면·공식 홈페이지</h3><p>게임 안 구매·조회·사용 화면과 공식 홈페이지에서 확률정보를 찾으세요. 광고·선전물에도 표시 방법이 규정되어 있습니다. 못 찾으면 게임 내 확률 버튼과 공지부터 확인하세요.</p></article>
-<article class="card"><span class="tag">예외</span><h3>전부 다는 아닙니다</h3><p>정책브리핑 안내상 청소년·일반게임제공업 제공 게임물, 교육·종교 등 등급분류 예외게임물, 제작·배급·제공자 모두가 3년 연평균 매출액 1억 원 이하인 중소기업 등은 표시의무 대상에서 제외될 수 있습니다. 온전히 무상으로 얻은 아이템만도 제외됩니다.</p></article>
-<article class="card"><span class="tag">위반 시</span><h3>시정 절차와 벌칙</h3><p>문체부 안내: 위반 적발 시 게임물관리위원회 시정요청, 문체부 시정 권고·시정명령 순으로 조치하고, 시정명령에도 이행하지 않으면 게임산업법 제45조에 따라 2년 이하 징역 또는 2,000만 원 이하 벌금에 처할 수 있습니다. 신고 창구는 게임위 안내를 확인하세요.</p></article>
-</div>
-<p class="note"><b>주의:</b> 위 내용은 2024년 시행 당시 문체부 정책브리핑 기준입니다. 이후 개정·손해배상 등 세부 제도는 이 페이지에서 공식 원문으로 확인하지 못해 <span class="badge unknown">미확인</span>으로 둡니다. 분쟁 시 최신 법령과 게임위 안내를 확인하세요.</p>
-</section>
-
-<section>
-<h2>확률표 읽는 순서 5가지</h2>
-<ol class="steps">
-<li><b>등급 확률과 개별 아이템 확률을 구분</b> — “SSR 1%”는 등급 전체 확률일 수 있습니다. 원하는 캐릭터 한 명의 확률은 그보다 작을 수 있으니 개별 표를 보세요.</li>
-<li><b>픽업(확률 UP) 비중 확인</b> — 픽업 대상이 SSR 중 몇 %인지, 픽업이 아닐 때 다음 SSR이 확정인지(소위 반천장·확정 규칙) 확인하세요. 게임마다 규칙이 다릅니다.</li>
-<li><b>천장(확정 지급) 조건 확인</b> — 몇 회 누적 시 확정인지, 천장 카운터가 배너 교체·기간 종료 후 이월되는지, 픽업 확정인지 등급 확정인지 구분하세요.</li>
-<li><b>확률 변동 구간 확인</b> — 일정 횟수 이후 확률이 오르는 구간이 있으면 기본 확률만으로 계산하면 틀립니다. 구간별 확률을 표로 확인하세요.</li>
-<li><b>중복·합성·강화 확률 분리</b> — 캡슐형 외에 강화형·합성형·컴플리트 가챠·천장형 등 유형마다 표시사항이 다릅니다. 강화 실패 시 재료 소멸·단계 하락 여부도 함께 보세요.</li>
-</ol>
-</section>
-
-<section>
-<h2>누적 확률 계산 — “1%면 100번에 확정”이 아닙니다</h2>
-<p class="sub">각 뽑기가 독립이고 확률이 일정하다는 가정(천장·확률 상승 없음)에서의 계산입니다. 실제 게임은 천장·픽업 규칙이 있으면 결과가 달라집니다.</p>
-<p class="formula">적어도 1번 나올 확률 = <span>1 − (1 − p)<sup>n</sup></span> &nbsp;·&nbsp; p=1회 확률, n=뽑은 횟수</p>
-<div class="tablebox"><table>
-<thead><tr><th>1회 확률 p</th><th>10회</th><th>50회</th><th>100회</th><th>200회</th><th>평균 필요 횟수(1/p)</th><th>절반이 성공하는 횟수*</th></tr></thead>
-<tbody>
-<tr><td><b>1%</b> (0.01)</td><td>9.56%</td><td>39.50%</td><td>63.40%</td><td>86.60%</td><td>100회</td><td>69회 (50.02%)</td></tr>
-<tr><td><b>0.6%</b> (0.006)</td><td>—</td><td>25.99%</td><td>—</td><td>—</td><td>약 167회</td><td>116회</td></tr>
-<tr><td><b>0.5%</b> — 예: SSR 1% 중 픽업 비중 50%</td><td>—</td><td>22.17%</td><td>39.42%</td><td>63.30%</td><td>200회</td><td>—</td></tr>
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>가챠 누적 확률·천장 비용 계산 — 확률형 아이템 확률표 읽는 법 | 욱컴퍼니</title><meta name="description" content="1%를 100번 뽑아도 누적 63.40%입니다. 개별 확률·뽑기 횟수를 넣으면 누적 확률 1-(1-p)^n, 평균 필요 횟수, 천장까지 비용을 계산하고, 게임산업법 확률 공개 제도를 공식 출처로 정리했습니다."><meta name="keywords" content="가챠 확률, 누적 확률 계산, 천장 비용, 픽업 확률, 확률형 아이템, 게임산업법"><meta name="author" content="욱컴퍼니"><meta name="robots" content="index, follow">
+<link rel="canonical" href="https://uk-margin-calc.pages.dev/game-gacha-probability"><meta property="og:type" content="article"><meta property="og:site_name" content="욱컴퍼니"><meta property="og:title" content="가챠 누적 확률·천장 비용 계산 — 확률형 아이템 확률표 읽는 법 | 욱컴퍼니"><meta property="og:description" content="1%를 100번 뽑아도 누적 63.40%입니다. 개별 확률·뽑기 횟수를 넣으면 누적 확률 1-(1-p)^n, 평균 필요 횟수, 천장까지 비용을 계산하고, 게임산업법 확률 공개 제도를 공식 출처로 정리했습니다."><meta property="og:url" content="https://uk-margin-calc.pages.dev/game-gacha-probability"><meta property="og:locale" content="ko_KR"><meta property="og:image" content="https://uk-margin-calc.pages.dev/og-default.png"><meta property="og:image:alt" content="가챠 누적 확률·천장 비용 계산 — 확률형 아이템 확률표 읽는 법 | 욱컴퍼니"><meta property="article:modified_time" content="2026-12-17">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="가챠 누적 확률·천장 비용 계산 — 확률형 아이템 확률표 읽는 법 | 욱컴퍼니"><meta name="twitter:description" content="1%를 100번 뽑아도 누적 63.40%입니다. 개별 확률·뽑기 횟수를 넣으면 누적 확률 1-(1-p)^n, 평균 필요 횟수, 천장까지 비용을 계산하고, 게임산업법 확률 공개 제도를 공식 출처로 정리했습니다."><meta name="twitter:image" content="https://uk-margin-calc.pages.dev/og-default.png"><meta name="theme-color" content="#113c32">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M7M55C7SWH"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-M7M55C7SWH');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1646680746582409" crossorigin="anonymous"></script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "가챠 누적 확률·천장 비용 계산 — 확률형 아이템 확률표 읽는 법 | 욱컴퍼니", "description": "1%를 100번 뽑아도 누적 63.40%입니다. 개별 확률·뽑기 횟수를 넣으면 누적 확률 1-(1-p)^n, 평균 필요 횟수, 천장까지 비용을 계산하고, 게임산업법 확률 공개 제도를 공식 출처로 정리했습니다.", "author": {"@type": "Organization", "name": "욱컴퍼니"}, "publisher": {"@type": "Organization", "name": "욱컴퍼니"}, "dateModified": "2026-12-17", "inLanguage": "ko-KR", "mainEntityOfPage": "https://uk-margin-calc.pages.dev/game-gacha-probability", "image": "https://uk-margin-calc.pages.dev/og-default.png"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "욱컴퍼니", "item": "https://uk-margin-calc.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "가챠 누적 확률·천장 비용 계산 — 확률형 아이템 확률표 읽는 법 | 욱컴퍼니", "item": "https://uk-margin-calc.pages.dev/game-gacha-probability"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "가챠 누적 확률·천장 비용 계산", "url": "https://uk-margin-calc.pages.dev/game-gacha-probability", "applicationCategory": "UtilityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "inLanguage": "ko-KR"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1% 확률을 100번 뽑으면 왜 100%가 아닌가요?", "acceptedAnswer": {"@type": "Answer", "text": "각 뽑기가 독립이라 실패 확률이 곱해지기 때문입니다. 한 번도 안 나올 확률은 0.99의 100제곱으로 약 36.60%이고, 적어도 1번 나올 확률은 63.40%입니다. 천장이 있어야 100%가 됩니다."}}, {"@type": "Question", "name": "평균 필요 횟수 100회는 무슨 뜻인가요?", "acceptedAnswer": {"@type": "Answer", "text": "기댓값 1/p입니다. 아주 많은 사람이 반복했을 때의 평균일 뿐, 개인이 100회 안에 성공한다는 보장이 아닙니다. 절반이 성공하는 지점은 69회로 평균보다 앞인데, 운이 나쁜 쪽 꼬리가 길기 때문입니다."}}, {"@type": "Question", "name": "50번 실패했으면 다음 확률이 오르나요?", "acceptedAnswer": {"@type": "Answer", "text": "확률 상승 구간이나 천장 카운터가 없는 한 오르지 않습니다. 독립 시행에서는 과거 실패가 다음 확률을 바꾸지 않습니다. 본인 게임에 카운터 규칙이 있는지는 확률표와 공지에서 확인하세요(게임별 미확인)."}}, {"@type": "Question", "name": "픽업 확률은 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "등급 확률에 픽업 비중을 곱합니다. 예를 들어 SSR 1% 중 픽업 비중이 50%면 개별 확률은 0.5%이고 100회 누적은 39.42%입니다. 픽업 실패 시 다음 확정 같은 보정 규칙이 있으면 실제는 이보다 유리해집니다."}}, {"@type": "Question", "name": "천장이 있으면 무조건 원하는 아이템을 얻나요?", "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. 등급만 확정하는 천장과 원하는 아이템까지 확정하는 천장이 다릅니다. 픽업 실패 시 다음 등급 확정에서 픽업이 보장되는지도 게임마다 다릅니다(미확인). 확률표의 천장 설명을 구분해 읽으세요."}}, {"@type": "Question", "name": "확률표는 어디서 볼 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "2024년 3월 22일 시행된 게임산업법 제33조 제2항 등에 따라, 원칙적으로 게임 안 구매·조회 화면과 공식 홈페이지 등에 확률정보를 알아보기 쉽게 표시해야 합니다. 못 찾으면 게임 내 확률 버튼과 공지부터 확인하세요. 예외 대상도 있어 세부 내용은 공식 출처 절을 보세요."}}, {"@type": "Question", "name": "천장까지 비용은 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "1회 비용에 천장까지 남은 횟수를 곱합니다. 예를 들어 1회 160재화, 천장 90회면 최대 14,400재화입니다(계산 예시). 재화를 원으로 환산할 때는 결제 금액을 받은 재화 수로 나누되, 보너스 포함 여부를 구분하세요. 특정 게임 단가는 미확인입니다."}}, {"@type": "Question", "name": "이 계산기가 실제 게임 결과와 다를 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "그럴 수 있습니다. 이 도구는 확률이 일정하고 각 뽑기가 독립이라는 가정입니다. 확률 상승 구간, 픽업 확정 규칙, 카운터 이월이 있으면 결과가 달라집니다. 본인 게임 규칙을 확인한 뒤 가정과 맞는 부분만 쓰세요."}}]}</script><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;background:#fbf7ec;color:#1e2a26;line-height:1.7} a{color:#1a5748}.wrap{max-width:900px;margin:0 auto;padding:0 16px 64px}header.top{background:#113c32;color:#fff;padding:13px 16px;position:sticky;top:0;z-index:20}.top-in{max-width:900px;margin:0 auto;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.logo{color:#fff;font-weight:900;text-decoration:none}.logo span{color:#d9a441}.top nav{display:flex;gap:12px;flex-wrap:wrap;font-size:.85rem}.top nav a{color:#e8f0ec;text-decoration:none}.hero{background:linear-gradient(150deg,#113c32 55%,#1a5748);color:#fff;border-radius:0 0 24px 24px;padding:36px 24px 30px;margin:0 -16px 18px}.eyebrow{display:inline-block;background:rgba(217,164,65,.18);color:#f3e3bd;border:1px solid rgba(217,164,65,.55);padding:3px 11px;border-radius:999px;font-size:.8rem;font-weight:800}h1{font-size:2rem;line-height:1.28;letter-spacing:-.03em;margin:12px 0}h1 em{color:#d9a441;font-style:normal}.hero p{color:#dce8e1}.answer{background:#fff;color:#113c32;border-radius:14px;padding:16px 18px;margin:18px 0 4px;border-left:6px solid #d9a441}.answer b.big{font-size:1.25rem}.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:800;text-decoration:none;border:0;cursor:pointer;font-size:.95rem;font-family:inherit}.btn-gold{background:#d9a441;color:#231a05}.btn-ghost{border:1px solid rgba(255,255,255,.55);color:#fff;background:transparent}.btn-green{background:#113c32;color:#fff}.btn-line{background:#fff;color:#113c32;border:1.5px solid #113c32}.btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.chip{background:#fff;border:1px solid #e5dcc4;border-radius:999px;padding:7px 14px;font-size:.88rem;font-weight:700;color:#113c32;text-decoration:none;cursor:pointer;font-family:inherit}.chip.on{background:#113c32;color:#fff}section.card{background:#fff;border:1px solid #ece3cd;border-radius:18px;padding:24px;margin:18px 0;box-shadow:0 2px 10px rgba(17,60,50,.05)}section.card h2{margin:0 0 6px;font-size:1.35rem;color:#113c32}section.card h3{margin:20px 0 6px;color:#113c32}.sub{color:#5f6f68;font-size:.93rem}.tag{display:inline-block;font-size:.75rem;font-weight:800;color:#fff;background:#113c32;border-radius:999px;padding:2px 10px}.tag.gold{background:#d9a441;color:#3a2a08}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:1.55rem}section.card{padding:18px}}label{display:block;font-weight:700;margin:12px 0 6px;color:#113c32}select,input{width:100%;padding:12px;font-size:1rem;border:1.5px solid #d8cfb4;border-radius:12px;font-family:inherit;background:#fff}.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}@media(max-width:640px){.kpis{grid-template-columns:1fr}}.kpi{background:#f3efe0;border-radius:14px;padding:14px}.kpi small{display:block;color:#5f6f68}.kpi b{font-size:1.35rem;color:#113c32}.result{background:#113c32;color:#fff;border-radius:16px;padding:18px;margin:16px 0}.result b{color:#f3e3bd}table{width:100%;border-collapse:collapse;font-size:.93rem;margin:12px 0}th,td{border-bottom:1px solid #ece3cd;padding:9px 8px;text-align:left}th{background:#113c32;color:#fff}.scroll{overflow-x:auto}.note{background:#fff8e6;border:1px solid #ecd9a8;border-radius:12px;padding:12px 14px;font-size:.92rem}.bar{height:12px;background:#eee5cc;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#113c32,#d9a441);transition:width .3s}.check{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #f0e8d2}.check input{width:auto;margin-top:5px}details{border:1px solid #ece3cd;border-radius:12px;padding:12px 16px;margin:10px 0;background:#fffdf6}summary{font-weight:800;color:#113c32;cursor:pointer}.svgbox{background:#f7f3e6;border-radius:16px;padding:14px;margin:14px 0}.svgbox figcaption{font-size:.88rem;color:#5f6f68}footer{color:#5f6f68;font-size:.88rem;margin-top:28px}.links a{display:inline-block;margin:4px 6px 4px 0;background:#fff;border:1px solid #e5dcc4;border-radius:999px;padding:6px 12px;text-decoration:none;font-weight:700;font-size:.88rem}</style></head>
+<body><header class="top"><div class="top-in"><a class="logo" href="/">욱<span>컴퍼니</span></a><nav><a href="/margin">마진 계산기</a><a href="/hometown-tax-2026">고향사랑기부 2026</a><a href="/car-tax">자동차세 계산기</a><a href="/holiday-2027">2027 공휴일</a><a href="/yearend-tax">연말정산 계산기</a></nav></div></header>
+<div class="wrap"><section class="hero"><span class="eyebrow">모바일게임 · 확률형 아이템 · 기준일 2026-12-17</span><h1>확률표의 1%, <em>100번 뽑아도</em> 확정은 아닙니다</h1><p>등급 확률과 개별 확률, 픽업 비중, 천장 종류를 구분해야 숫자가 보입니다. 본인 게임 확률표의 개별 확률을 넣어 보세요.</p>
+<div class="answer"><b class="big">답 먼저: 1회 확률 1%를 100회 뽑아 적어도 1번 나올 확률은 63.40%입니다. 평균 100회는 보장이 아닙니다.</b><br><span class="sub">입력값은 저장·전송되지 않습니다. 이 기기 안에서만 계산합니다(즐겨찾기·최근 본 목록만 이 브라우저에 저장).</span></div>
+<div class="btns"><button class="btn btn-gold" id="ttsBtn" type="button">🔊 핵심만 듣기</button><button class="btn btn-ghost" id="shareBtn" type="button">공유하기</button><button class="btn btn-ghost" id="favBtn" type="button">☆ 즐겨찾기</button></div><p id="msg" role="status"></p></section>
+<nav class="chips" aria-label="검색 바로가기"><a class="chip" href="#today3">오늘 할 일 3가지</a><a class="chip" href="#tool">누적 확률 계산</a><a class="chip" href="#compare">착각 vs 실제</a><a class="chip" href="#official">공식 출처</a><a class="chip" href="#faq">FAQ 8개</a></nav>
+<section class="card" id="today3"><h2>오늘 할 일 딱 3가지</h2><ol><li><b>개별 확률 찾기</b> — 등급 확률이 아닌 원하는 아이템 한 개의 확률을 확률표에서 확인하기.</li><li><b>누적 확률 계산하기</b> — 아래 도구에 확률과 뽑을 횟수를 넣어 실패 확률까지 보기.</li><li><b>멈출 기준 정하기</b> — 천장까지 갈 재화가 있는지, 없으면 몇 회에서 멈출지 시작 전에 정하기.</li></ol></section>
+<section class="card" id="tool"><h2>누적 확률·천장 비용 계산기</h2><p class="sub">각 뽑기가 독립이고 확률이 일정하다는 가정(확률 상승 구간 없음)에서, 적어도 1번 나올 확률 = 1 − (1 − p)<sup>n</sup> 입니다. 천장이 원하는 아이템 확정인 경우에만 도달 시 100%로 계산합니다.</p>
+<div class="chips"><button class="chip preset" type="button" data-p="1,100,1000,0,0,none">예시 A · 1% × 100회</button><button class="chip preset" type="button" data-p="0.6,90,1000,90,0,target">예시 B · 0.6% · 90회 천장</button><button class="chip preset" type="button" data-p="0.5,100,1000,0,0,none">예시 C · 픽업 0.5% × 100회</button></div>
+<p class="sub">프리셋 확률·비용은 특정 게임의 실제 수치가 아닌 계산 예시입니다. 본인 게임 확률표의 개별 확률을 넣으세요.</p>
+<div class="grid"><div><label for="inP">원하는 아이템 1회 확률 p(%)</label><input type="number" id="inP" value="1" min="0" max="100" step="0.01">
+<label for="inN">뽑을 횟수 n(회)</label><input type="number" id="inN" value="100" min="0">
+<label for="inCost">1회 비용(원 또는 재화, 단위는 본인 기준)</label><input type="number" id="inCost" value="1000" min="0"></div>
+<div><label for="inPity">천장 횟수(회, 없으면 0)</label><input type="number" id="inPity" value="0" min="0">
+<label for="inAlready">이미 뽑은 횟수(천장 카운터)</label><input type="number" id="inAlready" value="0" min="0">
+<label for="inPityType">천장 종류</label><select id="inPityType"><option value="none">천장 없음·모름</option><option value="target">원하는 아이템 확정</option><option value="grade">등급만 확정(픽업 아님)</option></select></div></div>
+<div class="kpis"><div class="kpi"><small>적어도 1번 나올 확률</small><b id="kCum">-</b></div><div class="kpi"><small>평균 필요 횟수(1/p)</small><b id="kMean">-</b></div><div class="kpi"><small>n회 총비용</small><b id="kCost">-</b></div></div>
+<div class="result"><b id="rTitle">결과</b><div class="scroll"><table><thead><tr><th>뽑은 횟수</th><th>누적 확률</th><th>한 번도 안 나올 확률</th><th>비용</th></tr></thead><tbody id="rBody"></tbody></table></div><p id="rNote"></p></div>
+<button class="btn btn-green" id="copyResult" type="button">결과 복사하기</button></section>
+<section class="card" id="compare"><h2>흔한 착각 vs 실제 계산</h2>
+<figure class="svgbox"><svg viewBox="0 0 660 200" role="img" aria-label="1퍼센트 확률 누적 확률 막대" style="width:100%;height:auto"><title>1% 확률 누적 확률</title><text x="8" y="38" font-size="14" fill="#1e2a26">10회</text><rect x="90" y="20" width="44" height="24" rx="6" fill="#113c32"/><text x="144" y="38" font-size="14" font-weight="700" fill="#113c32">9.56%</text><text x="8" y="84" font-size="14" fill="#1e2a26">50회</text><rect x="90" y="66" width="182" height="24" rx="6" fill="#113c32"/><text x="282" y="84" font-size="14" font-weight="700" fill="#113c32">39.50%</text><text x="8" y="130" font-size="14" fill="#1e2a26">100회</text><rect x="90" y="112" width="292" height="24" rx="6" fill="#d9a441"/><text x="392" y="130" font-size="14" font-weight="700" fill="#113c32">63.40%</text><text x="8" y="176" font-size="14" fill="#1e2a26">200회</text><rect x="90" y="158" width="398" height="24" rx="6" fill="#113c32"/><text x="498" y="176" font-size="14" font-weight="700" fill="#113c32">86.60%</text></svg><figcaption>1회 확률 1%, 독립 시행 가정에서 공식 1−(1−p)<sup>n</sup>으로 검산한 값입니다.</figcaption></figure>
+<div class="scroll"><table><thead><tr><th>착각</th><th>실제</th><th>확인할 것</th></tr></thead><tbody>
+<tr><td>1%면 100번에 확정</td><td>100회 누적 63.40%, 약 36.6%는 한 번도 못 봄</td><td>천장 유무와 천장 종류</td></tr>
+<tr><td>평균 100회면 절반은 100회 안에 성공</td><td>절반이 성공하는 지점은 69회(50.02%)로 평균보다 앞</td><td>운 나쁜 쪽 꼬리가 길다는 점</td></tr>
+<tr><td>50번 실패했으니 이제 나올 때</td><td>확률 상승·천장이 없으면 다음 확률은 그대로</td><td>카운터·확률 상승 구간 유무</td></tr>
+<tr><td>SSR 1% = 원하는 캐릭터 1%</td><td>픽업 비중 50%면 개별 확률은 0.5%, 100회 누적 39.42%</td><td>등급 확률이 아닌 개별 확률표</td></tr>
+<tr><td>천장이 있으니 무조건 픽업 확정</td><td>등급 확정 천장과 픽업 확정 천장은 다름</td><td>픽업 실패 시 다음 확정 규칙</td></tr>
 </tbody></table></div>
-<p><small>* 절반이 성공하는 횟수는 누적 확률이 50%를 처음 넘는 횟수입니다. 평균(기댓값)보다 작을 수 있는데, 운이 나쁜 쪽 꼬리가 길기 때문입니다. 위 수치는 공식으로 직접 검산한 값이며 소수 둘째 자리까지 반올림했습니다.</small></p>
-<div class="grid">
-<article class="card"><h3>예시 1 · 1%를 100번 뽑으면?</h3><p>1−0.99<sup>100</sup>=63.40%. 즉 약 36.6%는 100번을 뽑아도 한 번도 못 봅니다. “평균 100회”는 보장이 아닙니다.</p></article>
-<article class="card"><h3>예시 2 · 픽업 비중을 곱하기</h3><p>SSR 확률 1%, SSR 중 픽업 비중 50%라면 픽업 캐릭터 1회 확률은 1%×50%=0.5%. 100회 누적은 39.42%입니다. 단, 픽업 실패 시 다음 확정 같은 보정 규칙이 있으면 이 계산보다 유리해집니다.</p></article>
-<article class="card"><h3>예시 3 · 천장이 있으면 상한이 생긴다</h3><p>예를 들어 90회 천장(90회째 SSR 확정)이고 기본 확률 0.6%라면, 천장 전에 SSR을 볼 확률은 89회까지 1−0.994<sup>89</sup>41.47% 수준이고, 늦어도 90회에는 확정입니다. 천장이 픽업 확정인지 등급 확정인지는 반드시 구분하세요.</p></article>
-</div>
-<p class="warn"><b>흔한 착각:</b> “50번 실패했으니 이제 나올 때가 됐다”는, 확률 상승·천장 규칙이 없는 한 틀립니다. 독립 시행에서는 과거 실패가 다음 확률을 올리지 않습니다. 카운터가 쌓이는 게임인지부터 확인하세요.</p>
-</section>
+<figure class="svgbox"><svg viewBox="0 0 660 220" role="img" aria-label="누적 확률 곡선 개념도" style="width:100%;height:auto"><title>누적 확률 곡선 개념도</title><line x1="60" y1="180" x2="620" y2="180" stroke="#5f6f68"/><line x1="60" y1="180" x2="60" y2="30" stroke="#5f6f68"/><path d="M60,180 C220,105 420,55 620,42" fill="none" stroke="#113c32" stroke-width="5"/><circle cx="340" cy="78" r="8" fill="#d9a441"/><text x="300" y="56" font-size="14" font-weight="700" fill="#113c32">100회 · 63.40% (p=1%)</text><text x="70" y="206" font-size="13" fill="#5f6f68">0회</text><text x="530" y="206" font-size="13" fill="#5f6f68">뽑은 횟수 →</text><text x="430" y="120" font-size="13" fill="#5f6f68">100%에 닿지 않고 완만해짐(천장 없을 때)</text></svg><figcaption>누적 확률 곡선 개념도 — 천장이 없으면 아무리 뽑아도 100%는 되지 않습니다.</figcaption></figure>
+<figure class="svgbox"><svg viewBox="0 0 660 126" role="img" aria-label="천장까지 비용 계산 순서" style="width:100%;height:auto"><title>천장까지 비용 계산 순서</title><rect x="8" y="24" width="148" height="78" rx="12" fill="#113c32"/><text x="82" y="58" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">1회 비용</text><text x="82" y="82" text-anchor="middle" font-size="12" fill="#d9a441">재화 단가 확인</text><text x="158" y="68" font-size="18" fill="#d9a441">×</text><rect x="171" y="24" width="148" height="78" rx="12" fill="#113c32"/><text x="245" y="58" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">남은 천장 횟수</text><text x="245" y="82" text-anchor="middle" font-size="12" fill="#d9a441">카운터 이월 확인</text><text x="321" y="68" font-size="18" fill="#d9a441">=</text><rect x="334" y="24" width="148" height="78" rx="12" fill="#113c32"/><text x="408" y="58" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">천장까지 최대 비용</text><text x="408" y="82" text-anchor="middle" font-size="12" fill="#d9a441">예: 160×90=14,400</text><text x="484" y="68" font-size="18" fill="#d9a441">›</text><rect x="497" y="24" width="148" height="78" rx="12" fill="#113c32"/><text x="571" y="58" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">멈출 기준 정하기</text><text x="571" y="82" text-anchor="middle" font-size="12" fill="#d9a441">시작 전에 결정</text></svg><figcaption>천장 비용은 1회 비용 × 남은 횟수입니다(160재화·90회는 계산 예시).</figcaption></figure></section>
+<section class="card" id="official"><h2>확률형 정보공개 제도 — 공식 출처</h2><ul>
+<li>문화체육관광부 정책브리핑(2024-03-22)에 따르면 2024년 3월 22일부터 「게임산업진흥에 관한 법률」 제33조 제2항과 시행령 제19조의2가 시행되어, 확률형 아이템의 종류와 확률정보를 원칙적으로 게임물과 인터넷 홈페이지 등에 이용자가 알아보기 쉽게 표시해야 합니다. <a href="https://m.korea.kr/news/policyNewsView.do?newsId=148927317&amp;pWise=mSub&amp;pWiseSub=I1" rel="noopener">원문 보기</a></li>
+<li>정책브리핑(2024-01-02): 캡슐형·강화형·합성형·컴플리트가챠·천장제도 등 유형별 표시사항, 백분율 표시와 검색 가능 제공, 표시의무 예외(일부 게임물, 연평균 매출액 1억 원 이하 중소기업 등). <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148924297" rel="noopener">원문 보기</a></li>
+<li>정책브리핑(2024-02-19): 유상 구매가 가능한 아이템이 대상이며 온전히 무상으로 얻은 아이템만은 제외됩니다. <a href="https://m.korea.kr/news/policyNewsView.do?newsId=148926013&amp;pWise=mSub&amp;pWiseSub=I1" rel="noopener">원문 보기</a></li>
+<li>위반 시 게임물관리위원회 시정요청, 문체부 시정 권고·시정명령을 거쳐, 시정명령 불이행 시 게임산업법 제45조에 따라 2년 이하 징역 또는 2,000만 원 이하 벌금에 처할 수 있다는 것이 2024년 시행 당시 문체부 안내입니다.</li>
+<li><b>미확인:</b> 2024년 시행 이후 법 개정 세부 내용, 특정 게임의 실제 확률·천장·카운터 이월 규칙, 재화의 원화 단가는 확인하지 못해 단정하지 않습니다. 누적 확률은 독립 시행·일정 확률 가정 아래 공식으로 검산한 예시입니다.</li></ul></section>
+<section class="card" id="checklist"><h2>체크 진행률</h2><div class="bar"><i id="barFill"></i></div><p id="progressMsg"></p><label class="check"><input type="checkbox" class="ck"><span>등급 확률이 아닌 원하는 아이템 개별 확률을 확인했다</span></label><label class="check"><input type="checkbox" class="ck"><span>픽업 비중과 픽업 실패 시 확정 규칙을 확인했다</span></label><label class="check"><input type="checkbox" class="ck"><span>천장 횟수와 카운터 이월 여부를 확인했다(게임별 미확인)</span></label><label class="check"><input type="checkbox" class="ck"><span>확률이 오르는 구간이 있는지 확인했다</span></label><label class="check"><input type="checkbox" class="ck"><span>천장까지 필요한 재화·비용 총량을 계산했다</span></label><label class="check"><input type="checkbox" class="ck"><span>누적 확률과 한 번도 안 나올 확률을 계산해 봤다</span></label><label class="check"><input type="checkbox" class="ck"><span>중간에 멈출 기준(횟수·금액)을 정했다</span></label><label class="check"><input type="checkbox" class="ck"><span>배너 종료일과 재화 만료 여부를 확인했다</span></label>
+<div class="btns"><button class="btn btn-green" id="copyCheck" type="button">남은 항목 복사</button><button class="btn btn-line" id="resetCheck" type="button">체크 초기화</button></div></section>
+<section class="card"><div class="note"><b>뽑기 전 한 번 더:</b> 확률표 화면과 현재 천장 카운터를 캡처해 두세요. 배너 종료 후 카운터 이월 여부를 모른 채 뽑는 것이 가장 비싼 실수입니다(이월 규칙은 게임별 미확인).</div></section>
+<section class="card" id="faq"><h2>자주 묻는 질문</h2><details><summary>1% 확률을 100번 뽑으면 왜 100%가 아닌가요?</summary><p>각 뽑기가 독립이라 실패 확률이 곱해지기 때문입니다. 한 번도 안 나올 확률은 0.99의 100제곱으로 약 36.60%이고, 적어도 1번 나올 확률은 63.40%입니다. 천장이 있어야 100%가 됩니다.</p></details><details><summary>평균 필요 횟수 100회는 무슨 뜻인가요?</summary><p>기댓값 1/p입니다. 아주 많은 사람이 반복했을 때의 평균일 뿐, 개인이 100회 안에 성공한다는 보장이 아닙니다. 절반이 성공하는 지점은 69회로 평균보다 앞인데, 운이 나쁜 쪽 꼬리가 길기 때문입니다.</p></details><details><summary>50번 실패했으면 다음 확률이 오르나요?</summary><p>확률 상승 구간이나 천장 카운터가 없는 한 오르지 않습니다. 독립 시행에서는 과거 실패가 다음 확률을 바꾸지 않습니다. 본인 게임에 카운터 규칙이 있는지는 확률표와 공지에서 확인하세요(게임별 미확인).</p></details><details><summary>픽업 확률은 어떻게 계산하나요?</summary><p>등급 확률에 픽업 비중을 곱합니다. 예를 들어 SSR 1% 중 픽업 비중이 50%면 개별 확률은 0.5%이고 100회 누적은 39.42%입니다. 픽업 실패 시 다음 확정 같은 보정 규칙이 있으면 실제는 이보다 유리해집니다.</p></details><details><summary>천장이 있으면 무조건 원하는 아이템을 얻나요?</summary><p>아닙니다. 등급만 확정하는 천장과 원하는 아이템까지 확정하는 천장이 다릅니다. 픽업 실패 시 다음 등급 확정에서 픽업이 보장되는지도 게임마다 다릅니다(미확인). 확률표의 천장 설명을 구분해 읽으세요.</p></details><details><summary>확률표는 어디서 볼 수 있나요?</summary><p>2024년 3월 22일 시행된 게임산업법 제33조 제2항 등에 따라, 원칙적으로 게임 안 구매·조회 화면과 공식 홈페이지 등에 확률정보를 알아보기 쉽게 표시해야 합니다. 못 찾으면 게임 내 확률 버튼과 공지부터 확인하세요. 예외 대상도 있어 세부 내용은 공식 출처 절을 보세요.</p></details><details><summary>천장까지 비용은 어떻게 계산하나요?</summary><p>1회 비용에 천장까지 남은 횟수를 곱합니다. 예를 들어 1회 160재화, 천장 90회면 최대 14,400재화입니다(계산 예시). 재화를 원으로 환산할 때는 결제 금액을 받은 재화 수로 나누되, 보너스 포함 여부를 구분하세요. 특정 게임 단가는 미확인입니다.</p></details><details><summary>이 계산기가 실제 게임 결과와 다를 수 있나요?</summary><p>그럴 수 있습니다. 이 도구는 확률이 일정하고 각 뽑기가 독립이라는 가정입니다. 확률 상승 구간, 픽업 확정 규칙, 카운터 이월이 있으면 결과가 달라집니다. 본인 게임 규칙을 확인한 뒤 가정과 맞는 부분만 쓰세요.</p></details></section>
+<section class="card"><h2>함께 보면 좋은 욱컴퍼니 도구</h2><p class="links"><a href="/margin">마진 계산기</a><a href="/hometown-tax-2026">고향사랑기부 2026</a><a href="/car-tax">자동차세 계산기</a><a href="/holiday-2027">2027 공휴일</a><a href="/yearend-tax">연말정산 계산기</a></p></section>
+<footer>욱컴퍼니 · 기준일 2026-12-17. 일반 정보이며, 특정 쇼핑몰·게임의 정책과 조건은 각 공식 안내를 우선하세요. <a href="/about">소개</a> · <a href="/privacy">개인정보처리방침</a><p id="recent"></p></footer></div>
+<script>const $=id=>document.getElementById(id);
+try{const r=JSON.parse(localStorage.getItem('uk-recent')||'[]').filter(x=>x.u!==location.pathname);r.unshift({u:location.pathname,t:document.title});localStorage.setItem('uk-recent',JSON.stringify(r.slice(0,5)));const o=r.slice(1,4);if(o.length)$('recent').innerHTML='최근 본 도구: '+o.map(x=>'<a href="'+x.u+'">'+x.t.split('—')[0]+'</a>').join(' · ');}catch(e){}
+$('favBtn').onclick=()=>{try{const f=JSON.parse(localStorage.getItem('uk-fav')||'[]');const i=f.indexOf(location.pathname);if(i>=0){f.splice(i,1);$('msg').textContent='즐겨찾기에서 뺐습니다.';$('favBtn').textContent='☆ 즐겨찾기';}else{f.push(location.pathname);$('msg').textContent='즐겨찾기에 넣었습니다.';$('favBtn').textContent='★ 즐겨찾기됨';}localStorage.setItem('uk-fav',JSON.stringify(f));}catch(e){$('msg').textContent='이 브라우저에서는 즐겨찾기를 저장할 수 없습니다.';}};
+try{if(JSON.parse(localStorage.getItem('uk-fav')||'[]').includes(location.pathname))$('favBtn').textContent='★ 즐겨찾기됨';}catch(e){}
+$('shareBtn').onclick=async()=>{const d={title:document.title,text:document.querySelector('meta[name=description]').content,url:location.href};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.title+' '+d.url);$('msg').textContent='링크를 복사했습니다.';}}catch(e){}};
+$('ttsBtn').onclick=()=>{if(!('speechSynthesis' in window)){$('msg').textContent='이 브라우저는 음성 읽기를 지원하지 않습니다.';return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(document.querySelector('.answer .big').textContent+' '+document.querySelector('#today3').textContent);u.lang='ko-KR';speechSynthesis.speak(u);};
+function copyText(t,el){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>el.textContent='복사했습니다. 메모장·메신저에 붙여넣으세요.').catch(()=>el.textContent='복사에 실패했습니다.');else el.textContent='이 브라우저는 복사를 지원하지 않습니다.';}
+function wireCheck(){const boxes=[...document.querySelectorAll('.ck')];const upd=()=>{const done=boxes.filter(b=>b.checked).length;const pct=boxes.length?Math.round(done/boxes.length*100):0;$('barFill').style.width=pct+'%';$('progressMsg').textContent=done+'/'+boxes.length+' 완료 ('+pct+'%)'+(pct===100?' — 전부 확인했습니다.':' — 남은 항목부터 하나씩 지워 보세요.');};boxes.forEach(b=>b.onchange=upd);upd();
+$('copyCheck').onclick=()=>{const left=boxes.filter(b=>!b.checked).map(b=>'- '+b.nextElementSibling.textContent.trim());copyText(left.length?('남은 항목\n'+left.join('\n')):'체크리스트 전부 완료',$('progressMsg'));};
+$('resetCheck').onclick=()=>{boxes.forEach(b=>b.checked=false);upd();};}
+const num=id=>{const v=Number($(id).value);return isNaN(v)||v<0?0:v;};
+const fmtN=n=>Math.round(n).toLocaleString('ko-KR');
+let lastText='';
+function calc(){const pPct=Math.min(100,num('inP'));const p=pPct/100;const n=Math.floor(num('inN'));const cost=num('inCost');
+const pity=Math.floor(num('inPity'));const already=Math.floor(num('inAlready'));const ptype=$('inPityType').value;
+const cumRaw=p>0?1-Math.pow(1-p,n):0;
+const reachPity=pity>0&&(already+n)>=pity;
+const cum=(ptype==='target'&&reachPity)?1:cumRaw;
+$('kCum').textContent=(cum*100).toFixed(2)+'%';
+$('kMean').textContent=p>0?fmtN(Math.ceil(1/p))+'회':'-';
+$('kCost').textContent=fmtN(n*cost);
+const points=[10,50,100,200];if(pity>0&&!points.includes(pity))points.push(pity);if(n>0&&!points.includes(n))points.push(n);
+points.sort((a,b)=>a-b);
+$('rBody').innerHTML=points.map(m=>{let c=p>0?1-Math.pow(1-p,m):0;if(ptype==='target'&&pity>0&&(already+m)>=pity)c=1;
+return '<tr><td>'+m+'회</td><td><b>'+(c*100).toFixed(2)+'%</b></td><td>'+((1-c)*100).toFixed(2)+'%</td><td>'+fmtN(m*cost)+'</td></tr>';}).join('');
+let note='';
+if(p<=0)note='확률 p를 0보다 크게 넣어 주세요. 등급 확률이 아닌 원하는 아이템 개별 확률입니다.';
+else{const half=Math.ceil(Math.log(0.5)/Math.log(1-p));
+note='평균 필요 횟수는 약 '+fmtN(1/p)+'회(기댓값)지만 보장이 아닙니다. 절반이 성공하는 지점은 '+half+'회입니다. '+n+'회를 뽑아도 한 번도 안 나올 확률은 '+((1-cum)*100).toFixed(2)+'%입니다.';
+if(pity>0){const left=Math.max(pity-already,0);note+=' 천장까지 남은 횟수는 '+left+'회, 그 비용은 '+fmtN(left*cost)+'입니다.';
+if(ptype==='grade')note+=' 단, 등급만 확정하는 천장이라 원하는 아이템 확률은 100%가 되지 않습니다.';
+if(ptype==='none')note+=' 천장 종류를 모르면 확정으로 계산하지 않았습니다. 확률표에서 확인하세요(미확인).';
+if(ptype==='target'&&reachPity)note+=' 입력한 횟수 안에 원하는 아이템 확정 천장에 도달합니다.';}}
+$('rTitle').textContent='결과 — p '+pPct+'%, '+n+'회 누적 '+(cum*100).toFixed(2)+'%';
+$('rNote').textContent=note;
+lastText='[욱컴퍼니 가챠 누적 확률] p '+pPct+'% × '+n+'회 = '+(cum*100).toFixed(2)+'% / 평균 '+(p>0?fmtN(1/p):'-')+'회 / '+n+'회 비용 '+fmtN(n*cost)+'\n'+note;}
+['inP','inN','inCost','inPity','inAlready','inPityType'].forEach(id=>$(id).addEventListener('input',calc));
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const a=b.dataset.p.split(',');['inP','inN','inCost','inPity','inAlready','inPityType'].forEach((id,i)=>$(id).value=a[i]);calc();});
+$('copyResult').onclick=()=>copyText(lastText,$('rNote'));calc();
 
-<section>
-<h2>뽑기 전 비용으로 환산하기</h2>
-<p class="sub">재화 단가를 원으로 바꿔 보면 판단이 쉬워집니다. 아래는 특정 게임 가격이 아닌 계산 예시입니다.</p>
-<div class="tablebox"><table>
-<thead><tr><th>예시 조건</th><th>계산</th><th>결과</th></tr></thead>
-<tbody>
-<tr><td>1회 160재화, 천장 90회</td><td>160 × 90</td><td>천장까지 최대 14,400재화</td></tr>
-<tr><td>픽업 확정까지 천장 2번이 필요한 구조</td><td>14,400 × 2</td><td>최대 28,800재화</td></tr>
-<tr><td>재화 1개당 실제 결제 단가</td><td>결제 금액 ÷ 받은 재화 수 (보너스 포함 여부 구분)</td><td>게임·패키지마다 달라 <span class="badge unknown">미확인</span> — 본인 결제 화면으로 계산</td></tr>
-</tbody></table></div>
-<p class="note"><b>실전 팁:</b> 시작 전에 “천장까지 갈 재화가 있는가, 없으면 중간에 멈출 기준은 무엇인가”를 정하세요. 천장 카운터 이월 여부를 모른 채 배너 종료 직전에 뽑는 것이 가장 비싼 실수입니다.</p>
-</section>
-
-<section class="check" id="checklist">
-<h2>뽑기 전 체크리스트</h2>
-<p class="sub">지금 뽑으려는 배너 기준으로 눌러 보세요. 진행률은 이 기기에서만 계산되며 저장·전송되지 않습니다.</p>
-<p id="score" aria-live="polite">0 / 10 (0%)</p><p><progress id="bar" value="0" max="10"></progress></p>
-<h3>확률표 확인</h3><div class="checks">
-<label><input type="checkbox"> 등급 확률이 아닌 원하는 아이템 개별 확률을 확인했다</label>
-<label><input type="checkbox"> 픽업 비중과 픽업 실패 시 확정 규칙을 확인했다</label>
-<label><input type="checkbox"> 천장 횟수와 카운터 이월 여부를 확인했다</label>
-<label><input type="checkbox"> 확률이 오르는 구간이 있는지 확인했다</label>
-</div>
-<h3>비용·계획</h3><div class="checks">
-<label><input type="checkbox"> 천장까지 필요한 재화 총량을 계산했다</label>
-<label><input type="checkbox"> 누적 확률(적어도 1번 나올 확률)을 계산해 봤다</label>
-<label><input type="checkbox"> 중간에 멈출 기준(횟수·금액)을 정했다</label>
-<label><input type="checkbox"> 배너 종료일과 재화 만료 여부를 확인했다</label>
-</div>
-<h3>기록</h3><div class="checks">
-<label><input type="checkbox"> 확률표 화면을 캡처해 두었다</label>
-<label><input type="checkbox"> 뽑은 횟수(천장 카운터)를 기록해 두었다</label>
-</div>
-<p><button type="button" class="btn" id="reset">체크 초기화</button></p>
-</section>
-
-<section>
-<h2>출처와 미확인 항목</h2>
-<div class="card"><ul>
-<li>정책브리핑(korea.kr), 「확률형 아이템 정보 22일부터 공개…위반 시 시정조치」(2024-03-22) — 게임산업법 제33조 제2항·시행령 제19조의2 시행, 표시 방법, 시정 절차와 벌칙. <a href="https://m.korea.kr/news/policyNewsView.do?newsId=148927317&pWise=mSub&pWiseSub=I1" rel="noopener">원문 보기</a></li>
-<li>정책브리핑(korea.kr), 「게임 확률형 아이템 정보, 3월 22일부터 투명하게 공개된다」(2024-01-02) — 유형(캡슐형·강화형·합성형·컴플리트가챠·천장제도), 표시의무 예외, 백분율 표시와 검색 가능 제공. <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148924297" rel="noopener">원문 보기</a></li>
-<li>정책브리핑(korea.kr), 「3월부터 확률형 아이템 정보 공개 의무화…해설서 나왔다」(2024-02-19) — 유상 구매 가능 아이템이 대상, 무상 전용 제외, 유형별 표시사항. <a href="https://m.korea.kr/news/policyNewsView.do?newsId=148926013&pWise=mSub&pWiseSub=I1" rel="noopener">원문 보기</a></li>
-</ul>
-<p><b>미확인:</b> 2024년 시행 이후 법 개정 세부 내용, 특정 게임의 실제 확률·천장·이월 규칙, 재화의 원화 단가는 확인하지 못해 단정하지 않았습니다. 누적 확률 수치는 본문의 가정(독립 시행·일정 확률) 아래 공식으로 검산한 예시입니다.</p></div>
-</section>
-
-<section aria-labelledby="more">
-<h2 id="more">욱컴퍼니 다른 글·도구</h2>
-<p class="sub">같은 모바일게임 분야 글과 함께 보면 좋습니다.</p>
-<div class="links">
-<a href="https://uk-margin-calc.pages.dev/mobile-game"><b>현재 모바일게임 현황</b><br><small>장르별 트렌드와 무과금·소과금 선택 가이드</small></a>
-<a href="https://uk-margin-calc.pages.dev/game-account-security"><b>모바일게임 계정 보안 체크리스트</b><br><small>연동·2단계 인증·피싱·계정거래 사기 예방</small></a>
-<a href="https://uk-margin-calc.pages.dev/game-gacha-probability"><b>확률형 아이템 확률표 읽는 법</b><br><small>천장·픽업·누적 확률 계산 예시</small></a>
-<a href="https://uk-margin-calc.pages.dev/game-storage-cleanup"><b>모바일게임 용량·캐시 정리</b><br><small>데이터 삭제 주의와 계정 연동 체크리스트</small></a>
-<a href="https://uk-margin-calc.pages.dev/"><b>스마트스토어·쿠팡 마진 계산기</b><br><small>수수료와 배송비를 반영한 실제 마진 계산</small></a>
-<a href="https://uk-margin-calc.pages.dev/about"><b>욱컴퍼니 소개</b><br><small>사이트 운영 정보</small></a>
-</div>
-</section>
-</main>
-<footer><div class="wrap">
-<p><b>욱컴퍼니</b> · 이 페이지는 정보 제공용이며 특정 게임의 확률·복구·환불 결과를 보장하지 않습니다. 최신 조건은 각 게임 공식 공지와 약관에서 확인하세요.</p>
-<p><a href="https://uk-margin-calc.pages.dev/">홈으로</a> · <a href="https://uk-margin-calc.pages.dev/privacy">개인정보처리방침</a> · 최종 정리 2026-12-17</p>
-</div></footer>
-<script>
-const boxes=[...document.querySelectorAll('.checks input')];
-const bar=document.getElementById('bar'),score=document.getElementById('score');
-function update(){const n=boxes.filter(b=>b.checked).length,total=boxes.length;const pct=total?Math.round(n/total*100):0;bar.max=total;bar.value=n;boxes.forEach(b=>b.closest('label').classList.toggle('done',b.checked));const msg=n===total?'완료입니다.':n>total/2?'거의 다 왔습니다. 남은 항목을 마저 확인하세요.':n>0?'시작이 좋습니다. 위에서부터 채워 보세요.':'아직 체크 전입니다.';score.textContent=n+' / '+total+' ('+pct+'%) — '+msg;}
-boxes.forEach(b=>b.addEventListener('change',update));
-document.getElementById('reset').addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);update();});
-update();
-</script>
-</body>
-</html>
+wireCheck();
+</script></body></html>
