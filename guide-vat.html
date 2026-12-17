@@ -1,91 +1,81 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>초보 셀러 부가가치세 가이드 — 일반과세자 vs 간이과세자, 연 4,800만 원 면제 | 욱컴퍼니 셀러 도구</title>
-<meta name="description" content="판매가에 포함된 부가가치세 구조, 일반과세자(매출세액−매입세액)와 간이과세자(부가가치율×10%) 계산 방식, 해당 과세기간 공급대가 4,800만 원 미만 납부면제 기준을 정리했습니다.">
-<style>
-  :root{--ink:#1a1d21;--sub:#5b6470;--line:#e3e7ec;--bg:#f6f8fa;--card:#fff;--accent:#0b6e4f;--accent-bg:#e7f4ee}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
-  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
-  nav.top{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-  nav.top a{font-size:.88rem;color:var(--sub);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px}
-  nav.top a:hover{color:var(--accent);border-color:var(--accent)}
-  nav.top a.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
-  h1{font-size:1.55rem;line-height:1.35;margin:12px 0 6px}
-  .lead{color:var(--sub);margin:0 0 20px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
-  .card h2{font-size:1.1rem;margin:24px 0 10px}
-  .card h2:first-child{margin-top:0}
-  .card p{margin:0 0 12px}
-  .card p:last-child{margin-bottom:0}
-  .cta{display:block;background:var(--accent-bg);border:1px solid #bfe0d1;border-radius:14px;padding:16px 20px;text-decoration:none;color:var(--ink);margin-bottom:16px}
-  .cta b{color:var(--accent)}
-  .note{font-size:.85rem;color:var(--sub)}
-  footer{font-size:.82rem;color:var(--sub);margin-top:24px}
-  footer nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-  footer nav a{color:var(--sub);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 11px}
-  ol,ul{padding-left:20px}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <nav class="top">
-    <a href="/">마진 계산기</a>
-    <a href="/vat">부가세 계산기</a>
-    <a href="/salary">연봉 실수령액</a>
-    <a href="/guide-smartstore">스마트스토어 수수료 가이드</a>
-    <a href="/guide-coupang">쿠팡 수수료 가이드</a>
-    <a href="/guide-vat" class="on">부가세 가이드</a>
-    <a href="/guide-rocket">로켓그로스 가이드</a>
-    <a href="/guide-start">사업자등록 가이드</a>
-  </nav>
-
-  <h1>초보 셀러 부가가치세 가이드 — 일반과세자 vs 간이과세자, 연 4,800만 원 면제</h1>
-  <p class="lead">판매가에는 이미 부가세가 들어 있습니다. 일반과세자와 간이과세자의 계산 방식과 납부면제 기준을 미리 알아 두면 마진 관리가 훨씬 수월해집니다.</p>
-
-  <div class="card">
-    <h2>1. 판매가에 숨은 부가가치세의 구조</h2>
-    <p>고객에게 물건을 팔 때 정한 판매가에는 이미 부가가치세가 포함되어 있습니다. 부가세가 포함된 총 금액에서 실제 물건 값인 '공급가액'과 세금인 '세액'을 분리해야 정확한 회계 정리가 가능합니다.</p>
-    <p>나누는 방법은 간단합니다. 부가세 포함 총 금액을 11로 나누면 그것이 세액이 되고, 나머지(11분의 10)가 공급가액이 됩니다. 마진 계산은 이 구조를 알고 봐야 판매금액 전체를 순수익으로 착각하는 실수를 피할 수 있습니다.</p>
-
-    <h2>2. 일반과세자와 간이과세자의 계산 방식</h2>
-    <p>일반과세자는 물건을 팔 때 거둔 매출세액(매출의 10%)에서, 매입·배송비·광고비 등을 지출할 때 부담한 매입세액을 빼서 납부할 세금을 계산합니다. 매입세액이 매출세액보다 크면 오히려 세금을 돌려받는 환급 구조가 적용됩니다.</p>
-    <p>간이과세자는 매출에 업종별 부가가치율을 곱한 뒤 10%를 적용해 세금을 산출합니다. 전자상거래 소매업과 일반 소매업의 부가가치율은 15%로, 이를 적용하면 매출 대비 실효 세율은 약 1.5% 수준이 됩니다.</p>
-
-    <h2>3. 연 4,800만 원 미만 납부면제 기준</h2>
-    <p>간이과세자 중 해당 과세기간의 공급대가(부가세 포함 매출 합계)가 4,800만 원 미만인 사업자는 부가가치세 납부의무가 면제되어 낼 부가가치세가 0원이 됩니다. 납부면제는 직전 연도가 아니라 해당 과세기간의 공급대가로 판정하며, 신규 개업이나 휴업·폐업이 있던 해는 12개월로 환산해 따집니다. 소규모 신규 셀러에게 실질적인 혜택이니 자기 매출 규모와 함께 확인해 둘 만합니다.</p>
-    <p>다만 납부가 면제되어도 신고 의무는 그대로 남습니다. 또 세금계산서 발급 의무는 이와 별개로 직전 연도 공급대가 4,800만 원 이상인지로 갈리므로, 두 기준을 혼동하지 않도록 주의하세요.</p>
-    <p>이 기준은 매출 산정 방식이나 면제 적용 여부에 예외와 변동이 있을 수 있습니다. 본인이 납부면제 대상인지는 단정하지 말고, 반드시 사업장 관할 세무서나 국세청 안내를 통해 확인해야 합니다.</p>
-
-    <h2>4. 신고와 납부, 정확한 확인</h2>
-    <p>부가가치세 신고와 납부는 국세청 홈택스를 직접 이용하거나 세무대리인을 통해 처리할 수 있습니다. 세액공제나 감면 등은 개별 사업자의 상황에 따라 다르게 적용될 수 있으므로, 임의로 계산하기보다는 세무 전문가의 도움을 받는 것이 안전합니다.</p>
-    <p>자신이 간이과세자에 해당하는지, 적용받는 업종별 부가가치율이 얼마인지, 납부면제 기준에 부합하는지는 사업장 관할 세무서에서 공식적으로 확인하는 것이 가장 확실합니다.</p>
-
-    <h2>정리</h2>
-    <p>부가가치세는 ① 부가세 포함 금액 ÷ 11 = 세액이라는 기본 구조, ② 일반과세자(매출세액 − 매입세액)와 간이과세자(부가가치율 × 10%)의 차이, ③ 해당 과세기간 공급대가 4,800만 원 미만 납부면제 세 가지만 먼저 이해해도 마진 관리가 수월해집니다. 세무 사항은 반드시 국세청 홈택스와 관할 세무서를 통해 본인 상황에 맞춰 확인하시기 바랍니다.</p>
-  </div>
-
-  <a class="cta" href="/">→ <b>마진 계산기</b>에서 수수료·부가세를 넣어 건당 예상 순수익 확인하기</a>
-  <a class="cta" href="/vat">→ <b>부가세·간이과세 비교 계산기</b>에서 일반과세자와 간이과세자의 부가세 나란히 비교하기</a>
-
-  <footer>
-    <nav>
-      <a href="/">마진 계산기</a>
-      <a href="/vat">부가세 계산기</a>
-      <a href="/salary">연봉 실수령액</a>
-      <a href="/guide-smartstore">스마트스토어 수수료 가이드</a>
-      <a href="/guide-coupang">쿠팡 수수료 가이드</a>
-      <a href="/guide-vat">부가세 가이드</a>
-      <a href="/guide-rocket">로켓그로스 가이드</a>
-      <a href="/guide-start">사업자등록 가이드</a>
-      <a href="/about">소개</a>
-      <a href="/privacy">개인정보처리방침</a>
-    </nav>
-    <p>※ 본문 기준은 2026년 12월 작성 시점의 공개 자료를 기준으로 하며, 국세청 안내가 원기준입니다.</p>
-  </footer>
-</div>
-</body>
-</html>
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>부가세 확정신고 가이드 2027 — 1월 25일 마감, 간이 1억400만·납부면제 4,800만</title><meta name="description" content="2027년 1월 25일 부가세 확정신고 마감, 간이과세 1억 400만 원 미만·납부면제 4,800만 원·소매 부가가치율 15% 실효 1.5%를 미니 계산기로 비교합니다."><link rel="canonical" href="https://uk-margin-calc.pages.dev/guide-vat">
+<meta property="og:title" content="부가세 확정신고 가이드 2027 — 1월 25일 마감, 간이 1억400만·납부면제 4,800만"><meta property="og:description" content="2027년 1월 25일 부가세 확정신고 마감, 간이과세 1억 400만 원 미만·납부면제 4,800만 원·소매 부가가치율 15% 실효 1.5%를 미니 계산기로 비교합니다."><meta property="og:type" content="article"><meta property="og:url" content="https://uk-margin-calc.pages.dev/guide-vat"><meta property="og:image" content="https://uk-margin-calc.pages.dev/og-default.png"><meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="욱컴퍼니"><meta name="twitter:card" content="summary_large_image"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#0f3d2e">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M7M55C7SWH"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-M7M55C7SWH');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1646680746582409" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "부가세 확정신고 가이드 2027 — 1월 25일 마감, 간이 1억400만·납부면제 4,800만", "description": "2027년 1월 25일 부가세 확정신고 마감, 간이과세 1억 400만 원 미만·납부면제 4,800만 원·소매 부가가치율 15% 실효 1.5%를 미니 계산기로 비교합니다.", "url": "https://uk-margin-calc.pages.dev/guide-vat", "inLanguage": "ko-KR", "author": {"@type": "Organization", "name": "욱컴퍼니"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://uk-margin-calc.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "부가세 확정신고 가이드 2027 — 1월 25일 마감, 간이 1억400만·납부면제 4,800만", "item": "https://uk-margin-calc.pages.dev/guide-vat"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "부가세 확정신고는 언제까지인가요?", "acceptedAnswer": {"@type": "Answer", "text": "개인사업자 2026년 2기 확정신고·납부는 2027년 1월 25일까지입니다. 간이과세자는 1년치 신고도 같은 기한입니다."}}, {"@type": "Question", "name": "간이과세 기준은 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "직전 연도 공급대가 1억 400만 원 미만이면 간이과세 적용 대상입니다. 배제업종 등 예외는 확인이 필요합니다."}}, {"@type": "Question", "name": "4,800만 원 미만이면 신고도 안 해도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. 납부만 면제되고 신고 의무는 남습니다."}}, {"@type": "Question", "name": "간이 소매 부가가치율은 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "소매업 15%로, 공급대가 기준 실효세율은 1.5%입니다. 매입액 0.5% 공제가 별도로 적용될 수 있습니다."}}, {"@type": "Question", "name": "일반과세자가 유리한 경우는 언제인가요?", "acceptedAnswer": {"@type": "Answer", "text": "매입·설비투자가 커 매입세액공제·환급이 클 때 유리할 수 있습니다. 계산기로 비교하세요."}}, {"@type": "Question", "name": "세금계산서 발급 기준도 4,800만 원인가요?", "acceptedAnswer": {"@type": "Answer", "text": "직전 연도 공급대가 4,800만 원 이상 간이는 세금계산서 발급 의무가 생길 수 있습니다. 납부면제 기준과 시점이 다릅니다."}}, {"@type": "Question", "name": "신규 사업자도 간이가 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "예상 공급대가 기준 신청 가능하나 배제업종·지역 등 예외가 있어 세무서 확인이 필요합니다. 미확인 항목은 본문에 표기했습니다."}}]}]}</script><style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,Pretendard,'Malgun Gothic',sans-serif;color:#17211c;background:#f4f6f3;line-height:1.7}
+.tabs{position:sticky;top:0;z-index:50;display:flex;gap:6px;overflow-x:auto;padding:8px;background:#0f3d2e;scrollbar-width:none}.tabs a{flex:0 0 auto;color:#f3e3c2;text-decoration:none;font-weight:700;font-size:.9rem;padding:8px 13px;border:1px solid rgba(201,162,75,.6);border-radius:999px}.tabs a[aria-current]{background:#c9a24b;color:#0f3d2e}
+.wrap{max-width:920px;margin:0 auto;padding:20px 16px 56px}h1{font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.3;letter-spacing:-.02em;margin:14px 0 8px}.lead{color:#5b665f;margin:0 0 16px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;font-size:.82rem}.meta span{background:#fff;border:1px solid #e3ddcf;border-radius:999px;padding:4px 11px}.meta b{color:#0f3d2e}
+.answer{background:#0f3d2e;color:#fff;border-radius:18px;padding:20px 22px;margin:16px 0}.answer b{color:#f3d98b}.answer p{margin:6px 0}
+.card{background:#fff;border:1px solid #e3ddcf;border-radius:16px;padding:20px;margin:16px 0;overflow-x:auto}.card h2{margin:0 0 12px;font-size:1.22rem;border-left:5px solid #c9a24b;padding-left:12px}
+table{width:100%;border-collapse:collapse;font-size:.94rem;white-space:nowrap}th,td{padding:10px;border-bottom:1px solid #e3ddcf;text-align:right}th:first-child,td:first-child{text-align:left}thead th{background:#0f3d2e;color:#fff}tbody tr:nth-child(even){background:#f7f3e8}
+.btn{cursor:pointer;border:0;border-radius:999px;padding:10px 16px;background:#c9a24b;color:#0f3d2e;font-weight:800;margin:4px 6px 4px 0}.btn.alt{background:#fff;border:1px solid #0f3d2e;color:#0f3d2e}
+input[type=range]{width:100%;accent-color:#0f3d2e}input[type=number],select{width:100%;padding:12px;border:1.5px solid #e3ddcf;border-radius:12px;font-size:1rem}label{font-weight:700;font-size:.92rem;display:block;margin:14px 0 6px}
+.result{background:linear-gradient(160deg,#0f3d2e,#1d6a50);color:#fff;border-radius:18px;padding:22px;margin-top:16px}.result .net{font-size:2rem;font-weight:900;color:#f3d98b}
+.check{list-style:none;padding:0}.check li{padding:10px 12px;border:1px solid #e3ddcf;border-radius:12px;margin:8px 0;background:#fffdf6}.check label{display:flex;gap:10px;cursor:pointer;margin:0;font-weight:400}.check input{width:20px;height:20px;accent-color:#0f3d2e}
+.prog{height:10px;background:#eee5cf;border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:#0f3d2e;transition:.25s}
+details{background:#fff;border:1px solid #e3ddcf;border-radius:14px;padding:14px 18px;margin:9px 0}summary{font-weight:800;cursor:pointer}
+.rel{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.rel a{display:block;background:#fff;border:1px solid #e3ddcf;border-top:4px solid #c9a24b;border-radius:14px;padding:14px;text-decoration:none;color:#17211c}.rel b{display:block;color:#0f3d2e}.rel span{font-size:.9rem;color:#5b665f}
+.src{font-size:.88rem;color:#5b665f;word-break:break-all}.note{font-size:.9rem;color:#5b665f}footer{font-size:.85rem;color:#5b665f;margin-top:24px}
+@media print{.tabs,.btn{display:none}}</style></head><body><nav class="tabs" aria-label="핵심 도구"><a href="/margin">마진 계산기</a><a href="/hometown-tax-2026">고향사랑기부</a><a href="/car-tax">자동차세 연납</a><a href="/holiday-2027">2027 공휴일</a><a href="/yearend-tax">연말정산 환급</a></nav><div class="wrap">
+<div class="meta"><span><b>마감</b> 2027-01-25</span><span>기준일 2026-12-17</span><span>입력값 미저장</span></div>
+<h1>부가세 확정신고 가이드 — 2027년 1월 25일, 간이면 얼마 낼까?</h1>
+<p class="lead">답부터: 개인사업자 확정신고·납부는 <b>2027년 1월 25일</b>까지. 간이 소매는 공급대가의 <b>1.5%</b>가 출발점, 4,800만 원 미만은 납부면제(신고는 필수)입니다.</p>
+<div class="answer"><p><b>3줄 결론</b></p><p>① 간이 기준: 직전 연도 공급대가 <b>1억 400만 원 미만</b> ② 납부면제: 해당 과세기간 공급대가 <b>4,800만 원 미만</b> ③ 간이 소매: 부가가치율 <b>15%</b> × 10% = 실효 <b>1.5%</b>, 매입액 <b>0.5%</b> 공제</p></div>
+<div><button class="btn" onclick="fav()">즐겨찾기</button><button class="btn alt" onclick="sharePage()">공유하기</button><button class="btn alt" onclick="copyResult()">결과 복사</button><button class="btn alt" onclick="window.print()">인쇄</button></div>
+<script>
+function fav(){try{localStorage.setItem('uk-fav-'+location.pathname,'1');alert('즐겨찾기에 저장했어요. 브라우저 북마크는 Ctrl+D를 눌러주세요.')}catch(e){alert('Ctrl+D로 북마크하세요.')}}
+function sharePage(){if(navigator.share){navigator.share({title:document.title,url:location.href})}else{navigator.clipboard.writeText(location.href);alert('링크를 복사했어요.')}}
+function copyResult(){var t=document.getElementById('resultBox').innerText;navigator.clipboard.writeText(t+'\n'+location.href);alert('결과를 복사했어요.')}
+function prog(box,bar,txt){var c=document.querySelectorAll('#'+box+' input[type=checkbox]');var d=[...c].filter(x=>x.checked).length;document.getElementById(bar).style.width=(c.length?d/c.length*100:0)+'%';document.getElementById(txt).textContent=d+'/'+c.length+' 완료';}
+</script>
+<div class="card"><h2>미니 계산기 — 일반 vs 간이(소매) 비교</h2>
+<label>연 공급대가(부가세 포함 매출, 만원) <span id="salesLab">6,000만원</span></label>
+<input type="range" id="sales" min="1000" max="14000" step="100" value="6000">
+<label>연 매입액(세금계산서·카드 등, 만원)</label><input type="number" id="buy" value="3000" min="0">
+<div><button class="btn" onclick="preset(4000,2000)">4,000만 예시</button><button class="btn" onclick="preset(6000,3000)">6,000만 예시</button><button class="btn" onclick="preset(10000,7000)">1억 예시</button></div>
+<div class="result" id="resultBox"><div>간이(소매) 예상 납부액</div><div class="net" id="net">-</div><div id="sub">-</div></div>
+<p class="note">일반과세 추정 = 공급대가÷11 − 매입액÷11(매입 부가세 포함 가정). 간이 = 공급대가×1.5% − 매입액×0.5%(0 미만이면 0). 4,800만 미만이면 간이 납부 0원. 실제 신고는 홈택스·세무대리인 기준입니다.</p></div>
+<div class="card"><h2>한눈에 보는 기준표</h2>
+<svg viewBox="0 0 720 170" width="100%" role="img" aria-label="공급대가 구간별 간이 납부 구간" style="background:#faf7ef;border-radius:14px">
+<rect x="16" y="50" width="240" height="34" rx="17" fill="#1d6a50"/><rect x="256" y="50" width="280" height="34" rx="17" fill="#c9a24b"/><rect x="536" y="50" width="168" height="34" rx="17" fill="#7a1d14"/>
+<text x="30" y="72" fill="#fff" font-weight="700">4,800만 미만 납부면제</text><text x="290" y="72" font-weight="700">4,800만~1억400만 간이</text><text x="560" y="72" fill="#fff" font-weight="700">1억400만↑ 일반</text>
+<text x="16" y="28" font-weight="700">공급대가 구간 — 신고 의무는 모든 구간에 남습니다</text>
+<text x="16" y="125">소매 간이: 공급대가 6,000만 × 1.5% = 90만 원 − 매입 3,000만 × 0.5% = 15만 원 → 75만 원</text>
+<text x="16" y="150">일반 추정: 6,000만÷11 − 3,000만÷11 = 약 272만 7,273원 (매입 구조에 따라 환급 가능)</text></svg>
+<table><thead><tr><th>구분</th><th>일반과세</th><th>간이과세(소매)</th></tr></thead><tbody>
+<tr><td>기준</td><td>1억 400만 원 이상 등</td><td>직전 연도 1억 400만 원 미만</td></tr>
+<tr><td>세액 계산</td><td>매출세액 − 매입세액</td><td>공급대가×15%×10% − 매입액×0.5%</td></tr>
+<tr><td>실효율</td><td>매입 비중에 따라 변동·환급 가능</td><td>공급대가의 1.5%에서 공제 차감</td></tr>
+<tr><td>신고</td><td>반기 예정+확정</td><td>연 1회(1월 확정)</td></tr>
+<tr><td>납부면제</td><td>해당 없음</td><td>해당 기간 4,800만 원 미만</td></tr>
+</tbody></table></div>
+<div class="card"><h2>신고 전 체크리스트</h2><div class="prog"><i id="bar1"></i></div><p class="note" id="txt1">0/6 완료</p>
+<ul class="check" id="chk1">
+<li><label><input type="checkbox" onchange="prog('chk1','bar1','txt1')"> 홈택스 매출(카드·현금영수증·세금계산서) 합계 대조</label></li>
+<li><label><input type="checkbox" onchange="prog('chk1','bar1','txt1')"> 매입 증빙(세금계산서·사업용 카드) 누락 확인 — 간이 0.5% 공제</label></li>
+<li><label><input type="checkbox" onchange="prog('chk1','bar1','txt1')"> 4,800만 원 납부면제 / 1억 400만 원 유형전환 경계 확인</label></li>
+<li><label><input type="checkbox" onchange="prog('chk1','bar1','txt1')"> 의제매입·신용카드 발행세액공제 등 추가 공제 해당 여부</label></li>
+<li><label><input type="checkbox" onchange="prog('chk1','bar1','txt1')"> 2027-01-25 전 신고·납부(가산세 방지)</label></li>
+<li><label><input type="checkbox" onchange="prog('chk1','bar1','txt1')"> 세금계산서 발급 의무(직전 연도 4,800만 원) 별도 확인</label></li></ul></div>
+<div class="card"><h2>자주 묻는 질문</h2><details><summary>부가세 확정신고는 언제까지인가요?</summary><p>개인사업자 2026년 2기 확정신고·납부는 2027년 1월 25일까지입니다. 간이과세자는 1년치 신고도 같은 기한입니다.</p></details><details><summary>간이과세 기준은 얼마인가요?</summary><p>직전 연도 공급대가 1억 400만 원 미만이면 간이과세 적용 대상입니다. 배제업종 등 예외는 확인이 필요합니다.</p></details><details><summary>4,800만 원 미만이면 신고도 안 해도 되나요?</summary><p>아닙니다. 납부만 면제되고 신고 의무는 남습니다.</p></details><details><summary>간이 소매 부가가치율은 얼마인가요?</summary><p>소매업 15%로, 공급대가 기준 실효세율은 1.5%입니다. 매입액 0.5% 공제가 별도로 적용될 수 있습니다.</p></details><details><summary>일반과세자가 유리한 경우는 언제인가요?</summary><p>매입·설비투자가 커 매입세액공제·환급이 클 때 유리할 수 있습니다. 계산기로 비교하세요.</p></details><details><summary>세금계산서 발급 기준도 4,800만 원인가요?</summary><p>직전 연도 공급대가 4,800만 원 이상 간이는 세금계산서 발급 의무가 생길 수 있습니다. 납부면제 기준과 시점이 다릅니다.</p></details><details><summary>신규 사업자도 간이가 되나요?</summary><p>예상 공급대가 기준 신청 가능하나 배제업종·지역 등 예외가 있어 세무서 확인이 필요합니다. 미확인 항목은 본문에 표기했습니다.</p></details></div>
+<div class="card"><h2>핵심 도구 5개 이어보기</h2><div class="rel">
+<a href="/margin"><b>마진 계산기</b><span>수수료·부가세 반영 순이익</span></a>
+<a href="/hometown-tax-2026"><b>고향사랑기부</b><span>공제+답례품 실부담</span></a>
+<a href="/car-tax"><b>자동차세 연납</b><span>1월 연납 절감액</span></a>
+<a href="/holiday-2027"><b>2027 공휴일</b><span>연차 조합 달력</span></a>
+<a href="/yearend-tax"><b>연말정산 환급</b><span>결정세액·환급액 추정</span></a></div></div>
+<div class="card"><h2>출처·미확인</h2><p class="src">국세청 부가가치세 안내 https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2273 · 부가가치세법 제61조(간이 기준 1억 400만)·제69조(납부면제 4,800만)·제63조(부가가치율·매입 0.5% 공제). 간이 소매 부가가치율 15%·실효 1.5%는 국세청 공식 확인(2026-12-17 교차검증 기록). 확정신고 기한 2027-01-25는 법정 기한 기준이며, 공휴일 겹침에 따른 연장 여부는 <b>미확인</b> — 홈택스 공지를 확인하세요. 배제업종·의제매입 등 개별 예외는 미반영입니다.</p>
+<p><a href="/vat">부가세·간이과세 비교 계산기 →</a> · <a href="/margin">마진 계산기 →</a> · <a href="/guide-yearend-tax">연말정산 가이드 →</a></p></div>
+<footer>기준일 2026-12-17 · 참고용 일반 정보이며 개별 사안은 관할 세무서·세무전문가 확인이 필요합니다.</footer></div>
+<script>
+var fmt=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+function calc(){var s=+document.getElementById('sales').value*10000,b=+document.getElementById('buy').value*10000;
+document.getElementById('salesLab').textContent=(s/10000).toLocaleString()+'만원';
+var simp=s<48000000?0:Math.max(0,s*0.015-b*0.005);var gen=s/11-b/11;
+document.getElementById('net').textContent=fmt(simp);
+document.getElementById('sub').textContent=(s<48000000?'납부면제 구간(신고 필수) · ':'')+'일반과세 추정 '+fmt(gen)+(gen<0?' (환급 방향)':'')+' · 간이 산식 공급대가×1.5% − 매입×0.5%';}
+function preset(s,b){document.getElementById('sales').value=s;document.getElementById('buy').value=b;calc();}
+document.getElementById('sales').addEventListener('input',calc);document.getElementById('buy').addEventListener('input',calc);calc();
+</script></body></html>

@@ -1,259 +1,270 @@
-<!DOCTYPE html>
-<html lang="ko" data-wide>
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<title>쿠팡 수수료 가이드 — 부가세 별도 ×1.1과 서비스 이용료 100만·500만 원 기준 | 욱컴퍼니 셀러 도구</title>
-<meta name="description" content="쿠팡 카테고리별 판매수수료(4~10.9%, 부가세 별도)와 서비스 이용료 월 55,000원(일반 카테고리 월 매출 100만 원·가전디지털 500만 원 기준), 배송비 수수료 3%까지 한 번에 정리했습니다.">
-<meta name="robots" content="index, follow">
-<meta name="theme-color" content="#f4f6fa" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0c0f14" media="(prefers-color-scheme: dark)">
-<meta property="og:type" content="article">
-<meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="쿠팡 수수료 가이드 — 부가세 별도 ×1.1과 서비스 이용료 100만·500만 원 기준">
-<meta property="og:description" content="쿠팡 카테고리별 수수료는 부가세 별도 표기라 ×1.1 환산이 필요합니다. 서비스 이용료 월 55,000원(일반 카테고리 월 매출 100만 원 초과 시, 가전·디지털은 500만 원 초과 시) 기준까지 정리했습니다.">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%EC%9A%B1%3C/text%3E%3C/svg%3E">
-<style>
-:root{
-  --bg:#f4f6fa; --head-bg:rgba(244,246,250,.92); --surface:#ffffff; --surface-2:#f7f9fc;
-  --text:#14181f; --muted:#5f6b7a; --border:#e2e7ef; --accent:#2563eb; --accent-ink:#ffffff;
-  --accent-soft:#e8f0fe; --shadow:0 1px 2px rgba(16,24,40,.05),0 10px 28px rgba(16,24,40,.06);
-  --radius:18px; --radius-sm:12px;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0c0f14; --head-bg:rgba(12,15,20,.9); --surface:#141922; --surface-2:#1a202b;
-    --text:#e9eef6; --muted:#96a2b4; --border:#263041; --accent:#6b9bff; --accent-ink:#0b1020;
-    --accent-soft:#1b2a4a;
-    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35);
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0c0f14; --head-bg:rgba(12,15,20,.9); --surface:#141922; --surface-2:#1a202b;
-  --text:#e9eef6; --muted:#96a2b4; --border:#263041; --accent:#6b9bff; --accent-ink:#0b1020;
-  --accent-soft:#1b2a4a;
-  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35);
-}
-*,*::before,*::after{ box-sizing:border-box; }
-html{ -webkit-text-size-adjust:100%; }
-body{
-  margin:0; background:var(--bg); color:var(--text);
-  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,sans-serif;
-  font-size:16px; line-height:1.7; word-break:keep-all; overflow-wrap:anywhere;
-  padding-bottom:calc(24px + env(safe-area-inset-bottom));
-}
-a{ color:var(--accent); }
-button{ font:inherit; color:inherit; }
-.skip{ position:absolute; left:-9999px; top:8px; z-index:100; background:var(--accent); color:var(--accent-ink); padding:8px 12px; border-radius:8px; }
-.skip:focus{ left:8px; }
-.wrap{ width:100%; max-width:1080px; margin:0 auto; padding-left:16px; padding-right:16px; }
-.wrap.wrap--narrow{ max-width:820px; }
-.site-head{
-  position:sticky; top:0; z-index:30; background:var(--head-bg);
-  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--border); padding-top:env(safe-area-inset-top);
-}
-.head-inner{ display:flex; align-items:center; justify-content:space-between; gap:12px; height:56px; }
-.brand{ display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); min-width:0; }
-.brand-mark{
-  width:32px; height:32px; border-radius:10px; flex:none;
-  display:inline-flex; align-items:center; justify-content:center;
-  background:var(--accent); color:var(--accent-ink); font-weight:800; font-size:15px;
-}
-.brand-name{ display:flex; flex-direction:column; line-height:1.15; min-width:0; }
-.brand-name b{ font-size:14px; font-weight:800; letter-spacing:-0.01em; }
-.brand-name small{ font-size:11px; color:var(--muted); font-weight:500; }
-.theme-btn{
-  width:40px; height:40px; border-radius:12px; flex:none;
-  border:1px solid var(--border); background:var(--surface); color:var(--text);
-  display:inline-flex; align-items:center; justify-content:center; cursor:pointer;
-}
-.theme-btn:hover{ border-color:var(--accent); }
-.theme-btn .icon-sun{ display:none; }
-.theme-btn .icon-moon{ display:block; }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]) .theme-btn .icon-sun{ display:block; }
-  :root:not([data-theme="light"]) .theme-btn .icon-moon{ display:none; }
-}
-:root[data-theme="dark"] .theme-btn .icon-sun{ display:block; }
-:root[data-theme="dark"] .theme-btn .icon-moon{ display:none; }
-:root[data-theme="light"] .theme-btn .icon-sun{ display:none; }
-:root[data-theme="light"] .theme-btn .icon-moon{ display:block; }
-.page-hero{ padding:26px 0 6px; }
-.eyebrow{
-  display:inline-flex; margin:0 0 10px; padding:4px 10px; border-radius:999px;
-  background:var(--accent-soft); color:var(--accent);
-  font-size:12px; font-weight:700;
-}
-.page-hero h1{ margin:0 0 10px; font-size:clamp(24px,6vw,36px); line-height:1.25; letter-spacing:-0.025em; font-weight:800; }
-.page-hero .lede{ margin:0; color:var(--muted); font-size:15px; }
-.prose{ padding:10px 0 8px; }
-.prose h2{ margin:30px 0 10px; font-size:21px; font-weight:800; letter-spacing:-0.02em; line-height:1.35; }
-.prose h3{ margin:20px 0 8px; font-size:17px; font-weight:800; }
-.prose p{ margin:0 0 14px; }
-.prose ul,.prose ol{ margin:0 0 14px; padding-left:22px; }
-.prose li{ margin-bottom:6px; }
-.prose table{ width:100%; border-collapse:collapse; margin:0 0 16px; font-size:14px; }
-.prose th,.prose td{ border:1px solid var(--border); padding:8px 10px; text-align:left; vertical-align:top; }
-.prose th{ background:var(--surface-2); font-weight:700; }
-.prose td{ font-variant-numeric:tabular-nums; }
-.callout{
-  margin:18px 0; padding:14px 16px; border-radius:var(--radius-sm);
-  background:var(--accent-soft); border:1px solid var(--border);
-}
-.callout p{ margin:0; font-size:14px; font-weight:600; }
-.callout .callout-sub{ display:block; margin-top:4px; font-size:12.5px; font-weight:500; color:var(--muted); }
-.source-note{ margin:16px 0 0; font-size:12.5px; color:var(--muted); }
-.site-foot{
-  margin-top:28px; padding:20px 0 calc(28px + env(safe-area-inset-bottom));
-  border-top:1px solid var(--border); color:var(--muted); font-size:12px; line-height:1.65;
-}
-.site-foot .foot-brand{ font-weight:800; color:var(--text); font-size:13px; margin:0 0 6px; }
-.site-foot p{ margin:0 0 8px; }
-.site-foot .foot-meta{ opacity:.85; }
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>쿠팡 판매 수수료 카테고리별 총정리 — 배송비 3%·서비스 이용료 55,000원 기준 | 욱컴퍼니</title>
+<meta name="description" content="쿠팡 판매 수수료는 카테고리별 4~10.9%(부가세 별도, 실효 4.4~11.99%). 배송비 수수료 3%와 월 55,000원 이용료 기준(100만/500만 원)을 계산기로 확인하세요.">
+<link rel="canonical" href="https://uk-margin-calc.pages.dev/guide-coupang">
+<meta property="og:title" content="쿠팡 판매 수수료 카테고리별 총정리 — 배송비 3%·서비스 이용료 55,000원 기준">
+<meta property="og:description" content="카테고리 실효 요율표, 배송비 3.3%, 월 55,000원 기준과 건당 부담 슬라이더, 체크리스트 포함.">
+<meta property="og:url" content="https://uk-margin-calc.pages.dev/guide-coupang"><meta property="og:type" content="article">
+<meta property="og:image" content="https://uk-margin-calc.pages.dev/og-default.png">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M7M55C7SWH"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-M7M55C7SWH');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1646680746582409" crossorigin="anonymous"></script>
+<style>:root{--g:#0e3b2e;--g2:#082a20;--gold:#c9a24b;--gold2:#f0dfb8;--cream:#faf7ef;--ink:#1d2622;--mut:#5c6a63;--line:#e6dfcd;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;font-family:Pretendard,-apple-system,"Malgun Gothic",sans-serif;background:var(--cream);color:var(--ink);line-height:1.55}
+a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(250,247,239,.97);border-bottom:2px solid var(--gold)}
+header .wrap{display:flex;align-items:center;gap:18px;padding:12px 18px;flex-wrap:wrap}.logo{font-weight:900;color:var(--g);text-decoration:none;font-size:20px}.logo small{display:block;font-size:12px;color:#8a6d2f;font-weight:700}
+nav{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap;font-weight:700;font-size:14.5px}nav a{text-decoration:none}nav a:hover{color:#8a6d2f}
+.hero{background:linear-gradient(150deg,var(--g),var(--g2));color:#fff;padding:40px 0 34px}.eyebrow{color:var(--gold2);font-weight:800;font-size:13px}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.18;margin:10px 0 12px}h1 em{color:var(--gold);font-style:normal}.hero p{color:#dce8e1;max-width:720px;margin:0}
+main{padding:6px 0 56px}h2{font-size:24px;color:var(--g);margin:38px 0 6px;border-left:5px solid var(--gold);padding-left:12px}h3{color:var(--g)}
+.sub{color:var(--mut);margin:0 0 16px}.crumb{font-size:13.5px;color:var(--mut);padding-top:16px}.crumb a{color:#8a6d2f;font-weight:700}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:16px;overflow-x:auto}
+.cols{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}@media(max-width:860px){.cols{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}th{color:var(--g);background:#fbf6e9}td.r,th.r{text-align:right}
+label{display:block;font-weight:750;font-size:14px;color:var(--g);margin:13px 0 5px}label small{color:var(--mut);font-weight:600}
+input[type=number],select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;font-size:16px;background:#fff}
+input[type=range]{width:100%;accent-color:var(--g);height:28px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.btn{cursor:pointer;border:0;border-radius:999px;padding:11px 20px;font-weight:900;background:var(--g);color:#fff}.btn.gold{background:var(--gold);color:var(--g2)}.btn.ghost{background:#fff;color:var(--g);border:1.5px solid var(--g)}
+.quick{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}.quick button{cursor:pointer;border:1px solid var(--gold);background:#fff8e6;border-radius:999px;padding:5px 12px;font-weight:700}
+.preset{display:flex;gap:8px;flex-wrap:wrap}.preset button{cursor:pointer;border:1.5px solid var(--g);background:#fff;color:var(--g);border-radius:999px;padding:9px 15px;font-weight:850}.preset button.on{background:var(--g);color:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.chips a{text-decoration:none;background:#fff;border:1.5px solid var(--gold);color:var(--g);border-radius:999px;padding:7px 14px;font-weight:800;font-size:14px}.chips a:hover{background:#fff8e6}
+.stickybar{position:sticky;top:66px;z-index:15;background:var(--g);color:#fff;border-radius:14px;padding:14px 18px;display:flex;gap:26px;flex-wrap:wrap;box-shadow:0 10px 24px rgba(0,0,0,.18);margin-top:16px}
+.stickybar b{color:var(--gold);font-size:22px;display:block;line-height:1.15}.stickybar span{font-size:12.5px;color:#dce8e1}
+.big{font-size:32px;font-weight:950;color:var(--g)}.neg{color:var(--red)!important}.unv{color:var(--red);font-weight:800}
+.tgl{display:flex;gap:8px;align-items:flex-start;font-weight:700;font-size:14.5px;margin-top:14px;color:var(--ink)}.tgl input{width:20px;height:20px;flex:0 0 20px}
+.note{background:#fff8e6;border:1px solid var(--gold);border-radius:12px;padding:14px 18px;font-size:14.5px;margin-top:14px}
+.chk{list-style:none;padding:0;margin:0}.chk li{padding:7px 0;border-bottom:1px dashed var(--line)}.chk li:before{content:"☐ ";color:#8a6d2f;font-weight:900}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:10px}summary{cursor:pointer;font-weight:800;color:var(--g)}
+.core{display:grid;grid-template-columns:repeat(auto-fit,minmax(198px,1fr));gap:13px}
+.card{background:#fff;border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:16px;padding:18px;text-decoration:none;display:block}.card:hover{border-color:var(--gold)}
+.card .tag{font-size:12px;font-weight:900;color:#8a6d2f}.card b{display:block;font-size:17px;color:var(--g);margin:6px 0}.card span{color:var(--mut);font-size:14px}
+.todo{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.todo a{padding:16px;border-radius:16px;text-decoration:none;display:block}.todo .dark{background:var(--g);color:#fff}.todo .lite{background:#f6f1e7;color:var(--ink);border:1px solid var(--line)}
+.todo small{display:block;font-weight:900;color:#8a6d2f;margin-bottom:4px}.todo .dark small{color:var(--gold2)}
+footer{background:var(--g2);color:#dce8e1;padding:30px 0;font-size:14px}footer a{color:var(--gold2)}</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "쿠팡 판매 수수료 카테고리별 총정리 — 배송비 3%·서비스 이용료 55,000원 기준", "url": "https://uk-margin-calc.pages.dev/guide-coupang", "inLanguage": "ko", "description": "쿠팡 카테고리별 판매 수수료 실효 요율, 배송비 수수료, 판매자서비스이용료 기준과 계산 방법", "publisher": {"@type": "Organization", "name": "욱컴퍼니"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://uk-margin-calc.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "쿠팡 수수료 가이드", "item": "https://uk-margin-calc.pages.dev/guide-coupang"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "쿠팡 판매 수수료는 카테고리별로 몇 퍼센트인가요?", "acceptedAnswer": {"@type": "Answer", "text": "공개 요율 기준 카테고리별 4~10.9%이며 부가세 별도 표기입니다. 실제로는 1.1배가 빠져 실효 4.4~11.99%입니다. 예를 들어 생활용품·가전디지털 기본 7.8%는 실효 8.58%, 주방·가구 10.8%는 실효 11.88%로 안내됩니다. 본인 카테고리 요율은 쿠팡 공식 수수료표에서 확인하세요."}}, {"@type": "Question", "name": "쿠팡 배송비 수수료 3%는 항상 붙나요?", "acceptedAnswer": {"@type": "Answer", "text": "판매자가 설정한 배송료에 3%(부가세 별도, 포함 3.3%)가 붙는다는 안내가 2026년 11~12월 출처 여러 곳에서 확인됩니다. 다만 쿠팡 공식 입점 FAQ의 별도 수수료 없음 문구와 충돌해, 이 페이지는 토글로 켜고 끌 수 있게 했습니다. 윙 정산 내역에서 실제 적용 여부를 확인하세요."}}, {"@type": "Question", "name": "쿠팡 서비스 이용료 55,000원은 언제 빠지나요?", "acceptedAnswer": {"@type": "Answer", "text": "월 50,000원(부가세 별도, 포함 55,000원)이 배송비를 제외한 월 매출 기준 도달 시 부과되는 것으로 안내됩니다. 일반 카테고리는 월 100만 원, 가전·컴퓨터·디지털은 월 500만 원 기준입니다. 경계 표현(이상/초과)은 출처마다 달라 윙에서 확인이 필요합니다."}}, {"@type": "Question", "name": "무료배송으로 팔면 배송비 수수료를 피할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "배송비를 판매가에 녹이면 배송료 항목 자체가 없어 배송비 수수료는 붙지 않지만, 높아진 판매가 전체에 카테고리 수수료가 붙습니다. 어느 쪽이 유리한지는 카테고리 요율과 배송비 크기에 따라 달라지므로 이 페이지 계산기로 두 경우를 비교해 보세요."}}, {"@type": "Question", "name": "쿠팡 수수료에 부가세가 포함돼 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "공식 수수료표(기준일 2019-11-25)에는 부가세 포함 여부가 적혀 있지 않고, 2차 출처는 일관되게 부가세 별도로 안내합니다. 그래서 이 페이지는 요율에 1.1을 곱한 실효 요율로 계산합니다."}}, {"@type": "Question", "name": "월 매출이 100만 원이면 이용료 부담은 어느 정도인가요?", "acceptedAnswer": {"@type": "Answer", "text": "55,000원은 월 매출 100만 원의 5.5%입니다. 월 100건 판매라면 건당 550원이 추가로 빠지는 셈이라, 매출이 기준을 막 넘은 구간에서는 마진 체감이 크게 달라집니다. 이 페이지 슬라이더로 월 판매 건수별 건당 부담을 확인하세요."}}, {"@type": "Question", "name": "스마트스토어와 비교하면 어느 쪽이 수수료가 낮나요?", "acceptedAnswer": {"@type": "Answer", "text": "스마트스토어는 영세 등급+일반 유입 기준 4.947%(공식 미확인 권고값)로, 쿠팡 카테고리 실효 요율 4.4~11.99%보다 낮은 경우가 많습니다. 다만 쿠팡은 유입 규모가 다르고 스마트스토어는 등급·유입 경로에 따라 요율이 바뀌므로, 두 가이드의 계산기로 본인 조건을 넣어 비교하세요."}}]}]}
+</script></head><body>
+<header><div class="wrap"><a class="logo" href="/">욱컴퍼니<small>유쾌하게 돈 새는 구멍 막는 중</small></a>
+<nav><a href="/margin">마진 계산기</a><a href="/hometown-tax-2026">고향사랑기부</a><a href="/car-tax">자동차세</a><a href="/holiday-2027">2027 공휴일</a><a href="/yearend-tax">연말정산</a><a href="/about">소개</a></nav></div></header>
+<section class="hero"><div class="wrap"><div class="eyebrow">셀러 가이드 · 가입 없이 무료 · 기준일 2026-12-17</div>
+<h1>쿠팡 판매 수수료 카테고리별<br><em>실효 4.4~11.99%</em>부터 보세요</h1>
+<p>공개 요율 4~10.9%는 부가세 별도라 실제로는 1.1배가 빠집니다. 여기에 배송비 수수료와 월 서비스 이용료가 더해질 수 있어 세 가지를 같이 봐야 합니다.</p>
+<div class="chips"><a href="#calc">정산액 계산</a><a href="#table">카테고리 요율표</a><a href="#monthly">월 이용료 슬라이더</a><a href="#check">등록 전 체크</a><a href="#faq">자주 묻는 질문</a><a href="/guide-smartstore">스마트스토어 가이드</a></div>
+</div></section>
+<main class="wrap">
+<p class="crumb"><a href="/">홈</a> › <a href="/margin">마진 계산기</a> › 쿠팡 수수료 가이드</p>
+<div class="stickybar" aria-live="polite">
+<div><span>카테고리 요율(별도)</span><b>4~10.9%</b></div>
+<div><span>배송비 수수료(포함)</span><b>3.3%*</b></div>
+<div><span>월 서비스 이용료(포함)</span><b>55,000원</b></div>
+<div><span>정산액 예시</span><b id="barSettle">-</b></div>
+</div>
+<p class="sub" style="font-size:13px;margin-top:8px">* 배송비 수수료는 공식 입점 FAQ 문구와 충돌하는 안내값이라 아래 계산기에서 토글로 켜고 끌 수 있습니다. 윙 정산 내역에서 실제 적용을 확인하세요.</p>
 
-/* ---------- 공통 내비게이션 ---------- */
-.site-nav{ border-bottom:1px solid var(--border); background:var(--surface); }
-.site-nav .nav-inner{ display:flex; flex-wrap:wrap; gap:2px 4px; padding:7px 0; }
-.site-nav a{
-  display:inline-flex; align-items:center; padding:6px 11px; border-radius:999px;
-  font-size:13px; font-weight:600; color:var(--muted); text-decoration:none; white-space:nowrap;
-}
-.site-nav a:hover{ color:var(--text); background:var(--surface-2); }
-.site-nav a:focus-visible{ outline:2px solid var(--accent); outline-offset:1px; }
-.site-nav a[aria-current="page"]{ color:var(--accent); background:var(--accent-soft); font-weight:700; }
-.foot-nav{ display:flex; flex-wrap:wrap; gap:4px 14px; margin:0 0 12px; }
-.foot-nav a{ color:var(--muted); text-decoration:none; }
-.foot-nav a:hover{ color:var(--text); text-decoration:underline; }
+<h2>딱 3개만 하면 월말 정산이 안 놀라요</h2>
+<p class="sub">기한 순서대로 세 가지만 챙기면 됩니다.</p>
+<div class="todo">
+<a class="dark" href="#table"><small>상품 등록 전</small><b>내 카테고리 요율 확인</b><br>공식 수수료표에서 요율 ×1.1 실효값</a>
+<a class="lite" href="#calc"><small>첫 정산 후</small><b>배송비 수수료 적용 확인</b><br>윙 정산 내역에서 3% 차감 여부</a>
+<a class="lite" href="#monthly"><small>월말 전</small><b>월 매출 기준 도달 체크</b><br>일반 100만 원 / 가전디지털 500만 원</a>
+</div>
 
-</style>
-</head>
-<body>
-<a class="skip" href="#content">본문으로 건너뛰기</a>
+<h2 id="table">카테고리 요율 — 표기 요율과 실효 요율</h2>
+<p class="sub">공식 수수료표 기준일 2019-11-25, 부가세 포함 여부가 표에 없어 2차 출처 안내대로 부가세 별도(×1.1)로 환산했습니다. 전체 카테고리 표는 공식 표에서 확인하세요.</p>
+<div class="box" style="margin-top:0"><table>
+<tr><th>카테고리 예시</th><th class="r">표기 요율(별도)</th><th class="r">실효 요율(×1.1, 계산값)</th><th>29,900원+배송비 3,000원 수수료 예시</th></tr>
+<tr><td>최저 구간</td><td class="r">4%</td><td class="r">4.40%</td><td class="r">1,448원</td></tr>
+<tr><td><b>생활용품·가전디지털 기본</b></td><td class="r">7.8%</td><td class="r"><b>8.58%</b></td><td class="r">2,823원</td></tr>
+<tr><td>예시 요율</td><td class="r">10%</td><td class="r">11.00%</td><td class="r">3,619원</td></tr>
+<tr><td><b>주방·가구</b></td><td class="r">10.8%</td><td class="r"><b>11.88%</b></td><td class="r">3,909원</td></tr>
+<tr><td>최고 구간</td><td class="r">10.9%</td><td class="r">11.99%</td><td class="r">3,945원</td></tr>
+</table>
+<p class="sub" style="font-size:13px;margin:10px 0 0">예시 금액은 매출 32,900원 × 실효 요율 계산값(배송비 수수료 제외). 카테고리 예시 요율은 2026-12-17 교차 검증본 안내값이며, 본인 상품 요율은 <a href="https://cloud.mkt.coupang.com/Fee-Table" target="_blank" rel="noopener">쿠팡 공식 수수료표</a>에서 확인 후 아래 계산기에 넣어 보세요.</p></div>
 
-<header class="site-head">
-  <div class="wrap head-inner">
-    <a class="brand" href="index.html" aria-label="욱컴퍼니 셀러 도구 홈">
-      <span class="brand-mark" aria-hidden="true">욱</span>
-      <span class="brand-name"><b>욱컴퍼니</b><small>셀러 도구</small></span>
-    </a>
-    <button id="themeToggle" class="theme-btn" type="button" aria-label="다크 모드로 전환" title="라이트/다크 모드 전환">
-      <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
-      <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8Z"/></svg>
-    </button>
-  </div>
-</header>
+<h2 id="calc">미니 계산기 — 정산액과 월 이용료까지</h2>
+<p class="sub">카테고리 수수료는 판매가+배송비에 실효 요율(×1.1)로, 배송비 수수료는 배송비에만 3.3%로 계산합니다. 부가세 신고분은 제외한 정산 기준입니다.</p>
+<div class="cols">
+<section class="box" aria-label="입력" style="margin-top:0">
+<h3 style="margin-top:0">1. 카테고리 프리셋</h3>
+<div class="preset">
+<button type="button" id="pLife" class="on">생활용품·가전디지털 7.8%</button>
+<button type="button" id="pKitchen">주방·가구 10.8%</button>
+<button type="button" id="pCustom">직접 입력</button>
+</div>
+<div class="grid2">
+<div><label for="price">판매가 (원)</label><input type="number" id="price" value="29900" min="0" step="100">
+<div class="quick"><button type="button" data-add="price:1000">+1천</button><button type="button" data-add="price:10000">+1만</button><button type="button" data-add="price:-1000">−1천</button></div></div>
+<div><label for="shipFee">고객이 내는 배송비 (원)</label><input type="number" id="shipFee" value="3000" min="0" step="500">
+<div class="quick"><button type="button" data-set="shipFee:0">무료배송</button><button type="button" data-set="shipFee:3000">3,000원</button></div></div>
+<div><label for="fee">카테고리 요율 (%) <small>부가세 별도 표기</small></label><input type="number" id="fee" value="7.8" min="0" step="0.1"></div>
+<div><label for="cost">상품원가 (원)</label><input type="number" id="cost" value="12000" min="0" step="100"></div>
+<div><label for="shipCost">실제 택배비+포장비 (원)</label><input type="number" id="shipCost" value="3700" min="0" step="100"></div>
+<div><label for="catType">서비스 이용료 기준 카테고리</label>
+<select id="catType"><option value="1000000" selected>일반 (월 매출 100만 원 기준)</option>
+<option value="5000000">가전·컴퓨터·디지털 (월 매출 500만 원 기준)</option></select></div>
+</div>
+<label class="tgl"><input type="checkbox" id="shipToggle" checked><span>배송비 수수료 3% 적용 (부가세 포함 3.3%) — 공식 FAQ와 충돌, 윙 정산 확인 필요</span></label>
+<label for="monthly" id="monthlyLabel">월 판매 건수 시나리오</label>
+<input type="range" id="monthly" min="0" max="500" step="10" value="100">
+<p class="sub" style="font-size:13.5px;margin:2px 0 0">현재 <b id="monthlyVal">100건</b> · 배송비 제외 월 매출 <b id="monthlySales">-</b> · 서비스 이용료 <b id="monthlyFee">-</b></p>
+<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:16px">
+<button type="button" class="btn gold" id="copyBtn">결과 복사하기</button>
+<button type="button" class="btn ghost" id="resetBtn">초기화</button>
+</div>
+<p id="copyMsg" class="sub" style="margin-top:10px" aria-live="polite"></p>
+</section>
+<section class="box" aria-label="결과" style="margin-top:0">
+<h3 style="margin-top:0">2. 결과 — 답 먼저</h3>
+<p style="margin:4px 0"><span class="sub">건당 정산액 (수수료 차감 후)</span><br><span class="big" id="rSettle">-</span></p>
+<table>
+<tr><th>항목</th><th class="r">금액</th></tr>
+<tr><td>매출 (판매가+배송비)</td><td class="r" id="rSales">-</td></tr>
+<tr><td>카테고리 수수료 <span id="rFeeRate"></span></td><td class="r" id="rFee">-</td></tr>
+<tr><td>배송비 수수료 (3.3%)</td><td class="r" id="rShipFee">-</td></tr>
+<tr><td><b>수수료 합계</b></td><td class="r" id="rFeeTotal">-</td></tr>
+<tr><td><b>정산액</b></td><td class="r" id="rSettle2">-</td></tr>
+<tr><td>원가+택배·포장 차감 후 (부가세 제외)</td><td class="r" id="rProfit">-</td></tr>
+<tr><td>서비스 이용료 건당 부담</td><td class="r" id="rSvcPer">-</td></tr>
+<tr><td>이용료까지 뺀 건당 잔액</td><td class="r" id="rFinal">-</td></tr>
+</table>
+<h3>월 매출 구간별 이용료 부담률</h3>
+<svg id="chart" viewBox="0 0 560 168" width="100%" role="img" aria-label="월 매출 구간별 서비스 이용료 부담률 막대 그래프"></svg>
+<div class="note" id="verdict"></div>
+</section>
+</div>
 
-<nav class="site-nav" aria-label="주요 메뉴">
-  <div class="wrap nav-inner">
-    <a href="index.html">마진 계산기</a>
-    <a href="vat.html">부가세 계산기</a>
-    <a href="guide-smartstore.html">스마트스토어 수수료</a>
-    <a href="guide-coupang.html" aria-current="page">쿠팡 수수료</a>
-    <a href="guide-vat.html">부가세·간이과세</a>
-    <a href="about.html">소개</a>
-    <a href="privacy.html">개인정보처리방침</a>
-  </div>
-</nav>
+<h2>스마트스토어와 나란히 보면</h2>
+<p class="sub">같은 29,900원 상품 기준 요약입니다. 스마트스토어 쪽은 공식 미확인 권고값입니다.</p>
+<div class="box" style="margin-top:0"><table>
+<tr><th>구분</th><th>쿠팡 (생활용품 예시)</th><th>스마트스토어 (영세+일반)</th></tr>
+<tr><td><b>수수료 구조</b></td><td>카테고리 7.8%(별도) → 실효 <b>8.58%</b></td><td>주문관리 1.947% + 판매 3% = <b>4.947%</b>*</td></tr>
+<tr><td><b>배송비</b></td><td>배송비 수수료 3%(별도) 안내 — 공식 FAQ와 충돌</td><td>주문관리수수료만 배송비에 적용</td></tr>
+<tr><td><b>월 고정비</b></td><td>기준 도달 시 월 55,000원(포함), 일반 100만/가전디지털 500만 원</td><td>없음으로 계산</td></tr>
+<tr><td><b>자세히</b></td><td>이 페이지</td><td><a href="/guide-smartstore">스마트스토어 수수료 가이드 열기</a></td></tr>
+</table><p class="sub" style="font-size:13px;margin:8px 0 0">* 공식 미확인 권고값. 두 채널 동시 비교는 <a href="/margin">마진 계산기</a>에서 입력값 그대로 볼 수 있습니다.</p></div>
 
-<main id="top">
-  <div class="wrap wrap--narrow">
-    <article class="prose" id="content">
-      <div class="page-hero">
-        <p class="eyebrow">수수료 가이드 2</p>
-        <h1>쿠팡 수수료의 함정 — 부가세 별도 요율 ×1.1과 서비스 이용료 기준</h1>
-        <p class="lede">요율표 숫자 그대로 계산하면 정산액이 예상보다 작게 나옵니다. 부가세 별도 요율의 ×1.1 환산과 한 달에 한 번 붙는 서비스 이용료 기준을 정리했습니다.</p>
-      </div>
+<h2 id="check">등록 전 체크리스트</h2>
+<div class="box" style="margin-top:0"><ul class="chk">
+<li>공식 수수료표에서 본인 카테고리 요율을 확인하고 ×1.1 실효 요율로 계산했나요?</li>
+<li>첫 정산 후 윙 내역에서 배송비 수수료 3% 차감 여부를 확인했나요?</li>
+<li>배송비 제외 월 매출이 이용료 기준(일반 100만/가전디지털 500만 원)에 닿는지 봤나요?</li>
+<li>무료배송 전환 시 판매가 전체에 카테고리 수수료가 붙는 것과 비교했나요?</li>
+<li>쿠폰·할인 적용가가 손익분기 아래로 내려가지 않나요? (<a href="/margin">마진 계산기</a>로 확인)</li>
+</ul></div>
 
-      <h2 id="c1">1. 부가세 별도 요율 — 왜 ×1.1을 해야 할까?</h2>
-      <p>쿠팡의 공식 판매 수수료율표를 보면 대다수 카테고리 요율이 '부가세 별도' 기준으로 표기되어 있습니다. 많은 초보 셀러가 표의 숫자 그대로 수수료를 계산하지만, 실제 정산에서는 이 수치에 부가세가 더해져 차감됩니다. 따라서 실무 마진 계산에서는 공식 요율에 1.1을 곱해 최종 요율을 도출해야 합니다.</p>
-      <p>예를 들어 가구·주방·문구·반려·완구 카테고리의 부가세 별도 요율은 10.8%입니다. 여기에 1.1을 곱하면 실제 부담 수수료율은 11.88%가 됩니다. 1만 원짜리 상품을 팔았을 때 1,080원이 아니라 1,188원이 수수료로 나가는 셈입니다. 이 차이는 판매 건수가 쌓일수록 전체 마진율에 커지게 영향을 주므로, 계산 시 항상 ×1.1을 적용하는 습관이 필요합니다.</p>
-
-      <h2 id="c2">2. 카테고리별 요율 — 표기값과 실제 부담률</h2>
-      <p>쿠팡은 상품의 카테고리에 따라 수수료율이 다릅니다. 현재 공시된 대표적인 부가세 별도 기준 요율과 ×1.1 적용 시 실제 부담률은 아래와 같습니다.</p>
-      <table>
-        <thead><tr><th>카테고리</th><th>표기 요율(부가세 별도)</th><th>×1.1 적용 실제 부담률</th></tr></thead>
-        <tbody>
-          <tr><td>순금·골드바</td><td>4.0%</td><td>4.40%</td></tr>
-          <tr><td>모니터</td><td>4.5%</td><td>4.95%</td></tr>
-          <tr><td>컴퓨터·태블릿PC</td><td>5.0%</td><td>5.50%</td></tr>
-          <tr><td>가전·디지털 / 생활용품</td><td>7.8%</td><td>8.58%</td></tr>
-          <tr><td>뷰티</td><td>9.6%</td><td>10.56%</td></tr>
-          <tr><td>출산·유아 / 자동차용품</td><td>10.0%</td><td>11.00%</td></tr>
-          <tr><td>패션</td><td>10.5%</td><td>11.55%</td></tr>
-          <tr><td>식품</td><td>10.6%</td><td>11.66%</td></tr>
-          <tr><td>가구·주방·문구·반려·완구</td><td>10.8%</td><td>11.88%</td></tr>
-        </tbody>
-      </table>
-      <p>취급 품목에 따라 요율 편차가 크므로, 마진 폭이 좁은 상품군일수록 위 요율을 기준으로 보수적으로 원가와 판매가를 설정해야 안전합니다. 개별 상품의 정확한 적용 요율은 쿠팡 윙 로그인 후 카테고리별 수수료 안내에서 확인하세요.</p>
-
-      <h2 id="c3">3. 서비스 이용료 — 월 55,000원, 100만 원·500만 원 기준</h2>
-      <p>판매 수수료 외에 셀러가 놓치기 쉬운 고정비가 쿠팡 서비스 이용료입니다. 서비스 이용료는 판매수수료와 별개로 한 달에 한 번 부과되는 정액이며, <strong>월 55,000원(부가세 포함)</strong>입니다.</p>
-      <p>부과 기준은 <strong>배송비를 제외한 월 매출</strong>로 판정합니다. 일반 카테고리는 월 매출 100만 원을 초과할 때, 가전·디지털 카테고리는 500만 원을 초과할 때 부과될 수 있습니다. 두 카테고리를 함께 판매해도 부과액은 판매자 단위로 한 번입니다. 매출이 기준에 못 미치는 달에는 청구되지 않습니다.</p>
-      <ul>
-        <li>기준 판정은 배송비를 제외한 월 매출 기준 — 배송비 매출 비중이 크면 총매출과 기준선이 벌어집니다.</li>
-        <li>정확히 기준 금액과 같은 달의 처리(이상/초과)는 윙 도움말·정산 내역에서 확인이 필요합니다.</li>
-        <li>부과되는 달에는 정산 차감으로 빠져나가므로, 월 말 마진 계획에 미리 넣어 두는 것이 안전합니다.</li>
-      </ul>
-
-          <aside class="callout">
-      <p>수수료가 헷갈린다면 <a href="index.html">마진 계산기</a>에서 조합별 예상 순수익을 바로 확인해 보세요.
-      <span class="callout-sub">일반과세자와 간이과세자의 부가세가 궁금하면 <a href="vat.html">부가세·간이과세 비교 계산기</a>로 나란히 비교할 수 있습니다.</span></p>
-    </aside>
-
-      <h2 id="c4">정리</h2>
-      <p>쿠팡 판매에서 남는 돈을 정확히 알려면 ① 카테고리 요율에 부가세 10%를 더한 ×1.1 실부담률, ② 배송비 제외 월 매출 기준의 서비스 이용료(월 55,000원, 일반 100만 원 초과·가전·디지털 500만 원 초과)까지 함께 봐야 합니다. 최종 적용 요율과 부과 여부는 반드시 쿠팡 윙에 로그인해 카테고리별 수수료와 정산 내역을 대조해 확인하시기 바랍니다.</p>
-      <p class="source-note">※ 본문 요율·기준은 2026년 12월 작성 시점의 공개 자료를 기준으로 하며, 쿠팡 윙 판매자 도움말이 원기준입니다.</p>
-    </article>
-  </div>
+<h2 id="faq">자주 묻는 질문</h2>
+<details><summary>쿠팡 판매 수수료는 카테고리별로 몇 퍼센트인가요?</summary><p>공개 요율 기준 카테고리별 4~10.9%이며 부가세 별도 표기입니다. 실제로는 1.1배가 빠져 실효 4.4~11.99%입니다. 예를 들어 생활용품·가전디지털 기본 7.8%는 실효 8.58%, 주방·가구 10.8%는 실효 11.88%로 안내됩니다. 본인 카테고리 요율은 쿠팡 공식 수수료표에서 확인하세요.</p></details>
+<details><summary>쿠팡 배송비 수수료 3%는 항상 붙나요?</summary><p>판매자가 설정한 배송료에 3%(부가세 별도, 포함 3.3%)가 붙는다는 안내가 2026년 11~12월 출처 여러 곳에서 확인됩니다. 다만 쿠팡 공식 입점 FAQ의 별도 수수료 없음 문구와 충돌해, 이 페이지는 토글로 켜고 끌 수 있게 했습니다. 윙 정산 내역에서 실제 적용 여부를 확인하세요.</p></details>
+<details><summary>쿠팡 서비스 이용료 55,000원은 언제 빠지나요?</summary><p>월 50,000원(부가세 별도, 포함 55,000원)이 배송비를 제외한 월 매출 기준 도달 시 부과되는 것으로 안내됩니다. 일반 카테고리는 월 100만 원, 가전·컴퓨터·디지털은 월 500만 원 기준입니다. 경계 표현(이상/초과)은 출처마다 달라 윙에서 확인이 필요합니다.</p></details>
+<details><summary>무료배송으로 팔면 배송비 수수료를 피할 수 있나요?</summary><p>배송비를 판매가에 녹이면 배송료 항목 자체가 없어 배송비 수수료는 붙지 않지만, 높아진 판매가 전체에 카테고리 수수료가 붙습니다. 어느 쪽이 유리한지는 카테고리 요율과 배송비 크기에 따라 달라지므로 이 페이지 계산기로 두 경우를 비교해 보세요.</p></details>
+<details><summary>쿠팡 수수료에 부가세가 포함돼 있나요?</summary><p>공식 수수료표(기준일 2019-11-25)에는 부가세 포함 여부가 적혀 있지 않고, 2차 출처는 일관되게 부가세 별도로 안내합니다. 그래서 이 페이지는 요율에 1.1을 곱한 실효 요율로 계산합니다.</p></details>
+<details><summary>월 매출이 100만 원이면 이용료 부담은 어느 정도인가요?</summary><p>55,000원은 월 매출 100만 원의 5.5%입니다. 월 100건 판매라면 건당 550원이 추가로 빠지는 셈이라, 매출이 기준을 막 넘은 구간에서는 마진 체감이 크게 달라집니다. 이 페이지 슬라이더로 월 판매 건수별 건당 부담을 확인하세요.</p></details>
+<details><summary>스마트스토어와 비교하면 어느 쪽이 수수료가 낮나요?</summary><p>스마트스토어는 영세 등급+일반 유입 기준 4.947%(공식 미확인 권고값)로, 쿠팡 카테고리 실효 요율 4.4~11.99%보다 낮은 경우가 많습니다. 다만 쿠팡은 유입 규모가 다르고 스마트스토어는 등급·유입 경로에 따라 요율이 바뀌므로, 두 가이드의 계산기로 본인 조건을 넣어 비교하세요.</p></details>
+<h2>다음에 볼 계산기 — 핵심 5개</h2>
+<p class="sub">수수료를 봤다면 마진·세금·시즌 일정까지 이어서 확인하세요.</p>
+<div class="core">
+<a class="card" href="/margin"><span class="tag">셀러 도구</span><b>마진 계산기</b><span>수수료 빼고 건당 순이익·손익분기 판매가</span></a>
+<a class="card" href="/hometown-tax-2026"><span class="tag">12/31 마감</span><b>고향사랑기부 계산기</b><span>기부액별 세액공제와 답례품 혜택 비교</span></a>
+<a class="card" href="/car-tax"><span class="tag">1월 연납</span><b>자동차세 연납 계산기</b><span>연세액과 연납 실효 할인 약 4.58% 계산</span></a>
+<a class="card" href="/holiday-2027"><span class="tag">연차 설계</span><b>2027 공휴일 총정리</b><span>대체공휴일 7일, 연차 황금연휴 조합표</span></a>
+<a class="card" href="/yearend-tax"><span class="tag">환급 미리보기</span><b>연말정산 환급금 계산기</b><span>결정세액과 환급/추가납부 추정</span></a>
+</div>
+<div class="box"><h3 style="margin-top:0">이 가이드, 다음 상품 올릴 때 또 보게 저장하기</h3>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button type="button" class="btn ghost" onclick="ukFav()">★ 즐겨찾기에 넣기</button>
+<button type="button" class="btn gold" onclick="ukShare()">공유하기</button>
+<span id="ukFavMsg" style="align-self:center;color:var(--mut)" aria-live="polite"></span></div>
+<p class="sub" style="font-size:13px;margin:12px 0 0">입력값은 서버에 저장되지 않습니다. 최근 본 도구: <span id="ukRecent">없음</span></p></div><p class="note"><b>출처·기준:</b> <a href="https://cloud.mkt.coupang.com/Fee-Table" target="_blank" rel="noopener">쿠팡 공식 수수료표</a>(기준일 2019-11-25), <a href="https://marketplace.coupang.com/faq" target="_blank" rel="noopener">쿠팡 입점 FAQ</a>, 2026-12-17 욱컴퍼니 기준값 교차 검증·추가 검증본. 배송비 수수료와 이용료 경계 표현은 출처 간 충돌이 있어 윙 정산 확인이 필요합니다. 이 페이지는 추정치이며 실제 정산은 윙 내역이 우선합니다.</p>
 </main>
-
-<footer class="site-foot">
-  <div class="wrap">
-    <nav class="foot-nav" aria-label="하단 메뉴">
-      <a href="index.html">마진 계산기</a>
-      <a href="vat.html">부가세 계산기</a>
-      <a href="guide-smartstore.html">스마트스토어 수수료</a>
-      <a href="guide-coupang.html">쿠팡 수수료</a>
-      <a href="guide-vat.html">부가세·간이과세</a>
-      <a href="about.html">소개</a>
-      <a href="privacy.html">개인정보처리방침</a>
-    </nav>
-    <p class="foot-brand">욱컴퍼니 · 셀러 도구</p>
-    <p>본 웹사이트의 계산기와 가이드 내용은 공개 자료를 바탕으로 한 정보 제공 목적이며, 정확성이나 완전성을 보증하지 않습니다. 계산 결과와 가이드를 바탕으로 한 사업적 의사결정과 그 결과에 대해 욱컴퍼니는 법적 책임을 지지 않습니다. 정확한 세무·재무 사항은 반드시 관련 전문가와 상담하시기 바랍니다.</p>
-    <p class="foot-meta">모든 계산은 이 브라우저 안에서만 이루어지며 입력값은 서버로 전송되지 않습니다.</p>
-  </div>
-</footer>
-
+<footer><div class="wrap"><b>욱컴퍼니</b> · 가입 없이 바로 쓰는 무료 계산기<br>
+<a href="/">홈</a> · <a href="/about">소개</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/links">링크 모음</a></div></footer>
 <script>
-(function () {
-  'use strict';
-  var btn = document.getElementById('themeToggle');
-  var root = document.documentElement;
-  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-  function eff() {
-    var a = root.getAttribute('data-theme');
-    if (a === 'dark' || a === 'light') return a;
-    return (mq && mq.matches) ? 'dark' : 'light';
-  }
-  function upd() {
-    btn.setAttribute('aria-label', eff() === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환');
-  }
-  try {
-    var s = localStorage.getItem('mc-theme');
-    if (s === 'dark' || s === 'light') root.setAttribute('data-theme', s);
-  } catch (e) { /* 저장 불가 시 무시 */ }
-  upd();
-  btn.addEventListener('click', function () {
-    var n = eff() === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', n);
-    try { localStorage.setItem('mc-theme', n); } catch (e) { /* 무시 */ }
-    upd();
-  });
-  if (mq && mq.addEventListener) mq.addEventListener('change', upd);
-})();
+function num(id){var v=parseFloat(document.getElementById(id).value);return isNaN(v)||v<0?0:v}
+function won(v){return Math.round(v).toLocaleString('ko-KR')+'원'}
+function calc(price,shipFee,feeRate,shipToggle){
+  var sales=price+shipFee;
+  var fee=sales*(feeRate/100)*1.1;
+  var shipFeeCharge=shipToggle?shipFee*0.033:0;
+  return {sales:sales,fee:fee,shipFeeCharge:shipFeeCharge,total:fee+shipFeeCharge,settle:sales-fee-shipFeeCharge};
+}
+function bar(y,label,val,max,color){
+  var w=max>0?Math.max(2,val/max*290):2;
+  return '<text x="0" y="'+(y+14)+'" font-size="13">'+label+'</text>'+
+    '<rect x="150" y="'+y+'" width="'+w+'" height="17" rx="4" fill="'+color+'"/>'+
+    '<text x="'+(158+w)+'" y="'+(y+14)+'" font-size="12.5">'+val.toFixed(2)+'%</text>';
+}
+function render(){
+  var price=num('price'),shipFee=num('shipFee'),feeRate=num('fee'),cost=num('cost'),shipCost=num('shipCost');
+  var shipToggle=document.getElementById('shipToggle').checked;
+  var threshold=parseFloat(document.getElementById('catType').value);
+  var monthly=num('monthly');
+  var r=calc(price,shipFee,feeRate,shipToggle);
+  var monthSales=price*monthly;
+  var svc=monthSales>=threshold?55000:0;
+  var svcPer=monthly>0?svc/monthly:0;
+  var profit=r.settle-cost-shipCost;
+  document.getElementById('barSettle').textContent=won(r.settle);
+  document.getElementById('rSettle').textContent=won(r.settle);
+  document.getElementById('rSales').textContent=won(r.sales);
+  document.getElementById('rFeeRate').textContent='('+feeRate+'% ×1.1 = '+(feeRate*1.1).toFixed(2)+'%)';
+  document.getElementById('rFee').textContent='−'+won(r.fee);
+  document.getElementById('rShipFee').textContent='−'+won(r.shipFeeCharge);
+  document.getElementById('rFeeTotal').textContent=won(r.total);
+  document.getElementById('rSettle2').textContent=won(r.settle);
+  var rp=document.getElementById('rProfit');rp.textContent=won(profit);rp.className=profit<0?'neg':'';
+  document.getElementById('rSvcPer').textContent=won(svcPer)+(svc>0?' (월 55,000원 ÷ '+monthly+'건)':' (기준 미달)');
+  var rf=document.getElementById('rFinal');rf.textContent=won(profit-svcPer);rf.className=(profit-svcPer)<0?'neg':'';
+  document.getElementById('monthlyVal').textContent=monthly+'건';
+  document.getElementById('monthlySales').textContent=won(monthSales);
+  document.getElementById('monthlyFee').textContent=svc>0?'55,000원 부과 구간':'미부과 구간';
+  document.getElementById('chart').innerHTML=
+    bar(8,'월 매출 100만 원',5.5,5.5,'#b42318')+
+    bar(42,'월 매출 200만 원',2.75,5.5,'#c9a24b')+
+    bar(76,'월 매출 500만 원',1.1,5.5,'#0e3b2e')+
+    bar(110,'월 매출 1,000만 원',0.55,5.5,'#1d7a4f')+
+    '<text x="0" y="158" font-size="12" fill="#5c6a63">월 55,000원 ÷ 월 매출(배송비 제외) 계산값</text>';
+  document.getElementById('verdict').innerHTML='<b>건당 수수료 '+won(r.total)+', 정산액 '+won(r.settle)+'입니다.</b> '+
+    (svc>0?'월 '+monthly+'건이면 이용료 건당 '+won(svcPer)+'까지 빠집니다.':'월 매출이 기준에 닿으면 월 55,000원이 추가로 빠집니다.');
+  return {r:r,price:price,feeRate:feeRate,svc:svc,monthly:monthly};
+}
+['price','shipFee','fee','cost','shipCost','shipToggle','catType','monthly'].forEach(function(id){
+  document.getElementById(id).addEventListener('input',render);
+  document.getElementById(id).addEventListener('change',render);});
+document.querySelectorAll('[data-add]').forEach(function(b){b.addEventListener('click',function(){
+  var p=b.dataset.add.split(':'),el=document.getElementById(p[0]);
+  el.value=Math.max(0,(parseFloat(el.value)||0)+parseFloat(p[1]));render();});});
+document.querySelectorAll('[data-set]').forEach(function(b){b.addEventListener('click',function(){
+  var p=b.dataset.set.split(':');document.getElementById(p[0]).value=p[1];render();});});
+function preset(id,fee){
+  ['pLife','pKitchen','pCustom'].forEach(function(x){document.getElementById(x).className=x===id?'on':''});
+  if(fee!==null)document.getElementById('fee').value=fee;
+  render();
+}
+document.getElementById('pLife').addEventListener('click',function(){preset('pLife',7.8)});
+document.getElementById('pKitchen').addEventListener('click',function(){preset('pKitchen',10.8)});
+document.getElementById('pCustom').addEventListener('click',function(){preset('pCustom',null)});
+document.getElementById('resetBtn').addEventListener('click',function(){
+  document.getElementById('price').value=29900;document.getElementById('shipFee').value=3000;
+  document.getElementById('cost').value=12000;document.getElementById('shipCost').value=3700;
+  document.getElementById('catType').value='1000000';
+  document.getElementById('shipToggle').checked=true;
+  document.getElementById('monthly').value=100;preset('pLife',7.8);});
+document.getElementById('copyBtn').addEventListener('click',function(){
+  var o=render();
+  var text='[욱컴퍼니 쿠팡 수수료] 판매가 '+won(o.price)+' · 카테고리 '+o.feeRate+'%(별도) · 수수료 합계 '+won(o.r.total)+
+    ' · 정산액 '+won(o.r.settle)+' · 월 '+o.monthly+'건 이용료 '+(o.svc>0?'55,000원':'미부과')+
+    ' https://uk-margin-calc.pages.dev/guide-coupang';
+  function done(){document.getElementById('copyMsg').textContent='복사했습니다: '+text}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){document.getElementById('copyMsg').textContent=text});}
+  else{document.getElementById('copyMsg').textContent=text}
+});
+render();
 </script>
-</body>
-</html>
+<script>
+(function(){try{var k='uk-recent',a=JSON.parse(localStorage.getItem(k)||'[]');var p=location.pathname;if(a[0]!==p){a=[p].concat(a.filter(function(x){return x!==p})).slice(0,5);localStorage.setItem(k,JSON.stringify(a));}var e=document.getElementById('ukRecent');if(e)e.textContent=a.join(' · ');}catch(e){}})();
+function ukFav(){try{var k='uk-fav',a=JSON.parse(localStorage.getItem(k)||'[]');if(a.indexOf(location.pathname)<0)a.push(location.pathname);localStorage.setItem(k,JSON.stringify(a));document.getElementById('ukFavMsg').textContent='즐겨찾기에 넣었어요';}catch(e){}}
+function ukShare(){if(navigator.share){navigator.share({title:document.title,url:location.href})}else if(navigator.clipboard){navigator.clipboard.writeText(location.href);document.getElementById('ukFavMsg').textContent='링크를 복사했어요'}}
+</script></body></html>

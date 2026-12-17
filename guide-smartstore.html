@@ -1,252 +1,259 @@
-<!DOCTYPE html>
-<html lang="ko" data-wide>
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<title>스마트스토어 2025년 6월 개편 Npay·판매수수료 완벽 가이드 | 욱컴퍼니 셀러 도구</title>
-<meta name="description" content="스마트스토어 2025년 6월 개편 수수료 정리. Npay 수수료 매출 등급별 요율(1.947%~3.630%)과 판매수수료(일반 유입 3.0%·광고 유입 1.0%), 과금 대상 차이까지 셀러 기준으로 설명합니다.">
-<meta name="robots" content="index, follow">
-<meta name="theme-color" content="#f4f6fa" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0c0f14" media="(prefers-color-scheme: dark)">
-<meta property="og:type" content="article">
-<meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="스마트스토어 2025년 6월 개편 Npay·판매수수료 완벽 가이드">
-<meta property="og:description" content="스마트스토어 2025년 6월 개편 수수료 정리. Npay 수수료 매출 등급별 요율(1.947%~3.630%)과 판매수수료(일반 유입 3.0%·광고 유입 1.0%), 과금 대상 차이까지 셀러 기준으로 설명합니다.">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%EC%9A%B1%3C/text%3E%3C/svg%3E">
-<style>
-:root{
-  --bg:#f4f6fa; --head-bg:rgba(244,246,250,.92); --surface:#ffffff; --surface-2:#f7f9fc;
-  --text:#14181f; --muted:#5f6b7a; --border:#e2e7ef; --accent:#2563eb; --accent-ink:#ffffff;
-  --accent-soft:#e8f0fe; --shadow:0 1px 2px rgba(16,24,40,.05),0 10px 28px rgba(16,24,40,.06);
-  --radius:18px; --radius-sm:12px;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0c0f14; --head-bg:rgba(12,15,20,.9); --surface:#141922; --surface-2:#1a202b;
-    --text:#e9eef6; --muted:#96a2b4; --border:#263041; --accent:#6b9bff; --accent-ink:#0b1020;
-    --accent-soft:#1b2a4a;
-    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35);
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0c0f14; --head-bg:rgba(12,15,20,.9); --surface:#141922; --surface-2:#1a202b;
-  --text:#e9eef6; --muted:#96a2b4; --border:#263041; --accent:#6b9bff; --accent-ink:#0b1020;
-  --accent-soft:#1b2a4a;
-  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35);
-}
-*,*::before,*::after{ box-sizing:border-box; }
-html{ -webkit-text-size-adjust:100%; }
-body{
-  margin:0; background:var(--bg); color:var(--text);
-  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,sans-serif;
-  font-size:16px; line-height:1.7; word-break:keep-all; overflow-wrap:anywhere;
-  padding-bottom:calc(24px + env(safe-area-inset-bottom));
-}
-a{ color:var(--accent); }
-button{ font:inherit; color:inherit; }
-.skip{ position:absolute; left:-9999px; top:8px; z-index:100; background:var(--accent); color:var(--accent-ink); padding:8px 12px; border-radius:8px; }
-.skip:focus{ left:8px; }
-.wrap{ width:100%; max-width:1080px; margin:0 auto; padding-left:16px; padding-right:16px; }
-.wrap.wrap--narrow{ max-width:820px; }
-.site-head{
-  position:sticky; top:0; z-index:30; background:var(--head-bg);
-  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--border); padding-top:env(safe-area-inset-top);
-}
-.head-inner{ display:flex; align-items:center; justify-content:space-between; gap:12px; height:56px; }
-.brand{ display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); min-width:0; }
-.brand-mark{
-  width:32px; height:32px; border-radius:10px; flex:none;
-  display:inline-flex; align-items:center; justify-content:center;
-  background:var(--accent); color:var(--accent-ink); font-weight:800; font-size:15px;
-}
-.brand-name{ display:flex; flex-direction:column; line-height:1.15; min-width:0; }
-.brand-name b{ font-size:14px; font-weight:800; letter-spacing:-0.01em; }
-.brand-name small{ font-size:11px; color:var(--muted); font-weight:500; }
-.theme-btn{
-  width:40px; height:40px; border-radius:12px; flex:none;
-  border:1px solid var(--border); background:var(--surface); color:var(--text);
-  display:inline-flex; align-items:center; justify-content:center; cursor:pointer;
-}
-.theme-btn:hover{ border-color:var(--accent); }
-.theme-btn .icon-sun{ display:none; }
-.theme-btn .icon-moon{ display:block; }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]) .theme-btn .icon-sun{ display:block; }
-  :root:not([data-theme="light"]) .theme-btn .icon-moon{ display:none; }
-}
-:root[data-theme="dark"] .theme-btn .icon-sun{ display:block; }
-:root[data-theme="dark"] .theme-btn .icon-moon{ display:none; }
-:root[data-theme="light"] .theme-btn .icon-sun{ display:none; }
-:root[data-theme="light"] .theme-btn .icon-moon{ display:block; }
-.page-hero{ padding:26px 0 6px; }
-.eyebrow{
-  display:inline-flex; margin:0 0 10px; padding:4px 10px; border-radius:999px;
-  background:var(--accent-soft); color:var(--accent);
-  font-size:12px; font-weight:700;
-}
-.page-hero h1{ margin:0 0 10px; font-size:clamp(24px,6vw,36px); line-height:1.25; letter-spacing:-0.025em; font-weight:800; }
-.page-hero .lede{ margin:0; color:var(--muted); font-size:15px; }
-.prose{ padding:10px 0 8px; }
-.prose h2{ margin:30px 0 10px; font-size:21px; font-weight:800; letter-spacing:-0.02em; line-height:1.35; }
-.prose h3{ margin:20px 0 8px; font-size:17px; font-weight:800; }
-.prose p{ margin:0 0 14px; }
-.prose ul,.prose ol{ margin:0 0 14px; padding-left:22px; }
-.prose li{ margin-bottom:6px; }
-.prose table{ width:100%; border-collapse:collapse; margin:0 0 16px; font-size:14px; }
-.prose th,.prose td{ border:1px solid var(--border); padding:8px 10px; text-align:left; vertical-align:top; }
-.prose th{ background:var(--surface-2); font-weight:700; }
-.prose td{ font-variant-numeric:tabular-nums; }
-.callout{
-  margin:18px 0; padding:14px 16px; border-radius:var(--radius-sm);
-  background:var(--accent-soft); border:1px solid var(--border);
-}
-.callout p{ margin:0; font-size:14px; font-weight:600; }
-.callout .callout-sub{ display:block; margin-top:4px; font-size:12.5px; font-weight:500; color:var(--muted); }
-.source-note{ margin:16px 0 0; font-size:12.5px; color:var(--muted); }
-.site-foot{
-  margin-top:28px; padding:20px 0 calc(28px + env(safe-area-inset-bottom));
-  border-top:1px solid var(--border); color:var(--muted); font-size:12px; line-height:1.65;
-}
-.site-foot .foot-brand{ font-weight:800; color:var(--text); font-size:13px; margin:0 0 6px; }
-.site-foot p{ margin:0 0 8px; }
-.site-foot .foot-meta{ opacity:.85; }
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>스마트스토어 수수료 몇 퍼센트? 등급·유입별 총수수료 가이드 | 욱컴퍼니</title>
+<meta name="description" content="스마트스토어 수수료는 주문관리 1.947~3.630%와 판매수수료 3%/1%의 합입니다. 영세+일반 4.947%, 마케팅 링크 2.947%를 미니 계산기와 표로 확인하세요.">
+<link rel="canonical" href="https://uk-margin-calc.pages.dev/guide-smartstore">
+<meta property="og:title" content="스마트스토어 수수료 몇 퍼센트? 등급·유입별 총수수료 가이드">
+<meta property="og:description" content="영세+일반 4.947%, 마케팅 링크 2.947%. 등급·유입별 합계표와 정산액 미니 계산기, 체크리스트 포함.">
+<meta property="og:url" content="https://uk-margin-calc.pages.dev/guide-smartstore"><meta property="og:type" content="article">
+<meta property="og:image" content="https://uk-margin-calc.pages.dev/og-default.png">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M7M55C7SWH"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-M7M55C7SWH');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1646680746582409" crossorigin="anonymous"></script>
+<style>:root{--g:#0e3b2e;--g2:#082a20;--gold:#c9a24b;--gold2:#f0dfb8;--cream:#faf7ef;--ink:#1d2622;--mut:#5c6a63;--line:#e6dfcd;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;font-family:Pretendard,-apple-system,"Malgun Gothic",sans-serif;background:var(--cream);color:var(--ink);line-height:1.55}
+a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(250,247,239,.97);border-bottom:2px solid var(--gold)}
+header .wrap{display:flex;align-items:center;gap:18px;padding:12px 18px;flex-wrap:wrap}.logo{font-weight:900;color:var(--g);text-decoration:none;font-size:20px}.logo small{display:block;font-size:12px;color:#8a6d2f;font-weight:700}
+nav{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap;font-weight:700;font-size:14.5px}nav a{text-decoration:none}nav a:hover{color:#8a6d2f}
+.hero{background:linear-gradient(150deg,var(--g),var(--g2));color:#fff;padding:40px 0 34px}.eyebrow{color:var(--gold2);font-weight:800;font-size:13px}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.18;margin:10px 0 12px}h1 em{color:var(--gold);font-style:normal}.hero p{color:#dce8e1;max-width:720px;margin:0}
+main{padding:6px 0 56px}h2{font-size:24px;color:var(--g);margin:38px 0 6px;border-left:5px solid var(--gold);padding-left:12px}h3{color:var(--g)}
+.sub{color:var(--mut);margin:0 0 16px}.crumb{font-size:13.5px;color:var(--mut);padding-top:16px}.crumb a{color:#8a6d2f;font-weight:700}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:16px;overflow-x:auto}
+.cols{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}@media(max-width:860px){.cols{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}th{color:var(--g);background:#fbf6e9}td.r,th.r{text-align:right}
+label{display:block;font-weight:750;font-size:14px;color:var(--g);margin:13px 0 5px}label small{color:var(--mut);font-weight:600}
+input[type=number],select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;font-size:16px;background:#fff}
+input[type=range]{width:100%;accent-color:var(--g);height:28px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.btn{cursor:pointer;border:0;border-radius:999px;padding:11px 20px;font-weight:900;background:var(--g);color:#fff}.btn.gold{background:var(--gold);color:var(--g2)}.btn.ghost{background:#fff;color:var(--g);border:1.5px solid var(--g)}
+.quick{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}.quick button{cursor:pointer;border:1px solid var(--gold);background:#fff8e6;border-radius:999px;padding:5px 12px;font-weight:700}
+.preset{display:flex;gap:8px;flex-wrap:wrap}.preset button{cursor:pointer;border:1.5px solid var(--g);background:#fff;color:var(--g);border-radius:999px;padding:9px 15px;font-weight:850}.preset button.on{background:var(--g);color:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.chips a{text-decoration:none;background:#fff;border:1.5px solid var(--gold);color:var(--g);border-radius:999px;padding:7px 14px;font-weight:800;font-size:14px}.chips a:hover{background:#fff8e6}
+.stickybar{position:sticky;top:66px;z-index:15;background:var(--g);color:#fff;border-radius:14px;padding:14px 18px;display:flex;gap:26px;flex-wrap:wrap;box-shadow:0 10px 24px rgba(0,0,0,.18);margin-top:16px}
+.stickybar b{color:var(--gold);font-size:22px;display:block;line-height:1.15}.stickybar span{font-size:12.5px;color:#dce8e1}
+.big{font-size:32px;font-weight:950;color:var(--g)}.neg{color:var(--red)!important}.unv{color:var(--red);font-weight:800}
+.tgl{display:flex;gap:8px;align-items:flex-start;font-weight:700;font-size:14.5px;margin-top:14px;color:var(--ink)}.tgl input{width:20px;height:20px;flex:0 0 20px}
+.note{background:#fff8e6;border:1px solid var(--gold);border-radius:12px;padding:14px 18px;font-size:14.5px;margin-top:14px}
+.chk{list-style:none;padding:0;margin:0}.chk li{padding:7px 0;border-bottom:1px dashed var(--line)}.chk li:before{content:"☐ ";color:#8a6d2f;font-weight:900}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:10px}summary{cursor:pointer;font-weight:800;color:var(--g)}
+.core{display:grid;grid-template-columns:repeat(auto-fit,minmax(198px,1fr));gap:13px}
+.card{background:#fff;border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:16px;padding:18px;text-decoration:none;display:block}.card:hover{border-color:var(--gold)}
+.card .tag{font-size:12px;font-weight:900;color:#8a6d2f}.card b{display:block;font-size:17px;color:var(--g);margin:6px 0}.card span{color:var(--mut);font-size:14px}
+.todo{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.todo a{padding:16px;border-radius:16px;text-decoration:none;display:block}.todo .dark{background:var(--g);color:#fff}.todo .lite{background:#f6f1e7;color:var(--ink);border:1px solid var(--line)}
+.todo small{display:block;font-weight:900;color:#8a6d2f;margin-bottom:4px}.todo .dark small{color:var(--gold2)}
+footer{background:var(--g2);color:#dce8e1;padding:30px 0;font-size:14px}footer a{color:var(--gold2)}</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "스마트스토어 수수료 몇 퍼센트? 등급·유입별 총수수료 가이드", "url": "https://uk-margin-calc.pages.dev/guide-smartstore", "inLanguage": "ko", "description": "스마트스토어 주문관리수수료와 판매수수료 합계, 마케팅 링크 1% 조건, 정산액 계산 방법", "publisher": {"@type": "Organization", "name": "욱컴퍼니"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://uk-margin-calc.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "스마트스토어 수수료 가이드", "item": "https://uk-margin-calc.pages.dev/guide-smartstore"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "스마트스토어 수수료는 총 몇 퍼센트인가요?", "acceptedAnswer": {"@type": "Answer", "text": "주문관리수수료와 판매수수료 두 가지가 합쳐집니다. 영세 등급(연매출 3억 원 이하)에 네이버 일반 유입이면 1.947%+3%=4.947%, 마케팅 링크 유입이면 1.947%+1%=2.947%입니다. 일반 등급이면 각각 6.630%와 4.630%입니다. 단, 공식 도움말을 직접 확인하지 못해 미확인으로 표기하며 정리 출처 4곳이 일치한 수치입니다."}}, {"@type": "Question", "name": "마케팅 링크 수수료 1%는 어떻게 적용되나요?", "acceptedAnswer": {"@type": "Answer", "text": "판매자센터에서 발급한 마케팅 링크나 네이버 광고를 거쳐 들어온 주문은 판매수수료가 3%가 아닌 1%로 안내됩니다. 마지막 유입 경로로 판단하므로 블로그·SNS에는 주소창 URL이 아니라 발급받은 마케팅 링크를 올려야 합니다."}}, {"@type": "Question", "name": "주문관리수수료와 판매수수료는 어디에 붙나요?", "acceptedAnswer": {"@type": "Answer", "text": "주문관리수수료는 상품금액과 배송비를 합친 금액에, 판매수수료는 상품금액에만 붙는 것으로 안내됩니다. 그래서 배송비를 따로 받는 상품은 합계 요율이 단순 합산보다 조금 달라집니다."}}, {"@type": "Question", "name": "신규 사업자는 수수료가 더 빠지나요?", "acceptedAnswer": {"@type": "Answer", "text": "매출 신고 이력이 없으면 주문관리수수료가 일반 등급 3.630%로 먼저 빠지고, 등급이 확인되면 차액이 소급 환급되는 것으로 안내됩니다. 등급 재산정은 매년 3월과 9월에 이뤄지는 것으로 알려져 있습니다."}}, {"@type": "Question", "name": "수수료는 정가에 붙나요, 할인가에 붙나요?", "acceptedAnswer": {"@type": "Answer", "text": "즉시할인 뒤 고객이 실제로 결제한 금액에 붙는 것으로 안내됩니다. 쿠폰·할인 적용 후 정산이 예상과 다르면 실결제액 기준으로 다시 계산해 보세요."}}, {"@type": "Question", "name": "배송비를 무료로 하면 수수료가 줄어드나요?", "acceptedAnswer": {"@type": "Answer", "text": "주문관리수수료는 배송비에도 붙으므로, 배송비를 판매가에 녹인 무료배송 상품은 전체 금액에 주문관리수수료가 붙습니다. 배송비 별도 상품과 비교해 정산액이 실제로 얼마인지 이 페이지 계산기로 비교해 보세요."}}, {"@type": "Question", "name": "쿠팡과 비교하면 어느 쪽이 수수료가 낮나요?", "acceptedAnswer": {"@type": "Answer", "text": "쿠팡은 카테고리별 4~10.9%(부가세 별도, 실효 4.4~11.99%)에 배송비 수수료와 월 서비스 이용료가 더해질 수 있어, 영세 등급 스마트스토어 4.947%보다 높은 경우가 많습니다. 다만 카테고리와 월 매출에 따라 달라지니 쿠팡 가이드에서 본인 조건으로 계산해 보세요."}}]}]}
+</script></head><body>
+<header><div class="wrap"><a class="logo" href="/">욱컴퍼니<small>유쾌하게 돈 새는 구멍 막는 중</small></a>
+<nav><a href="/margin">마진 계산기</a><a href="/hometown-tax-2026">고향사랑기부</a><a href="/car-tax">자동차세</a><a href="/holiday-2027">2027 공휴일</a><a href="/yearend-tax">연말정산</a><a href="/about">소개</a></nav></div></header>
+<section class="hero"><div class="wrap"><div class="eyebrow">셀러 가이드 · 가입 없이 무료 · 기준일 2026-12-17</div>
+<h1>스마트스토어 수수료 몇 퍼센트?<br><em>영세+일반 4.947%</em>부터 보세요</h1>
+<p>수수료는 두 개가 합쳐집니다. 등급별 주문관리수수료(1.947~3.630%)에 유입별 판매수수료(일반 3% / 마케팅 링크 1%)를 더한 값이 실제로 빠지는 비율입니다.</p>
+<div class="chips"><a href="#calc">정산액 계산</a><a href="#table">등급·유입 합계표</a><a href="#mix">마케팅 비중 슬라이더</a><a href="#check">등록 전 체크</a><a href="#faq">자주 묻는 질문</a><a href="/guide-coupang">쿠팡 수수료 가이드</a></div>
+</div></section>
+<main class="wrap">
+<p class="crumb"><a href="/">홈</a> › <a href="/margin">마진 계산기</a> › 스마트스토어 수수료 가이드</p>
+<div class="stickybar" aria-live="polite">
+<div><span>영세 + 일반 유입</span><b>4.947%*</b></div>
+<div><span>영세 + 마케팅 링크</span><b>2.947%*</b></div>
+<div><span>29,900원 상품 수수료 예시</span><b id="barFee">-</b></div>
+<div><span>정산액 예시</span><b id="barSettle">-</b></div>
+</div>
+<p class="sub" style="font-size:13px;margin-top:8px">* <span class="unv">미확인</span> — 2026년 11~12월 정리 출처 4곳 이상이 일치했지만 스마트스토어센터 공식 도움말을 직접 열지 못했습니다. 본인 등급·유입 요율은 판매자센터에서 확인하세요.</p>
 
-/* ---------- 공통 내비게이션 ---------- */
-.site-nav{ border-bottom:1px solid var(--border); background:var(--surface); }
-.site-nav .nav-inner{ display:flex; flex-wrap:wrap; gap:2px 4px; padding:7px 0; }
-.site-nav a{
-  display:inline-flex; align-items:center; padding:6px 11px; border-radius:999px;
-  font-size:13px; font-weight:600; color:var(--muted); text-decoration:none; white-space:nowrap;
-}
-.site-nav a:hover{ color:var(--text); background:var(--surface-2); }
-.site-nav a:focus-visible{ outline:2px solid var(--accent); outline-offset:1px; }
-.site-nav a[aria-current="page"]{ color:var(--accent); background:var(--accent-soft); font-weight:700; }
-.foot-nav{ display:flex; flex-wrap:wrap; gap:4px 14px; margin:0 0 12px; }
-.foot-nav a{ color:var(--muted); text-decoration:none; }
-.foot-nav a:hover{ color:var(--text); text-decoration:underline; }
+<h2>딱 3개만 하면 수수료가 줄어요</h2>
+<p class="sub">기한 순서대로 세 가지만 챙기면 됩니다.</p>
+<div class="todo">
+<a class="dark" href="#table"><small>오늘 · 1분</small><b>내 등급 확인하기</b><br>영세 1.947%인지 일반 3.630%인지부터</a>
+<a class="lite" href="#mix"><small>상품 등록 전</small><b>마케팅 링크 발급하기</b><br>판매수수료 3% → 1%, 2%p 차이</a>
+<a class="lite" href="/margin"><small>가격 확정 전</small><b>마진 계산기로 손익분기 보기</b><br>쿠폰·할인 후에도 남는 가격인지</a>
+</div>
 
-</style>
-</head>
-<body>
-<a class="skip" href="#content">본문으로 건너뛰기</a>
+<h2 id="table">등급·유입별 총수수료 합계표</h2>
+<p class="sub">주문관리수수료는 연매출 등급, 판매수수료는 유입 경로로 갈립니다. 합계는 두 요율의 단순 합산이며, 실제로는 주문관리수수료만 배송비에도 붙습니다.</p>
+<div class="box" style="margin-top:0"><table>
+<tr><th>구분</th><th class="r">주문관리수수료*</th><th class="r">판매수수료*</th><th class="r">합계(계산값)</th><th>적용 대상</th></tr>
+<tr><td><b>영세 + 일반 유입</b></td><td class="r">1.947%</td><td class="r">3%</td><td class="r"><b>4.947%</b></td><td>연매출 3억 원 이하, 네이버 검색 등 일반 유입</td></tr>
+<tr><td><b>영세 + 마케팅 링크</b></td><td class="r">1.947%</td><td class="r">1%</td><td class="r"><b>2.947%</b></td><td>판매자센터 마케팅 링크·네이버 광고 유입</td></tr>
+<tr><td>일반 + 일반 유입</td><td class="r">3.630%</td><td class="r">3%</td><td class="r"><b>6.630%</b></td><td>일반 등급(신규 사업자 초기 포함)</td></tr>
+<tr><td>일반 + 마케팅 링크</td><td class="r">3.630%</td><td class="r">1%</td><td class="r"><b>4.630%</b></td><td>일반 등급 + 마케팅 링크 유입</td></tr>
+</table>
+<p class="sub" style="font-size:13px;margin:10px 0 0">* 부가세 포함 정산 기준 안내값, <span class="unv">공식 미확인</span>. 영세와 일반 사이 중간 등급 요율은 이 페이지에서 확정하지 않았습니다 — 판매자센터 본인 등급 요율을 확인하세요. 기준 시점 안내: 주문관리수수료 2025-10-01 결제분부터, 판매수수료(구 매출연동수수료) 2025-06-02 결제분부터.</p></div>
 
-<header class="site-head">
-  <div class="wrap head-inner">
-    <a class="brand" href="index.html" aria-label="욱컴퍼니 셀러 도구 홈">
-      <span class="brand-mark" aria-hidden="true">욱</span>
-      <span class="brand-name"><b>욱컴퍼니</b><small>셀러 도구</small></span>
-    </a>
-    <button id="themeToggle" class="theme-btn" type="button" aria-label="다크 모드로 전환" title="라이트/다크 모드 전환">
-      <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
-      <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8Z"/></svg>
-    </button>
-  </div>
-</header>
+<h2 id="calc">미니 계산기 — 정산액 바로 보기</h2>
+<p class="sub">주문관리수수료는 판매가+배송비에, 판매수수료는 판매가에 붙는 구조로 계산합니다. 부가세는 제외한 정산 기준입니다.</p>
+<div class="cols">
+<section class="box" aria-label="입력" style="margin-top:0">
+<h3 style="margin-top:0">1. 등급·유입 프리셋</h3>
+<div class="preset">
+<button type="button" id="pYS" class="on">영세 + 일반 4.947%</button>
+<button type="button" id="pYM">영세 + 마케팅 2.947%</button>
+<button type="button" id="pGS">일반 + 일반 6.630%</button>
+<button type="button" id="pGM">일반 + 마케팅 4.630%</button>
+</div>
+<div class="grid2">
+<div><label for="price">판매가 (원) <small>즉시할인 후 실결제액</small></label><input type="number" id="price" value="29900" min="0" step="100">
+<div class="quick"><button type="button" data-add="price:1000">+1천</button><button type="button" data-add="price:10000">+1만</button><button type="button" data-add="price:-1000">−1천</button></div></div>
+<div><label for="shipFee">고객이 내는 배송비 (원)</label><input type="number" id="shipFee" value="3000" min="0" step="500">
+<div class="quick"><button type="button" data-set="shipFee:0">무료배송</button><button type="button" data-set="shipFee:3000">3,000원</button></div></div>
+<div><label for="cost">상품원가 (원)</label><input type="number" id="cost" value="12000" min="0" step="100"></div>
+<div><label for="shipCost">실제 택배비+포장비 (원)</label><input type="number" id="shipCost" value="3700" min="0" step="100"></div>
+</div>
+<label for="mix" id="mixLabel">마케팅 링크 유입 비중 시나리오</label>
+<input type="range" id="mix" min="0" max="100" step="5" value="0">
+<p class="sub" style="font-size:13.5px;margin:2px 0 0">슬라이더를 옮기면 주문 중 마케팅 링크 비중만큼 판매수수료가 3%에서 1%로 섞인 평균 요율을 보여줍니다. 현재 <b id="mixVal">0%</b> · 평균 판매수수료 <b id="mixRate">3.00%</b></p>
+<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:16px">
+<button type="button" class="btn gold" id="copyBtn">결과 복사하기</button>
+<button type="button" class="btn ghost" id="resetBtn">초기화</button>
+</div>
+<p id="copyMsg" class="sub" style="margin-top:10px" aria-live="polite"></p>
+</section>
+<section class="box" aria-label="결과" style="margin-top:0">
+<h3 style="margin-top:0">2. 결과 — 답 먼저</h3>
+<p style="margin:4px 0"><span class="sub">정산액 (수수료 차감 후)</span><br><span class="big" id="rSettle">-</span></p>
+<table>
+<tr><th>항목</th><th class="r">금액</th></tr>
+<tr><td>매출 (판매가+배송비)</td><td class="r" id="rSales">-</td></tr>
+<tr><td>주문관리수수료 <span id="rOrderRate"></span></td><td class="r" id="rOrderFee">-</td></tr>
+<tr><td>판매수수료 <span id="rSaleRate"></span></td><td class="r" id="rSaleFee">-</td></tr>
+<tr><td><b>수수료 합계</b></td><td class="r" id="rFee">-</td></tr>
+<tr><td><b>정산액</b></td><td class="r" id="rSettle2">-</td></tr>
+<tr><td>원가+택배·포장 차감 후 (부가세 제외)</td><td class="r" id="rProfit">-</td></tr>
+<tr><td>마케팅 비중 반영 시 수수료 합계</td><td class="r" id="rMixFee">-</td></tr>
+<tr><td>월 100건이면 수수료 절감액</td><td class="r" id="rSave">-</td></tr>
+</table>
+<h3>등급·유입별 합계 요율 비교</h3>
+<svg id="chart" viewBox="0 0 560 168" width="100%" role="img" aria-label="등급 유입별 총수수료율 막대 그래프"></svg>
+<div class="note" id="verdict"></div>
+</section>
+</div>
 
-<nav class="site-nav" aria-label="주요 메뉴">
-  <div class="wrap nav-inner">
-    <a href="index.html">마진 계산기</a>
-    <a href="vat.html">부가세 계산기</a>
-    <a href="guide-smartstore.html" aria-current="page">스마트스토어 수수료</a>
-    <a href="guide-coupang.html">쿠팡 수수료</a>
-    <a href="guide-vat.html">부가세·간이과세</a>
-    <a href="about.html">소개</a>
-    <a href="privacy.html">개인정보처리방침</a>
-  </div>
-</nav>
+<h2>쿠팡과 나란히 보면</h2>
+<p class="sub">같은 29,900원 상품 기준 요약입니다. 쿠팡 쪽은 카테고리 예시 요율이라 본인 카테고리로 다시 계산해야 합니다.</p>
+<div class="box" style="margin-top:0"><table>
+<tr><th>구분</th><th>스마트스토어 (영세+일반)</th><th>쿠팡 (생활용품 예시)</th></tr>
+<tr><td><b>수수료 구조</b></td><td>주문관리 1.947% + 판매 3% = <b>4.947%</b>*</td><td>카테고리 7.8%(부가세 별도) → 실효 <b>8.58%</b></td></tr>
+<tr><td><b>배송비</b></td><td>주문관리수수료만 배송비에 적용</td><td>배송비 수수료 3%(별도, 포함 3.3%) 안내 — 공식 FAQ와 충돌</td></tr>
+<tr><td><b>월 고정비</b></td><td>없음으로 계산</td><td>월 매출 기준 도달 시 월 55,000원(포함)</td></tr>
+<tr><td><b>자세히</b></td><td>이 페이지</td><td><a href="/guide-coupang">쿠팡 수수료 가이드 열기</a></td></tr>
+</table><p class="sub" style="font-size:13px;margin:8px 0 0">* 공식 미확인 권고값. 두 채널 동시 비교는 <a href="/margin">마진 계산기</a>에서 입력값 그대로 볼 수 있습니다.</p></div>
 
-<main id="top">
-  <div class="wrap wrap--narrow">
-    <article class="prose" id="content">
-      <div class="page-hero">
-        <p class="eyebrow">수수료 가이드 1</p>
-        <h1>스마트스토어 2025년 6월 개편 — Npay 수수료·판매수수료 완벽 정리</h1>
-        <p class="lede">2025년 6월 개편으로 달라진 스마트스토어 수수료 체계를 등급·유입 경로·과금 대상별로 정리했습니다. 계산기와 함께 보면 내 상품의 실제 마진이 더 선명해집니다.</p>
-      </div>
+<h2 id="check">등록 전 체크리스트</h2>
+<div class="box" style="margin-top:0"><ul class="chk">
+<li>판매자센터에서 본인 주문관리수수료 등급 요율을 확인했나요? (신규면 일반 3.630%부터 빠질 수 있음)</li>
+<li>블로그·SNS 홍보 링크를 마케팅 링크로 발급받아 올렸나요? (주소창 URL 복사 금지)</li>
+<li>즉시할인·쿠폰 적용 후 실결제액 기준으로 정산액을 다시 계산했나요?</li>
+<li>무료배송이면 배송비까지 주문관리수수료가 붙는 것을 반영했나요?</li>
+<li>등급 재산정 시기(매년 3월·9월 안내)에 소급 환급 여부를 확인할 계획이 있나요?</li>
+</ul></div>
 
-      <h2 id="s1">1. 개편 핵심: Npay 수수료와 판매수수료의 이원화</h2>
-      <p>2025년 6월 개편의 가장 큰 특징은 기존의 '매출연동 수수료'라는 명칭이 폐지되고, 수수료가 ①Npay 수수료와 ②판매수수료 두 가지 항목으로 나뉘어 부과된다는 점입니다. 각각의 과금 기준과 경로가 다르기 때문에 주문 건별로 어떤 수수료가 적용되는지 정확히 파악하는 것이 중요합니다.</p>
-      <p>Npay 수수료는 주문 결제 시 발생하는 네이버페이 이용에 대한 대가이고, 판매수수료는 구매자가 스토어에 유입된 경로에 따라 다르게 부과됩니다. 두 수수료는 과금 대상 금액의 기준도 다르므로, 정확한 마진 계산을 위해서는 개별 항목의 요율과 과금 방식을 모두 이해해야 합니다.</p>
-      <p>실제 적용되는 요율은 판매자의 매출 규모와 고객의 유입 경로에 따라 달라집니다. 따라서 현재 내 스토어의 등급과 유입 형태를 주기적으로 확인하는 습관이 필요하며, 최신 적용 요율은 스마트스토어센터 최신 공지에서 직접 확인해야 합니다.</p>
-
-      <h2 id="s2">2. Npay 수수료 — 매출 등급별 요율과 갱신 주기</h2>
-      <p>Npay 수수료는 국세청 신고 기준 연 매출액에 따라 등급이 나뉘며, 모두 부가세가 포함된 요율로 적용됩니다.</p>
-      <table>
-        <thead><tr><th>등급</th><th>기준(연 매출)</th><th>요율(부가세 포함)</th></tr></thead>
-        <tbody>
-          <tr><td>영세</td><td>3억 원 이하</td><td>1.947%</td></tr>
-          <tr><td>중소1</td><td>3억 원 초과 ~ 5억 원 이하</td><td>2.563%</td></tr>
-          <tr><td>중소2</td><td>5억 원 초과 ~ 10억 원 이하</td><td>2.728%</td></tr>
-          <tr><td>중소3</td><td>10억 원 초과 ~ 30억 원 이하</td><td>3.003%</td></tr>
-          <tr><td>일반·신규</td><td>30억 원 초과 · 신규 사업자</td><td>3.630%</td></tr>
-        </tbody>
-      </table>
-      <p>매출 등급은 국세청 신고 총매출 기준으로 연 2회(2월 14일, 8월 14일) 갱신됩니다. 새로 사업을 시작한 신규 사업자는 우선 일반 등급(3.630%)으로 시작하게 되며, 이후 요건에 따라 소급 환급되는 절차를 거칩니다. 세부적인 환급 일정이나 예외 규정은 센터 공지 확인이 필요합니다.</p>
-
-      <h2 id="s3">3. 판매수수료 — 유입 경로별 구조와 기본 조합</h2>
-      <p>판매수수료는 구매자가 어떤 경로를 통해 상품 페이지에 들어와 구매했느냐에 따라 갈립니다. 네이버 검색이나 가격비교 등을 통한 일반 유입은 3.0%, 마케팅 링크나 광고 링크를 통해 유입된 건은 1.0%가 적용됩니다.</p>
-      <p>가장 흔한 조합인 영세 등급(1.947%) + 일반 유입(3.0%)의 경우, 두 수수료를 합산한 기본 체감 요율은 4.947%가 됩니다. 다만 이는 단순 합산일 뿐, 실제 부과되는 금액에는 주의할 점이 있습니다.</p>
-      <p><strong>Npay 수수료는 '상품금액 + 고객 부담 배송비(초기배송비)'를 기준으로 부과되고, 판매수수료는 '상품금액'에만 부과됩니다.</strong> 따라서 유료배송 상품은 단순히 4.947%를 총 결제금액에 곱한 값과 실제 청구되는 수수료에 차이가 발생하므로, 마진 계산 시 반드시 이 차이를 반영해야 합니다.</p>
-
-          <aside class="callout">
-      <p>수수료가 헷갈린다면 <a href="index.html">마진 계산기</a>에서 조합별 예상 순수익을 바로 확인해 보세요.
-      <span class="callout-sub">일반과세자와 간이과세자의 부가세가 궁금하면 <a href="vat.html">부가세·간이과세 비교 계산기</a>로 나란히 비교할 수 있습니다.</span></p>
-    </aside>
-
-      <h2 id="s4">정리</h2>
-      <p>2025년 6월 개편으로 스마트스토어 수수료는 Npay 수수료와 판매수수료로 이원화되었습니다. 등급별 Npay 요율과 일반 유입(3.0%)·광고 유입(1.0%)의 차이, 그리고 배송비 포함 여부에 따른 과금 대상 차이를 숙지하는 것이 마진 관리의 첫걸음입니다. 세부 변동 사항은 스마트스토어센터 최신 공지에서 직접 확인하시기 바랍니다.</p>
-      <p class="source-note">※ 본문 요율·기준은 2026년 12월 작성 시점의 공개 자료를 기준으로 하며, 스마트스토어센터 공지가 원기준입니다.</p>
-    </article>
-  </div>
+<h2 id="faq">자주 묻는 질문</h2>
+<details><summary>스마트스토어 수수료는 총 몇 퍼센트인가요?</summary><p>주문관리수수료와 판매수수료 두 가지가 합쳐집니다. 영세 등급(연매출 3억 원 이하)에 네이버 일반 유입이면 1.947%+3%=4.947%, 마케팅 링크 유입이면 1.947%+1%=2.947%입니다. 일반 등급이면 각각 6.630%와 4.630%입니다. 단, 공식 도움말을 직접 확인하지 못해 미확인으로 표기하며 정리 출처 4곳이 일치한 수치입니다.</p></details>
+<details><summary>마케팅 링크 수수료 1%는 어떻게 적용되나요?</summary><p>판매자센터에서 발급한 마케팅 링크나 네이버 광고를 거쳐 들어온 주문은 판매수수료가 3%가 아닌 1%로 안내됩니다. 마지막 유입 경로로 판단하므로 블로그·SNS에는 주소창 URL이 아니라 발급받은 마케팅 링크를 올려야 합니다.</p></details>
+<details><summary>주문관리수수료와 판매수수료는 어디에 붙나요?</summary><p>주문관리수수료는 상품금액과 배송비를 합친 금액에, 판매수수료는 상품금액에만 붙는 것으로 안내됩니다. 그래서 배송비를 따로 받는 상품은 합계 요율이 단순 합산보다 조금 달라집니다.</p></details>
+<details><summary>신규 사업자는 수수료가 더 빠지나요?</summary><p>매출 신고 이력이 없으면 주문관리수수료가 일반 등급 3.630%로 먼저 빠지고, 등급이 확인되면 차액이 소급 환급되는 것으로 안내됩니다. 등급 재산정은 매년 3월과 9월에 이뤄지는 것으로 알려져 있습니다.</p></details>
+<details><summary>수수료는 정가에 붙나요, 할인가에 붙나요?</summary><p>즉시할인 뒤 고객이 실제로 결제한 금액에 붙는 것으로 안내됩니다. 쿠폰·할인 적용 후 정산이 예상과 다르면 실결제액 기준으로 다시 계산해 보세요.</p></details>
+<details><summary>배송비를 무료로 하면 수수료가 줄어드나요?</summary><p>주문관리수수료는 배송비에도 붙으므로, 배송비를 판매가에 녹인 무료배송 상품은 전체 금액에 주문관리수수료가 붙습니다. 배송비 별도 상품과 비교해 정산액이 실제로 얼마인지 이 페이지 계산기로 비교해 보세요.</p></details>
+<details><summary>쿠팡과 비교하면 어느 쪽이 수수료가 낮나요?</summary><p>쿠팡은 카테고리별 4~10.9%(부가세 별도, 실효 4.4~11.99%)에 배송비 수수료와 월 서비스 이용료가 더해질 수 있어, 영세 등급 스마트스토어 4.947%보다 높은 경우가 많습니다. 다만 카테고리와 월 매출에 따라 달라지니 쿠팡 가이드에서 본인 조건으로 계산해 보세요.</p></details>
+<h2>다음에 볼 계산기 — 핵심 5개</h2>
+<p class="sub">수수료를 봤다면 마진·세금·시즌 일정까지 이어서 확인하세요.</p>
+<div class="core">
+<a class="card" href="/margin"><span class="tag">셀러 도구</span><b>마진 계산기</b><span>수수료 빼고 건당 순이익·손익분기 판매가</span></a>
+<a class="card" href="/hometown-tax-2026"><span class="tag">12/31 마감</span><b>고향사랑기부 계산기</b><span>기부액별 세액공제와 답례품 혜택 비교</span></a>
+<a class="card" href="/car-tax"><span class="tag">1월 연납</span><b>자동차세 연납 계산기</b><span>연세액과 연납 실효 할인 약 4.58% 계산</span></a>
+<a class="card" href="/holiday-2027"><span class="tag">연차 설계</span><b>2027 공휴일 총정리</b><span>대체공휴일 7일, 연차 황금연휴 조합표</span></a>
+<a class="card" href="/yearend-tax"><span class="tag">환급 미리보기</span><b>연말정산 환급금 계산기</b><span>결정세액과 환급/추가납부 추정</span></a>
+</div>
+<div class="box"><h3 style="margin-top:0">이 가이드, 다음 상품 올릴 때 또 보게 저장하기</h3>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button type="button" class="btn ghost" onclick="ukFav()">★ 즐겨찾기에 넣기</button>
+<button type="button" class="btn gold" onclick="ukShare()">공유하기</button>
+<span id="ukFavMsg" style="align-self:center;color:var(--mut)" aria-live="polite"></span></div>
+<p class="sub" style="font-size:13px;margin:12px 0 0">입력값은 서버에 저장되지 않습니다. 최근 본 도구: <span id="ukRecent">없음</span></p></div><p class="note"><b>출처·기준:</b> 2026-12-17 욱컴퍼니 기준값 교차 검증본(정리 출처 4곳 이상 일치, 스마트스토어센터 공식 도움말 직접 확인 못 해 <span class="unv">미확인</span> 표기). 쿠팡 비교값 출처는 <a href="https://cloud.mkt.coupang.com/Fee-Table" target="_blank" rel="noopener">쿠팡 공식 수수료표</a>와 <a href="/guide-coupang">쿠팡 가이드</a>를 보세요. 이 페이지는 추정치이며 실제 정산은 판매자센터 정산 내역이 우선합니다.</p>
 </main>
-
-<footer class="site-foot">
-  <div class="wrap">
-    <nav class="foot-nav" aria-label="하단 메뉴">
-      <a href="index.html">마진 계산기</a>
-      <a href="vat.html">부가세 계산기</a>
-      <a href="guide-smartstore.html">스마트스토어 수수료</a>
-      <a href="guide-coupang.html">쿠팡 수수료</a>
-      <a href="guide-vat.html">부가세·간이과세</a>
-      <a href="about.html">소개</a>
-      <a href="privacy.html">개인정보처리방침</a>
-    </nav>
-    <p class="foot-brand">욱컴퍼니 · 셀러 도구</p>
-    <p>본 웹사이트의 계산기와 가이드 내용은 공개 자료를 바탕으로 한 정보 제공 목적이며, 정확성이나 완전성을 보증하지 않습니다. 계산 결과와 가이드를 바탕으로 한 사업적 의사결정과 그 결과에 대해 욱컴퍼니는 법적 책임을 지지 않습니다. 정확한 세무·재무 사항은 반드시 관련 전문가와 상담하시기 바랍니다.</p>
-    <p class="foot-meta">모든 계산은 이 브라우저 안에서만 이루어지며 입력값은 서버로 전송되지 않습니다.</p>
-  </div>
-</footer>
-
+<footer><div class="wrap"><b>욱컴퍼니</b> · 가입 없이 바로 쓰는 무료 계산기<br>
+<a href="/">홈</a> · <a href="/about">소개</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/links">링크 모음</a></div></footer>
 <script>
-(function () {
-  'use strict';
-  var btn = document.getElementById('themeToggle');
-  var root = document.documentElement;
-  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-  function eff() {
-    var a = root.getAttribute('data-theme');
-    if (a === 'dark' || a === 'light') return a;
-    return (mq && mq.matches) ? 'dark' : 'light';
-  }
-  function upd() {
-    btn.setAttribute('aria-label', eff() === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환');
-  }
-  try {
-    var s = localStorage.getItem('mc-theme');
-    if (s === 'dark' || s === 'light') root.setAttribute('data-theme', s);
-  } catch (e) { /* 저장 불가 시 무시 */ }
-  upd();
-  btn.addEventListener('click', function () {
-    var n = eff() === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', n);
-    try { localStorage.setItem('mc-theme', n); } catch (e) { /* 무시 */ }
-    upd();
-  });
-  if (mq && mq.addEventListener) mq.addEventListener('change', upd);
-})();
+function num(id){var v=parseFloat(document.getElementById(id).value);return isNaN(v)||v<0?0:v}
+function won(v){return Math.round(v).toLocaleString('ko-KR')+'원'}
+var orderRate=1.947,saleRate=3,presetName='영세 + 일반 유입';
+function calc(price,shipFee,oRate,sRate){
+  var sales=price+shipFee;
+  var orderFee=sales*oRate/100, saleFee=price*sRate/100;
+  return {sales:sales,orderFee:orderFee,saleFee:saleFee,fee:orderFee+saleFee,settle:sales-orderFee-saleFee};
+}
+function bar(y,label,val,max,color){
+  var w=max>0?Math.max(2,val/max*290):2;
+  return '<text x="0" y="'+(y+14)+'" font-size="13">'+label+'</text>'+
+    '<rect x="150" y="'+y+'" width="'+w+'" height="17" rx="4" fill="'+color+'"/>'+
+    '<text x="'+(158+w)+'" y="'+(y+14)+'" font-size="12.5">'+val.toFixed(3)+'%</text>';
+}
+function render(){
+  var price=num('price'),shipFee=num('shipFee'),cost=num('cost'),shipCost=num('shipCost');
+  var mix=num('mix');
+  var r=calc(price,shipFee,orderRate,saleRate);
+  var blended=3-(3-1)*mix/100;
+  var m=calc(price,shipFee,orderRate,blended);
+  var profit=r.settle-cost-shipCost;
+  document.getElementById('barFee').textContent=won(r.fee);
+  document.getElementById('barSettle').textContent=won(r.settle);
+  document.getElementById('rSettle').textContent=won(r.settle);
+  document.getElementById('rSales').textContent=won(r.sales);
+  document.getElementById('rOrderRate').textContent='('+orderRate.toFixed(3)+'%, 배송비 포함)';
+  document.getElementById('rOrderFee').textContent='−'+won(r.orderFee);
+  document.getElementById('rSaleRate').textContent='('+saleRate.toFixed(1)+'%, 상품금액만)';
+  document.getElementById('rSaleFee').textContent='−'+won(r.saleFee);
+  document.getElementById('rFee').textContent=won(r.fee);
+  document.getElementById('rSettle2').textContent=won(r.settle);
+  var rp=document.getElementById('rProfit');rp.textContent=won(profit);rp.className=profit<0?'neg':'';
+  document.getElementById('rMixFee').textContent=won(m.fee)+' (평균 판매수수료 '+blended.toFixed(2)+'%)';
+  document.getElementById('rSave').textContent=won((r.fee-m.fee)*100);
+  document.getElementById('mixVal').textContent=mix+'%';
+  document.getElementById('mixRate').textContent=blended.toFixed(2)+'%';
+  document.getElementById('chart').innerHTML=
+    bar(8,'영세+마케팅',2.947,6.63,'#1d7a4f')+
+    bar(42,'영세+일반',4.947,6.63,'#0e3b2e')+
+    bar(76,'일반+마케팅',4.630,6.63,'#c9a24b')+
+    bar(110,'일반+일반',6.630,6.63,'#b42318')+
+    '<text x="0" y="158" font-size="12" fill="#5c6a63">합계 요율(주문관리+판매) 단순 합산, 공식 미확인 안내값</text>';
+  document.getElementById('verdict').innerHTML='<b>'+presetName+' 기준 수수료 '+won(r.fee)+', 정산액 '+won(r.settle)+'입니다.</b> '+
+    (mix>0?'마케팅 비중 '+mix+'%면 건당 '+won(r.fee-m.fee)+' 아낍니다.':'마케팅 링크 비중 슬라이더를 옮기면 절감액을 볼 수 있습니다.');
+  return {r:r,price:price,mix:mix};
+}
+['price','shipFee','cost','shipCost','mix'].forEach(function(id){
+  document.getElementById(id).addEventListener('input',render);});
+document.querySelectorAll('[data-add]').forEach(function(b){b.addEventListener('click',function(){
+  var p=b.dataset.add.split(':'),el=document.getElementById(p[0]);
+  el.value=Math.max(0,(parseFloat(el.value)||0)+parseFloat(p[1]));render();});});
+document.querySelectorAll('[data-set]').forEach(function(b){b.addEventListener('click',function(){
+  var p=b.dataset.set.split(':');document.getElementById(p[0]).value=p[1];render();});});
+function preset(id,o,s,name){
+  ['pYS','pYM','pGS','pGM'].forEach(function(x){document.getElementById(x).className=x===id?'on':''});
+  orderRate=o;saleRate=s;presetName=name;render();
+}
+document.getElementById('pYS').addEventListener('click',function(){preset('pYS',1.947,3,'영세 + 일반 유입')});
+document.getElementById('pYM').addEventListener('click',function(){preset('pYM',1.947,1,'영세 + 마케팅 링크')});
+document.getElementById('pGS').addEventListener('click',function(){preset('pGS',3.630,3,'일반 + 일반 유입')});
+document.getElementById('pGM').addEventListener('click',function(){preset('pGM',3.630,1,'일반 + 마케팅 링크')});
+document.getElementById('resetBtn').addEventListener('click',function(){
+  document.getElementById('price').value=29900;document.getElementById('shipFee').value=3000;
+  document.getElementById('cost').value=12000;document.getElementById('shipCost').value=3700;
+  document.getElementById('mix').value=0;preset('pYS',1.947,3,'영세 + 일반 유입');});
+document.getElementById('copyBtn').addEventListener('click',function(){
+  var o=render();
+  var text='[욱컴퍼니 스마트스토어 수수료] '+presetName+' · 판매가 '+won(o.price)+' · 수수료 합계 '+won(o.r.fee)+
+    ' · 정산액 '+won(o.r.settle)+' (요율 공식 미확인, 판매자센터 확인 필요) https://uk-margin-calc.pages.dev/guide-smartstore';
+  function done(){document.getElementById('copyMsg').textContent='복사했습니다: '+text}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){document.getElementById('copyMsg').textContent=text});}
+  else{document.getElementById('copyMsg').textContent=text}
+});
+render();
 </script>
-</body>
-</html>
+<script>
+(function(){try{var k='uk-recent',a=JSON.parse(localStorage.getItem(k)||'[]');var p=location.pathname;if(a[0]!==p){a=[p].concat(a.filter(function(x){return x!==p})).slice(0,5);localStorage.setItem(k,JSON.stringify(a));}var e=document.getElementById('ukRecent');if(e)e.textContent=a.join(' · ');}catch(e){}})();
+function ukFav(){try{var k='uk-fav',a=JSON.parse(localStorage.getItem(k)||'[]');if(a.indexOf(location.pathname)<0)a.push(location.pathname);localStorage.setItem(k,JSON.stringify(a));document.getElementById('ukFavMsg').textContent='즐겨찾기에 넣었어요';}catch(e){}}
+function ukShare(){if(navigator.share){navigator.share({title:document.title,url:location.href})}else if(navigator.clipboard){navigator.clipboard.writeText(location.href);document.getElementById('ukFavMsg').textContent='링크를 복사했어요'}}
+</script></body></html>

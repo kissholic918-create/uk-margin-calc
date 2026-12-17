@@ -1,75 +1,153 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>연금저축·IRP 세액공제 900만 원 — 12월 31일 마감 전 남은 한도 계산 | 욱컴퍼니 셀러 도구</title><meta name="description" content="연금저축 600만 원, IRP 합산 900만 원 한도와 16.5%/13.2% 공제율, 남은 한도 계산기, 중도해지 세금 주의까지 12월 마감 전에 정리했습니다.">
+<title>연금저축·IRP 세액공제 900만 원 계산기 — 남은 한도·환급액 2026</title>
+<meta name="description" content="연금저축 600만 원, IRP 합산 900만 원 한도와 총급여 5,500만 원 기준 16.5%·13.2% 공제율. 슬라이더로 남은 한도와 예상 세액공제액을 바로 계산하세요.">
 <link rel="canonical" href="https://uk-margin-calc.pages.dev/guide-pension-irp">
-<meta property="og:type" content="article"><meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="연금저축·IRP 세액공제 900만 원 — 12월 31일 마감 전 남은 한도 계산"><meta property="og:description" content="연금저축 600만 원, IRP 합산 900만 원 한도와 16.5%/13.2% 공제율, 남은 한도 계산기, 중도해지 세금 주의까지 12월 마감 전에 정리했습니다.">
+<meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#0f3d2e">
+<meta name="keywords" content="연금저축 세액공제, IRP 세액공제, 연금계좌 900만원, 연말정산 연금저축">
+<meta property="og:type" content="article"><meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="욱컴퍼니">
+<meta property="og:title" content="연금저축·IRP 세액공제 900만 원 계산기 — 남은 한도·환급액">
+<meta property="og:description" content="연금저축 600만·IRP 합산 900만 원, 16.5%/13.2% 공제율로 내 남은 한도를 계산하세요.">
 <meta property="og:url" content="https://uk-margin-calc.pages.dev/guide-pension-irp">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "연금저축에만 900만 원을 넣으면 전부 공제되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. 연금저축 단독은 600만 원까지만 공제 대상이고, IRP를 합쳐야 900만 원 한도가 됩니다."}}, {"@type": "Question", "name": "12월 31일에 이체해도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "계좌에 실제로 반영된 시점이 기준이라 금융회사 영업시간에 따라 다음 해로 넘어갈 수 있습니다. 12월 30일 전까지 완료하는 것을 권합니다."}}, {"@type": "Question", "name": "중도에 해지하면 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "세액공제 받은 납입액과 운용수익에 기타소득세 16.5%가 원칙적으로 붙습니다. 부득이한 사유 예외는 금융회사·국세청 안내로 확인하세요."}}, {"@type": "Question", "name": "프리랜서도 받을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 종합소득금액 4,500만 원 이하이면 16.5%, 초과이면 13.2%(지방소득세 포함) 구간으로 5월 종합소득세 신고에 반영됩니다."}}]}</script>
-<style>:root{--green:#113c32;--gold:#d9a441;--ink:#1c2422;--sub:#5d6b66;--line:#e2e8e4;--bg:#f6f8f7;--card:#fff}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
-.wrap{max-width:760px;margin:0 auto;padding:18px 16px 56px}
-nav.top{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}nav.top a{font-size:.85rem;color:var(--green);text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px}
-.hero{background:var(--green);color:#fff;border-radius:18px;padding:26px 22px;border-bottom:5px solid var(--gold)}
-.hero .k{color:var(--gold);font-weight:700;font-size:.85rem;letter-spacing:.04em}.hero h1{margin:6px 0 8px;font-size:1.55rem;line-height:1.35}.hero p{margin:0;color:#d8e6e0;font-size:.95rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:16px}
-h2{font-size:1.2rem;margin:0 0 10px;color:var(--green)}h3{font-size:1.02rem;margin:18px 0 6px}
-table{width:100%;border-collapse:collapse;font-size:.92rem;margin:10px 0}th,td{border:1px solid var(--line);padding:9px;text-align:left}th{background:#eef4f1}
-.toc a{display:block;color:var(--green);text-decoration:none;padding:7px 0;border-bottom:1px dashed var(--line)}
-.callout{background:#fdf6e7;border-left:5px solid var(--gold);padding:14px 16px;border-radius:10px;margin:14px 0}
-.warn{background:#fdf0ec;border-left:5px solid #c0532f;padding:14px 16px;border-radius:10px;margin:14px 0}
-label{display:block;font-size:.9rem;margin:12px 0 4px;font-weight:600}input,select{width:100%;padding:12px;border:1px solid #c9d4ce;border-radius:10px;font-size:1rem}
-button{width:100%;margin-top:16px;padding:14px;border:0;border-radius:12px;background:var(--green);color:#fff;font-size:1rem;font-weight:700;cursor:pointer}
-.result{margin-top:14px;background:#eef4f1;border-radius:12px;padding:16px;font-weight:700;color:var(--green);white-space:pre-line}
-.check{list-style:none;padding:0;margin:0}.check li{padding:10px 0;border-bottom:1px solid var(--line)}.check input{width:auto;margin-right:10px;transform:scale(1.25)}
-.progress{height:10px;background:#e6ece8;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:var(--gold);transition:.3s}
-details{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:10px;background:#fff}summary{font-weight:700;cursor:pointer;color:var(--green)}
-.rel{display:grid;grid-template-columns:1fr;gap:10px}@media(min-width:560px){.rel{grid-template-columns:1fr 1fr}}
-.rel a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff}.rel b{color:var(--green)}.rel span{display:block;color:var(--sub);font-size:.88rem;margin-top:4px}
-.small{font-size:.85rem;color:var(--sub)}footer{margin-top:24px;color:var(--sub);font-size:.85rem;text-align:center}
-.sticky{position:sticky;bottom:12px;margin-top:18px}.sticky a{display:block;text-align:center;background:var(--gold);color:#231a05;font-weight:800;text-decoration:none;padding:15px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
-</style></head><body><div class="wrap">
-<nav class="top"><a href="https://uk-margin-calc.pages.dev/">홈</a><a href="https://uk-margin-calc.pages.dev/guide-yearend-tax">연말정산</a><a href="https://uk-margin-calc.pages.dev/guide-car-tax">자동차세 연납</a><a href="https://uk-margin-calc.pages.dev/hometown-donation">고향사랑기부</a><a href="https://uk-margin-calc.pages.dev/salary">연봉 실수령액</a></nav>
-<header class="hero"><div class="k">시즌 체크리스트 · 연말 마감</div><h1>연금저축·IRP 세액공제 900만 원 — 12월 31일 마감 전 남은 한도 계산</h1><p>12월 31일이 지나면 올해 공제는 사라집니다. 남은 한도부터 계산하세요.</p></header>
-<section class="card toc"><h2>목차 — 눌러서 바로 이동</h2><a href="#s1">1. 30초 결론</a><a href="#s2">2. 남은 한도 계산기</a><a href="#s3">3. 넣기 전 따질 3가지</a><a href="#s4">4. 12월 마감 체크리스트</a><a href="#s5">5. 상황별 추천 순서</a></section>
+<meta property="og:image" content="https://uk-margin-calc.pages.dev/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M7M55C7SWH"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-M7M55C7SWH');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1646680746582409" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"연금저축·IRP 세액공제 계산기","url":"https://uk-margin-calc.pages.dev/guide-pension-irp","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko-KR","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://uk-margin-calc.pages.dev/"},{"@type":"ListItem","position":2,"name":"연금저축·IRP 가이드","item":"https://uk-margin-calc.pages.dev/guide-pension-irp"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"연금저축에만 900만 원을 넣으면 전부 공제되나요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 연금저축 단독은 600만 원까지만 인정되고, IRP 등 퇴직연금계좌를 합쳐야 900만 원 한도가 됩니다. IRP 단독 900만 원은 가능합니다."}},{"@type":"Question","name":"공제율 16.5%와 13.2%는 무엇으로 갈리나요?","acceptedAnswer":{"@type":"Answer","text":"근로소득만 있으면 총급여 5,500만 원 이하 15%, 초과 12%이며 지방소득세를 합친 체감이 16.5%와 13.2%입니다. 종합소득금액 기준은 4,500만 원입니다."}},{"@type":"Question","name":"12월 31일에 이체해도 올해 공제가 되나요?","acceptedAnswer":{"@type":"Answer","text":"올해 12월 31일까지 계좌에 납입이 반영된 금액이 대상입니다. 금융회사 영업시간에 따라 다음 해로 넘어갈 수 있어 여유 있게 완료하세요."}},{"@type":"Question","name":"중도에 해지하면 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"세액공제 받은 납입액과 운용수익을 연금 외로 받으면 기타소득세 16.5%(지방소득세 포함)가 원칙적으로 붙습니다. 부득이한 사유 예외는 금융회사 안내로 확인하세요."}},{"@type":"Question","name":"프리랜서·사업자도 받을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 종합소득금액 4,500만 원 이하이면 15%, 초과이면 12%(지방소득세 포함 16.5%/13.2%)로 종합소득세 신고에 반영됩니다."}},{"@type":"Question","name":"900만 원을 다 넣으면 무조건 148만 5,000원을 돌려받나요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 세액공제는 낼 세금 범위 안에서만 적용되므로 결정세액이 적으면 실제 환급 증가분은 그만큼 줄어듭니다."}}]}]}</script>
+<style>
+:root{--sj:#0f3d2e;--gold:#c9a24b;--ink:#17211c;--sub:#5b665f;--line:#e3ddcf;--bg:#f6f4ee;--warn:#b42318}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--sj),var(--gold));z-index:99}
+.sj-tabs{position:sticky;top:0;z-index:50;display:flex;gap:6px;overflow-x:auto;padding:8px;background:rgba(15,61,46,.97);scrollbar-width:none}
+.sj-tabs a{flex:0 0 auto;color:#f3e3c2;text-decoration:none;font-weight:700;font-size:.9rem;padding:8px 13px;border:1px solid rgba(201,162,75,.55);border-radius:999px}
+.sj-tabs a[aria-current]{background:var(--gold);color:var(--sj)}
+.wrap{max-width:920px;margin:0 auto;padding:20px 16px 64px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;font-size:.82rem;color:var(--sub);margin:8px 0}.meta span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px}.meta b{color:var(--sj)}
+h1{font-size:clamp(1.65rem,4.5vw,2.45rem);line-height:1.28;letter-spacing:-.02em;margin:12px 0 8px}
+.lead{color:var(--sub);font-size:1.02rem;margin:0 0 16px;max-width:780px}
+.answer{background:var(--sj);color:#fff;border-radius:18px;padding:20px 22px;margin:16px 0}.answer b{color:#f3d98b}.answer p{margin:6px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 8px 28px rgba(20,40,30,.06);overflow-x:auto}
+.card h2{font-size:1.28rem;margin:0 0 10px;letter-spacing:-.01em}h3{margin:18px 0 6px;font-size:1.02rem}
+.toc{display:flex;flex-wrap:wrap;gap:8px}.toc a{border:1px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none;color:var(--sj);background:#fffdf6;font-size:.9rem;font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.btn{cursor:pointer;border:1px solid var(--sj);border-radius:999px;padding:10px 16px;background:var(--sj);color:#f0dfb8;font-weight:800;font-size:.92rem}.btn.alt{background:#fff;color:var(--sj)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.tile{border:1px solid var(--line);border-radius:16px;padding:16px;background:linear-gradient(160deg,#fff,#faf7ef)}.tile b{display:block;font-size:1.35rem;color:var(--sj)}.tile span{color:var(--sub);font-size:.92rem}
+label{display:block;font-weight:700;font-size:.93rem;margin:16px 0 6px}label output{color:var(--sj);float:right}
+input[type=range]{width:100%;accent-color:var(--sj);height:32px}input[type=number],select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font-size:1rem;background:#fbfcfe}
+.result{background:linear-gradient(160deg,#0f3d2e,#1d6a50);color:#fff;border-radius:18px;padding:22px;margin-top:16px}.result .cap{color:#cfe3d8;font-size:.9rem}.result .net{font-size:2rem;font-weight:900;color:#ffd97a;margin:4px 0}.result .sub{color:#e6f0ea;white-space:pre-line}
+table{width:100%;border-collapse:collapse;font-size:.94rem;white-space:nowrap}th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}thead th{background:var(--sj);color:#fff}tbody tr:nth-child(even){background:#faf7ef}
+.note,.src{font-size:.87rem;color:var(--sub)}.src a{color:#0e5a43;word-break:break-all}
+.callout{background:#fdf6e0;border:1px solid #ecd9a0;border-radius:12px;padding:14px 16px;margin:14px 0}.warn{background:#fef3f2;border:1px solid #f3c6c0;border-left:5px solid var(--warn);border-radius:12px;padding:14px 16px;margin:14px 0}
+.check{list-style:none;padding:0;margin:0}.check li{padding:11px 12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#fffdf6}.check label{display:flex;gap:10px;cursor:pointer;margin:0;font-weight:400}.check input{width:20px;height:20px;accent-color:var(--sj);flex:none}
+.bar{height:10px;background:#eee5cf;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--sj);transition:width .25s}
+details{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:9px 0;background:#fff}summary{font-weight:800;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"+";float:right;color:var(--gold);font-size:1.15rem}details[open] summary::after{content:"–"}
+.rel{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}.rel a{display:block;background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:14px;padding:14px;text-decoration:none;color:var(--ink)}.rel b{display:block;color:var(--sj);margin-bottom:5px}.rel span{font-size:.9rem;color:var(--sub)}
+.sticky{position:sticky;bottom:12px;margin-top:18px;z-index:40}.sticky a{display:block;text-align:center;background:var(--gold);color:#231a05;font-weight:900;text-decoration:none;padding:15px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+footer{font-size:.84rem;color:var(--sub);margin-top:26px}
+@media(max-width:640px){.card{padding:18px}table{font-size:.87rem}}
+@media print{.sj-tabs,.btns,.sticky,#progress{display:none}}
+</style></head><body>
+<div id="progress" aria-hidden="true"></div>
+<nav class="sj-tabs" aria-label="핵심 도구 바로가기"><a href="/margin">마진 계산기</a><a href="/hometown-donation">고향사랑기부</a><a href="/car-tax">자동차세 연납</a><a href="/holiday-2027">2027 공휴일</a><a href="/yearend-tax">연말정산 환급</a><a href="/guide-pension-irp" aria-current="page">연금저축·IRP</a><a href="/guide-isa-account">ISA 계좌</a></nav>
+<div class="wrap">
+<div class="meta"><span><b>2026년 귀속</b> 기준</span><span>납입 마감 12월 31일</span><span>입력값은 브라우저 안에서만 계산</span><span>기준일 2026-12-17</span></div>
+<h1>연금저축·IRP 세액공제 900만 원 — 남은 한도부터 계산하세요</h1>
+<p class="lead">연금저축은 연 600만 원, IRP를 합치면 연 900만 원까지 세액공제 대상입니다. 올해 넣은 돈을 슬라이더로 맞추면 인정 납입액·예상 공제액·남은 한도가 바로 나옵니다.</p>
+<section class="answer" aria-label="30초 결론"><p><b>30초 결론</b></p>
+<p>총급여 <b>5,500만 원 이하</b>면 지방소득세 포함 <b>16.5%</b>, 초과면 <b>13.2%</b>. 900만 원을 채우면 최대 <b>148만 5,000원 / 118만 8,000원</b>까지 세금이 줄어듭니다.</p>
+<p>단, 연금저축만 900만 원을 넣으면 600만 원까지만 인정됩니다. 초과분은 IRP로 나눠야 합니다.</p></section>
+<nav class="toc" aria-label="목차"><a href="#calc">남은 한도 계산기</a><a href="#table">납입액별 공제표</a><a href="#compare">연금저축 vs IRP</a><a href="#check">12월 체크리스트</a><a href="#faq">FAQ</a><a href="/guide-isa-account">ISA 가이드</a></nav>
 
-<section class="card" id="s1"><h2>1. 30초 결론 — 12월 31일이 지나면 올해 공제는 끝</h2>
-<p>연금저축은 연 <b>600만 원</b>, IRP(퇴직연금계좌)를 합치면 연 <b>900만 원</b>까지 납입액이 세액공제 대상입니다. 올해분은 <b>12월 31일까지 계좌에 실제로 들어간 돈</b>만 인정됩니다. 금융회사 영업시간·이체 반영 시점을 감안하면 마지막 날에 몰지 않는 것이 안전합니다.</p>
-<table><tr><th>총급여 구간</th><th>공제율(지방소득세 포함)</th><th>900만 원 채우면</th></tr>
-<tr><td>5,500만 원 이하</td><td>16.5%</td><td><b>148만 5,000원</b></td></tr>
-<tr><td>5,500만 원 초과</td><td>13.2%</td><td><b>118만 8,000원</b></td></tr></table>
-<p class="small">근거: 소득세법 제59조의3 (공제율 본문 15%/12% + 지방소득세). 종합소득금액 기준은 4,500만 원. 2026-12-17 검색으로 2차 출처 3곳 일치 확인 — 제출·납입 전 국세청 안내로 재확인 권장.</p>
-<div class="warn"><b>가장 흔한 실수:</b> 연금저축에만 900만 원을 넣으면 600만 원까지만 공제됩니다. 나머지는 IRP로 나눠야 합산 900만 원이 됩니다.</div></section>
-<section class="card" id="s2"><h2>2. 내 남은 한도 계산기</h2>
-<label>올해 연금저축 납입액 (만 원)</label><input id="p1" type="number" inputmode="numeric" placeholder="예: 360">
-<label>올해 IRP·DC 추가납입액 (만 원)</label><input id="p2" type="number" inputmode="numeric" placeholder="예: 0">
-<label>총급여 구간</label><select id="p3"><option value="0.165">5,500만 원 이하 (16.5%)</option><option value="0.132">5,500만 원 초과 (13.2%)</option></select>
-<button onclick="calcP()">남은 한도와 예상 공제액 보기</button><div class="result" id="pr">입력 후 버튼을 눌러주세요.</div>
-<script>function calcP(){let a=+document.getElementById('p1').value||0,b=+document.getElementById('p2').value||0,r=+document.getElementById('p3').value;
-let base=Math.min(a,600),total=Math.min(base+b,900),remain=900-total;
-document.getElementById('pr').textContent='현재 공제 대상: '+total.toLocaleString()+'만 원\n예상 세액공제: '+Math.round(total*r*10000).toLocaleString()+'원\n남은 한도: '+remain.toLocaleString()+'만 원'+(remain>0?'\n→ 더 채우면 최대 '+Math.round(remain*r*10000).toLocaleString()+'원 추가 공제 가능 (연금저축 단독은 600만 원 상한)':'\n→ 한도를 다 채웠습니다.');}</script>
-<p class="small">계산은 단순 추정입니다. 결정세액이 공제액보다 적으면 그만큼만 반영됩니다.</p></section>
-<section class="card" id="s3"><h2>3. 넣기 전에 꼭 따질 3가지</h2>
-<h3>① 중도해지하면 토해냅니다</h3><p>세액공제 받은 납입액과 운용수익을 연금 외로 수령하면 기타소득세 16.5%가 붙는 것이 원칙입니다(부득이한 사유 예외 있음). 13.2%로 공제받은 사람은 해지 시 오히려 손해 구간이 생깁니다. <b>55세 이후 연금 수령까지 묶어둘 수 있는 돈</b>만 넣으세요.</p>
-<h3>② 결정세액이 적으면 공제도 줄어듭니다</h3><p>세액공제는 낼 세금에서 깎는 구조라, 이미 낼 세금이 적은 해에는 한도를 다 채워도 돌려받는 금액이 줄 수 있습니다. 작년 원천징수영수증의 결정세액을 먼저 보세요.</p>
-<h3>③ 상품 선택은 그다음 문제</h3><p>공제 자체는 납입액 기준입니다. 어떤 펀드·ETF를 담을지는 수수료와 위험 성향을 보고 고르되, 특정 상품 추천은 이 글에서 하지 않습니다.</p></section>
-<section class="card" id="s4"><h2>4. 12월 마감 체크리스트</h2><div class="progress"><i id="bar"></i></div><p class="small" id="bartxt">0 / 7 완료</p><ul class="check"><li><label style="margin:0;font-weight:400"><input type="checkbox">올해 연금저축·IRP 납입액 합계 확인 (금융앱 거래내역)</label></li><li><label style="margin:0;font-weight:400"><input type="checkbox">위 계산기로 남은 한도 확인</label></li><li><label style="margin:0;font-weight:400"><input type="checkbox">연금저축 600만 원 초과분은 IRP로 분리했는지 확인</label></li><li><label style="margin:0;font-weight:400"><input type="checkbox">작년 결정세액 확인 — 공제받을 세금이 충분한지</label></li><li><label style="margin:0;font-weight:400"><input type="checkbox">12월 30일 전까지 이체 완료 목표 설정 (31일 몰빵 금지)</label></li><li><label style="margin:0;font-weight:400"><input type="checkbox">이체 후 계좌 잔액·납입 반영 여부 스크린샷 보관</label></li><li><label style="margin:0;font-weight:400"><input type="checkbox">연말정산 간소화 자료에 연금계좌 납입액이 뜨는지 1월에 확인</label></li></ul></section>
-<section class="card" id="s5"><h2>5. 상황별 추천 순서</h2>
-<table><tr><th>상황</th><th>순서</th></tr>
-<tr><td>아무것도 안 넣음</td><td>연금저축부터 채우고, 여유 있으면 IRP로 900만 원까지</td></tr>
-<tr><td>연금저축만 600만 원</td><td>IRP 300만 원 추가가 다음 한 수</td></tr>
-<tr><td>현금이 빠듯함</td><td>무리한 납입 금지 — 해지 세금이 공제보다 클 수 있음</td></tr>
-<tr><td>사업자·프리랜서</td><td>종합소득금액 4,500만 원 기준 공제율 확인, 5월 종합소득세 신고 반영</td></tr></table>
-<div class="callout">연말정산 전체 그림은 <a href="https://uk-margin-calc.pages.dev/guide-yearend-tax">연말정산 가이드</a>, 10만 원 기부로 세액공제+답례품은 <a href="https://uk-margin-calc.pages.dev/hometown-donation">고향사랑기부 비교</a>에서 이어서 보세요.</div></section>
+<section class="card" id="calc"><h2>내 남은 한도 계산기</h2>
+<div class="btns"><button class="btn" type="button" onclick="preset(0,0)">아무것도 안 넣음</button><button class="btn" type="button" onclick="preset(360,0)">연금저축 월 30만</button><button class="btn" type="button" onclick="preset(600,300)">900만 다 채움</button><button class="btn alt" type="button" onclick="sharePage()">공유하기</button><button class="btn alt" type="button" onclick="copyResult()">결과 복사</button><button class="btn alt" type="button" onclick="bookmark()">즐겨찾기 안내</button></div>
+<label for="pen">올해 연금저축 납입액 <output id="penOut">360만 원</output></label>
+<input type="range" id="pen" min="0" max="900" step="10" value="360">
+<label for="irp">올해 IRP·DC 추가납입액 <output id="irpOut">0만 원</output></label>
+<input type="range" id="irp" min="0" max="900" step="10" value="0">
+<label for="rate">총급여 구간 (근로소득만 있는 경우)</label>
+<select id="rate"><option value="0.165">5,500만 원 이하 — 16.5% (소득세 15%+지방소득세)</option><option value="0.132">5,500만 원 초과 — 13.2% (소득세 12%+지방소득세)</option></select>
+<div class="result" id="resultBox" aria-live="polite"><div class="cap">예상 세액공제액 (지방소득세 포함)</div><div class="net" id="net">-</div><div class="sub" id="sub">-</div></div>
+<p class="note">단순 추정입니다. 실제 환급 증가분은 남은 결정세액을 넘을 수 없고, 다른 공제·감면 순서에 따라 달라집니다.</p>
+<svg viewBox="0 0 720 170" width="100%" role="img" aria-label="연금저축 600만원과 IRP 300만원을 합친 900만원 한도 구조" style="background:#faf7ef;border-radius:14px;margin-top:8px">
+<text x="16" y="28" font-size="15" font-weight="700" fill="#0f3d2e">900만 원 한도는 이렇게 채웁니다</text>
+<rect x="16" y="48" width="452" height="34" rx="10" fill="#0f3d2e"/><rect x="472" y="48" width="232" height="34" rx="10" fill="#c9a24b"/>
+<text x="34" y="71" font-size="14" fill="#fff" font-weight="700">연금저축 600만 원</text><text x="492" y="71" font-size="14" font-weight="700">IRP 300만 원</text>
+<text x="16" y="112" font-size="13" fill="#33413a">연금저축만 900만 원 → 600만 원만 인정 · IRP만 900만 원 → 전액 인정 가능</text>
+<line x1="40" y1="140" x2="680" y2="140" stroke="#0f3d2e" stroke-width="3"/><circle cx="620" cy="140" r="8" fill="#b42318"/><text x="540" y="162" font-size="12">12월 31일 납입 마감</text></svg>
+</section>
 
-<section class="card"><h2>자주 묻는 질문</h2><details><summary>연금저축에만 900만 원을 넣으면 전부 공제되나요?</summary><p>아닙니다. 연금저축 단독은 600만 원까지만 공제 대상이고, IRP를 합쳐야 900만 원 한도가 됩니다.</p></details><details><summary>12월 31일에 이체해도 되나요?</summary><p>계좌에 실제로 반영된 시점이 기준이라 금융회사 영업시간에 따라 다음 해로 넘어갈 수 있습니다. 12월 30일 전까지 완료하는 것을 권합니다.</p></details><details><summary>중도에 해지하면 어떻게 되나요?</summary><p>세액공제 받은 납입액과 운용수익에 기타소득세 16.5%가 원칙적으로 붙습니다. 부득이한 사유 예외는 금융회사·국세청 안내로 확인하세요.</p></details><details><summary>프리랜서도 받을 수 있나요?</summary><p>네. 종합소득금액 4,500만 원 이하이면 16.5%, 초과이면 13.2%(지방소득세 포함) 구간으로 5월 종합소득세 신고에 반영됩니다.</p></details></section>
-<section class="card"><h2>같이 보면 돈이 되는 글</h2><div class="rel"><a href="https://uk-margin-calc.pages.dev/guide-yearend-tax"><b>연말정산 가이드</b><span>카드공제·자녀세액공제까지 한 번에</span></a><a href="https://uk-margin-calc.pages.dev/hometown-donation"><b>고향사랑기부 답례품 비교</b><span>10만 원 기부, 세액공제+답례품</span></a><a href="https://uk-margin-calc.pages.dev/guide-isa-account"><b>ISA 계좌 가이드</b><span>비과세 200만·400만 원 한도 체크</span></a><a href="https://uk-margin-calc.pages.dev/salary"><b>연봉 실수령액 계산기</b><span>총급여 구간 확인용</span></a></div></section>
-<div class="sticky"><a href="#s2">내 남은 한도 바로 계산하기 ↑</a></div>
-<footer>욱컴퍼니 셀러 도구 · 본 페이지는 일반 정보이며 세무·보험 자문이 아닙니다. 최종 조건은 국세청·금융회사·보험사 공식 안내로 확인하세요.<br>기준일 2026-12-17 · 미확인 수치는 본문에 표시했습니다.</footer>
-</div><script>
-document.querySelectorAll('.check input').forEach(c=>c.addEventListener('change',()=>{
- const all=[...document.querySelectorAll('.check input')];const done=all.filter(x=>x.checked).length;
- const bar=document.getElementById('bar'),txt=document.getElementById('bartxt');
- if(bar){bar.style.width=(all.length?done/all.length*100:0)+'%';txt.textContent=done+' / '+all.length+' 완료'+(done===all.length?' — 전부 챙겼어요!':'');}
-}));
+<section class="card" id="table"><h2>납입액별 세액공제표</h2>
+<table><thead><tr><th>인정 납입액</th><th>총급여 5,500만 이하 (16.5%)</th><th>총급여 5,500만 초과 (13.2%)</th></tr></thead><tbody>
+<tr><td>100만 원</td><td>16만 5,000원</td><td>13만 2,000원</td></tr>
+<tr><td>300만 원</td><td>49만 5,000원</td><td>39만 6,000원</td></tr>
+<tr><td>600만 원</td><td>99만 원</td><td>79만 2,000원</td></tr>
+<tr><td>900만 원</td><td><b>148만 5,000원</b></td><td><b>118만 8,000원</b></td></tr></tbody></table>
+<div class="grid" style="margin-top:14px">
+<div class="tile"><b>600만 원</b><span>연금저축 단독 공제 한도</span></div>
+<div class="tile"><b>900만 원</b><span>IRP 합산 공제 한도</span></div>
+<div class="tile"><b>5,500만 원</b><span>공제율이 갈리는 총급여 기준 (종합소득금액 4,500만 원)</span></div></div>
+<p class="src">공식 근거: 소득세법 제59조의3(연금계좌세액공제), 국세청 연금계좌 세액공제 안내 <a href="https://nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=6596&amp;cntntsId=7875">nts.go.kr</a> (2026-12-17 확인). 법령 공제율은 15%/12%이며 16.5%/13.2%는 지방소득세까지 합친 체감입니다.</p></section>
+
+<section class="card" id="compare"><h2>연금저축 vs IRP — 넣기 전 비교</h2>
+<table><thead><tr><th>구분</th><th>연금저축</th><th>IRP</th></tr></thead><tbody>
+<tr><td>세액공제 한도</td><td>연 600만 원</td><td>연금저축 합산 연 900만 원 (단독 900만 가능)</td></tr>
+<tr><td>중도 인출</td><td>비교적 자유롭지만 공제받은 돈은 과세</td><td>법정 사유 중심으로 제한</td></tr>
+<tr><td>연금 외 수령 세금</td><td colspan="2">공제받은 납입액+운용수익에 기타소득세 16.5% 원칙 (예외 사유 확인 필요)</td></tr>
+<tr><td>이런 경우 먼저</td><td>유연성이 필요할 때</td><td>600만 원을 넘겨 900만 원까지 채울 때</td></tr></tbody></table>
+<div class="warn"><b>가장 비싼 실수:</b> 13.2%로 공제받고 55세 전에 해지하면 16.5%가 붙어 공제보다 세금이 커질 수 있습니다. 오래 묶어둘 수 있는 돈만 넣으세요.</div>
+<h3>ISA 만기 자금 이전 보너스</h3>
+<p>ISA 만기 자금을 연금계좌로 전환하면 전환액의 10%(연 300만 원 한도)만큼 세액공제 대상 금액이 추가됩니다. 전환 기한 등 세부 조건은 이전 시점 금융회사·국세청 안내로 확인하세요. 자세한 구조는 <a href="/guide-isa-account">ISA 계좌 가이드</a>에서 이어집니다.</p>
+<div class="callout">2027년 이후 제도 변경 논의는 <b>미확인</b>으로 취급합니다. 이 페이지는 2026년 귀속 현행 기준이며, 확정 공고가 나오면 갱신합니다.</div></section>
+
+<section class="card" id="check"><h2>12월 마감 체크리스트</h2>
+<div class="bar"><i id="barFill"></i></div><p class="note" id="barTxt">0 / 7 완료</p>
+<ul class="check">
+<li><label><input type="checkbox">올해 연금저축·IRP 납입 합계 확인 (금융앱 거래내역)</label></li>
+<li><label><input type="checkbox">위 계산기로 남은 한도와 예상 공제액 확인</label></li>
+<li><label><input type="checkbox">연금저축 600만 원 초과분은 IRP로 분리했는지 확인</label></li>
+<li><label><input type="checkbox">작년 결정세액 확인 — 공제받을 세금이 충분한지</label></li>
+<li><label><input type="checkbox">12월 31일 전에 납입 반영 완료 (마지막 날 몰빵 금지)</label></li>
+<li><label><input type="checkbox">납입 반영 내역 스크린샷 보관</label></li>
+<li><label><input type="checkbox">1월 간소화 자료에 연금계좌 납입액이 뜨는지 확인 예약</label></li></ul>
+<div class="btns"><button class="btn alt" type="button" onclick="speak()">핵심 수치 읽어주기</button><button class="btn alt" type="button" onclick="window.print()">인쇄</button></div></section>
+
+<section class="card" id="faq"><h2>자주 묻는 질문</h2>
+<details><summary>연금저축에만 900만 원을 넣으면 전부 공제되나요?</summary><p>아닙니다. 연금저축 단독은 600만 원까지만 인정되고, IRP 등 퇴직연금계좌를 합쳐야 900만 원 한도가 됩니다. IRP 단독 900만 원은 가능합니다.</p></details>
+<details><summary>공제율 16.5%와 13.2%는 무엇으로 갈리나요?</summary><p>근로소득만 있으면 총급여 5,500만 원 이하 15%, 초과 12%이며 지방소득세를 합친 체감이 16.5%와 13.2%입니다. 종합소득금액 기준은 4,500만 원입니다.</p></details>
+<details><summary>12월 31일에 이체해도 올해 공제가 되나요?</summary><p>올해 12월 31일까지 계좌에 납입이 반영된 금액이 대상입니다. 금융회사 영업시간에 따라 다음 해로 넘어갈 수 있어 여유 있게 완료하세요.</p></details>
+<details><summary>중도에 해지하면 어떻게 되나요?</summary><p>세액공제 받은 납입액과 운용수익을 연금 외로 받으면 기타소득세 16.5%(지방소득세 포함)가 원칙적으로 붙습니다. 부득이한 사유 예외는 금융회사 안내로 확인하세요.</p></details>
+<details><summary>프리랜서·사업자도 받을 수 있나요?</summary><p>네. 종합소득금액 4,500만 원 이하이면 15%, 초과이면 12%(지방소득세 포함 16.5%/13.2%)로 종합소득세 신고에 반영됩니다.</p></details>
+<details><summary>900만 원을 다 넣으면 무조건 148만 5,000원을 돌려받나요?</summary><p>아닙니다. 세액공제는 낼 세금 범위 안에서만 적용되므로 결정세액이 적으면 실제 환급 증가분은 그만큼 줄어듭니다.</p></details>
+<details><summary>어떤 펀드·ETF를 담아야 하나요?</summary><p>공제는 납입액 기준이라 상품 선택과 별개입니다. 이 페이지는 특정 상품을 추천하지 않습니다. 수수료·위험·손실 가능성을 상품설명서로 직접 확인하세요.</p></details></section>
+
+<section class="card"><h2>같이 보면 돈이 되는 글</h2><div class="rel">
+<a href="/yearend-tax"><b>연말정산 환급금 계산기</b><span>결정세액까지 한 번에 추정</span></a>
+<a href="/guide-isa-account"><b>ISA 계좌 가이드</b><span>비과세 200만·400만 원 체크</span></a>
+<a href="/hometown-donation"><b>고향사랑기부</b><span>10만 원 기부 세액공제+답례품</span></a>
+<a href="/salary"><b>연봉 실수령액 계산기</b><span>총급여 구간 확인용</span></a>
+<a href="/margin"><b>마진 계산기</b><span>셀러 수수료·마진 계산</span></a></div></section>
+<div class="sticky"><a href="#calc">내 남은 한도 바로 계산하기 ↑</a></div>
+<footer>욱컴퍼니 · 본 페이지는 일반 정보이며 세무·투자 자문이 아닙니다. 특정 금융상품 가입을 권유하지 않으며, 운용 손실은 본인 책임입니다. 최종 조건은 국세청·금융회사 공식 안내로 확인하세요.<br>기준일 2026-12-17 · 미확인 항목은 본문에 표시했습니다.</footer>
+</div>
+<script>
+var $=function(id){return document.getElementById(id)};
+function fmt(n){return Math.round(n).toLocaleString('ko-KR')+'원'}
+function calc(){var p=+$('pen').value,i=+$('irp').value,r=+$('rate').value;
+$('penOut').textContent=p.toLocaleString()+'만 원';$('irpOut').textContent=i.toLocaleString()+'만 원';
+var recognized=Math.min(Math.min(p,600)+i,900),remain=900-recognized,credit=recognized*r*10000;
+$('net').textContent=fmt(credit);
+var msg='인정 납입액 '+recognized.toLocaleString()+'만 원 · 남은 한도 '+remain.toLocaleString()+'만 원';
+if(p>600)msg+='\n주의: 연금저축 600만 원 초과분 '+(p-600).toLocaleString()+'만 원은 공제 대상이 아닙니다. IRP로 나누세요.';
+msg+=remain>0?'\n더 채우면 최대 '+fmt(remain*r*10000)+' 추가 공제 가능':'\n한도를 다 채웠습니다.';
+$('sub').textContent=msg;}
+function preset(p,i){$('pen').value=p;$('irp').value=i;calc();$('calc').scrollIntoView({behavior:'smooth'})}
+['pen','irp','rate'].forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc)});calc();
+function sharePage(){var d={title:document.title,text:'연금저축·IRP 남은 한도와 예상 세액공제액을 계산해 보세요.',url:location.href};if(navigator.share){navigator.share(d).catch(function(){})}else{copyText(location.href);alert('링크를 복사했습니다.')}}
+function copyText(t){if(navigator.clipboard)navigator.clipboard.writeText(t)}
+function copyResult(){copyText('연금저축·IRP 예상 세액공제: '+$('net').textContent+' / '+$('sub').textContent.replace(/\n/g,' ')+' '+location.href);alert('결과를 복사했습니다.')}
+function bookmark(){alert('브라우저 메뉴에서 즐겨찾기(북마크)에 추가하세요. 단축키 Ctrl+D / Cmd+D')}
+function speak(){if(!('speechSynthesis' in window)){alert('이 브라우저는 음성 읽기를 지원하지 않습니다.');return}speechSynthesis.cancel();var u=new SpeechSynthesisUtterance('연금저축은 연 600만 원, IRP를 합쳐 900만 원까지 세액공제 대상입니다. 총급여 5천5백만 원 이하면 16.5퍼센트, 초과하면 13.2퍼센트입니다.');u.lang='ko-KR';speechSynthesis.speak(u)}
+document.querySelectorAll('.check input').forEach(function(c){c.addEventListener('change',function(){var all=[].slice.call(document.querySelectorAll('.check input'));var done=all.filter(function(x){return x.checked}).length;$('barFill').style.width=(done/all.length*100)+'%';$('barTxt').textContent=done+' / '+all.length+' 완료'+(done===all.length?' — 전부 챙겼어요!':'')})});
+addEventListener('scroll',function(){var h=document.documentElement;$('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
 </script></body></html>
