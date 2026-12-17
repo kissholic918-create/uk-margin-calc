@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 고향사랑기부제 44% 환급 계산기 — 20만 원 기부 세액공제·답례품 계산 | 욱컴퍼니 셀러 도구</title>
+<meta name="description" content="2026년 기부분부터 10만 원 초과~20만 원 이하 구간 세액공제 44%(지방소득세 포함). 근로소득자와 개인사업자(10만 원 초과분 필요경비)의 차이를 기부액별로 계산하고 12월 31일 마감 체크리스트를 정리했습니다.">
+<link rel="canonical" href="https://uk-margin-calc.pages.dev/hometown-tax-2026">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="욱컴퍼니 셀러 도구">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2026 고향사랑기부제 44% 환급 계산기">
+<meta property="og:description" content="20만 원 기부 시 세액공제 14만 4천 원+답례품 6만 원. 개인사업자는 계산이 다릅니다.">
+<meta property="og:url" content="https://uk-margin-calc.pages.dev/hometown-tax-2026">
+<style>
+:root{--green:#0F3D2E;--gold:#C9A24B;--bg:#f7f5ef;--ink:#1c2420}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+header{background:var(--green);color:#fff;padding:28px 20px}header h1{margin:0 0 8px;font-size:1.45rem}header p{margin:0;opacity:.9}
+main{max-width:760px;margin:0 auto;padding:20px}section{background:#fff;border-radius:14px;padding:20px;margin:16px 0;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+h2{margin-top:0;color:var(--green)}label{display:block;font-weight:700;margin:14px 0 6px}
+input,select{width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:1rem}
+.quick{display:flex;gap:8px;flex-wrap:wrap}.quick button{padding:8px 14px;border:1px solid var(--green);background:#fff;color:var(--green);border-radius:999px;cursor:pointer}
+.result{background:var(--green);color:#fff;border-radius:14px;padding:20px;margin-top:18px}.result b{color:var(--gold);font-size:1.3rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{border-bottom:1px solid #e5e0d2;padding:8px 6px;text-align:right}th:first-child,td:first-child{text-align:left}
+.note{font-size:.88rem;color:#555}footer{max-width:760px;margin:0 auto;padding:0 20px 32px;font-size:.85rem;color:#666}
+a{color:var(--green);font-weight:700}
+</style>
+</head>
+<body>
+<header>
+<h1>2026 고향사랑기부제 44% 환급 계산기</h1>
+<p>12월 31일 마감 전, 내 기부액의 세액공제와 답례품을 1분 만에 계산하세요.</p>
+</header>
+<main>
+<section>
+<h2>내 혜택 계산하기</h2>
+<label for="amt">연간 기부 금액 (원, 1인당 한도 2,000만 원)</label>
+<input id="amt" type="number" min="0" max="20000000" step="10000" value="200000">
+<div class="quick" style="margin-top:8px">
+<button data-v="100000">10만 원</button><button data-v="150000">15만 원</button><button data-v="200000">20만 원 (추천)</button><button data-v="300000">30만 원</button><button data-v="1000000">100만 원</button>
+</div>
+<label for="type">소득 유형</label>
+<select id="type">
+<option value="worker">근로소득자 (직장인)</option>
+<option value="biz">개인사업자 (사업소득 있음)</option>
+</select>
+<div id="rateWrap" style="display:none">
+<label for="rate">예상 한계세율 (과세표준 구간)</label>
+<select id="rate">
+<option>6</option><option selected>15</option><option>24</option><option>35</option><option>38</option><option>40</option><option>42</option><option>45</option>
+</select>
+</div>
+<label for="disaster">기부 지역 구분</label>
+<select id="disaster">
+<option value="0">일반 지자체</option>
+<option value="1">특별재난지역 (선포일부터 3개월 이내 기부)</option>
+</select>
+<div class="result" id="out"></div>
+<p class="note">세액공제는 낼 세금(종합소득산출세액) 범위에서만 적용되고, 초과분은 다음 해로 이월되지 않습니다. 개인사업자의 10만 원 초과분은 필요경비 산입이라 실제 절세액은 과세표준·결손 여부에 따라 달라집니다.</p>
+</section>
+
+<section>
+<h2>2026년부터 달라진 공제 구간</h2>
+<p>조세특례제한법 제58조 개정으로 2026년 1월 1일 이후 기부분부터 10만 원 초과~20만 원 이하 구간에 소득세 40%(지방소득세 포함 44%) 공제가 신설됐습니다. 20만 원을 기부하면 세액공제 14만 4,000원과 답례품 최대 6만 원을 합쳐 총 20만 4,000원의 혜택이 됩니다.</p>
+<table>
+<tr><th>연간 기부액</th><th>세액공제(지방세 포함)</th><th>답례품(최대 30%)</th><th>총 체감 혜택</th><th>실질 부담</th></tr>
+<tr><td>10만 원</td><td>10만 원</td><td>3만 원</td><td>13만 원</td><td>없음</td></tr>
+<tr><td>15만 원</td><td>12만 2,000원</td><td>4만 5,000원</td><td>16만 7,000원</td><td>없음</td></tr>
+<tr><td>20만 원</td><td>14만 4,000원</td><td>6만 원</td><td>20만 4,000원</td><td>없음</td></tr>
+<tr><td>30만 원</td><td>16만 500원</td><td>9만 원</td><td>25만 500원</td><td>4만 9,500원</td></tr>
+<tr><td>100만 원</td><td>27만 6,000원</td><td>30만 원</td><td>57만 6,000원</td><td>42만 4,000원</td></tr>
+</table>
+<p class="note">근로소득자·일반 지자체 기준. 특별재난지역에 선포일부터 3개월 이내 기부하면 20만 원 초과분 공제율이 16.5%에서 33%로 오릅니다(100만 원 기부 시 세액공제 40만 8,000원).</p>
+</section>
+
+<section>
+<h2>12월 31일 결제 전 체크리스트</h2>
+<ol>
+<li><strong>내 주소지는 제외</strong> — 주민등록상 광역(시·도)·기초(시·군·구) 모두 기부 불가입니다.</li>
+<li><strong>본인 명의 결제</strong> — 배우자·가족 명의로 대신 기부하면 본인 공제가 안 됩니다. 맞벌이는 각자 명의로 나눠 기부하는 편이 유리할 수 있습니다.</li>
+<li><strong>결정세액 확인</strong> — 낼 세금이 0원이면 공제액도 0원이고 이월되지 않습니다.</li>
+<li><strong>마감 시각 주의</strong> — 2026년 귀속은 12월 31일 결제 완료분까지입니다. 고향사랑e음 운영 시간은 23시 30분까지로 안내된 출처가 있으니, 마감일 밤늦게 결제하지 말고 여유를 두세요.</li>
+<li><strong>개인사업자는 방식이 다름</strong> — 10만 원까지만 세액공제, 초과분은 필요경비 산입입니다.</li>
+</ol>
+</section>
+
+<section>
+<h2>자주 묻는 질문</h2>
+<p><strong>여러 지역에 10만 원씩 나눠 기부하면 둘 다 100% 공제되나요?</strong><br>아닙니다. 공제 구간은 연간 기부 총액 합산 기준입니다. 두 지역 합계 20만 원이면 14만 4,000원 공제가 적용되고 답례품은 각 지역에서 받습니다.</p>
+<p><strong>기부금 영수증을 회사에 따로 제출해야 하나요?</strong><br>고향사랑e음 등을 통해 기부하면 연말정산 간소화 자료에 자동 반영되는 것으로 안내됩니다. 간소화 화면에는 소득세 공제분이 표시되고 지방소득세분은 연말정산 시 함께 반영됩니다.</p>
+<p><strong>답례품은 어떻게 고르나요?</strong><br><a href="/hometown-donation">고향사랑기부 답례품 비교 가이드</a>에서 유형별 장단점을 확인하세요.</p>
+</section>
+</main>
+<footer>
+<p>본 계산기는 2026년 12월 17일 기준 조세특례제한법 제58조(국가법령정보센터 조문) 공개 안내를 바탕으로 제작된 참고용 모의 계산기이며, 정보 정리에 생성형 AI가 보조 도구로 활용되었습니다. 최종 적용 여부는 국세청 홈택스·고향사랑e음 공식 안내를 확인하세요. · 욱컴퍼니 셀러 도구 · <a href="/">무료 마진 계산기</a></p>
+</footer>
+<script>
+var amt=document.getElementById('amt'),type=document.getElementById('type'),rate=document.getElementById('rate'),dis=document.getElementById('disaster'),out=document.getElementById('out');
+function won(n){return Math.round(n).toLocaleString('ko-KR')+'원';}
+function calc(){
+  var a=Math.min(Math.max(+amt.value||0,0),20000000);
+  document.getElementById('rateWrap').style.display=(type.value==='biz')?'block':'none';
+  var credit;
+  if(type.value==='biz'){
+    credit=Math.min(a,100000)+Math.max(a-100000,0)*(+rate.value/100)*1.1;
+  }else{
+    credit=Math.min(a,100000)+Math.min(Math.max(a-100000,0),100000)*0.44+Math.max(a-200000,0)*(dis.value==='1'?0.33:0.165);
+  }
+  var gift=a*0.3,total=credit+gift,burden=Math.max(a-total,0);
+  out.innerHTML='예상 세액공제(절세)액 <b>'+won(credit)+'</b><br>답례품 포인트(최대 30%) <b>'+won(gift)+'</b><br>총 체감 혜택 <b>'+won(total)+'</b> · 실질 부담 <b>'+won(burden)+'</b>';
+}
+[amt,type,rate,dis].forEach(function(el){el.addEventListener('input',calc);el.addEventListener('change',calc);});
+document.querySelectorAll('.quick button').forEach(function(b){b.addEventListener('click',function(){amt.value=b.dataset.v;calc();});});
+calc();
+</script>
+</body>
+</html>
