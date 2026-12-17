@@ -77,11 +77,12 @@ a{color:var(--green)}
 .card ul.tips li{margin:6px 0}
 .example{background:#fdf6e7;border:1px solid #ecd9ae;border-radius:12px;padding:14px;margin:12px 0;font-size:.95rem}
 </style>
+<meta property="og:image" content="https://uk-margin-calc.pages.dev/og-default.png">
 </head>
 <body>
 <div class="wrap">
 <nav class="menu">
-<a href="/">마진 계산기</a><a href="/vat">부가세 계산기</a><a href="/salary">연봉 실수령액</a><a href="/car-tax">자동차세·연납</a><a href="/direct-buy-tax">해외직구 관세</a><a href="/text-counter" class="on">글자수세기</a><a href="/newyear-greeting">새해 인사말</a>
+<a href="/margin">마진 계산기</a><a href="/vat">부가세 계산기</a><a href="/salary">연봉 실수령액</a><a href="/car-tax">자동차세·연납</a><a href="/direct-buy-tax">해외직구 관세</a><a href="/text-counter" class="on">글자수세기</a><a href="/newyear-greeting">새해 인사말</a>
 </nav>
 
 <div class="hero">
@@ -248,5 +249,12 @@ copy('글자수(공백 포함) '+g('withSpace')+'자 / 공백 제외 '+g('noSpac
 document.getElementById('clearBtn').addEventListener('click',function(){ta.value='';count();ta.focus();});
 })();
 </script>
-</body>
+<style>.uk-rich{max-width:860px;margin:36px auto;padding:0 16px}.uk-rich h2{margin:28px 0 12px}.uk-rich table{width:100%;border-collapse:collapse;background:#fff}.uk-rich th,.uk-rich td{border:1px solid #e4e0d4;padding:10px;text-align:left;font-size:15px}.uk-rich th{background:#113c32;color:#fff}.uk-rich .case{background:#fffdf6;border:2px solid #d9a441;border-radius:14px;padding:16px}.uk-rich details{background:#fff;border:1px solid #e4e0d4;border-radius:12px;padding:14px 16px;margin:8px 0}.uk-share{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}.uk-share button,.uk-share a{cursor:pointer;border:1px solid #d9a441;background:#113c32;color:#f3e3c2;border-radius:999px;padding:10px 18px;font-weight:700;text-decoration:none}</style><section class="uk-rich"><h2>글자 수, 어디서 틀리나요?</h2><table><tr><th>기준</th><th>차이</th><th>주로 쓰는 곳</th></tr>
+<tr><td>공백 포함</td><td>띄어쓰기까지 셈</td><td>자기소개서·지원서</td></tr>
+<tr><td>공백 제외</td><td>순수 글자만 셈</td><td>원고·과제</td></tr>
+<tr><td>바이트</td><td>한글은 보통 2~3바이트</td><td>문자 발송·시스템 입력</td></tr></table>
+<div class="case"><b>사례로 보기.</b> '안녕하세요'는 5자지만 바이트로는 인코딩에 따라 10~15바이트입니다. 제한이 바이트 기준인 곳에 글자 수로 맞추면 제출 단계에서 잘려요. 제출처 기준을 먼저 확인하세요.</div>
+<h2>제출 전 체크</h2><ul><li>☐ 제한 기준이 공백 포함인지 제외인지</li><li>☐ 줄바꿈이 글자 수에 포함되는지</li><li>☐ 복사 시 숨은 공백·특수문자 제거</li></ul>
+<details><summary>붙여넣은 글이 저장되나요?</summary><p>이 도구는 브라우저 안에서만 계산하는 것을 원칙으로 합니다. 민감한 문서는 제출처 공식 도구와 병행 확인하세요.</p></details>
+<p>함께 보기: <a href="/qr-maker">QR 코드 만들기</a> · <a href="/excel-shortcuts">엑셀 단축키</a> · <a href="/pyeong-converter">평수 변환</a></p><div class="uk-share"><button onclick="navigator.share?navigator.share({title:document.title,url:location.href}):navigator.clipboard.writeText(location.href).then(()=>alert('링크가 복사됐어요'))">📤 이 페이지 공유하기</button><a href="/">🏠 다른 도구 206종 보기</a></div></section></body>
 </html>

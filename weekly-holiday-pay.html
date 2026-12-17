@@ -103,11 +103,12 @@
   ol,ul{padding-left:20px}
   h3{font-size:1rem;margin:18px 0 6px}
 </style>
+<meta property="og:image" content="https://uk-margin-calc.pages.dev/og-default.png">
 </head>
 <body>
 <div class="wrap">
   <nav class="menu">
-    <a href="/">마진 계산기</a>
+    <a href="/margin">마진 계산기</a>
     <a href="/vat">부가세 계산기</a>
     <a href="/salary">연봉 실수령액</a>
     <a href="/retirement">퇴직금·실업급여</a>
@@ -246,7 +247,7 @@
 
   <footer>
     <nav class="menu" style="margin-bottom:12px">
-      <a href="/">마진 계산기</a>
+      <a href="/margin">마진 계산기</a>
       <a href="/vat">부가세 계산기</a>
       <a href="/salary">연봉 실수령액</a>
       <a href="/retirement">퇴직금·실업급여</a>
@@ -383,5 +384,14 @@ var WeeklyHolidayCalc = (function(){
   render();
 })();
 </script>
-</body>
+<style>.uk-rich{max-width:860px;margin:36px auto;padding:0 16px}.uk-rich h2{margin:28px 0 12px}.uk-rich table{width:100%;border-collapse:collapse;background:#fff}.uk-rich th,.uk-rich td{border:1px solid #e4e0d4;padding:10px;text-align:left;font-size:15px}.uk-rich th{background:#113c32;color:#fff}.uk-rich .case{background:#fffdf6;border:2px solid #d9a441;border-radius:14px;padding:16px}.uk-rich details{background:#fff;border:1px solid #e4e0d4;border-radius:12px;padding:14px 16px;margin:8px 0}.uk-share{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}.uk-share button,.uk-share a{cursor:pointer;border:1px solid #d9a441;background:#113c32;color:#f3e3c2;border-radius:999px;padding:10px 18px;font-weight:700;text-decoration:none}</style><section class="uk-rich"><h2>2027년 최저임금 기준 주휴수당</h2><p>2027년 최저임금은 시간당 10,700원, 월 환산 2,236,300원(고용노동부 고시)으로 확인됐습니다. 주 40시간 근무라면 주휴수당은 8시간 × 10,700원 = <b>85,600원/주</b>가 기준 계산이에요.</p>
+<table><tr><th>주 근무시간</th><th>주휴시간(비례)</th><th>2027 최저임금 기준 주휴수당</th></tr>
+<tr><td>40시간</td><td>8시간</td><td>85,600원</td></tr>
+<tr><td>30시간</td><td>6시간</td><td>64,200원</td></tr>
+<tr><td>20시간</td><td>4시간</td><td>42,800원</td></tr>
+<tr><td>15시간</td><td>3시간</td><td>32,100원</td></tr></table>
+<p>주 15시간 미만은 주휴수당 대상이 아니며, 소정근로일을 개근해야 발생합니다. 시급이 최저임금보다 높으면 본인 시급으로 계산하세요.</p>
+<div class="case"><b>사례로 보기.</b> 주 20시간 알바, 시급 11,000원이면 주휴수당은 4시간 × 11,000원 = 44,000원/주. 월급에 포함됐는지 급여명세서에서 따로 확인하세요.</div>
+<details><summary>주휴수당이 월급에 포함될 수 있나요?</summary><p>포괄임금 등으로 포함 약정이 있을 수 있으나, 명세서에 구분 표시되는지 확인이 필요합니다. 분쟁 시 근로계약서가 기준입니다.</p></details>
+<p>함께 보기: <a href="/salary">연봉 실수령액</a> · <a href="/four-insurance">4대보험</a> · <a href="/retirement">퇴직금·실업급여</a></p><div class="uk-share"><button onclick="navigator.share?navigator.share({title:document.title,url:location.href}):navigator.clipboard.writeText(location.href).then(()=>alert('링크가 복사됐어요'))">📤 이 페이지 공유하기</button><a href="/">🏠 다른 도구 206종 보기</a></div></section></body>
 </html>

@@ -1,28 +1,4 @@
-<!--
-====================================================================
-욱컴퍼니 수익형 웹사이트 — 공동구매(공구) 똑똑하게 참여하기
-작성: 2026-12-17 (뮤즈) / 배포 예정 경로: https://uk-margin-calc.pages.dev/group-buy
-상태: 미배포 (제작만 완료, 배포·로그인 금지 지시 준수)
-[보강 2026-12-17] 근거: gemini-results-2026-12-17.md 공구 섹션(3-1~3-4)
-- 12월 시즌 카테고리 10선 표, 채널별 수수료·운영 구조 비교표 추가
-- 구매자 사기 예방 체크리스트 10→14항목 확장(통신판매업 신고·피싱 URL 등)
-- 셀러용 주문·입금·배송 관리 체크리스트(병목 요인 기반) 추가
-- 수수료율 등 수치는 자료의 범위 표기 그대로, '업체별 상이/확인 필요' 고지.
-  특정 업체 가격·요율은 지어내지 않았고 미확인 표기를 유지했다.
-[기준 확인]
-- 환불·청약철회: 전자상거래법 제17조·제18조 국가법령정보센터 조문 검색 확인
-  https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1029561577
-  · 계약 서면 수령일(공급이 늦으면 공급받거나 시작된 날)부터 7일
-  · 표시·광고/계약과 다르면 공급받은 날부터 3개월, 안 날부터 30일
-  · 판매자 환급: 반환받은 날 등부터 3영업일 이내
-  · 단순 변심 반환비용 소비자, 광고·계약과 다른 경우 판매자 부담
-[미확인·주의]
-- 특정 업체·공구 가격·할인율 수치는 확인하지 않아 본문에 넣지 않았다.
-  예시 숫자가 필요한 계산기는 사용자가 직접 입력하는 방식이다.
-- 개인 판매자·SNS 공구의 전자상거래법 적용 여부는 판매자 형태에 따라
-  달라질 수 있어 단정하지 않고 상담 확인으로 안내했다.
-====================================================================
--->
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -130,11 +106,12 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:24px 16px 8
 .toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
 .toc a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:.87rem;font-weight:700;text-decoration:none;color:var(--green)}
 </style>
+<meta property="og:image" content="https://uk-margin-calc.pages.dev/og-default.png">
 </head>
 <body>
 <header class="top"><div class="top-in">
 <a class="logo" href="https://uk-margin-calc.pages.dev/">욱<span>컴퍼니</span> 계산기</a>
-<nav><a href="https://uk-margin-calc.pages.dev/">마진 계산기</a><a href="https://uk-margin-calc.pages.dev/vat">부가세 계산기</a></nav>
+<nav><a href="/margin">마진 계산기</a><a href="https://uk-margin-calc.pages.dev/vat">부가세 계산기</a></nav>
 </div></header>
 
 <div class="wrap">
@@ -320,7 +297,7 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:24px 16px 8
 <li><label><input type="checkbox"><span><b>입금자명 규칙을 안내했다</b><span>주문자명과 입금자명이 다르면 동명이인 대조에 시간이 폭발함. “주문자명+전화 뒷자리” 같은 규칙을 폼과 공지에 명시</span></span></label></li>
 <li><label><input type="checkbox"><span><b>옵션을 코드화했다</b><span>색상·사이즈를 자유 입력이 아닌 선택지로 받아 복수 옵션 집계 오류 방지</span></span></label></li>
 <li><label><input type="checkbox"><span><b>재고 상한과 마감 기준을 정했다</b><span>마감 타이밍이 어긋나 품절 후 주문이 들어오면 환불 CS가 늘어남. 수량 도달 시 자동 마감 또는 공지 기준 마련</span></span></label></li>
-<li><label><input type="checkbox"><span><b>수수료·배송비를 넣은 마진을 계산했다</b><span>인플루언서·셀러 수수료(통상 판매가 10~30% 선, 업체별 상이), PG 수수료, 택배비를 빼고 남는지 오픈 전 확인. <a href="https://uk-margin-calc.pages.dev/">마진 계산기</a>로 검산</span></span></label></li>
+<li><label><input type="checkbox"><span><b>수수료·배송비를 넣은 마진을 계산했다</b><span>인플루언서·셀러 수수료(통상 판매가 10~30% 선, 업체별 상이), PG 수수료, 택배비를 빼고 남는지 오픈 전 확인. <a href="/margin">마진 계산기</a>로 검산</span></span></label></li>
 <li><label><input type="checkbox"><span><b>환불·지연 안내 문구를 법 기준과 대조했다</b><span>단순 변심 청약철회 등 위 환불 기준보다 불리한 안내는 분쟁 소지. 배송 지연·부분 발송 시 처리 방법도 미리 공지</span></span></label></li>
 </ul>
 <h3>마감 후 — 대조·발주·배송</h3>
@@ -420,5 +397,14 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:24px 16px 8
   });
 })();
 </script>
-</body>
+<style>.uk-rich{max-width:860px;margin:36px auto;padding:0 16px}.uk-rich h2{margin:28px 0 12px}.uk-rich table{width:100%;border-collapse:collapse;background:#fff}.uk-rich th,.uk-rich td{border:1px solid #e4e0d4;padding:10px;text-align:left;font-size:15px}.uk-rich th{background:#113c32;color:#fff}.uk-rich .case{background:#fffdf6;border:2px solid #d9a441;border-radius:14px;padding:16px}.uk-rich details{background:#fff;border:1px solid #e4e0d4;border-radius:12px;padding:14px 16px;margin:8px 0}.uk-share{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}.uk-share button,.uk-share a{cursor:pointer;border:1px solid #d9a441;background:#113c32;color:#f3e3c2;border-radius:999px;padding:10px 18px;font-weight:700;text-decoration:none}</style><section class="uk-rich"><h2>공구, 싸게 사는 게 아니라 안 속는 게 먼저</h2><table><tr><th>확인 항목</th><th>위험 신호</th></tr>
+<tr><td>판매자 정보</td><td>사업자 정보·연락처가 없음</td></tr>
+<tr><td>입금 방식</td><td>개인 계좌 선입금만 요구</td></tr>
+<tr><td>배송 일정</td><td>'입금 후 순차 발송'만 있고 날짜 없음</td></tr>
+<tr><td>환불 조건</td><td>단순 변심·하자 기준이 없음</td></tr>
+<tr><td>가격 비교</td><td>배송비 포함하면 일반가와 차이 없음</td></tr></table>
+<div class="case"><b>사례로 보기.</b> 상품가 29,000원에 배송비 4,000원이면 실제 33,000원입니다. <a href="/delivery-fee-compare">배송비 비교</a>로 총액 기준 비교를 습관화하세요. 해외 공구라면 <a href="/direct-buy-tax">해외직구 세금</a>까지 더해야 진짜 가격입니다.</div>
+<h2>입금 전 체크리스트</h2><ul><li>☐ 판매자 사업자·통신판매 정보</li><li>☐ 총액(상품+배송+세금) 비교</li><li>☐ 발송 예정일과 지연 시 환불 기준</li><li>☐ 주문·입금 내역 캡처 보관</li></ul>
+<details><summary>공구가 일반 구매보다 비쌀 수도 있나요?</summary><p>네. 배송비와 구성 차이를 빼면 오히려 비싼 경우가 있습니다. 총액과 구성품을 나란히 놓고 비교하세요.</p></details>
+<p>함께 보기: <a href="/group-buy-checklist">공구 체크리스트</a> · <a href="/used-trade-safety">중고거래 안전</a> · <a href="/sale-season-check">세일 시즌</a></p><div class="uk-share"><button onclick="navigator.share?navigator.share({title:document.title,url:location.href}):navigator.clipboard.writeText(location.href).then(()=>alert('링크가 복사됐어요'))">📤 이 페이지 공유하기</button><a href="/">🏠 다른 도구 206종 보기</a></div></section></body>
 </html>

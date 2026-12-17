@@ -110,11 +110,12 @@
   details{border-bottom:1px solid var(--line);padding:10px 0}
   summary{font-weight:700;cursor:pointer}
 </style>
+<meta property="og:image" content="https://uk-margin-calc.pages.dev/og-default.png">
 </head>
 <body>
 <div class="wrap">
   <nav class="menu">
-    <a href="/">마진 계산기</a>
+    <a href="/margin">마진 계산기</a>
     <a href="/vat">부가세 계산기</a>
     <a href="/salary">연봉 실수령액</a>
     <a href="/retirement">퇴직금·실업급여</a>
@@ -313,7 +314,7 @@
 
   <footer>
     <nav class="menu" style="margin-bottom:12px">
-      <a href="/">마진 계산기</a>
+      <a href="/margin">마진 계산기</a>
       <a href="/vat">부가세 계산기</a>
       <a href="/salary">연봉 실수령액</a>
       <a href="/retirement">퇴직금·실업급여</a>
@@ -502,5 +503,16 @@ if (typeof document !== "undefined") (function(){
   render();
 })();
 </script>
-</body>
+<style>.uk-rich{max-width:860px;margin:36px auto;padding:0 16px}.uk-rich h2{margin:28px 0 12px}.uk-rich table{width:100%;border-collapse:collapse;background:#fff}.uk-rich th,.uk-rich td{border:1px solid #e4e0d4;padding:10px;text-align:left;font-size:15px}.uk-rich th{background:#113c32;color:#fff}.uk-rich .case{background:#fffdf6;border:2px solid #d9a441;border-radius:14px;padding:16px}.uk-rich details{background:#fff;border:1px solid #e4e0d4;border-radius:12px;padding:14px 16px;margin:8px 0}.uk-share{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}.uk-share button,.uk-share a{cursor:pointer;border:1px solid #d9a441;background:#113c32;color:#f3e3c2;border-radius:999px;padding:10px 18px;font-weight:700;text-decoration:none}</style><section class="uk-rich"><h2>환급, 어디서 갈리나요?</h2><p>연말정산은 '얼마 썼나'보다 '문턱을 넘었나'에서 갈립니다. 카드 공제는 총급여의 25%를 넘긴 금액부터, 의료비는 총급여 3%를 넘긴 금액부터 공제 대상이 되는 구조라, 문턱 아래 지출은 환급에 영향을 주지 않아요.</p>
+<table><tr><th>항목</th><th>문턱·기준</th><th>준비물</th></tr>
+<tr><td>신용·체크카드</td><td>총급여 25% 초과분부터</td><td>카드사 연간 이용내역</td></tr>
+<tr><td>의료비</td><td>총급여 3% 초과분부터</td><td>의료비 영수증·간소화 자료</td></tr>
+<tr><td>월세</td><td>무주택·전입 등 요건 확인</td><td>계약서, 이체 내역, 주민등록등본</td></tr>
+<tr><td>연금저축·IRP</td><td>납입액 기준 세액공제</td><td>납입 확인서</td></tr>
+<tr><td>고향사랑기부</td><td>기부액 구간별 공제</td><td>기부 영수증</td></tr></table>
+<div class="case"><b>사례로 보기.</b> 총급여 4,000만 원이면 카드 문턱은 1,000만 원입니다. 카드로 900만 원 썼다면 공제 대상은 0원, 1,300만 원 썼다면 초과분 300만 원이 공제 계산의 출발점이 돼요. 연말에 '문턱까지 얼마 남았나'를 먼저 보는 이유입니다.</div>
+<h2>제출 전 체크리스트</h2><ul><li>☐ 간소화 자료에 빠진 의료비·기부금 없는지</li><li>☐ 월세 서류 3종(계약서·이체내역·등본) 준비</li><li>☐ 부양가족 중복 공제 없는지 가족과 확인</li><li>☐ 연금·IRP 납입액 확인</li></ul>
+<details><summary>예상 환급액이 실제와 다를 수 있나요?</summary><p>네. 회사 정산 자료, 최종 공제 적용, 결정세액에 따라 달라집니다. 이 계산기는 방향을 잡는 미리보기로 쓰세요.</p></details>
+<details><summary>토해내는 경우도 있나요?</summary><p>원천징수된 세금보다 결정세액이 크면 추가 납부가 나옵니다. 공제 항목을 빠뜨리지 않는 게 가장 확실한 방어예요.</p></details>
+<p>함께 보기: <a href="/guide-yearend-tax">연말정산 가이드</a> · <a href="/hometown-donation">고향사랑기부</a> · <a href="/guide-pension-irp">연금저축·IRP</a> · <a href="/salary">연봉 실수령액</a></p><div class="uk-share"><button onclick="navigator.share?navigator.share({title:document.title,url:location.href}):navigator.clipboard.writeText(location.href).then(()=>alert('링크가 복사됐어요'))">📤 이 페이지 공유하기</button><a href="/">🏠 다른 도구 206종 보기</a></div></section></body>
 </html>
