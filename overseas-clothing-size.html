@@ -1,0 +1,261 @@
+<!--
+욱컴퍼니 수익형 웹사이트 — 해외 옷 사이즈 변환표
+작성: 2026-12-17 (뮤즈) / 배포 예정 경로: https://uk-margin-calc.pages.dev/overseas-clothing-size
+상태: 미배포 (제작만 완료, 배포·로그인·외부 발송 금지 지시 준수)
+[기준 확인 — 2026-12-17 웹검색]
+- 여성 상의·원피스: Apparel Search / MiniWebTool / 국내 일반 기준표 교차 확인.
+  출처마다 한 치수씩 어긋나는 구간이 있어 단일값이 아닌 범위로 표기했다.
+  https://www.apparelsearch.com/clothing-size-conversion-chart.htm
+  https://miniwebtool.com/clothing-size-converter/
+  https://tool.smithlab.co.kr/convert/clothing-size-converter/
+- 남성 상의: 위 출처 + 국내 일반 기준 교차 확인. 알파(S/M/L) 대응은
+  출처 간 차이가 커 범위로 표기했다.
+- 하의 허리: 1인치=2.54cm 환산(산술). W 표기는 허리 인치 라벨이며
+  브랜드 실측은 다를 수 있음 (Levi's 공식 사이즈표에서 W32의 신체 허리
+  32.5~33인치 표기 확인) https://www.levi.com/US/en_US/info/sizeguide
+[미확인·주의]
+- 의류 사이즈는 국제 공통 규격으로 통일돼 있지 않아 브랜드별 공식
+  신체 치수표가 우선한다. 이 표는 첫 후보를 고르는 참고용이다.
+- 신발 사이즈는 기존 /shoe-size 페이지와 겹치지 않게 제외했다.
+-->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>해외 옷 사이즈 변환표 — 한국 55·66·95·100 ↔ US·EU·UK·일본</title>
+<meta name="description" content="한국 여성 44·55·66·77·88, 남성 90·95·100·105·110을 미국(US)·유럽(EU)·영국(UK)·일본(JP) 의류 사이즈로 바꾸는 변환표. 상의·원피스·하의 허리 인치 변환과 브랜드별 차이 주의사항 포함.">
+<link rel="canonical" href="https://uk-margin-calc.pages.dev/overseas-clothing-size">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#113c32">
+<meta property="og:type" content="article">
+<meta property="og:title" content="해외 옷 사이즈 변환표 — 한국 ↔ US·EU·UK·일본">
+<meta property="og:description" content="여성 55는 US 몇? 남성 100은 EU 몇? 상의·하의 변환표와 허리 인치 계산으로 주문 전 확인하세요.">
+<meta property="og:url" content="https://uk-margin-calc.pages.dev/overseas-clothing-size">
+<meta property="og:site_name" content="욱컴퍼니">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="해외 옷 사이즈 변환표 — 한국 ↔ US·EU·UK·일본">
+<meta name="twitter:description" content="여성 44·55·66·77, 남성 95·100·105 상의·하의 사이즈 변환표와 주의사항.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"한국 여성 55 사이즈는 미국 사이즈로 몇인가요?","acceptedAnswer":{"@type":"Answer","text":"일반 변환표 기준으로는 US 4~6, UK 8~10, EU 36~38, 일본 9~11호 범위에 대응합니다. 출처와 브랜드마다 한 치수씩 다를 수 있어 구매 브랜드의 신체 치수표를 우선하세요."}},
+{"@type":"Question","name":"한국 남성 100 사이즈는 유럽 사이즈로 몇인가요?","acceptedAnswer":{"@type":"Answer","text":"일반 변환표 기준 EU 48~50, UK 38~40 범위에 대응하고, 알파 표기는 브랜드에 따라 M~L로 갈립니다. 가슴둘레 실측으로 브랜드 표와 비교하는 것이 정확합니다."}},
+{"@type":"Question","name":"바지 W32는 허리 몇 cm인가요?","acceptedAnswer":{"@type":"Answer","text":"W32는 허리 32인치 라벨로, 32×2.54=약 81.3cm입니다. 다만 브랜드마다 라벨과 실제 신체 허리 기준이 다를 수 있어 상품 실측표를 확인하세요."}}
+]}
+</script>
+<style>
+:root{--green:#113c32;--green2:#1a5748;--gold:#d9a441;--gold-soft:#f3e3bd;--ivory:#fbf7ec;--paper:#fffdf7;--ink:#1e2a26;--muted:#66736d;--line:#e5dcc4;--danger-bg:#fef3f2;--ok:#067647;--ok-bg:#ecfdf3;--radius:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;background:var(--ivory);color:var(--ink);line-height:1.65;font-size:16px;-webkit-text-size-adjust:100%}
+a{color:var(--green2);text-underline-offset:3px}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 64px}
+header.top{background:var(--green);color:#fff;padding:14px 16px;position:sticky;top:0;z-index:10}
+.top-in{max-width:880px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-weight:800;letter-spacing:-.02em;color:#fff;text-decoration:none}
+.logo span{color:var(--gold)}
+.top nav{display:flex;gap:14px;font-size:.86rem}
+.top nav a{color:#e8f0ec;text-decoration:none}
+.hero{background:linear-gradient(150deg,var(--green) 55%,var(--green2));color:#fff;border-radius:0 0 24px 24px;padding:34px 22px 28px;margin:0 -16px 20px}
+.eyebrow{display:inline-block;background:rgba(217,164,65,.18);color:var(--gold-soft);border:1px solid rgba(217,164,65,.55);padding:3px 10px;border-radius:999px;font-size:.8rem;font-weight:700;margin-bottom:12px}
+h1{font-size:1.75rem;line-height:1.25;letter-spacing:-.03em;margin-bottom:10px}
+h1 em{color:var(--gold);font-style:normal}
+.hero p{color:#dce8e1;font-size:.98rem;max-width:640px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:800;text-decoration:none;font-size:.95rem;border:0;cursor:pointer}
+.btn-gold{background:var(--gold);color:#231a05}
+.btn-ghost{border:1px solid rgba(255,255,255,.5);color:#fff}
+section.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px 18px;margin:16px 0;box-shadow:0 2px 10px rgba(17,60,50,.05)}
+h2{font-size:1.28rem;letter-spacing:-.02em;color:var(--green);margin-bottom:6px;display:flex;gap:8px;align-items:baseline}
+h2 .no{color:var(--gold);font-size:.95rem;font-weight:900}
+.lead{color:var(--muted);font-size:.94rem;margin-bottom:14px}
+h3{font-size:1.02rem;color:var(--green);margin:16px 0 6px}
+p{margin:8px 0}
+ul.plain{padding-left:20px}ul.plain li{margin:6px 0}
+ol.steps{list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:12px 0 12px 48px;border-bottom:1px dashed var(--line)}
+ol.steps li:last-child{border-bottom:0}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:12px;width:32px;height:32px;border-radius:50%;background:var(--green);color:var(--gold);font-weight:900;display:grid;place-items:center}
+ol.steps b{display:block}ol.steps span{color:var(--muted);font-size:.92rem}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px -4px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.94rem;text-align:center}
+th,td{border:1px solid var(--line);padding:9px 8px}
+th{background:var(--green);color:#fff;font-weight:700}
+th.gold{background:var(--gold);color:#231a05}
+tr:nth-child(even) td{background:#f7f1de}
+td.kr{font-weight:800;color:var(--green)}
+.callout{border-radius:12px;padding:15px 16px;margin:14px 0;font-size:.94rem}
+.callout.warn{background:#fffaeb;border:1px solid #fedf89}
+.callout.info{background:#eef6f2;border:1px solid #b9d8ca}
+.callout b.title{display:block;margin-bottom:4px}
+.tag{display:inline-block;font-size:.75rem;font-weight:800;padding:2px 8px;border-radius:999px;vertical-align:middle}
+.tag.src{background:var(--gold-soft);color:#7a5a12}
+.tag.unverified{background:#eee;color:#555;border:1px dashed #999}
+.calc{display:grid;gap:12px}
+.calc-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:640px){.calc-grid{grid-template-columns:1fr 1fr}.links{grid-template-columns:1fr 1fr}h1{font-size:2.2rem}.hero{padding:44px 34px 36px}section.card{padding:28px 26px}}
+.calc label{font-size:.9rem;font-weight:700;color:var(--green);display:block}
+.calc select,.calc input{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:10px;font-size:1.05rem;background:#fff;margin-top:4px}
+.result{border-radius:12px;padding:16px;font-weight:700;background:var(--ok-bg);color:var(--ok);border:1px solid #a6f4c5;text-align:center;font-size:1.02rem}
+details{border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin:8px 0;background:#fff}
+summary{font-weight:800;color:var(--green);cursor:pointer}
+details p{color:var(--muted);font-size:.94rem}
+.links{display:grid;gap:10px}
+.links a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.links a b{color:var(--green);display:block}.links a span{color:var(--muted);font-size:.88rem}
+footer{color:var(--muted);font-size:.85rem;text-align:center;padding:24px 16px 8px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.toc a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:.87rem;font-weight:700;text-decoration:none;color:var(--green)}
+.src{font-size:.88rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+<a class="logo" href="https://uk-margin-calc.pages.dev/">욱<span>컴퍼니</span></a>
+<nav><a href="https://uk-margin-calc.pages.dev/">홈·마진 계산기</a><a href="https://uk-margin-calc.pages.dev/vat">부가세 계산기</a></nav>
+</div></header>
+
+<div class="wrap">
+<div class="hero">
+<span class="eyebrow">공구·쇼핑 · 해외 의류 사이즈</span>
+<h1>여성 55는 US 몇?<br><em>해외 옷 사이즈 변환표</em></h1>
+<p>해외 브랜드·해외직구 옷을 주문할 때 한국 사이즈를 미국(US)·유럽(EU)·영국(UK)·일본(JP)으로 바꾸는 표입니다. 남녀 상의와 하의 허리를 나눠 담았고, 신발은 별도 페이지에서 확인하세요.</p>
+<div class="hero-cta">
+<a class="btn btn-gold" href="#women">여성 변환표</a>
+<a class="btn btn-ghost" href="#men">남성 변환표</a>
+</div>
+</div>
+
+<nav class="toc" aria-label="목차">
+<a href="#women">여성 상의·원피스</a><a href="#men">남성 상의</a><a href="#bottoms">하의 허리</a><a href="#measure">실측 재는 법</a><a href="#faq">자주 묻는 질문</a>
+</nav>
+
+<div class="callout warn"><b class="title">⚠ 먼저 알아둘 것 — 변환표는 '범위'입니다</b>
+의류 사이즈는 나라·브랜드마다 기준이 달라 국제 공통 규격으로 통일돼 있지 않습니다. 아래 표는 여러 일반 변환표를 교차 확인해 <b>출처마다 어긋나는 구간을 범위로</b> 표시했습니다. 주문하려는 브랜드가 신체 치수표(가슴·허리 cm)를 제공하면 그 표가 이 변환표보다 우선합니다.</div>
+
+<section class="card" id="women">
+<h2><span class="no">01</span> 여성 상의·원피스 변환표</h2>
+<p class="lead">한국 44·55·66·77·88 기준입니다. 여성 숫자 사이즈는 대략 <b>UK = US + 4</b>, <b>EU = US + 32</b> 규칙으로 움직이는 경우가 많습니다.</p>
+<div class="table-wrap"><table>
+<thead><tr><th class="gold">한국</th><th>알파</th><th>US</th><th>UK</th><th>EU</th><th>일본(호)</th></tr></thead>
+<tbody>
+<tr><td class="kr">44</td><td>XS</td><td>0~2</td><td>4~6</td><td>32~34</td><td>5~7</td></tr>
+<tr><td class="kr">55</td><td>S</td><td>4~6</td><td>8~10</td><td>36~38</td><td>9~11</td></tr>
+<tr><td class="kr">66</td><td>M</td><td>6~10</td><td>10~14</td><td>38~42</td><td>11~15</td></tr>
+<tr><td class="kr">77</td><td>L</td><td>10~14</td><td>14~18</td><td>42~46</td><td>13~17</td></tr>
+<tr><td class="kr">88</td><td>XL</td><td>14~18</td><td>18~22</td><td>46~50</td><td>17~21</td></tr>
+</tbody></table></div>
+<p class="src">출처(2026-12-17 확인): <a href="https://www.apparelsearch.com/clothing-size-conversion-chart.htm" target="_blank" rel="noopener">Apparel Search 의류 사이즈 변환표</a> · <a href="https://miniwebtool.com/clothing-size-converter/" target="_blank" rel="noopener">MiniWebTool Clothing Size Converter</a> · <a href="https://tool.smithlab.co.kr/convert/clothing-size-converter/" target="_blank" rel="noopener">국내 일반 기준 변환표</a>. 세 출처의 대응값이 한 치수씩 어긋나는 구간은 범위로 합쳤습니다. 특히 66·77 구간은 출처 간 차이가 커서, 가슴둘레 실측으로 좁히는 것이 안전합니다.</p>
+<h3>읽는 법</h3>
+<ul class="plain">
+<li><b>범위의 아래쪽</b>은 작게 나오는 브랜드·슬림핏, <b>위쪽</b>은 크게 나오는 브랜드·여유핏에서 고르는 경우가 많습니다. 어느 쪽이 맞는지는 브랜드 후기의 정사이즈 여부로 판단하세요.</li>
+<li><b>EU 표기 주의:</b> 프랑스·이탈리아 숫자는 독일식 EU와 다르게 표기되는 브랜드가 있습니다. 상품 페이지가 어느 나라 기준인지 먼저 확인하세요. <span class="tag unverified">브랜드별 기준 미확인</span></li>
+<li><b>일본 호수:</b> 여성복은 7·9·11호처럼 홀수로 표기되는 경우가 많고, 알파(S/M/L) 표기와 병행됩니다.</li>
+</ul>
+</section>
+
+<section class="card" id="men">
+<h2><span class="no">02</span> 남성 상의 변환표</h2>
+<p class="lead">한국 남성 상의 숫자(90·95·100…)는 가슴둘레 호칭으로 쓰입니다. 알파(S/M/L) 대응은 미국·유럽·일본 브랜드마다 차이가 커서 범위로 표시했습니다.</p>
+<div class="table-wrap"><table>
+<thead><tr><th class="gold">한국</th><th>알파(범위)</th><th>UK(가슴 인치)</th><th>EU</th><th>일본</th></tr></thead>
+<tbody>
+<tr><td class="kr">90</td><td>XS~S</td><td>34~36</td><td>44~46</td><td>S</td></tr>
+<tr><td class="kr">95</td><td>S~M</td><td>36~38</td><td>46~48</td><td>M</td></tr>
+<tr><td class="kr">100</td><td>M~L</td><td>38~40</td><td>48~50</td><td>L</td></tr>
+<tr><td class="kr">105</td><td>L~XL</td><td>40~42</td><td>50~52</td><td>LL(XL)</td></tr>
+<tr><td class="kr">110</td><td>XL~2XL</td><td>42~44</td><td>52~54</td><td>3L</td></tr>
+</tbody></table></div>
+<p class="src">출처(2026-12-17 확인): <a href="https://miniwebtool.com/clothing-size-converter/" target="_blank" rel="noopener">MiniWebTool 남성 셔츠·재킷 변환표</a> · <a href="https://tool.smithlab.co.kr/convert/clothing-size-converter/" target="_blank" rel="noopener">국내 일반 기준 변환표</a>. 두 출처의 알파·EU 대응이 어긋나는 구간은 범위로 합쳤습니다.</p>
+<ul class="plain">
+<li><b>US 남성 상의</b>는 숫자보다 알파(S/M/L) 표기가 흔합니다. 같은 M이라도 브랜드 신체 치수표의 가슴둘레 범위가 다를 수 있으니, 알파만 믿지 말고 cm 표를 보세요.</li>
+<li><b>일본 남성</b>은 S/M/L/LL/3L 표기가 흔합니다. 같은 알파라도 미국 브랜드보다 작게 느껴지는 경우가 있어 실측 비교가 중요합니다.</li>
+<li><b>셔츠 목둘레</b>처럼 부위 숫자로 파는 상품은 이 표가 아니라 목·가슴 실측으로 골라야 합니다.</li>
+</ul>
+</section>
+
+<section class="card" id="bottoms">
+<h2><span class="no">03</span> 하의 — 허리 인치 ↔ cm</h2>
+<p class="lead">남녀 청바지·바지의 W 숫자는 허리 인치 라벨인 경우가 많습니다(W30 = 허리 30인치 라벨, L32 = 안쪽 기장 32인치). 1인치 = 2.54cm로 환산한 표입니다.</p>
+<div class="table-wrap"><table>
+<thead><tr><th class="gold">W(인치)</th><th>허리 cm(환산)</th><th>W(인치)</th><th>허리 cm(환산)</th></tr></thead>
+<tbody>
+<tr><td class="kr">26</td><td>66.0</td><td class="kr">32</td><td>81.3</td></tr>
+<tr><td class="kr">27</td><td>68.6</td><td class="kr">33</td><td>83.8</td></tr>
+<tr><td class="kr">28</td><td>71.1</td><td class="kr">34</td><td>86.4</td></tr>
+<tr><td class="kr">29</td><td>73.7</td><td class="kr">36</td><td>91.4</td></tr>
+<tr><td class="kr">30</td><td>76.2</td><td class="kr">38</td><td>96.5</td></tr>
+<tr><td class="kr">31</td><td>78.7</td><td class="kr">40</td><td>101.6</td></tr>
+</tbody></table></div>
+<div class="calc">
+<div class="calc-grid">
+<div><label for="inch">허리 인치 입력</label><input id="inch" type="number" inputmode="decimal" min="0" step="0.5" placeholder="예: 32"></div>
+<div><label for="cm">허리 cm 입력</label><input id="cm" type="number" inputmode="decimal" min="0" step="0.5" placeholder="예: 81"></div>
+</div>
+<div class="result" id="waistResult" role="status" aria-live="polite">인치나 cm 중 하나를 입력하면 반대쪽으로 바꿔 드립니다. (cm = 인치 × 2.54)</div>
+</div>
+<div class="callout warn"><b class="title">⚠ 라벨 숫자와 내 허리는 다를 수 있습니다</b>
+예를 들어 Levi's 공식 사이즈표는 남성 W32의 신체 허리를 32.5~33인치로 안내합니다. 즉 라벨 32가 정확히 32인치 허리를 뜻하지 않을 수 있습니다. 출처: <a href="https://www.levi.com/US/en_US/info/sizeguide" target="_blank" rel="noopener">Levi's 공식 사이즈표</a> (2026-12-17 확인). 여성 하의 숫자 사이즈(US 4·6·8 등)와 W 인치의 대응도 브랜드마다 달라 이 페이지에서 단일 대응표로 단정하지 않습니다. <span class="tag unverified">여성 하의 대응 미확인</span></div>
+<ul class="plain">
+<li><b>기장(L):</b> 안쪽 다리 길이(가랑이~밑단) 인치입니다. 평소 바지의 안쪽 기장을 재서 비교하세요.</li>
+<li><b>일본 하의</b>는 허리 cm 표기(예: 76·79·82처럼 cm 단위)를 쓰는 경우가 많습니다. cm 표기면 위 환산으로 인치와 비교할 수 있습니다.</li>
+<li><b>스판 여부:</b> 신축성이 있으면 같은 라벨도 착용감이 달라집니다. 소재 혼용률과 후기를 함께 보세요.</li>
+</ul>
+</section>
+
+<section class="card" id="measure">
+<h2><span class="no">04</span> 실패를 줄이는 실측 순서</h2>
+<ol class="steps">
+<li><b>잘 맞는 내 옷 한 벌 고르기</b><span>같은 종류(티셔츠면 티셔츠, 청바지면 청바지) 중 가장 잘 맞는 옷을 기준으로 삼습니다.</span></li>
+<li><b>평평하게 놓고 재기</b><span>상의는 가슴 단면×2, 총장, 어깨너비를, 하의는 허리 단면×2, 엉덩이 단면×2, 안쪽 기장을 잽니다.</span></li>
+<li><b>브랜드 실측표와 같은 항목끼리 비교</b><span>신체 치수표인지 제품 실측표인지 구분하세요. 두 표를 섞어 비교하면 한 치수씩 어긋납니다.</span></li>
+<li><b>변환표로 후보 좁히기</b><span>실측표가 없을 때만 이 페이지 변환표의 범위 안에서 후보를 고르고, 후기의 정사이즈 여부로 확정합니다.</span></li>
+<li><b>교환 비용까지 확인</b><span>해외직구는 사이즈 교환 배송비가 클 수 있습니다. 결제 전 <a href="/direct-buy-tax">해외직구 관세 체크리스트</a>와 판매처 교환 조건을 함께 보세요.</span></li>
+</ol>
+</section>
+
+<section class="card" id="faq">
+<h2><span class="no">05</span> 자주 묻는 질문</h2>
+<details><summary>한국 여성 55는 미국 사이즈로 몇인가요?</summary><p>일반 변환표 기준 US 4~6, UK 8~10, EU 36~38, 일본 9~11호 범위입니다. 출처와 브랜드마다 한 치수씩 다를 수 있어, 브랜드 신체 치수표의 가슴둘레로 좁히는 것이 정확합니다.</p></details>
+<details><summary>한국 남성 100은 M인가요, L인가요?</summary><p>브랜드에 따라 M~L로 갈립니다. EU 숫자로는 48~50, UK 가슴 인치로는 38~40 범위가 일반 변환표의 대응입니다. 알파 표기만으로 정하지 말고 가슴 실측을 비교하세요.</p></details>
+<details><summary>W32 L32는 무슨 뜻인가요?</summary><p>W는 허리 인치 라벨(32인치, 환산 약 81.3cm), L은 안쪽 기장 인치(32인치, 환산 약 81.3cm)입니다. 다만 라벨과 실제 신체 기준은 브랜드마다 다를 수 있습니다.</p></details>
+<details><summary>신발 사이즈도 여기서 바꿀 수 있나요?</summary><p>신발은 <a href="/shoe-size">신발 사이즈 변환표</a>에서 따로 다룹니다. 한국 mm를 US·EU·UK로 바꾸는 표와 변환기가 있습니다.</p></details>
+</section>
+
+<section class="card">
+<h2><span class="no">06</span> 함께 보면 좋은 욱컴퍼니 페이지</h2>
+<div class="links">
+<a href="/shoe-size"><b>신발 사이즈 변환표</b><span>KR mm ↔ US·EU·UK 남녀 변환</span></a>
+<a href="/gift-card-check"><b>상품권 잔액·유효기간·환불 규정</b><span>60% 잔액 환불, 만료 후 환불 기준</span></a>
+<a href="/group-buy"><b>공동구매 똑똑하게 참여하기</b><span>가격 비교·사기 예방·환불 기준</span></a>
+<a href="/sale-season-check"><b>대형 세일 시즌 체크리스트</b><span>진짜 할인·쿠폰 중복·가격변동 확인</span></a>
+<a href="/direct-buy-tax"><b>해외직구 관세·부가세 체크리스트</b><span>면세 한도와 합산과세 주의</span></a>
+<a href="/"><b>셀러 마진 계산기</b><span>스마트스토어·쿠팡 판매 마진 계산</span></a>
+</div>
+</section>
+
+<div class="callout warn"><b class="title">안내</b>이 표는 일반 변환표 여러 출처를 교차 확인해 범위로 정리한 참고 자료입니다(2026-12-17 확인). 의류 사이즈는 브랜드마다 기준이 달라, 구매 브랜드의 공식 신체 치수·제품 실측표가 항상 우선합니다.</div>
+</div>
+
+<footer>욱컴퍼니 · <a href="https://uk-margin-calc.pages.dev/">uk-margin-calc.pages.dev</a> · <a href="/privacy">개인정보처리방침</a> · 인스타그램 @ukcompany.tools</footer>
+
+<script>
+(function(){
+  var inch=document.getElementById('inch'),cm=document.getElementById('cm'),out=document.getElementById('waistResult');
+  function fmt(n){return (Math.round(n*10)/10).toLocaleString('ko-KR')}
+  inch.addEventListener('input',function(){
+    var v=parseFloat(inch.value);
+    if(isNaN(v)||v<=0){out.textContent='인치나 cm 중 하나를 입력하면 반대쪽으로 바꿔 드립니다. (cm = 인치 × 2.54)';return}
+    cm.value=fmt(v*2.54);
+    out.textContent='W'+fmt(v)+' → 허리 약 '+fmt(v*2.54)+'cm (라벨 환산값이며 브랜드 실측과 다를 수 있습니다)';
+  });
+  cm.addEventListener('input',function(){
+    var v=parseFloat(cm.value);
+    if(isNaN(v)||v<=0){out.textContent='인치나 cm 중 하나를 입력하면 반대쪽으로 바꿔 드립니다. (cm = 인치 × 2.54)';return}
+    inch.value=fmt(v/2.54);
+    out.textContent='허리 '+fmt(v)+'cm → 약 W'+fmt(v/2.54)+' (라벨 환산값이며 브랜드 실측과 다를 수 있습니다)';
+  });
+})();
+</script>
+</body>
+</html>
