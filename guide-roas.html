@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>손익분기 ROAS 계산법 — 쿠팡·네이버 광고, 마진율 몇 %면 ROAS 몇 %가 필요할까? | 욱컴퍼니 셀러 도구</title>
+<meta name="description" content="광고 ROAS가 높아도 손해일 수 있습니다. 광고 전 마진율로 손익분기 ROAS를 구하는 공식과 마진율별 표, 쿠팡·네이버 셀러가 수수료·배송비·부가세를 빠뜨리지 않는 계산 순서를 정리했습니다.">
+<link rel="canonical" href="https://uk-margin-calc.pages.dev/guide-roas">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="욱컴퍼니 셀러 도구">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="손익분기 ROAS 계산법 — 쿠팡·네이버 광고, 마진율 몇 %면 ROAS 몇 %가 필요할까?">
+<meta property="og:description" content="광고 ROAS가 높아도 손해일 수 있습니다. 광고 전 마진율로 손익분기 ROAS를 구하는 공식과 마진율별 표, 쿠팡·네이버 셀러가 수수료·배송비·부가세를 빠뜨리지 않는 계산 순서를 정리했습니다.">
+<meta property="og:url" content="https://uk-margin-calc.pages.dev/guide-roas">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "ROAS와 광고 수익률은 같은 말인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네, ROAS(Return On Ad Spend)는 광고비 대비 매출 비율로, 흔히 말하는 광고 수익률과 같은 개념입니다. 다만 매출 기준이라 이익 기준이 아니라는 점이 중요합니다. 이익으로 판단하려면 마진율을 곱하거나 손익분기 ROAS와 비교해야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "마진율 20%인데 ROAS 400%면 이익인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아닙니다. 마진율 20%의 손익분기 ROAS는 500%입니다. ROAS 400%는 매출 100만 원당 광고비가 25만 원이라는 뜻인데, 광고 전 이익은 20만 원뿐이라 5만 원 손실입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "광고비를 넣고 계산한 순마진율로 손익분기 ROAS를 구해도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "안 됩니다. 손익분기 ROAS는 광고비를 빼기 전 마진율로 구해야 합니다. 광고비까지 뺀 순마진율을 쓰면 광고비를 두 번 반영하는 셈이라 필요한 ROAS가 실제보다 높게 계산됩니다. 마진 계산기에서 광고비 입력란을 비운 상태의 순마진율을 쓰세요."
+      }
+    }
+  ]
+}
+</script>
+<style>
+  :root{--ink:#1a1d21;--sub:#5b6470;--line:#e3e7ec;--bg:#f6f8fa;--card:#fff;--accent:#0b6e4f;--accent-bg:#e7f4ee}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+  nav.top{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+  nav.top a{font-size:.88rem;color:var(--sub);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px}
+  nav.top a:hover{color:var(--accent);border-color:var(--accent)}
+  nav.top a.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
+  h1{font-size:1.55rem;line-height:1.35;margin:12px 0 6px}
+  .lead{color:var(--sub);margin:0 0 20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+  .card h2{font-size:1.1rem;margin:24px 0 10px}
+  .card h2:first-child{margin-top:0}
+  .card h3{font-size:1rem;margin:18px 0 6px}
+  .card p{margin:0 0 12px}
+  .card p:last-child{margin-bottom:0}
+  .tbl{overflow-x:auto;margin:12px 0;-webkit-overflow-scrolling:touch}
+  table{width:100%;border-collapse:collapse;font-size:.95rem;min-width:520px}
+  th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+  th:first-child,td:first-child{text-align:left}
+  thead th{border-bottom:2px solid var(--line);color:var(--sub);font-size:.85rem;white-space:nowrap}
+  blockquote{margin:12px 0;padding:14px 16px;background:var(--accent-bg);border-left:4px solid var(--accent);border-radius:0 10px 10px 0}
+  blockquote p{margin:0 0 8px}
+  blockquote p:last-child{margin-bottom:0}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+  .cta{display:block;background:var(--accent-bg);border:1px solid #bfe0d1;border-radius:14px;padding:16px 20px;text-decoration:none;color:var(--ink);margin:16px 0}
+  .cta b{color:var(--accent)}
+  .note{font-size:.85rem;color:var(--sub)}
+  .src{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:20px}
+  .src h2{font-size:.95rem;margin:0 0 8px}
+  .src ul{margin:0;font-size:.85rem;color:var(--sub);word-break:break-all}
+  details{border-bottom:1px solid var(--line);padding:12px 0}
+  details:last-child{border-bottom:0;padding-bottom:0}
+  summary{font-weight:700;cursor:pointer}
+  details p{margin:8px 0 0;color:var(--ink)}
+  .links{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+  @media(max-width:560px){.links{grid-template-columns:1fr}h1{font-size:1.35rem}.card{padding:16px}}
+  .links a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink)}
+  .links a b{display:block;margin-bottom:4px;color:var(--accent)}
+  .links a span{font-size:.88rem;color:var(--sub)}
+  h2.rel{font-size:1.1rem;margin:24px 0 12px}
+  footer{font-size:.82rem;color:var(--sub);margin-top:24px}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  footer nav a{color:var(--sub);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 11px}
+  ol,ul{padding-left:20px;margin:0 0 12px}
+  li{margin-bottom:6px}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top">
+    <a href="/">마진 계산기</a>
+    <a href="/vat">부가세 계산기</a>
+    <a href="/salary">연봉 실수령액</a>
+    <a href="/guide-smartstore">스마트스토어 수수료 가이드</a>
+    <a href="/guide-coupang">쿠팡 수수료 가이드</a>
+    <a href="/guide-vat">부가세 가이드</a>
+    <a href="/guide-rocket">로켓그로스 가이드</a>
+    <a href="/guide-start">사업자등록 가이드</a>
+    <a href="/guide-roas" class="on">손익분기 ROAS 가이드</a>
+  </nav>
+
+  <h1>손익분기 ROAS 계산법 — 쿠팡·네이버 광고, 마진율 몇 %면 ROAS 몇 %가 필요할까?</h1>
+  <p class="lead">광고 ROAS가 높아도 손해일 수 있습니다. 광고 전 마진율로 손익분기 ROAS를 구하는 공식과 마진율별 표, 쿠팡·네이버 셀러가 수수료·배송비·부가세를 빠뜨리지 않는 계산 순서를 정리했습니다.</p>
+
+  <div class="card">
+    <h2>광고 ROAS 400%인데 왜 돈이 안 남을까?</h2>
+    <p>ROAS는 광고비 대비 매출 비율입니다. 예를 들어 광고비 10만 원으로 매출 40만 원이 발생하면 ROAS는 400%입니다. 하지만 매출 40만 원이 전부 이익은 아닙니다. 상품 원가, 플랫폼 수수료, 배송비, 포장비, 부가세까지 빼고 남는 돈으로 광고비를 감당해야 합니다.</p>
+    <p>그래서 광고를 켜기 전에 먼저 알아야 할 숫자가 <strong>손익분기 ROAS</strong>입니다. 이 값보다 실제 ROAS가 높으면 광고를 통해 이익이 남고, 낮으면 광고를 돌릴수록 손해가 커지는 구조입니다.</p>
+    <h2>손익분기 ROAS 공식</h2>
+    <p>먼저 <strong>광고 전 마진율</strong>을 구합니다. 여기서 광고 전 마진율은 광고비를 제외한 모든 비용을 뺀 뒤 매출에서 남는 비율입니다.</p>
+    <blockquote><p>광고 전 마진율 = (매출 − 상품 원가 − 플랫폼 수수료 − 배송·포장비 − 부가세 등 광고 제외 비용) ÷ 매출</p></blockquote>
+    <p>그다음 손익분기 ROAS는 마진율의 역수입니다.</p>
+    <blockquote><p><strong>손익분기 ROAS(%) = 100 ÷ 광고 전 마진율(%) × 100</strong></p><p>예: 광고 전 마진율 20% → 100 ÷ 20 × 100 = <strong>500%</strong></p></blockquote>
+    <p>같은 식을 다르게 쓰면 <code>1 ÷ 마진율 × 100</code>입니다. 마진율 20%는 소수로 0.20이므로 <code>1 ÷ 0.20 × 100 = 500%</code>가 됩니다.</p>
+    <h2>마진율별 손익분기 ROAS 표</h2>
+    <div class="tbl"><table><thead><tr><th>광고 전 마진율</th><th>손익분기 ROAS</th><th>매출 100만 원일 때 감당 가능한 최대 광고비</th></tr></thead><tbody>
+      <tr><td>5%</td><td>2,000%</td><td>50,000원</td></tr>
+      <tr><td>10%</td><td>1,000%</td><td>100,000원</td></tr>
+      <tr><td>15%</td><td>667%</td><td>150,000원</td></tr>
+      <tr><td>20%</td><td>500%</td><td>200,000원</td></tr>
+      <tr><td>25%</td><td>400%</td><td>250,000원</td></tr>
+      <tr><td>30%</td><td>333%</td><td>300,000원</td></tr>
+      <tr><td>35%</td><td>286%</td><td>350,000원</td></tr>
+      <tr><td>40%</td><td>250%</td><td>400,000원</td></tr>
+      <tr><td>50%</td><td>200%</td><td>500,000원</td></tr>
+    </tbody></table></div>
+    <p>표의 ROAS는 소수점 이하를 반올림한 값입니다. 핵심은 단순합니다. <strong>마진율이 낮을수록 필요한 ROAS는 급격히 높아집니다.</strong> 마진율 10%인 상품은 ROAS 1,000%를 찍어야 겨우 본전이고, 그 아래에서는 광고 매출이 늘수록 손실도 함께 늘어납니다.</p>
+    <h2>건당으로 바꿔 보면 더 쉽다</h2>
+    <p>판매가 30,000원, 광고 전 마진율 20%인 상품을 예로 들면 건당 광고 전 이익은 6,000원입니다.</p>
+    <ul><li>건당 감당 가능한 광고비: 30,000원 × 20% = <strong>6,000원</strong></li><li>손익분기 ROAS: 30,000원 ÷ 6,000원 × 100 = <strong>500%</strong></li><li>실제 건당 광고비가 4,000원이면: 광고 후 건당 이익 2,000원</li><li>실제 건당 광고비가 8,000원이면: 광고 후 건당 손실 2,000원</li></ul>
+    <p>즉 ROAS 숫자만 보지 말고, <strong>주문 1건당 광고비가 건당 마진을 넘는지</strong>를 함께 봐야 합니다.</p>
+  <a class="cta" href="/">→ <b>내 상품 마진율부터 계산하기</b></a>
+    <h2>쿠팡·네이버 셀러가 마진율에서 자주 빠뜨리는 것</h2>
+    <p>광고 전 마진율이 실제보다 높게 잡히면 손익분기 ROAS도 실제보다 낮게 계산됩니다. 다음 항목을 빠뜨리지 않았는지 확인하세요.</p>
+    <h3>1. 플랫폼 수수료는 한 덩어리가 아니다</h3>
+    <p>스마트스토어는 Npay 수수료와 판매수수료가 나뉘어 있고, 과금 대상도 다릅니다. 이 사이트 마진 계산기의 기본값은 영세 등급·일반 유입 기준 합계 4.947%이며, 매출 등급과 유입 경로에 따라 달라집니다. 쿠팡은 카테고리별 요율이 적용되고 공식 요율표가 부가세 별도 기준이라, 계산기에서는 ×1.1 환산을 기본 적용합니다. 실제 요율은 스마트스토어센터와 쿠팡 윙의 최신 요율표에서 다시 확인하는 것이 안전합니다.</p>
+    <h3>2. 무료배송은 판매가 안에 들어 있다</h3>
+    <p>무료배송 상품은 택배비가 사라진 것이 아니라 판매가에 포함된 구조입니다. 택배비뿐 아니라 박스·완충재 같은 포장 부자재, 반품 시 왕복 배송비까지 광고 전 비용에 넣어야 합니다. 유료배송이어도 고객이 낸 배송비에 수수료가 붙을 수 있다는 점을 기억하세요.</p>
+    <h3>3. 부가세는 매출 전체가 아니라 공급가액에서 떼는 세금이다</h3>
+    <p>입금된 금액 전부가 이익이 아닙니다. 일반과세자는 매출세액에서 매입세액을 뺀 금액을, 간이과세자는 매출과 업종별 부가가치율로 계산한 금액을 납부합니다. 소매업·전자상거래 소매의 부가가치율은 15%(공급대가 대비 실효 1.5%)입니다. 부가세를 빼지 않고 마진율을 구하면 손익분기 ROAS가 실제보다 낮게 나옵니다.</p>
+  <a class="cta" href="/vat">→ <b>일반과세자 vs 간이과세자 세액 비교</b></a>
+    <h3>4. 쿠폰·프로모션 부담과 반품률</h3>
+    <p>셀러가 부담하는 쿠폰 할인, 프로모션 비용, 반품으로 인한 왕복 배송비와 재판매 불가 손실은 건당 마진을 직접 깎습니다. 반품률이 높은 카테고리라면 평균 반품 비용을 건당 비용으로 환산해 마진율에 반영하세요.</p>
+    <h2>광고 운영에 적용하는 순서</h2>
+    <ol><li>마진 계산기에 판매가·매입원가·배송비·수수료를 넣고 광고비를 0으로 둔 상태에서 순마진율을 확인합니다.</li><li>그 마진율로 위 표에서 손익분기 ROAS를 찾습니다.</li><li>광고 대시보드의 실제 ROAS가 손익분기 ROAS보다 충분히 높은지 비교합니다. 여유가 없다면 입찰가를 낮추거나, 판매가·원가·배송 구조부터 손보는 편이 낫습니다.</li><li>신규 상품처럼 리뷰와 전환 데이터가 쌓이는 시기에는 일시적인 적자 광고를 전략적으로 쓸 수 있지만, 그 경우에도 손실 한도를 금액으로 정해 두세요.</li></ol>
+  <a class="cta" href="/">→ <b>스마트스토어·쿠팡 마진 계산기로 건당 순수익 확인하기</b></a>
+  </div>
+  <div class="card">
+    <h2>자주 묻는 질문 (FAQ)</h2>
+    <details><summary>ROAS와 광고 수익률은 같은 말인가요?</summary><p>네, ROAS(Return On Ad Spend)는 광고비 대비 매출 비율로, 흔히 말하는 광고 수익률과 같은 개념입니다. 다만 매출 기준이라 이익 기준이 아니라는 점이 중요합니다. 이익으로 판단하려면 마진율을 곱하거나 손익분기 ROAS와 비교해야 합니다.</p></details>
+    <details><summary>마진율 20%인데 ROAS 400%면 이익인가요?</summary><p>아닙니다. 마진율 20%의 손익분기 ROAS는 500%입니다. ROAS 400%는 매출 100만 원당 광고비가 25만 원이라는 뜻인데, 광고 전 이익은 20만 원뿐이라 5만 원 손실입니다.</p></details>
+    <details><summary>광고비를 넣고 계산한 순마진율로 손익분기 ROAS를 구해도 되나요?</summary><p>안 됩니다. 손익분기 ROAS는 광고비를 빼기 전 마진율로 구해야 합니다. 광고비까지 뺀 순마진율을 쓰면 광고비를 두 번 반영하는 셈이라 필요한 ROAS가 실제보다 높게 계산됩니다. 마진 계산기에서 광고비 입력란을 비운 상태의 순마진율을 쓰세요.</p></details>
+    <div class="src">
+    <h2>출처·확인 상태</h2>
+    <ul><li>ROAS·손익분기 공식과 표: 마진율 역수 관계에서 직접 산출한 값.</li><li>스마트스토어 수수료 기본값 4.947%, 쿠팡 요율 부가세 별도 ×1.1 환산, 간이과세 소매 부가가치율 15%: 이 사이트 마진 계산기 페이지(<a href="https://uk-margin-calc.pages.dev/" rel="noopener">https://uk-margin-calc.pages.dev/</a>)에 게시된 기준. 플랫폼 공식 요율표 원문의 직접 열람은 <strong>미확인</strong>이므로, 게시 시 「최신 요율표 확인」 문구를 유지할 것.</li></ul>
+    </div>
+  </div>
+
+  <h2 class="rel">관련 계산기·가이드</h2>
+  <div class="links">
+    <a href="/"><b>마진 계산기</b><span>판매가·원가·수수료·배송비로 건당 순수익과 마진율 계산</span></a>
+    <a href="/vat"><b>부가세·간이과세 비교 계산기</b><span>일반과세자와 간이과세자의 부가세 나란히 비교</span></a>
+    <a href="/guide-coupang"><b>쿠팡 수수료 가이드</b><span>카테고리별 판매수수료와 서비스 이용료 기준</span></a>
+    <a href="/guide-vat"><b>부가세 가이드</b><span>일반과세자 vs 간이과세자, 납부면제 기준</span></a>
+  </div>
+
+  <footer>
+    <nav>
+      <a href="/">마진 계산기</a>
+      <a href="/vat">부가세 계산기</a>
+      <a href="/salary">연봉 실수령액</a>
+      <a href="/guide-smartstore">스마트스토어 수수료 가이드</a>
+      <a href="/guide-coupang">쿠팡 수수료 가이드</a>
+      <a href="/guide-vat">부가세 가이드</a>
+      <a href="/guide-rocket">로켓그로스 가이드</a>
+      <a href="/guide-start">사업자등록 가이드</a>
+      <a href="/retirement">퇴직금·실업급여</a>
+      <a href="/freelancer">프리랜서 3.3%</a>
+      <a href="/loan">대출 이자</a>
+      <a href="/guide-roas">손익분기 ROAS</a>
+      <a href="/guide-vat-january">1월 부가세 신고</a>
+      <a href="/guide-insurance-2026">2026 4대보험 요율표</a>
+      <a href="/guide-unemployment">실업급여 수급조건</a>
+      <a href="/guide-salary-table">연봉 실수령액 구간표</a>
+      <a href="/about">소개</a>
+      <a href="/privacy">개인정보처리방침</a>
+    </nav>
+    <p>※ 기준일 2026-12-17. 본 페이지는 참고용 일반 정보이며, 개별 사안은 담당 기관·전문가 확인이 필요합니다. 요율·기준은 정책 변경에 따라 달라질 수 있으니 공식 안내를 함께 확인하세요.</p>
+  </footer>
+</div>
+</body>
+</html>

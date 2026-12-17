@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026년 4대보험 요율표 — 국민연금 4.75%·건강보험 3.595%·장기요양 13.14%·고용보험 0.9% | 욱컴퍼니 셀러 도구</title>
+<meta name="description" content="2026년 4대보험 근로자 부담 요율을 한 표로 정리했습니다. 국민연금 4.75%, 건강보험 3.595%, 장기요양 건강보험료의 13.14%, 고용보험 0.9%와 월급 300만 원 기준 공제 예시까지 확인하세요.">
+<link rel="canonical" href="https://uk-margin-calc.pages.dev/guide-insurance-2026">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="욱컴퍼니 셀러 도구">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2026년 4대보험 요율표 — 국민연금 4.75%·건강보험 3.595%·장기요양 13.14%·고용보험 0.9%">
+<meta property="og:description" content="2026년 4대보험 근로자 부담 요율을 한 표로 정리했습니다. 국민연금 4.75%, 건강보험 3.595%, 장기요양 건강보험료의 13.14%, 고용보험 0.9%와 월급 300만 원 기준 공제 예시까지 확인하세요.">
+<meta property="og:url" content="https://uk-margin-calc.pages.dev/guide-insurance-2026">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "4대보험 근로자 부담 합계는 몇 %인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "약 9.72%입니다. 국민연금 4.75%, 건강보험 3.595%, 장기요양 약 0.47%(건강보험료의 13.14% 중 근로자 절반), 고용보험 0.9%를 더한 값입니다. 다만 국민연금은 기준소득월액 상한이 있어 고소득 구간에서는 실제 부담률이 낮아집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "장기요양보험료는 왜 월급이 아니라 건강보험료에 곱하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "장기요양보험료율이 소득 대비 0.9448%로 정해져 있는데, 실제 징수는 건강보험료에 비율(0.9448 ÷ 7.19 ≒ 13.14%)을 곱하는 방식으로 이뤄지기 때문입니다. 건강보험료와 함께 고지·공제됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "산재보험료는 왜 급여명세서에 없나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "산재보험은 회사가 전액 부담하는 보험이라 근로자 급여에서 공제되지 않습니다. 급여명세서에는 국민연금·건강보험·장기요양·고용보험 네 가지가 근로자 부담분으로 표시됩니다."
+      }
+    }
+  ]
+}
+</script>
+<style>
+  :root{--ink:#1a1d21;--sub:#5b6470;--line:#e3e7ec;--bg:#f6f8fa;--card:#fff;--accent:#0b6e4f;--accent-bg:#e7f4ee}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+  nav.top{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+  nav.top a{font-size:.88rem;color:var(--sub);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px}
+  nav.top a:hover{color:var(--accent);border-color:var(--accent)}
+  nav.top a.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
+  h1{font-size:1.55rem;line-height:1.35;margin:12px 0 6px}
+  .lead{color:var(--sub);margin:0 0 20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+  .card h2{font-size:1.1rem;margin:24px 0 10px}
+  .card h2:first-child{margin-top:0}
+  .card h3{font-size:1rem;margin:18px 0 6px}
+  .card p{margin:0 0 12px}
+  .card p:last-child{margin-bottom:0}
+  .tbl{overflow-x:auto;margin:12px 0;-webkit-overflow-scrolling:touch}
+  table{width:100%;border-collapse:collapse;font-size:.95rem;min-width:520px}
+  th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+  th:first-child,td:first-child{text-align:left}
+  thead th{border-bottom:2px solid var(--line);color:var(--sub);font-size:.85rem;white-space:nowrap}
+  blockquote{margin:12px 0;padding:14px 16px;background:var(--accent-bg);border-left:4px solid var(--accent);border-radius:0 10px 10px 0}
+  blockquote p{margin:0 0 8px}
+  blockquote p:last-child{margin-bottom:0}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+  .cta{display:block;background:var(--accent-bg);border:1px solid #bfe0d1;border-radius:14px;padding:16px 20px;text-decoration:none;color:var(--ink);margin:16px 0}
+  .cta b{color:var(--accent)}
+  .note{font-size:.85rem;color:var(--sub)}
+  .src{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:20px}
+  .src h2{font-size:.95rem;margin:0 0 8px}
+  .src ul{margin:0;font-size:.85rem;color:var(--sub);word-break:break-all}
+  details{border-bottom:1px solid var(--line);padding:12px 0}
+  details:last-child{border-bottom:0;padding-bottom:0}
+  summary{font-weight:700;cursor:pointer}
+  details p{margin:8px 0 0;color:var(--ink)}
+  .links{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+  @media(max-width:560px){.links{grid-template-columns:1fr}h1{font-size:1.35rem}.card{padding:16px}}
+  .links a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink)}
+  .links a b{display:block;margin-bottom:4px;color:var(--accent)}
+  .links a span{font-size:.88rem;color:var(--sub)}
+  h2.rel{font-size:1.1rem;margin:24px 0 12px}
+  footer{font-size:.82rem;color:var(--sub);margin-top:24px}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  footer nav a{color:var(--sub);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 11px}
+  ol,ul{padding-left:20px;margin:0 0 12px}
+  li{margin-bottom:6px}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top">
+    <a href="/">마진 계산기</a>
+    <a href="/vat">부가세 계산기</a>
+    <a href="/salary">연봉 실수령액</a>
+    <a href="/guide-smartstore">스마트스토어 수수료 가이드</a>
+    <a href="/guide-coupang">쿠팡 수수료 가이드</a>
+    <a href="/guide-vat">부가세 가이드</a>
+    <a href="/guide-rocket">로켓그로스 가이드</a>
+    <a href="/guide-start">사업자등록 가이드</a>
+    <a href="/guide-insurance-2026" class="on">2026 4대보험 요율표</a>
+  </nav>
+
+  <h1>2026년 4대보험 요율표 — 국민연금 4.75%·건강보험 3.595%·장기요양 13.14%·고용보험 0.9%</h1>
+  <p class="lead">2026년 4대보험 근로자 부담 요율을 한 표로 정리했습니다. 국민연금 4.75%, 건강보험 3.595%, 장기요양 건강보험료의 13.14%, 고용보험 0.9%와 월급 300만 원 기준 공제 예시까지 확인하세요.</p>
+
+  <div class="card">
+    <h2>2026년 근로자 부담 요율 한눈에 보기</h2>
+    <p>2026년에는 국민연금과 건강보험·장기요양보험 요율이 모두 올랐습니다. 직장가입자(근로자) 기준으로 월급에서 빠지는 비율은 다음과 같습니다.</p>
+    <div class="tbl"><table><thead><tr><th>보험</th><th>전체 요율</th><th>근로자 부담</th><th>회사 부담</th><th>부과 기준</th></tr></thead><tbody>
+      <tr><td>국민연금</td><td>9.5%</td><td><strong>4.75%</strong></td><td>4.75%</td><td>기준소득월액(하한 41만 원·상한 659만 원)</td></tr>
+      <tr><td>건강보험</td><td>7.19%</td><td><strong>3.595%</strong></td><td>3.595%</td><td>보수월액</td></tr>
+      <tr><td>장기요양보험</td><td>소득의 0.9448%</td><td>근로자 건강보험료의 <strong>13.14%</strong></td><td>회사 건강보험료의 13.14%</td><td>건강보험료에 곱해 부과</td></tr>
+      <tr><td>고용보험(실업급여)</td><td>1.8%</td><td><strong>0.9%</strong></td><td>0.9% + 고용안정·직업능력개발 0.25~0.85%</td><td>보수월액</td></tr>
+    </tbody></table></div>
+    <p>네 가지를 합치면 근로자 부담은 과세 급여의 <strong>약 9.72%</strong>입니다(국민연금 4.75% + 건강보험 3.595% + 장기요양 약 0.47% + 고용보험 0.9%). 산재보험은 회사가 전액 부담하므로 급여명세서 공제 항목에 나타나지 않습니다.</p>
+  <a class="cta" href="/salary">→ <b>내 연봉에서 4대보험 빼면 얼마?</b></a>
+    <h2>항목별로 짚어 보기</h2>
+    <h3>국민연금 4.75% — 2026년부터 인상</h3>
+    <p>국민연금 보험료율은 2026년부터 전체 9%에서 <strong>9.5%</strong>로 올랐고, 근로자와 회사가 <strong>4.75%씩</strong> 나눠 냅니다(국민연금법 부칙 제4조, 2026년 기여금·부담금 각 1만분의 475). 이후에도 단계적으로 올라 2027년에는 각 5%가 됩니다.</p>
+    <p>보험료를 매기는 기준소득월액에는 상·하한이 있습니다. 2026년 7월부터 2027년 6월까지 하한 41만 원, 상한 659만 원이 적용되어, 월급이 상한을 넘어도 근로자 부담은 월 약 313,020원이 최대입니다.</p>
+    <h3>건강보험 3.595% — 전체 7.19%의 절반</h3>
+    <p>2026년 건강보험료율은 <strong>7.19%</strong>로, 2025년 7.09%에서 0.1%포인트 올랐습니다(보건복지부 결정, 국민건강보험공단 안내). 직장가입자는 회사와 절반씩 나눠 <strong>3.595%</strong>를 냅니다.</p>
+    <h3>장기요양보험 — 건강보험료의 13.14%</h3>
+    <p>장기요양보험료는 월급에 직접 곱하지 않습니다. 2026년 소득 대비 요율은 <strong>0.9448%</strong>이고, 건강보험료 대비로는 <strong>13.14%</strong>입니다(보건복지부 발표). 즉 건강보험료가 10만 원이면 장기요양보험료는 약 13,140원이 더 붙고, 근로자와 회사가 절반씩 부담합니다. 소득 대비 근로자 부담으로 환산하면 약 0.47%입니다.</p>
+    <h3>고용보험 0.9% — 실업급여 몫의 절반</h3>
+    <p>고용보험 실업급여 보험료율은 전체 <strong>1.8%</strong>로 근로자와 회사가 <strong>0.9%씩</strong> 부담합니다. 여기에 고용안정·직업능력개발 보험료(사업장 규모별 0.25~0.85%)는 회사만 추가로 냅니다.</p>
+    <h2>월 과세 급여 300만 원이면 얼마가 빠질까?</h2>
+    <p>비과세를 뺀 월 과세 급여가 300만 원인 근로자 기준 예시입니다(각 항목 10원 단위 절사).</p>
+    <div class="tbl"><table><thead><tr><th>항목</th><th>계산</th><th>근로자 부담</th></tr></thead><tbody>
+      <tr><td>국민연금</td><td>3,000,000원 × 4.75%</td><td>142,500원</td></tr>
+      <tr><td>건강보험</td><td>3,000,000원 × 3.595%</td><td>107,850원</td></tr>
+      <tr><td>장기요양보험</td><td>107,850원 × 13.14%</td><td>14,170원</td></tr>
+      <tr><td>고용보험</td><td>3,000,000원 × 0.9%</td><td>27,000원</td></tr>
+      <tr><td><strong>합계</strong></td><td></td><td><strong>291,520원</strong></td></tr>
+    </tbody></table></div>
+    <p>여기에 소득세와 지방소득세가 더 빠지면 월 실수령액이 됩니다. 식대 같은 비과세 항목은 4대보험료를 매기는 보수에서도 빠지므로, 같은 월급이라도 비과세 구성에 따라 공제액이 달라집니다.</p>
+  <a class="cta" href="/guide-salary-table">→ <b>연봉 2,400만~1억 구간별 월 실수령액 표</b></a>
+  </div>
+  <div class="card">
+    <h2>자주 묻는 질문 (FAQ)</h2>
+    <details><summary>4대보험 근로자 부담 합계는 몇 %인가요?</summary><p>약 9.72%입니다. 국민연금 4.75%, 건강보험 3.595%, 장기요양 약 0.47%(건강보험료의 13.14% 중 근로자 절반), 고용보험 0.9%를 더한 값입니다. 다만 국민연금은 기준소득월액 상한이 있어 고소득 구간에서는 실제 부담률이 낮아집니다.</p></details>
+    <details><summary>장기요양보험료는 왜 월급이 아니라 건강보험료에 곱하나요?</summary><p>장기요양보험료율이 소득 대비 0.9448%로 정해져 있는데, 실제 징수는 건강보험료에 비율(0.9448 ÷ 7.19 ≒ 13.14%)을 곱하는 방식으로 이뤄지기 때문입니다. 건강보험료와 함께 고지·공제됩니다.</p></details>
+    <details><summary>산재보험료는 왜 급여명세서에 없나요?</summary><p>산재보험은 회사가 전액 부담하는 보험이라 근로자 급여에서 공제되지 않습니다. 급여명세서에는 국민연금·건강보험·장기요양·고용보험 네 가지가 근로자 부담분으로 표시됩니다.</p></details>
+    <div class="src">
+    <h2>출처·확인 상태</h2>
+    <ul><li>국민연금 각 4.75%: 국가법령정보센터 국민연금법 부칙 제4조(법률 제20903호, 2026년 1만분의 475) 확인(<a href="https://www.law.go.kr/LSW/lsRvsDocInfoR.do?lsiSeq=270511" rel="noopener">https://www.law.go.kr/LSW/lsRvsDocInfoR.do?lsiSeq=270511</a>).</li><li>건강보험 7.19%·장기요양 0.9448%(건강보험료 대비 13.14%): 보건복지부 보도자료(<a href="https://www.mohw.go.kr/board.es?mid=a10503010100&amp;bid=0027&amp;act=view&amp;list_no=1487817&amp;nPage=1" rel="noopener">https://www.mohw.go.kr/board.es?mid=a10503010100&amp;bid=0027&amp;act=view&amp;list_no=1487817&amp;nPage=1</a>) 및 국민건강보험공단 2026년도 보험료율 안내(<a href="https://www.nhis.or.kr/nhis/together/wbhaea01000m01.do?mode=view&amp;articleNo=11008009" rel="noopener">https://www.nhis.or.kr/nhis/together/wbhaea01000m01.do?mode=view&amp;articleNo=11008009</a>) 확인.</li><li>기준소득월액 하한 41만 원·상한 659만 원(2026년 7월~2027년 6월), 고용보험 실업급여 1.8%·고용안정·직업능력개발 0.25~0.85%: 이 사이트 연봉 계산기 페이지의 근거 표기(보건복지부고시 제2026-31호, 보험료징수법 시행령 제12조)와 2차 출처 교차 확인. 고시·시행령 원문 직접 열람은 <strong>미확인</strong>.</li></ul>
+    </div>
+  </div>
+
+  <h2 class="rel">관련 계산기·가이드</h2>
+  <div class="links">
+    <a href="/salary"><b>연봉 실수령액 계산기</b><span>내 연봉에서 4대보험·세금 빼면 얼마인지 계산</span></a>
+    <a href="/guide-salary-table"><b>연봉 vs 실수령액 구간표</b><span>연봉 2,400만~1억 원 구간별 월 실수령액 표</span></a>
+    <a href="/retirement"><b>퇴직금·실업급여 계산기</b><span>평균임금 기준 퇴직금과 실업급여 추정</span></a>
+    <a href="/guide-unemployment"><b>실업급여 수급조건 가이드</b><span>180일·비자발적 이직 등 수급 요건 정리</span></a>
+  </div>
+
+  <footer>
+    <nav>
+      <a href="/">마진 계산기</a>
+      <a href="/vat">부가세 계산기</a>
+      <a href="/salary">연봉 실수령액</a>
+      <a href="/guide-smartstore">스마트스토어 수수료 가이드</a>
+      <a href="/guide-coupang">쿠팡 수수료 가이드</a>
+      <a href="/guide-vat">부가세 가이드</a>
+      <a href="/guide-rocket">로켓그로스 가이드</a>
+      <a href="/guide-start">사업자등록 가이드</a>
+      <a href="/retirement">퇴직금·실업급여</a>
+      <a href="/freelancer">프리랜서 3.3%</a>
+      <a href="/loan">대출 이자</a>
+      <a href="/guide-roas">손익분기 ROAS</a>
+      <a href="/guide-vat-january">1월 부가세 신고</a>
+      <a href="/guide-insurance-2026">2026 4대보험 요율표</a>
+      <a href="/guide-unemployment">실업급여 수급조건</a>
+      <a href="/guide-salary-table">연봉 실수령액 구간표</a>
+      <a href="/about">소개</a>
+      <a href="/privacy">개인정보처리방침</a>
+    </nav>
+    <p>※ 기준일 2026-12-17. 본 페이지는 참고용 일반 정보이며, 개별 사안은 담당 기관·전문가 확인이 필요합니다. 요율·기준은 정책 변경에 따라 달라질 수 있으니 공식 안내를 함께 확인하세요.</p>
+  </footer>
+</div>
+</body>
+</html>
