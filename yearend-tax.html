@@ -3,8 +3,8 @@
 <head><meta charset="UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>연말정산 환급금 계산·미리보기 2026 — 환급액·추가납부액 미리 계산</title>
-<meta name="description" content="연말정산 미리보기 기간(2026.10.28~12.18)과 홈택스 4단계, 2026년 귀속 환급금 계산을 한 페이지에서 확인합니다. 총급여·카드·월세를 넣으면 총급여, 기납부세액, 부양가족, 신용카드·체크카드 사용액, 연금저축·IRP, 의료비·교육비·기부금·월세를 넣으면 결정세액과 환급액 또는 추가납부액을 추정합니다. 2026년 달라진 카드공제 자녀 한도, 자녀세액공제 9세 기준 반영.">
+<title>연말정산 환급금 계산기 2026 — 환급액·추가납부액 미리 계산</title>
+<meta name="description" content="2026년 귀속 연말정산 환급금을 미리 계산하세요. 총급여·기납부세액·신용카드·월세·연금저축을 넣으면 결정세액과 환급/추가납부액을 추정합니다. 카드공제 자녀 한도(최대 400만 원)·자녀세액공제 9세 기준 반영.">
 <link rel="canonical" href="https://uk-margin-calc.pages.dev/yearend-tax">
 <meta property="og:title" content="연말정산 환급금 계산기 2026">
 <meta property="og:description" content="총급여와 공제 항목을 넣으면 2026년 귀속 연말정산 결정세액·환급액을 추정합니다.">
@@ -79,7 +79,27 @@ ol,ul{padding-left:22px}li{margin:5px 0}
 </style>
 <meta property="og:image" content="https://uk-margin-calc.pages.dev/og-default.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"연말정산 미리보기는 언제까지인가요?","acceptedAnswer":{"@type":"Answer","text":"2026년 귀속 미리보기는 2026년 10월 28일부터 12월 18일까지 홈택스에서 운영됩니다. 올해 귀속 지출은 12월 31일까지 반영됩니다."}},{"@type":"Question","name":"연말정산 환급금은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"미리 낸 세금(기납부세액)에서 결정세액과 지방소득세 10%를 뺀 금액이 환급액이며, 음수면 추가납부입니다."}},{"@type":"Question","name":"신용카드를 얼마나 써야 공제가 되나요?","acceptedAnswer":{"@type":"Answer","text":"카드 등 사용액 합계가 총급여의 25%를 넘어야 초과분부터 공제가 시작됩니다."}}]}</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-M7M55C7SWH"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-M7M55C7SWH');</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1646680746582409" crossorigin="anonymous"></script></head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M7M55C7SWH"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-M7M55C7SWH');</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1646680746582409" crossorigin="anonymous"></script><style id="tq2140">
+.tq{max-width:1080px;margin:18px auto;padding:0 18px;font-family:inherit}
+.tq-card{background:#fff;border:1px solid #e3e0d4;border-radius:20px;padding:24px;margin:16px 0;box-shadow:0 8px 28px rgba(20,40,30,.07)}
+.tq-card h2{margin:0 0 8px;font-size:1.35rem;letter-spacing:-.02em}
+.tq-sub{color:#5c6a63;margin:0 0 16px}
+.tq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.tq-tile{border:1px solid #e6dfcd;border-radius:16px;padding:18px;background:linear-gradient(160deg,#fff,#faf7ef);text-decoration:none;color:inherit;display:block}
+.tq-tile:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,40,30,.12)}
+.tq-tile b{font-size:1.12rem;display:block;margin:6px 0}.tq-tile span{color:#5c6a63;font-size:.94rem}
+.tq-badge{display:inline-block;background:#0e3b2e;color:#f0dfb8;border-radius:999px;padding:3px 10px;font-size:.78rem;font-weight:700}
+.tq-bar{margin:10px 0}.tq-bar label{display:flex;justify-content:space-between;font-size:.92rem;margin-bottom:4px}
+.tq-track{height:16px;background:#eee9da;border-radius:999px;overflow:hidden}.tq-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#0e3b2e,#c9a24b)}
+.tq-btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tq-btn{border:1px solid #0e3b2e;background:#0e3b2e;color:#fff;border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:700}
+.tq-btn.alt{background:#fff;color:#0e3b2e}
+.tq-toc{display:flex;flex-wrap:wrap;gap:8px}.tq-toc a{border:1px solid #ddd6c2;border-radius:999px;padding:6px 12px;text-decoration:none;color:#33413a;background:#fff;font-size:.9rem}
+.tq-src{font-size:.9rem;color:#5c6a63}.tq-src a{color:#0e5a43;word-break:break-all}
+.tq-note{background:#fdf6e0;border:1px solid #ecd9a0;border-radius:12px;padding:12px 14px;font-size:.93rem}
+.tq-table{width:100%;border-collapse:collapse;font-size:.95rem}.tq-table th,.tq-table td{border-bottom:1px solid #e6dfcd;padding:9px 8px;text-align:right}.tq-table th:first-child,.tq-table td:first-child{text-align:left}
+@media(max-width:640px){.tq-card{padding:18px}.tq-table{font-size:.86rem}}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "연말정산 환급금 계산기 2026", "description": "총급여와 공제 항목으로 2026년 귀속 결정세액·환급액을 추정하는 무료 계산기", "url": "https://uk-margin-calc.pages.dev/yearend-tax", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "inLanguage": "ko-KR"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "욱컴퍼니 홈", "item": "https://uk-margin-calc.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "연말정산 환급금 계산기 2026", "item": "https://uk-margin-calc.pages.dev/yearend-tax"}]}]}</script><meta name="twitter:card" content="summary_large_image"><meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="욱컴퍼니"></head>
 <body>
 <div class="wrap">
   <nav class="menu">
@@ -97,7 +117,42 @@ ol,ul{padding-left:22px}li{margin:5px 0}
   <h1>연말정산 환급금 계산기 (2026년 귀속)</h1>
   <p class="lead">2026년에 받은 급여와 쓴 돈으로 2027년 1~2월 연말정산에서 얼마를 돌려받을지, 아니면 더 낼지 미리 추정합니다. 금액은 모두 <b>만원 단위</b>로 넣으세요. 2026년부터 달라진 신용카드 공제 자녀 한도와 자녀세액공제 9세 기준을 반영했어요. 입력값은 서버로 전송되지 않습니다.</p>
 
-  <div class="meta-bar"><span><b>2026년 귀속</b> 기준</span><span>미리보기 10.28~12.18</span><span>지출 마감 12.31</span><span>입력값은 브라우저 안에서만 계산</span></div>
+  <div class="meta-bar"><span><b>2026년 귀속</b> 기준</span><span>미리보기 10.28~12.18</span><span>지출 마감 12.31</span><span>입력값은 브라우저 안에서만 계산</span></div><section class="tq-card" aria-label="연말정산 핵심 시각화">
+<span class="tq-badge">예시부터 보고 내 숫자로 바꾸세요</span>
+<h2>환급은 어디서 갈리나요 — 3개 문턱만 기억하세요</h2>
+<p class="tq-sub">아래 프리셋을 누르면 입력칸이 예시로 채워지고 결과가 바로 바뀝니다. 예시는 이해를 돕는 가정이며, 실제 환급액은 회사 정산이 기준입니다.</p>
+<div class="tq-btns">
+<button class="tq-btn" onclick="tqPreset('junior')">사회초년생 예시</button>
+<button class="tq-btn" onclick="tqPreset('couple')">맞벌이·자녀 예시</button>
+<button class="tq-btn" onclick="tqPreset('rent')">월세 거주 예시</button>
+<button class="tq-btn alt" onclick="tqShare('연말정산 환급금 계산기 2026')">공유하기</button>
+<button class="tq-btn alt" onclick="tqCopy('resultBox')">내 결과 복사</button>
+</div>
+<svg viewBox="0 0 720 190" width="100%" role="img" aria-label="카드 공제 문턱과 일정 타임라인" style="background:#faf7ef;border-radius:14px">
+<text x="16" y="26" font-size="14" font-weight="700" fill="#1b2f5e">총급여 5,000만 원이면 카드 공제는 25% 문턱(1,250만 원)을 넘긴 사용액부터</text>
+<rect x="16" y="44" width="430" height="24" rx="12" fill="#d9e2f2"/><rect x="446" y="44" width="258" height="24" rx="12" fill="#e8a317"/>
+<text x="30" y="61" font-size="13">문턱까지 1,250만 원 — 공제 없음</text><text x="460" y="61" font-size="13" font-weight="700">넘긴 부분부터 공제</text>
+<text x="16" y="96" font-size="13">공제율: 신용카드 15% · 체크카드/현금영수증 30% · 전통시장/대중교통 40%</text>
+<line x1="40" y1="140" x2="680" y2="140" stroke="#1b2f5e" stroke-width="3"/>
+<circle cx="90" cy="140" r="8" fill="#e8a317"/><text x="48" y="168" font-size="12">12/31 지출 마감</text>
+<circle cx="360" cy="140" r="8" fill="#1b2f5e"/><text x="300" y="168" font-size="12">2027/1/15 간소화 개통 예정</text>
+<circle cx="620" cy="140" r="8" fill="#2e6b52"/><text x="566" y="168" font-size="12">2월 급여 정산</text></svg>
+<div class="tq-grid" style="margin-top:14px">
+<div class="tq-tile"><b>2026년 달라진 카드 한도</b><span>총급여 7,000만 원 이하: 자녀 없음 300만 · 1명 350만 · 2명 이상 400만 원. 7,000만 원 초과: 250만·275만·300만 원.</span></div>
+<div class="tq-tile"><b>자녀세액공제 9세 기준</b><span>2026년 귀속은 9세 이상이 대상(1명 25만·2명 55만 원). 2017년생은 경과규정에서 제외되니 출생연도를 꼭 확인하세요.</span></div>
+<div class="tq-tile"><b>연금저축·IRP 표기 주의</b><span>소득세 공제율은 총급여 5,500만 원 이하 15%, 초과 12%. 지방소득세까지 합친 체감은 16.5%·13.2%입니다.</span></div>
+</div>
+<nav class="tq-toc" aria-label="목차" style="margin-top:14px"><a href="#calc">환급금 계산기</a><a href="#changes">2026 달라진 점</a><a href="#examples">사례 비교</a><a href="#schedule">일정표</a><a href="#faq">FAQ</a><a href="/salary">연봉 실수령액</a><a href="/hometown-donation">고향사랑기부</a></nav>
+<p class="tq-src">출처(2026-12-17 확인): 국세청 「2026년 귀속 연말정산 종합 안내」 <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2300&cntntsId=238938">https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2300&amp;cntntsId=238938</a> · 국세청 보도참고자료(2026.12.16, 카드 한도·자녀 나이·간소화 2027.1.15 개통 예정) <a href="https://nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=2201&bbsId=1028&nttSn=1356780">nts.go.kr 보도자료</a></p>
+</section>
+<script>
+function tqSet(id,v){var e=document.getElementById(id);if(e){e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}}
+function tqPreset(k){
+ if(k==='junior'){tqSet('salary',3500);tqSet('prepaid',180);tqSet('family',1);tqSet('children',0);tqSet('taxChildren',0);tqSet('cardCredit',800);tqSet('cardCheck',400);tqSet('pensionSave',120);tqSet('rent',0)}
+ if(k==='couple'){tqSet('salary',6000);tqSet('prepaid',420);tqSet('family',4);tqSet('children',2);tqSet('taxChildren',1);tqSet('cardCredit',1800);tqSet('cardCheck',900);tqSet('pensionSave',600);tqSet('rent',0)}
+ if(k==='rent'){tqSet('salary',4500);tqSet('prepaid',260);tqSet('family',1);tqSet('children',0);tqSet('taxChildren',0);tqSet('cardCredit',1000);tqSet('cardCheck',600);tqSet('pensionSave',240);tqSet('rent',600);var r=document.getElementById('rentEligible');if(r){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))}}
+ var c=document.getElementById('calc');if(c)c.scrollIntoView({behavior:'smooth'})}
+</script>
   <div class="card" id="summary"><h2>30초 요약</h2><ul>
 <li><b>환급액 = 미리 낸 세금(기납부세액) − 1년치 확정 세금(결정세액+지방소득세 10%)</b>. 양수면 환급, 음수면 추가납부입니다.</li>
 <li>국세청 <b>연말정산 미리보기</b>는 2026년 10월 28일~12월 18일 홈택스에서 운영됩니다. 서비스가 닫히는 날과 올해 지출 마감(12월 31일)은 다릅니다.</li>
@@ -557,5 +612,8 @@ if (typeof document !== "undefined") (function(){
 <h2>제출 전 체크리스트</h2><ul><li>☐ 간소화 자료에 빠진 의료비·기부금 없는지</li><li>☐ 월세 서류 3종(계약서·이체내역·등본) 준비</li><li>☐ 부양가족 중복 공제 없는지 가족과 확인</li><li>☐ 연금·IRP 납입액 확인</li></ul>
 <details><summary>예상 환급액이 실제와 다를 수 있나요?</summary><p>네. 회사 정산 자료, 최종 공제 적용, 결정세액에 따라 달라집니다. 이 계산기는 방향을 잡는 미리보기로 쓰세요.</p></details>
 <details><summary>토해내는 경우도 있나요?</summary><p>원천징수된 세금보다 결정세액이 크면 추가 납부가 나옵니다. 공제 항목을 빠뜨리지 않는 게 가장 확실한 방어예요.</p></details>
-<p>함께 보기: <a href="/guide-yearend-tax">연말정산 가이드</a> · <a href="/hometown-donation">고향사랑기부</a> · <a href="/guide-pension-irp">연금저축·IRP</a> · <a href="/salary">연봉 실수령액</a></p><div class="uk-share"><button onclick="navigator.share?navigator.share({title:document.title,url:location.href}):navigator.clipboard.writeText(location.href).then(()=>alert('링크가 복사됐어요'))">📤 이 페이지 공유하기</button><a href="/">🏠 다른 도구 206종 보기</a></div></section></body>
+<p>함께 보기: <a href="/guide-yearend-tax">연말정산 가이드</a> · <a href="/hometown-donation">고향사랑기부</a> · <a href="/guide-pension-irp">연금저축·IRP</a> · <a href="/salary">연봉 실수령액</a></p><div class="uk-share"><button onclick="navigator.share?navigator.share({title:document.title,url:location.href}):navigator.clipboard.writeText(location.href).then(()=>alert('링크가 복사됐어요'))">📤 이 페이지 공유하기</button><a href="/">🏠 다른 도구 206종 보기</a></div></section><script>
+function tqShare(t){var u=location.href;if(navigator.share){navigator.share({title:t,url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){alert('링크가 복사됐어요')})}}
+function tqCopy(id){var e=document.getElementById(id);if(e&&navigator.clipboard){navigator.clipboard.writeText(e.innerText+'\n'+location.href).then(function(){alert('결과가 복사됐어요')})}}
+</script></body>
 </html>
