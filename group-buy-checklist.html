@@ -1,301 +1,160 @@
-<!--
-욱컴퍼니 수익형 웹사이트 — 공동구매 참여 전 체크리스트
-작성: 2026-12-17 (뮤즈) / 배포 예정 경로: https://uk-margin-calc.pages.dev/group-buy-checklist
-상태: 미배포 (제작만 완료, 배포·로그인·제출 금지 지시 준수)
-[공식 확인 — 2026-12-17 browser.search]
-- 전자상거래법 제17조·제18조 국가법령정보센터
-  https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1029561577
-  · 청약철회: 계약 서면 수령일(공급이 늦으면 공급받거나 시작된 날)부터 7일
-  · 표시·광고/계약과 다르면 공급받은 날부터 3개월, 안 날부터 30일(제17조 제3항 취지)
-  · 환급: 반환받은 날 등 법정 기준일부터 3영업일 이내(제18조 제2항)
-  · 단순 변심 반환비용 소비자, 광고·계약과 다른 경우 판매자 부담
-- 공정거래위원회 통신판매사업자 등록현황 안내
-  https://www.ftc.go.kr/www/contents.do?key=5375
-  · 정보공개 > 사업자정보공개 > 통신판매사업자 > 등록현황에서
-    사업자등록번호·상호 등으로 조회(검색 결과 인용 확인, 화면 직접 열람은 미확인)
-- 1372 소비자상담센터 정부24 안내
-  https://www.gov.kr/portal/service/serviceInfo/PTR000051208
-  · 공정거래위원회 소비자상담센터, 전국 단일 대표번호 국번 없이 1372
-[미확인 — 본문에 단정하지 않음]
-- 개인 판매자·SNS 공구의 전자상거래법 적용 여부는 판매자 형태별 상이
-- 플랫폼별 안전결제 수수료·보장 범위, 특정 공구 가격·할인율
-- 공정위 조회 화면의 세부 항목(직접 열람 미확인)
--->
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>공동구매 참여 전 체크리스트 — 판매자 확인·입금·배송·환불·사기 신호 18가지</title>
-<meta name="description" content="공구 참여 전 체크리스트 18가지. 판매자·사업자 확인, 입금 계좌와 결제 수단, 배송 예정일, 전자상거래법 청약철회 7일·환급 3영업일 기준, 사기 신호까지 입금 전에 한 번에 점검하세요.">
-<link rel="canonical" href="https://uk-margin-calc.pages.dev/group-buy-checklist">
-<meta name="robots" content="index,follow">
-<meta name="theme-color" content="#113c32">
-<meta property="og:type" content="article">
-<meta property="og:title" content="공동구매 참여 전 체크리스트 — 입금 전에 18가지 확인">
-<meta property="og:description" content="판매자 확인부터 환불 기준, 사기 신호까지. 마감 압박에 끌리기 전에 체크리스트로 점검하세요.">
-<meta property="og:url" content="https://uk-margin-calc.pages.dev/group-buy-checklist">
-<meta property="og:site_name" content="욱컴퍼니">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="공동구매 참여 전 체크리스트 18가지">
-<meta name="twitter:description" content="판매자·입금·배송·환불·사기 신호 점검과 청약철회 7일 기준.">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"공동구매 단순 변심 환불은 며칠 안에 가능한가요?","acceptedAnswer":{"@type":"Answer","text":"통신판매업자와 거래한 경우 전자상거래법 제17조에 따라 계약 서면을 받은 날부터 7일 이내(상품 공급이 더 늦으면 공급받거나 시작된 날부터 7일) 청약철회가 가능합니다. 개인 판매자 등 거래 형태에 따라 적용 여부가 달라질 수 있습니다."}},
-{"@type":"Question","name":"공구 판매자가 사업자인지 어떻게 확인하나요?","acceptedAnswer":{"@type":"Answer","text":"공정거래위원회 홈페이지 정보공개 > 사업자정보공개 > 통신판매사업자 > 등록현황에서 사업자등록번호나 상호로 통신판매업 신고 정보를 조회할 수 있습니다."}},
-{"@type":"Question","name":"공구 환불을 거부당하면 어디에 상담하나요?","acceptedAnswer":{"@type":"Answer","text":"공정거래위원회 소비자상담센터인 1372(국번 없이)로 상담할 수 있습니다. 상품 페이지, 결제·입금 내역, 대화 기록 등 증거를 갖추어 문의하세요."}}
-]}
-</script>
-<style>
-:root{--green:#113c32;--green2:#1a5748;--gold:#d9a441;--gold-soft:#f3e3bd;--ivory:#fbf7ec;--paper:#fffdf7;--ink:#1e2a26;--muted:#66736d;--line:#e5dcc4;--danger:#b42318;--danger-bg:#fef3f2;--ok:#067647;--ok-bg:#ecfdf3;--radius:16px}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;background:var(--ivory);color:var(--ink);line-height:1.65;font-size:16px;-webkit-text-size-adjust:100%}
-a{color:var(--green2);text-underline-offset:3px}
-.wrap{max-width:880px;margin:0 auto;padding:0 16px 64px}
-header.top{background:var(--green);color:#fff;padding:14px 16px;position:sticky;top:0;z-index:10}
-.top-in{max-width:880px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.logo{font-weight:800;letter-spacing:-.02em;color:#fff;text-decoration:none}
-.logo span{color:var(--gold)}
-.top nav{display:flex;gap:14px;font-size:.86rem}
-.top nav a{color:#e8f0ec;text-decoration:none}
-.hero{background:linear-gradient(150deg,var(--green) 55%,var(--green2));color:#fff;border-radius:0 0 24px 24px;padding:34px 22px 28px;margin:0 -16px 20px}
-.eyebrow{display:inline-block;background:rgba(217,164,65,.18);color:var(--gold-soft);border:1px solid rgba(217,164,65,.55);padding:3px 10px;border-radius:999px;font-size:.8rem;font-weight:700;margin-bottom:12px}
-h1{font-size:1.75rem;line-height:1.25;letter-spacing:-.03em;margin-bottom:10px}
-h1 em{color:var(--gold);font-style:normal}
-.hero p{color:#dce8e1;font-size:.98rem;max-width:640px}
-.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:800;text-decoration:none;font-size:.95rem}
-.btn-gold{background:var(--gold);color:#231a05}
-.btn-ghost{border:1px solid rgba(255,255,255,.5);color:#fff}
-section.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px 18px;margin:16px 0;box-shadow:0 2px 10px rgba(17,60,50,.05)}
-h2{font-size:1.28rem;letter-spacing:-.02em;color:var(--green);margin-bottom:6px;display:flex;gap:8px;align-items:baseline}
-h2 .no{color:var(--gold);font-size:.95rem;font-weight:900}
-.lead{color:var(--muted);font-size:.94rem;margin-bottom:14px}
-h3{font-size:1.02rem;color:var(--green);margin:18px 0 6px}
-p{margin:8px 0}
-ul.plain{padding-left:20px}ul.plain li{margin:6px 0}
-ol.steps{list-style:none;counter-reset:s}
-ol.steps li{counter-increment:s;position:relative;padding:12px 0 12px 48px;border-bottom:1px dashed var(--line)}
-ol.steps li:last-child{border-bottom:0}
-ol.steps li::before{content:counter(s);position:absolute;left:0;top:12px;width:32px;height:32px;border-radius:50%;background:var(--green);color:var(--gold);font-weight:900;display:grid;place-items:center}
-ol.steps b{display:block}ol.steps span{color:var(--muted);font-size:.92rem}
-.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px -4px}
-table{border-collapse:collapse;width:100%;min-width:540px;font-size:.92rem}
-th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
-th{background:var(--green);color:#fff;font-weight:700}
-th.gold{background:var(--gold);color:#231a05}
-tr:nth-child(even) td{background:#f7f1de}
-.check-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.progress{height:10px;background:#eee3c8;border-radius:999px;overflow:hidden;margin:12px 0}
-.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--green2));transition:width .3s}
-.checklist{list-style:none}
-.checklist li{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#fff}
-.checklist label{display:flex;gap:12px;padding:13px 14px;cursor:pointer;align-items:flex-start}
-.checklist input{width:22px;height:22px;accent-color:var(--green);flex:none;margin-top:2px}
-.checklist b{display:block}.checklist span{color:var(--muted);font-size:.9rem}
-.checklist li.done{border-color:var(--gold);background:#fdf6e0}
-.verdict{border-radius:12px;padding:15px 16px;margin:14px 0;font-weight:700;display:none}
-.verdict.show{display:block}
-.verdict.good{background:var(--ok-bg);color:var(--ok);border:1px solid #a6f4c5}
-.verdict.mid{background:#fffaeb;color:#b54708;border:1px solid #fedf89}
-.callout{border-radius:12px;padding:15px 16px;margin:14px 0;font-size:.94rem}
-.callout.danger{background:var(--danger-bg);border:1px solid #fecdca}
-.callout.warn{background:#fffaeb;border:1px solid #fedf89}
-.callout.info{background:#eef6f2;border:1px solid #b9d8ca}
-.callout b.title{display:block;margin-bottom:4px}
-.tag{display:inline-block;font-size:.75rem;font-weight:800;padding:2px 8px;border-radius:999px;vertical-align:middle}
-.tag.unverified{background:#eee;color:#555;border:1px dashed #999}
-.tag.official{background:var(--gold-soft);color:#7a5a12}
-details{border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin:8px 0;background:#fff}
-summary{font-weight:800;color:var(--green);cursor:pointer}
-details p{color:var(--muted);font-size:.94rem}
-.links{display:grid;gap:10px}
-@media(min-width:640px){.links{grid-template-columns:1fr 1fr}h1{font-size:2.2rem}.hero{padding:44px 34px 36px}section.card{padding:28px 26px}}
-.links a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
-.links a b{color:var(--green);display:block}.links a span{color:var(--muted);font-size:.88rem}
-footer{color:var(--muted);font-size:.85rem;text-align:center;padding:24px 16px 8px}
-.toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
-.toc a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:.87rem;font-weight:700;text-decoration:none;color:var(--green)}
-</style>
-</head>
-<body>
-<header class="top"><div class="top-in">
-<a class="logo" href="https://uk-margin-calc.pages.dev/">욱<span>컴퍼니</span></a>
-<nav><a href="/group-buy">공동구매 가이드</a><a href="https://uk-margin-calc.pages.dev/">마진 계산기</a></nav>
-</div></header>
-
-<div class="wrap">
-<div class="hero">
-<span class="eyebrow">공구·쇼핑 · 참여 전 점검</span>
-<h1>공동구매, 입금 전에<br><em>18가지</em>만 확인하세요</h1>
-<p>“마감 임박” 문구에 끌려 계좌번호부터 복사하고 있나요? 판매자 확인, 입금·배송·환불 조건, 사기 신호까지 — 아래 체크리스트를 통과한 뒤에 참여해도 늦지 않습니다.</p>
-<div class="hero-cta">
-<a class="btn btn-gold" href="#checklist">체크리스트 시작</a>
-<a class="btn btn-ghost" href="#refund">환불 기준 먼저 보기</a>
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>공동구매 체크리스트·위험 신호 점수 — 판매자 확인·총비용·청약철회 7일 | 욱컴퍼니</title><meta name="description" content="공구 참여 전 체크 18가지와 위험 신호 점수 도구, 배송비 포함 총비용 비교 계산기. 공정위 통신판매 조회 경로, 전자상거래법 청약철회 7일, 1372 상담까지 입금 전에 점검하세요. 개인판매자 적용·플랫폼 보장은 미확인 표시."><meta name="keywords" content="공동구매 체크리스트, 공구 사기, 위험 신호, 청약철회 7일, 통신판매 조회, 1372"><meta name="author" content="욱컴퍼니"><meta name="robots" content="index, follow">
+<link rel="canonical" href="https://uk-margin-calc.pages.dev/group-buy-checklist"><meta property="og:type" content="article"><meta property="og:site_name" content="욱컴퍼니"><meta property="og:title" content="공동구매 체크리스트·위험 신호 점수 — 판매자 확인·총비용·청약철회 7일 | 욱컴퍼니"><meta property="og:description" content="공구 참여 전 체크 18가지와 위험 신호 점수 도구, 배송비 포함 총비용 비교 계산기. 공정위 통신판매 조회 경로, 전자상거래법 청약철회 7일, 1372 상담까지 입금 전에 점검하세요. 개인판매자 적용·플랫폼 보장은 미확인 표시."><meta property="og:url" content="https://uk-margin-calc.pages.dev/group-buy-checklist"><meta property="og:locale" content="ko_KR"><meta property="og:image" content="https://uk-margin-calc.pages.dev/og-default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="공동구매 체크리스트·위험 신호 점수 — 판매자 확인·총비용·청약철회 7일 | 욱컴퍼니"><meta property="article:modified_time" content="2026-12-17">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="공동구매 체크리스트·위험 신호 점수 — 판매자 확인·총비용·청약철회 7일 | 욱컴퍼니"><meta name="twitter:description" content="공구 참여 전 체크 18가지와 위험 신호 점수 도구, 배송비 포함 총비용 비교 계산기. 공정위 통신판매 조회 경로, 전자상거래법 청약철회 7일, 1372 상담까지 입금 전에 점검하세요. 개인판매자 적용·플랫폼 보장은 미확인 표시."><meta name="twitter:image" content="https://uk-margin-calc.pages.dev/og-default.png"><meta name="theme-color" content="#113c32"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M7M55C7SWH"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-M7M55C7SWH');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1646680746582409" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "공동구매 체크리스트·위험 신호 점수 — 판매자 확인·총비용·청약철회 7일 | 욱컴퍼니", "description": "공구 참여 전 체크 18가지와 위험 신호 점수 도구, 배송비 포함 총비용 비교 계산기. 공정위 통신판매 조회 경로, 전자상거래법 청약철회 7일, 1372 상담까지 입금 전에 점검하세요. 개인판매자 적용·플랫폼 보장은 미확인 표시.", "url": "https://uk-margin-calc.pages.dev/group-buy-checklist", "inLanguage": "ko-KR", "dateModified": "2026-12-17", "publisher": {"@type": "Organization", "name": "욱컴퍼니"}, "image": "https://uk-margin-calc.pages.dev/og-default.png"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "욱컴퍼니", "item": "https://uk-margin-calc.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "공동구매 체크리스트·위험 신호 점수 — 판매자 확인·총비용·청약철회 7일 | 욱컴퍼니", "item": "https://uk-margin-calc.pages.dev/group-buy-checklist"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "공동구매 체크리스트·위험 신호 점수 — 판매자 확인·총비용·청약철회 7일 | 욱컴퍼니", "step": [{"@type": "HowToStep", "position": 1, "name": "판매자·사업자 정보 조회하기"}, {"@type": "HowToStep", "position": 2, "name": "위험 신호 다섯 항목 선택해 점수 확인"}, {"@type": "HowToStep", "position": 3, "name": "배송비 포함 총비용을 최저가와 비교"}, {"@type": "HowToStep", "position": 4, "name": "캡처 증거를 남기고 입금 여부 결정"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "공동구매 단순 변심 환불은 며칠 안에 가능한가요?", "acceptedAnswer": {"@type": "Answer", "text": "통신판매업자와 거래한 경우 전자상거래법 제17조에 따라 계약 서면을 받은 날부터 7일 이내, 상품 공급이 더 늦으면 공급받거나 공급이 시작된 날부터 7일 이내에 청약철회가 가능합니다. 개인 판매자 등 거래 형태에 따라 적용 여부가 달라질 수 있어 미확인인 부분은 1372에 확인하세요."}}, {"@type": "Question", "name": "공구 판매자가 사업자인지 어떻게 확인하나요?", "acceptedAnswer": {"@type": "Answer", "text": "공정거래위원회 홈페이지에서 정보공개, 사업자정보공개, 통신판매사업자, 등록현황 순서로 들어가 사업자등록번호나 상호로 통신판매업 신고 정보를 조회할 수 있습니다. 조회되지 않는다고 곧바로 사기라고 단정할 수는 없습니다."}}, {"@type": "Question", "name": "위험 신호 점수는 어떻게 읽나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 페이지의 점수는 판매자 정보, 계좌 명의, 결제 수단, 배송일, 환불 조건 다섯 항목에 임의 가중치를 준 점검용 지표이며 공식 기준이 아닙니다. 점수가 낮아도 판매자 정보 숨김이나 개인 계좌 선입금 같은 강한 신호가 하나 있으면 참여를 미루세요."}}, {"@type": "Question", "name": "공구가 정말 싼지 어떻게 비교하나요?", "acceptedAnswer": {"@type": "Answer", "text": "정가 대비 할인율이 아니라 배송비를 포함한 총비용을 같은 상품의 최저가 총비용과 비교하세요. 예를 들어 공구 25,900원에 배송비 3,000원이면 28,900원이고, 최저가 31,900원에 배송비 2,500원이면 34,400원이라 차이는 5,500원입니다."}}, {"@type": "Question", "name": "“공구 특성상 환불 불가”라고 적혀 있으면 정말 안 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "통신판매업자와의 거래라면 전자상거래법상 청약철회 7일 기준이 있어 안내 문구만으로 결론이 정해지지 않을 수 있습니다. 다만 판매자 형태와 상품에 따라 달라지므로 기록을 남기고 1372에 확인하세요."}}, {"@type": "Question", "name": "개인 판매자 공구에도 전자상거래법이 적용되나요?", "acceptedAnswer": {"@type": "Answer", "text": "판매자가 개인인지, 반복·계속 판매하는 사업자인지 등 형태에 따라 달라질 수 있어 이 페이지에서는 미확인으로 표시합니다. 적용이 불확실할수록 기록 남는 결제와 캡처 증거가 중요해집니다."}}, {"@type": "Question", "name": "플랫폼 결제를 쓰면 안전이 보장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "플랫폼별 안전결제 수수료와 보장 범위는 확인하지 못해 미확인입니다. 결제 화면이 공식 경로인지 직접 진입해 확인하고, 보장 조건은 해당 플랫폼 공식 안내를 읽으세요."}}, {"@type": "Question", "name": "공구 환불을 거부당하면 어디에 상담하나요?", "acceptedAnswer": {"@type": "Answer", "text": "공정거래위원회 소비자상담센터인 1372(국번 없이)로 상담할 수 있습니다. 상품 페이지 캡처, 결제·입금 내역, 대화 기록 등 증거를 갖추어 문의하세요. 연락이 끊기고 사기가 의심되면 이체 내역을 준비해 경찰 신고 경로도 확인하세요."}}]}</script><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;background:#fbf7ec;color:#1e2a26;line-height:1.7}a{color:#1a5748}.wrap{max-width:900px;margin:0 auto;padding:0 16px 64px}header.top{background:#113c32;color:#fff;padding:13px 16px;position:sticky;top:0;z-index:20}.top-in{max-width:900px;margin:0 auto;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.logo{color:#fff;font-weight:900;text-decoration:none}.logo span{color:#d9a441}.top nav{display:flex;gap:12px;flex-wrap:wrap;font-size:.85rem}.top nav a{color:#e8f0ec;text-decoration:none}.hero{background:linear-gradient(150deg,#113c32 55%,#1a5748);color:#fff;border-radius:0 0 24px 24px;padding:36px 24px 30px;margin:0 -16px 18px}.eyebrow{display:inline-block;background:rgba(217,164,65,.18);color:#f3e3bd;border:1px solid rgba(217,164,65,.55);padding:3px 11px;border-radius:999px;font-size:.8rem;font-weight:800}h1{font-size:2rem;line-height:1.28;letter-spacing:-.03em;margin:12px 0}h1 em{color:#d9a441;font-style:normal}.hero p{color:#dce8e1}.answer{background:#fff;color:#113c32;border-radius:14px;padding:16px 18px;margin:18px 0 4px;border-left:6px solid #d9a441}.answer b.big{font-size:1.15rem}.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:800;text-decoration:none;border:0;cursor:pointer;font-size:.95rem;font-family:inherit}.btn-gold{background:#d9a441;color:#231a05}.btn-ghost{border:1px solid rgba(255,255,255,.55);color:#fff;background:transparent}.btn-green{background:#113c32;color:#fff}.btn-line{background:#fff;color:#113c32;border:1.5px solid #113c32}.btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.chip{background:#fff;border:1px solid #e5dcc4;border-radius:999px;padding:7px 14px;font-size:.88rem;font-weight:700;color:#113c32;text-decoration:none;cursor:pointer;font-family:inherit}.chip.on{background:#113c32;color:#fff}section.card{background:#fff;border:1px solid #ece3cd;border-radius:18px;padding:24px;margin:18px 0;box-shadow:0 2px 10px rgba(17,60,50,.05)}section.card h2{margin:0 0 6px;font-size:1.35rem;color:#113c32}section.card h3{margin:20px 0 6px;color:#113c32}.sub{color:#5f6f68;font-size:.93rem}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:1.55rem}section.card{padding:18px}}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:640px){.grid3{grid-template-columns:1fr}}label{display:block;font-weight:700;margin:12px 0 6px;color:#113c32}select,input,textarea{width:100%;padding:12px;font-size:1rem;border:1.5px solid #d8cfb4;border-radius:12px;font-family:inherit;background:#fff}.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}@media(max-width:640px){.kpis{grid-template-columns:1fr}}.kpi{background:#f3efe0;border-radius:14px;padding:14px}.kpi small{display:block;color:#5f6f68}.kpi b{font-size:1.3rem;color:#113c32}.kpi.neg b{color:#b3261e}.result{background:#113c32;color:#fff;border-radius:16px;padding:18px;margin:16px 0}.result b{color:#f3e3bd}.result ol{margin:8px 0 0;padding-left:22px}table{width:100%;border-collapse:collapse;font-size:.93rem;margin:12px 0}th,td{border-bottom:1px solid #ece3cd;padding:9px 8px;text-align:left;vertical-align:top}th{background:#113c32;color:#fff}.scroll{overflow-x:auto}.note{background:#fff8e6;border:1px solid #ecd9a8;border-radius:12px;padding:12px 14px;font-size:.92rem}.alert{background:#fdecec;border:1px solid #f0b4b4;border-radius:12px;padding:12px 14px}.ok{background:#e9f4ee;border:1px solid #b9d8c4;border-radius:12px;padding:12px 14px}.bar{height:12px;background:#eee5cc;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#113c32,#d9a441);transition:width .3s}.check{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #f0e8d2;font-weight:400;color:#1e2a26}.check input{width:auto;margin-top:5px}details{border:1px solid #ece3cd;border-radius:12px;padding:12px 16px;margin:10px 0;background:#fffdf6}summary{font-weight:800;color:#113c32;cursor:pointer}.svgbox{margin:14px 0;background:#fffdf6;border:1px solid #ece3cd;border-radius:14px;padding:14px}.svgbox figcaption{font-size:.88rem;color:#5f6f68;margin-top:8px}.badge{display:inline-block;background:#fff3d6;color:#7a5410;border:1px solid #d9a441;border-radius:999px;padding:0 8px;font-size:.78rem;font-weight:800}.links{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:640px){.links{grid-template-columns:1fr}}.links a{display:block;background:#f3efe0;border:1px solid #ece3cd;border-radius:12px;padding:13px;text-decoration:none;font-weight:700;color:#113c32}footer{background:#113c32;color:#dce8e1;padding:26px 16px;font-size:.9rem}footer .in{max-width:900px;margin:0 auto}footer a{color:#d9a441}.src li{margin:6px 0}</style></head><body><header class="top"><div class="top-in"><a class="logo" href="/">욱<span>컴퍼니</span></a><nav><a href="/margin">마진 계산기</a><a href="/salary">연봉 실수령액</a><a href="/yearend-tax">연말정산</a><a href="/weekly-holiday-pay">주휴수당</a><a href="/hometown-tax-2026">고향사랑기부 2026</a></nav></div></header><div class="wrap"><section class="hero"><span class="eyebrow">공구·쇼핑 · 기준일 2026-12-17 · 개인판매자 적용은 미확인</span><h1>공동구매, 입금 전에 <em>위험 신호</em>부터 점수로 보세요</h1><p>마감 임박 문구에 끌려 계좌번호부터 복사하고 있나요? 판매자 확인, 입금·배송·환불 조건, 총비용까지 통과한 뒤에 참여해도 늦지 않습니다.</p>
+<div class="answer"><b class="big">답 먼저: 통신판매업자 거래라면 청약철회는 7일, 환급은 법정 기준일부터 3영업일 이내가 기준입니다. 판매자는 공정위 통신판매사업자 등록현황에서 조회하고, 분쟁 상담은 국번 없이 1372입니다. 개인 판매자 적용 여부와 플랫폼 보장 범위는 미확인입니다.</b><br><span class="sub">입력값은 저장·전송되지 않습니다. 즐겨찾기와 최근 본 도구 이름만 이 기기에 남습니다.</span></div>
+<div class="btns"><button class="btn btn-gold" id="ttsBtn" type="button">🔊 핵심만 듣기</button><button class="btn btn-ghost" id="shareBtn" type="button">공유하기</button><button class="btn btn-ghost" id="favBtn" type="button">☆ 즐겨찾기</button></div><p id="msg" role="status"></p><p id="ttsText" hidden>통신판매업자 거래라면 청약철회는 칠 일, 환급은 법정 기준일부터 삼 영업일 이내가 기준입니다. 판매자는 공정위 통신판매사업자 등록현황에서 조회하고, 분쟁 상담은 국번 없이 일삼칠이입니다. 개인 판매자 적용 여부와 플랫폼 보장 범위는 미확인입니다.</p></section><nav class="chips" aria-label="검색 바로가기"><a class="chip" href="#today3">오늘 할 일 3가지</a><a class="chip" href="#tool">위험 신호 점수</a><a class="chip" href="#cost">총비용 비교 계산기</a><a class="chip" href="#checklist">체크 18가지</a><a class="chip" href="#refund">청약철회·환불</a><a class="chip" href="#faq">FAQ 8개</a></nav>
+<section class="card" id="today3"><h2>입금 전, 딱 3가지</h2><ol>
+<li><b>판매자 조회</b> — 공정위 통신판매사업자 등록현황에서 사업자등록번호·상호로 신고 정보를 대조합니다.</li>
+<li><b>위험 신호 점수 확인</b> — 판매자 정보·계좌 명의·결제 수단·배송일·환불 조건을 골라 점수와 할 일 3개를 받습니다.</li>
+<li><b>총비용 비교와 캡처</b> — 배송비 포함 총비용을 최저가와 비교하고, 상품·가격·배송·환불 안내 화면을 캡처합니다.</li></ol></section>
+<section class="card" id="tool"><h2>위험 신호 점수 도구</h2>
+<p class="sub">다섯 항목의 가중치는 이 페이지가 정한 점검용 기준이며 공식 판정이 아닙니다. 점수가 낮아도 강한 신호 하나가 있으면 멈추세요. 개인 판매자에 대한 전자상거래법 적용과 플랫폼별 안전결제 보장 범위는 <span class="badge">미확인</span>입니다.</p>
+<div class="chips" id="presets">
+<button class="chip preset" type="button" data-p="safe">예시: 정보 공개·플랫폼 결제</button>
+<button class="chip preset" type="button" data-p="mid">예시: 일부 모호함</button>
+<button class="chip preset" type="button" data-p="risky">예시: 정보 없음·선입금만</button>
+<button class="chip preset" type="button" data-p="custom">직접 선택</button></div>
+<div class="grid">
+<div><label for="inSeller">판매자 정보 (상호·대표자·연락처·사업자 정보)</label><select id="inSeller"><option value="0">공개돼 있고 공정위 조회와 이어진다</option><option value="15">일부만 공개돼 있다</option><option value="30">닉네임뿐이고 공개 정보가 없다</option></select></div>
+<div><label for="inAccount">입금 계좌 명의</label><select id="inAccount"><option value="0">판매자·사업자와 자연스럽게 이어진다</option><option value="12">다른 명의지만 이유를 설명받았다</option><option value="25">전혀 다른 개인 명의이거나 자주 바뀐다</option></select></div>
+<div><label for="inPay">결제 수단</label><select id="inPay"><option value="0">공식 경로의 카드·플랫폼 결제가 된다</option><option value="10">사업자 계좌 이체만 된다</option><option value="20">개인 계좌 선입금만 요구한다</option></select></div>
+<div><label for="inShipDate">배송 예정일 안내</label><select id="inShipDate"><option value="0">날짜·기간으로 적혀 있다</option><option value="8">순차 배송 등 모호하게 적혀 있다</option><option value="15">배송일 안내가 없다</option></select></div>
+<div><label for="inRefund">환불·교환 조건 안내</label><select id="inRefund"><option value="0">단순 변심·불량·지연 조건이 적혀 있다</option><option value="5">일부만 적혀 있다</option><option value="10">환불 불가 문구만 있거나 안내가 없다</option></select></div>
 </div>
+<div class="kpis"><div class="kpi" id="kpiScore"><small>위험 신호 점수 (100점 만점)</small><b id="kScore">-</b></div><div class="kpi"><small>판정</small><b id="kVerdict">-</b></div><div class="kpi"><small>가장 큰 신호</small><b id="kTop">-</b></div></div>
+<div class="bar"><i id="scoreBar"></i></div>
+<div class="result"><b id="rTitle">판정 결과</b><p>지금 할 일 딱 3가지입니다.</p><ol id="todoList"></ol></div>
+<button class="btn btn-green" id="copyResult" type="button">판정 결과 복사하기</button></section>
+<section class="card" id="cost"><h2>총비용 비교 계산기</h2>
+<p class="sub">같은 모델·용량·구성품인지 먼저 맞춘 뒤, 배송비를 포함한 총비용끼리 비교하세요. 특정 공구·업체의 가격과 할인율은 확인하지 않아 제시하지 않습니다 <span class="badge">미확인</span>.</p>
+<div class="grid">
+<div><label for="inQty">수량(개)</label><input type="number" id="inQty" value="1" min="1" step="1"></div>
+<div><label for="inGroupPrice">공구 단가(원)</label><input type="number" id="inGroupPrice" value="25900" min="0" step="100"></div>
+<div><label for="inGroupShip">공구 배송비(원, 주문 전체)</label><input type="number" id="inGroupShip" value="3000" min="0" step="100"></div>
+<div><label for="inLowPrice">최저가 단가(원, 같은 상품)</label><input type="number" id="inLowPrice" value="31900" min="0" step="100"></div>
+<div><label for="inLowShip">최저가 배송비(원, 주문 전체)</label><input type="number" id="inLowShip" value="2500" min="0" step="100"></div>
 </div>
-
-<nav class="toc" aria-label="목차">
-<a href="#checklist">18가지 체크</a><a href="#seller">판매자 확인법</a><a href="#refund">청약철회·환불</a><a href="#signals">사기 신호</a><a href="#trouble">문제 생겼을 때</a><a href="#faq">자주 묻는 질문</a>
-</nav>
-
-<section class="card" id="checklist">
-<div class="check-head">
-<div><h2><span class="no">01</span> 참여 전 체크리스트 18가지</h2>
-<p class="lead" style="margin-bottom:0">판매자 → 입금 → 배송 → 환불 → 증거 순서입니다. 하나씩 눌러 확인하세요.</p></div>
-<strong id="checkCount">0 / 18</strong>
-</div>
-<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
-
-<h3>판매자 확인 (1~4)</h3>
-<ul class="checklist">
-<li><label><input type="checkbox"><span><b>1. 상호·대표자·연락처가 공개돼 있다</b><span>DM 닉네임뿐이고 연락 가능한 정보가 없으면 분쟁 시 찾을 길이 없음</span></span></label></li>
-<li><label><input type="checkbox"><span><b>2. 사업자·통신판매업 정보를 조회했다</b><span>공정위 통신판매사업자 등록현황에서 사업자등록번호·상호로 조회 (아래 02)</span></span></label></li>
-<li><label><input type="checkbox"><span><b>3. 이전 공구 후기에서 반복 문제가 보이지 않는다</b><span>배송·환불 지연 후기 반복, 부정 후기 삭제 정황 확인</span></span></label></li>
-<li><label><input type="checkbox"><span><b>4. 주최자와 실제 판매자가 누구인지 구분했다</b><span>인플루언서는 홍보만 하고 판매·배송은 다른 업체인 경우, 책임 주체를 확인</span></span></label></li>
-</ul>
-
-<h3>상품·가격 (5~7)</h3>
-<ul class="checklist">
-<li><label><input type="checkbox"><span><b>5. 모델명·용량·수량·옵션·구성품을 적어 뒀다</b><span>“비슷한 상품”이 아닌 정확한 상품으로 최저가와 비교하기 위해</span></span></label></li>
-<li><label><input type="checkbox"><span><b>6. 배송비 포함 총비용을 최저가와 비교했다</b><span>정가 대비 할인율이 아니라 실제 살 수 있는 총비용과 비교</span></span></label></li>
-<li><label><input type="checkbox"><span><b>7. 묶음 수량을 다 쓸 수 있다</b><span>유통기한·보관 공간까지 봐도 남기지 않을 수량인지 확인</span></span></label></li>
-</ul>
-
-<h3>입금·결제 (8~10)</h3>
-<ul class="checklist">
-<li><label><input type="checkbox"><span><b>8. 입금 계좌 명의가 판매자와 자연스럽게 연결된다</b><span>전혀 다른 개인 명의, 자주 바뀌는 계좌, 제3자 계좌 요구는 주의</span></span></label></li>
-<li><label><input type="checkbox"><span><b>9. 카드·플랫폼 등 기록 남는 결제가 가능하다</b><span>개인 계좌 선입금만 요구하면 분쟁 시 절차가 어려워질 수 있음</span></span></li>
-<li><label><input type="checkbox"><span><b>10. 결제 화면이 공식 경로인지 확인했다</b><span>상대가 보낸 링크가 아닌, 플랫폼·쇼핑몰 공식 페이지에서 직접 진입</span></span></label></li>
-</ul>
-
-<h3>배송 (11~13)</h3>
-<ul class="checklist">
-<li><label><input type="checkbox"><span><b>11. 출고·배송 예정일이 날짜·기간으로 적혀 있다</b><span>“순차 배송”만 있고 기준일이 없으면 지연 판단이 어려움</span></span></label></li>
-<li><label><input type="checkbox"><span><b>12. 배송비·묶음배송·도서산간 추가비 조건을 확인했다</b><span>결제 마지막 단계에서 배송비가 붙는지까지 확인</span></span></label></li>
-<li><label><input type="checkbox"><span><b>13. 기다리는 기간이 내 일정과 맞는다</b><span>마감 후 발주·제작이면 오래 걸릴 수 있음. 급한 물건인지 재확인</span></span></label></li>
-</ul>
-
-<h3>환불·교환 (14~16)</h3>
-<ul class="checklist">
-<li><label><input type="checkbox"><span><b>14. 단순 변심 환불 가능 여부와 반품비를 확인했다</b><span>통신판매업자 거래라면 청약철회 7일 기준 (아래 03)</span></span></label></li>
-<li><label><input type="checkbox"><span><b>15. 불량·오배송·광고와 다른 상품의 처리 방법을 확인했다</b><span>교환·환불 중 무엇인지, 비용 부담자가 누구인지</span></span></li>
-<li><label><input type="checkbox"><span><b>16. 배송 지연 시 취소·환불 조건을 확인했다</b><span>예정일이 지나면 어떻게 되는지 결제 전에 안내가 있는지</span></span></li>
-</ul>
-
-<h3>증거·마지막 점검 (17~18)</h3>
-<ul class="checklist">
-<li><label><input type="checkbox"><span><b>17. 상품·가격·배송·환불 안내 화면을 캡처했다</b><span>게시글이 수정·삭제돼도 약속 내용을 증명할 자료 확보</span></span></label></li>
-<li><label><input type="checkbox"><span><b>18. 마감 압박 없이 결정했다</b><span>“지금 안 사면 끝”이라는 재촉만으로 입금하지 않기</span></span></label></li>
-</ul>
-
-<div class="verdict" id="verdict" role="status" aria-live="polite"></div>
-<div class="callout danger"><b class="title">🚩 체크 개수보다 중요한 것</b>
-판매자 정보 숨김 · 개인 계좌 선입금만 요구 · 배송일·환불 조건 없음 · 연락 수단이 DM뿐 — 이 중 하나라도 강하게 걸리면, 나머지를 다 체크했어도 참여를 미루는 편이 안전합니다.</div>
-</section>
-
-<section class="card" id="seller">
-<h2><span class="no">02</span> 판매자 확인법 — 공정위 조회</h2>
-<p class="lead"><span class="tag official">공정거래위원회 안내</span> 통신판매업 신고 정보는 공정거래위원회가 공개하고 있어 결제 전에 조회할 수 있습니다.</p>
-<ol class="steps">
-<li><b>공정거래위원회 홈페이지 접속</b><span><a href="https://www.ftc.go.kr/www/contents.do?key=5375" target="_blank" rel="noopener">통신판매사업자 등록현황 안내</a>에서 조회 화면으로 이동합니다.</span></li>
-<li><b>메뉴 경로 확인</b><span>정보공개 → 사업자정보공개 → 통신판매사업자 → 등록현황 순서입니다.</span></li>
-<li><b>사업자등록번호 또는 상호로 검색</b><span>공구 페이지에 적힌 사업자 정보와 조회 결과가 이어지는지 대조합니다.</span></li>
-<li><b>조회되지 않으면 이유를 묻기</b><span>신고 면제 대상인지, 개인 판매자인지에 따라 해석이 달라질 수 있어 단정하지 말고 판매자에게 확인하세요. <span class="tag unverified">면제 기준 미확인</span></span></li>
-</ol>
-<p style="font-size:.9rem;color:var(--muted)">출처: 공정거래위원회 통신판매사업자 등록현황 안내 (2026-12-17 검색 확인). 조회 화면의 세부 항목은 직접 열람하지 않아 이 페이지에서 열거하지 않습니다. <span class="tag unverified">세부 항목 미확인</span></p>
-</section>
-
-<section class="card" id="refund">
-<h2><span class="no">03</span> 청약철회·환불 기준</h2>
-<p class="lead"><span class="tag official">전자상거래법 제17조·제18조</span> 아래는 통신판매업자와 거래한 경우의 기준입니다. 판매자가 개인이거나 거래 형태가 다르면 적용 여부가 달라질 수 있습니다.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>상황</th><th>기준</th><th>반품 비용</th></tr></thead>
-<tbody>
-<tr><td><b>단순 변심</b></td><td>계약 서면을 받은 날부터 <b>7일</b> 이내 청약철회 가능. 상품 공급이 더 늦으면 공급받거나 공급이 시작된 날부터 7일</td><td>원칙적으로 소비자 부담. 판매자는 위약금·손해배상을 청구할 수 없음</td></tr>
-<tr><td><b>광고·계약과 다른 상품</b></td><td>공급받은 날부터 <b>3개월</b> 이내, 그 사실을 안 날(알 수 있었던 날)부터 <b>30일</b> 이내</td><td>판매자 부담</td></tr>
-<tr><td><b>환급 기한</b></td><td>판매자는 상품을 반환받은 날 등 법이 정한 날부터 <b>3영업일</b> 이내 환급</td><td>—</td></tr>
-<tr><td><b>“환불 불가” 안내가 있는 경우</b></td><td>안내 문구만으로 결론이 정해지지 않을 수 있음. 판매자 형태·상품 종류에 따라 다름</td><td>사안별로 다름</td></tr>
-<tr><td><b>교환</b></td><td>교환 세부 조건은 상품·판매자 정책에 따라 달라질 수 있음 <span class="tag unverified">개별 조건 미확인</span></td><td>불량·오배송인지 단순 변심인지에 따라 달라질 수 있음</td></tr>
+<div class="kpis"><div class="kpi"><small>공구 총비용</small><b id="kGroup">-</b></div><div class="kpi"><small>최저가 총비용</small><b id="kLow">-</b></div><div class="kpi" id="kpiDiff"><small>차이 (양수면 공구가 쌈)</small><b id="kDiff">-</b></div></div>
+<div class="result"><b id="cTitle">비교 결과</b><p id="cBody"></p></div>
+<figure class="svgbox"><svg viewBox="0 0 660 170" role="img" aria-label="총비용 비교 예시 막대" style="width:100%;height:auto"><title>총비용 비교 예시</title>
+<text x="8" y="42" font-size="13" fill="#113c32">공구 25,900원 + 배송 3,000원 = 28,900원</text><rect x="8" y="54" width="420" height="22" rx="5" fill="#113c32"/>
+<text x="8" y="108" font-size="13" fill="#113c32">최저가 31,900원 + 배송 2,500원 = 34,400원</text><rect x="8" y="120" width="500" height="22" rx="5" fill="#d9a441"/></svg>
+<figcaption>기본 예시 기준 차이 5,500원, 최저가 총비용 대비 약 16.0% 저렴합니다. 기다리는 기간과 환불 조건까지 함께 봐야 합니다.</figcaption></figure></section>
+<section class="card" id="scenario"><h2>신호별 가중치와 읽는 법</h2>
+<figure class="svgbox"><svg viewBox="0 0 660 200" role="img" aria-label="입금 전 점검 흐름" style="width:100%;height:auto"><title>입금 전 점검 흐름</title>
+<rect x="15" y="72" width="140" height="56" rx="10" fill="#113c32"/><text x="85" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">판매자 조회</text><text x="85" y="116" text-anchor="middle" font-size="12" fill="#dce8e1">공정위 등록현황</text>
+<text x="162" y="106" font-size="20" fill="#113c32">→</text>
+<rect x="190" y="30" width="180" height="44" rx="10" fill="#f3efe0" stroke="#d9a441"/><text x="280" y="57" text-anchor="middle" font-size="13" font-weight="700" fill="#113c32">위험 신호 점수</text>
+<rect x="190" y="96" width="180" height="44" rx="10" fill="#f3efe0" stroke="#d9a441"/><text x="280" y="123" text-anchor="middle" font-size="13" font-weight="700" fill="#113c32">총비용 비교·캡처</text>
+<text x="377" y="106" font-size="20" fill="#113c32">→</text>
+<rect x="405" y="72" width="240" height="56" rx="10" fill="#d9a441"/><text x="525" y="96" text-anchor="middle" font-size="15" font-weight="800" fill="#231a05">입금 여부 결정</text><text x="525" y="116" text-anchor="middle" font-size="12" fill="#231a05">강한 신호가 있으면 미루기</text></svg>
+<figcaption>순서가 중요합니다. 입금한 뒤에는 조회와 캡처의 힘이 약해집니다.</figcaption></figure>
+<div class="scroll"><table><thead><tr><th>항목</th><th>최대 점수</th><th>왜 무겁게 보나</th></tr></thead><tbody>
+<tr><td>판매자 정보</td><td>30점</td><td>책임 주체를 찾지 못하면 분쟁 절차 자체가 막힘</td></tr>
+<tr><td>계좌 명의</td><td>25점</td><td>입금처와 판매자가 이어지지 않으면 돈의 행방을추적하기 어려움</td></tr>
+<tr><td>결제 수단</td><td>20점</td><td>개인 선입금은 카드·플랫폼 결제보다 되돌리기 어려울 수 있음</td></tr>
+<tr><td>배송일 안내</td><td>15점</td><td>기준일이 없으면 지연인지 판단할 수 없음</td></tr>
+<tr><td>환불 조건</td><td>10점</td><td>조건이 없어도 법정 기준이 있을 수 있어 상대적으로 가볍게 봄</td></tr>
 </tbody></table></div>
-<p style="font-size:.9rem;color:var(--muted)">출처: <a href="https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1029561577" target="_blank" rel="noopener">국가법령정보센터 전자상거래법 제17조·제18조</a> (2026-12-17 확인).</p>
-</section>
-
-<section class="card" id="signals">
-<h2><span class="no">04</span> 사기 신호 — 이러면 멈추세요</h2>
-<div class="table-wrap"><table>
-<thead><tr><th>신호</th><th>왜 위험한가</th><th class="gold">대응</th></tr></thead>
-<tbody>
-<tr><td><b>판매자 정보를 숨김</b></td><td>문제가 생겨도 책임 주체를 찾기 어려움</td><td>정보 공개를 요구하고, 거부하면 참여 중단</td></tr>
-<tr><td><b>개인 계좌 선입금만 요구</b></td><td>카드·플랫폼 결제보다 분쟁 절차가 어려울 수 있음</td><td>기록 남는 결제 수단을 요구하거나 미루기</td></tr>
-<tr><td><b>계좌 명의 불일치·잦은 변경</b></td><td>판매자와 입금처가 이어지지 않음</td><td>명의 연결 이유를 묻고 답이 모호하면 중단</td></tr>
-<tr><td><b>비현실적으로 싼 가격 + 재촉</b></td><td>비교할 시간을 빼앗는 미끼 패턴일 수 있음</td><td>최저가와 총비용 비교 후 결정</td></tr>
-<tr><td><b>배송일·환불 조건 없음</b></td><td>지연·거부 시 판단 기준이 없음</td><td>날짜와 조건을 글로 받아 두기</td></tr>
-<tr><td><b>후기 삭제·부정 의견 차단 정황</b></td><td>반복 문제가 가려지고 있을 수 있음</td><td>다른 채널 후기까지 확인</td></tr>
-<tr><td><b>앱 밖 결제 링크 전송</b></td><td>가짜 결제 화면일 수 있음</td><td>공식 페이지에서 직접 진입해 결제</td></tr>
+<p class="note">가중치와 판정 구간(20점 미만 낮음, 45점 미만 주의, 70점 미만 높음, 그 이상 매우 높음)은 이 페이지의 점검용 기준입니다. 공식 안전 등급이 아니며, 플랫폼 보장 범위는 <span class="badge">미확인</span>입니다.</p></section>
+<section class="card" id="compare"><h2>사기 신호 비교표</h2>
+<div class="scroll"><table><thead><tr><th>신호</th><th>왜 위험한가</th><th>대응</th></tr></thead><tbody>
+<tr><td>판매자 정보를 숨김</td><td>문제가 생겨도 책임 주체를 찾기 어려움</td><td>정보 공개를 요구하고, 거부하면 참여 중단</td></tr>
+<tr><td>개인 계좌 선입금만 요구</td><td>카드·플랫폼 결제보다 분쟁 절차가 어려울 수 있음</td><td>기록 남는 결제 수단을 요구하거나 미루기</td></tr>
+<tr><td>계좌 명의 불일치·잦은 변경</td><td>판매자와 입금처가 이어지지 않음</td><td>명의 연결 이유를 묻고 답이 모호하면 중단</td></tr>
+<tr><td>비현실적으로 싼 가격과 재촉</td><td>비교할 시간을 빼앗는 미끼 패턴일 수 있음</td><td>최저가와 총비용 비교 후 결정</td></tr>
+<tr><td>배송일·환불 조건 없음</td><td>지연·거부 시 판단 기준이 없음</td><td>날짜와 조건을 글로 받아 두기</td></tr>
+<tr><td>후기 삭제·부정 의견 차단 정황</td><td>반복 문제가 가려지고 있을 수 있음</td><td>다른 채널 후기까지 확인</td></tr>
+<tr><td>앱 밖 결제 링크 전송</td><td>가짜 결제 화면일 수 있음</td><td>공식 페이지에서 직접 진입해 결제</td></tr>
 </tbody></table></div>
-<p>특정 공구·업체의 가격과 할인율은 확인하지 않아 이 페이지에서 제시하지 않습니다. <span class="tag unverified">업체·가격 미확인</span></p>
 </section>
+<section class="card" id="seller"><h2>판매자 확인법 — 공정위 조회 경로</h2>
+<p class="sub"><span class="badge">공정거래위원회 안내</span> 통신판매업 신고 정보는 공정거래위원회가 공개하고 있어 결제 전에 조회할 수 있습니다.</p>
+<ol>
+<li><b>공정거래위원회 홈페이지 접속</b> — <a href="https://www.ftc.go.kr/www/contents.do?key=5375" rel="noopener">통신판매사업자 등록현황 안내</a>에서 조회 화면으로 이동합니다.</li>
+<li><b>메뉴 경로 확인</b> — 정보공개 → 사업자정보공개 → 통신판매사업자 → 등록현황 순서입니다.</li>
+<li><b>사업자등록번호 또는 상호로 검색</b> — 공구 페이지에 적힌 사업자 정보와 조회 결과가 이어지는지 대조합니다.</li>
+<li><b>조회되지 않으면 이유를 묻기</b> — 신고 면제 대상인지 개인 판매자인지에 따라 해석이 달라 단정하지 말고 판매자에게 확인하세요. 면제 기준은 <span class="badge">미확인</span>입니다.</li></ol>
+<p class="sub">출처: 공정거래위원회 통신판매사업자 등록현황 안내 (2026-12-17 검색 확인). 조회 화면의 세부 항목은 직접 열람하지 않아 열거하지 않습니다 <span class="badge">세부 항목 미확인</span>.</p></section>
+<section class="card" id="refund"><h2>청약철회·환불 기준</h2>
+<p class="sub"><span class="badge">전자상거래법 제17조·제18조</span> 아래는 통신판매업자와 거래한 경우의 기준입니다. 판매자가 개인이거나 거래 형태가 다르면 적용 여부가 달라질 수 있습니다 <span class="badge">개인판매자 적용 미확인</span>.</p>
+<div class="scroll"><table><thead><tr><th>상황</th><th>기준</th><th>반품 비용</th></tr></thead><tbody>
+<tr><td>단순 변심</td><td>계약 서면을 받은 날부터 <b>7일</b> 이내 청약철회 가능. 상품 공급이 더 늦으면 공급받거나 공급이 시작된 날부터 7일</td><td>원칙적으로 소비자 부담. 판매자는 위약금·손해배상을 청구할 수 없음</td></tr>
+<tr><td>광고·계약과 다른 상품</td><td>공급받은 날부터 <b>3개월</b> 이내, 그 사실을 안 날(알 수 있었던 날)부터 <b>30일</b> 이내</td><td>판매자 부담</td></tr>
+<tr><td>환급 기한</td><td>판매자는 상품을 반환받은 날 등 법이 정한 날부터 <b>3영업일</b> 이내 환급</td><td>—</td></tr>
+<tr><td>“환불 불가” 안내가 있는 경우</td><td>안내 문구만으로 결론이 정해지지 않을 수 있음. 판매자 형태·상품 종류에 따라 다름</td><td>사안별로 다름</td></tr>
+<tr><td>교환</td><td>교환 세부 조건은 상품·판매자 정책에 따라 달라질 수 있음 <span class="badge">개별 조건 미확인</span></td><td>불량·오배송인지 단순 변심인지에 따라 달라질 수 있음</td></tr>
+</tbody></table></div>
+<figure class="svgbox"><svg viewBox="0 0 660 180" role="img" aria-label="청약철회와 환급 기한 개념도" style="width:100%;height:auto"><title>청약철회와 환급 기한</title>
+<line x1="50" y1="95" x2="620" y2="95" stroke="#113c32" stroke-width="3"/>
+<circle cx="100" cy="95" r="10" fill="#113c32"/><text x="100" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#113c32">계약 서면 수령</text>
+<circle cx="270" cy="95" r="10" fill="#d9a441"/><text x="270" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#113c32">7일 이내 청약철회</text>
+<circle cx="450" cy="95" r="10" fill="#1a5748"/><text x="450" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#113c32">상품 반환</text>
+<circle cx="580" cy="95" r="10" fill="#b3261e"/><text x="580" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#113c32">3영업일 이내 환급</text>
+<text x="335" y="140" text-anchor="middle" font-size="13" fill="#5f6f68">공급이 더 늦으면 공급받거나 시작된 날부터 7일입니다</text></svg>
+<figcaption>통신판매업자 거래 기준입니다. 개인 판매자 등 형태에 따라 적용이 달라질 수 있습니다.</figcaption></figure>
+<p class="sub">출처: <a href="https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1029561577" rel="noopener">국가법령정보센터 전자상거래법 제17조·제18조</a> (2026-12-17 확인).</p></section>
+<section class="card" id="trouble"><h2>문제가 생겼을 때 순서</h2><ol>
+<li><b>증거 정리</b> — 상품 페이지 캡처, 주문·결제·입금 내역, 대화, 배송·환불 안내를 한곳에 모읍니다.</li>
+<li><b>판매자에게 기록 남는 방식으로 요청</b> — 환불·교환 의사와 사유, 기한을 문자·메일 등 남는 방식으로 보냅니다.</li>
+<li><b>1372 소비자상담</b> — <span class="badge">공정거래위원회</span> 국번 없이 <b>1372</b> 소비자상담센터에 판매자 형태와 증거를 갖고 문의합니다. (<a href="https://www.gov.kr/portal/service/serviceInfo/PTR000051208" rel="noopener">정부24 1372 안내</a>)</li>
+<li><b>연락 두절·사기 의심 시 신고 검토</b> — 이체 내역과 대화 기록을 준비해 경찰 신고 경로를 확인합니다.</li></ol></section>
+<section class="card" id="official"><h2>출처와 미확인 항목</h2><ul class="src">
+<li>전자상거래법 제17조·제18조: <a href="https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1029561577" rel="noopener">국가법령정보센터</a> (청약철회 7일, 광고·계약과 다른 경우 3개월·30일, 환급 3영업일, 2026-12-17 확인).</li>
+<li>공정거래위원회 통신판매사업자 등록현황 안내: <a href="https://www.ftc.go.kr/www/contents.do?key=5375" rel="noopener">ftc.go.kr</a> (정보공개 → 사업자정보공개 → 통신판매사업자 → 등록현황, 2026-12-17 검색 확인, 화면 세부 항목은 미확인).</li>
+<li>1372 소비자상담센터: <a href="https://www.gov.kr/portal/service/serviceInfo/PTR000051208" rel="noopener">정부24 안내</a> (공정거래위원회, 국번 없이 1372).</li>
+<li><b>미확인:</b> 개인 판매자·SNS 공구의 전자상거래법 적용 여부, 플랫폼별 안전결제 수수료·보장 범위, 특정 공구 가격·할인율, 통신판매업 신고 면제 기준. 위험 점수 가중치는 이 페이지의 점검용 기준입니다.</li></ul></section>
+<section class="card" id="checklist"><h2>참여 전 체크 18가지 진행률</h2><label class="check"><input type="checkbox" class="chk" data-label="상호·연락처 공개"> 1. 상호·대표자·연락처가 공개돼 있다 — DM 닉네임뿐이면 분쟁 시 찾을 길이 없음</label><label class="check"><input type="checkbox" class="chk" data-label="공정위 조회"> 2. 사업자·통신판매업 정보를 공정위 등록현황에서 조회했다</label><label class="check"><input type="checkbox" class="chk" data-label="후기 반복 문제"> 3. 이전 공구 후기에서 배송·환불 지연 반복 문제가 보이지 않는다</label><label class="check"><input type="checkbox" class="chk" data-label="주최자·판매자 구분"> 4. 주최자와 실제 판매자가 누구인지 구분했다</label><label class="check"><input type="checkbox" class="chk" data-label="상품 구성 기록"> 5. 모델명·용량·수량·옵션·구성품을 적어 뒀다</label><label class="check"><input type="checkbox" class="chk" data-label="총비용 비교"> 6. 배송비 포함 총비용을 최저가와 비교했다</label><label class="check"><input type="checkbox" class="chk" data-label="수량 소진 가능"> 7. 묶음 수량을 유통기한·보관까지 봐도 다 쓸 수 있다</label><label class="check"><input type="checkbox" class="chk" data-label="계좌 명의 연결"> 8. 입금 계좌 명의가 판매자와 자연스럽게 연결된다</label><label class="check"><input type="checkbox" class="chk" data-label="기록 남는 결제"> 9. 카드·플랫폼 등 기록 남는 결제가 가능하다</label><label class="check"><input type="checkbox" class="chk" data-label="공식 결제 경로"> 10. 결제 화면이 공식 경로인지 직접 진입해 확인했다</label><label class="check"><input type="checkbox" class="chk" data-label="배송 예정일"> 11. 출고·배송 예정일이 날짜·기간으로 적혀 있다</label><label class="check"><input type="checkbox" class="chk" data-label="배송비 조건"> 12. 배송비·묶음배송·도서산간 추가비 조건을 확인했다</label><label class="check"><input type="checkbox" class="chk" data-label="일정 적합"> 13. 기다리는 기간이 내 일정과 맞는다</label><label class="check"><input type="checkbox" class="chk" data-label="단순 변심 조건"> 14. 단순 변심 환불 가능 여부와 반품비를 확인했다</label><label class="check"><input type="checkbox" class="chk" data-label="불량·오배송 처리"> 15. 불량·오배송·광고와 다른 상품의 처리 방법을 확인했다</label><label class="check"><input type="checkbox" class="chk" data-label="지연 시 취소 조건"> 16. 배송 지연 시 취소·환불 조건을 확인했다</label><label class="check"><input type="checkbox" class="chk" data-label="안내 화면 캡처"> 17. 상품·가격·배송·환불 안내 화면을 캡처했다</label><label class="check"><input type="checkbox" class="chk" data-label="압박 없는 결정"> 18. 마감 압박 없이 결정했다</label><div class="bar"><i id="barFill"></i></div><p id="progressMsg" aria-live="polite"></p><div class="btns"><button class="btn btn-green" id="copyCheck" type="button">체크 결과 복사</button><button class="btn btn-line" id="resetCheck" type="button">체크 초기화</button></div></section><p class="alert" style="max-width:900px;margin:0 auto">체크 개수보다 중요한 것: 판매자 정보 숨김, 개인 계좌 선입금만 요구, 배송일·환불 조건 없음, 연락 수단이 DM뿐 — 하나라도 강하게 걸리면 나머지를 다 체크했어도 참여를 미루는 편이 안전합니다.</p><section class="card" id="faq"><h2>자주 묻는 질문</h2><details><summary>공동구매 단순 변심 환불은 며칠 안에 가능한가요?</summary><p>통신판매업자와 거래한 경우 전자상거래법 제17조에 따라 계약 서면을 받은 날부터 7일 이내, 상품 공급이 더 늦으면 공급받거나 공급이 시작된 날부터 7일 이내에 청약철회가 가능합니다. 개인 판매자 등 거래 형태에 따라 적용 여부가 달라질 수 있어 미확인인 부분은 1372에 확인하세요.</p></details><details><summary>공구 판매자가 사업자인지 어떻게 확인하나요?</summary><p>공정거래위원회 홈페이지에서 정보공개, 사업자정보공개, 통신판매사업자, 등록현황 순서로 들어가 사업자등록번호나 상호로 통신판매업 신고 정보를 조회할 수 있습니다. 조회되지 않는다고 곧바로 사기라고 단정할 수는 없습니다.</p></details><details><summary>위험 신호 점수는 어떻게 읽나요?</summary><p>이 페이지의 점수는 판매자 정보, 계좌 명의, 결제 수단, 배송일, 환불 조건 다섯 항목에 임의 가중치를 준 점검용 지표이며 공식 기준이 아닙니다. 점수가 낮아도 판매자 정보 숨김이나 개인 계좌 선입금 같은 강한 신호가 하나 있으면 참여를 미루세요.</p></details><details><summary>공구가 정말 싼지 어떻게 비교하나요?</summary><p>정가 대비 할인율이 아니라 배송비를 포함한 총비용을 같은 상품의 최저가 총비용과 비교하세요. 예를 들어 공구 25,900원에 배송비 3,000원이면 28,900원이고, 최저가 31,900원에 배송비 2,500원이면 34,400원이라 차이는 5,500원입니다.</p></details><details><summary>“공구 특성상 환불 불가”라고 적혀 있으면 정말 안 되나요?</summary><p>통신판매업자와의 거래라면 전자상거래법상 청약철회 7일 기준이 있어 안내 문구만으로 결론이 정해지지 않을 수 있습니다. 다만 판매자 형태와 상품에 따라 달라지므로 기록을 남기고 1372에 확인하세요.</p></details><details><summary>개인 판매자 공구에도 전자상거래법이 적용되나요?</summary><p>판매자가 개인인지, 반복·계속 판매하는 사업자인지 등 형태에 따라 달라질 수 있어 이 페이지에서는 미확인으로 표시합니다. 적용이 불확실할수록 기록 남는 결제와 캡처 증거가 중요해집니다.</p></details><details><summary>플랫폼 결제를 쓰면 안전이 보장되나요?</summary><p>플랫폼별 안전결제 수수료와 보장 범위는 확인하지 못해 미확인입니다. 결제 화면이 공식 경로인지 직접 진입해 확인하고, 보장 조건은 해당 플랫폼 공식 안내를 읽으세요.</p></details><details><summary>공구 환불을 거부당하면 어디에 상담하나요?</summary><p>공정거래위원회 소비자상담센터인 1372(국번 없이)로 상담할 수 있습니다. 상품 페이지 캡처, 결제·입금 내역, 대화 기록 등 증거를 갖추어 문의하세요. 연락이 끊기고 사기가 의심되면 이체 내역을 준비해 경찰 신고 경로도 확인하세요.</p></details></section><section class="card" id="related"><h2>함께 보면 좋은 욱컴퍼니 도구</h2><div class="links"><a href="/margin">마진 계산기</a><a href="/salary">연봉 실수령액 계산기</a><a href="/yearend-tax">연말정산 계산기</a><a href="/weekly-holiday-pay">주휴수당 계산기</a><a href="/hometown-tax-2026">고향사랑기부 2026</a><a href="/group-buy">공동구매 똑똑하게 참여하기</a><a href="/used-trade-safety">중고거래 사기 예방 체크리스트</a><a href="/seller-coupon-check">셀러 쿠폰 마진 계산기</a><a href="/direct-buy-tax">해외직구 관세·부가세 체크리스트</a></div><h3>최근 본 도구</h3><div id="recent" class="chips"></div></section></div><footer><div class="in">욱컴퍼니 · 인스타그램 <a href="https://www.instagram.com/ukcompany.tools/" rel="noopener">@ukcompany.tools</a> · 기준일 2026-12-17 · 확인하지 못한 항목은 미확인으로 표시합니다. 이 페이지는 공식 안내를 정리한 일반 정보이며 법률 자문이 아닙니다. 분쟁이 생기면 증거를 갖추어 1372 등 공식 창구에 확인하세요. 실행 전 공식 안내를 다시 확인하세요. · <a href="/">홈으로</a></div></footer><script>
+function $(id){return document.getElementById(id)}function won(n){return Math.round(n).toLocaleString('ko-KR')+'원'}
+function copyText(t,msg){function done(){if(msg)msg.textContent='복사했습니다.'}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(function(){fallback()})}else fallback();function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){if(msg)msg.textContent='복사에 실패했습니다. 길게 눌러 직접 복사하세요.'}ta.remove()}}
+function setupCommon(slug,name){var msg=$('msg');$('ttsBtn').addEventListener('click',function(){if(!('speechSynthesis' in window)){msg.textContent='이 브라우저는 음성 읽기를 지원하지 않습니다.';return}speechSynthesis.cancel();var u=new SpeechSynthesisUtterance($('ttsText').textContent);u.lang='ko-KR';u.rate=1;speechSynthesis.speak(u);msg.textContent='핵심 내용을 읽고 있습니다. 다시 누르면 처음부터 읽습니다.'});
+$('shareBtn').addEventListener('click',function(){var d={title:document.title,text:document.title,url:location.href};if(navigator.share){navigator.share(d).catch(function(){})}else copyText(location.href,msg)});
+function favs(){try{return JSON.parse(localStorage.getItem('uk-favs')||'[]')}catch(e){return[]}}function drawFav(){$('favBtn').textContent=favs().indexOf(slug)>=0?'★ 즐겨찾기 됨':'☆ 즐겨찾기'}drawFav();
+$('favBtn').addEventListener('click',function(){var f=favs(),i=f.indexOf(slug);if(i>=0)f.splice(i,1);else f.push(slug);try{localStorage.setItem('uk-favs',JSON.stringify(f))}catch(e){}drawFav();msg.textContent=i>=0?'즐겨찾기에서 뺐습니다.':'즐겨찾기에 넣었습니다.'});
+try{var r=JSON.parse(localStorage.getItem('uk-recent')||'[]');r=r.filter(function(x){return x.slug!==slug});r.unshift({slug:slug,name:name});r=r.slice(0,5);localStorage.setItem('uk-recent',JSON.stringify(r));
+$('recent').innerHTML=r.map(function(x){return '<a class="chip" href="/'+x.slug+'">'+x.name+'</a>'}).join('')}catch(e){$('recent').innerHTML='<span class="sub">최근 본 도구를 표시할 수 없습니다.</span>'}}
+function setupCheck(){var boxes=[].slice.call(document.querySelectorAll('.chk'));function upd(){var d=boxes.filter(function(b){return b.checked}).length,p=boxes.length?Math.round(d/boxes.length*100):0;$('barFill').style.width=p+'%';$('progressMsg').textContent=d+'/'+boxes.length+' 완료 ('+p+'%)'+(d===boxes.length?' — 전부 확인했습니다.':' — 남은 항목: '+boxes.filter(function(b){return !b.checked}).map(function(b){return b.dataset.label}).join(', '))}boxes.forEach(function(b){b.addEventListener('change',upd)});upd();
+$('copyCheck').addEventListener('click',function(){copyText(boxes.map(function(b){return (b.checked?'[x] ':'[ ] ')+b.dataset.label}).join('\n'),$('msg'))});
+$('resetCheck').addEventListener('click',function(){boxes.forEach(function(b){b.checked=false});upd()})}
 
-<section class="card" id="trouble">
-<h2><span class="no">05</span> 문제가 생겼을 때 순서</h2>
-<ol class="steps">
-<li><b>증거 정리</b><span>상품 페이지 캡처, 주문·결제·입금 내역, 대화, 배송·환불 안내를 한곳에 모읍니다.</span></li>
-<li><b>판매자에게 기록 남는 방식으로 요청</b><span>환불·교환 의사와 사유, 기한을 문자·메일 등 남는 방식으로 보냅니다.</span></li>
-<li><b>1372 소비자상담</b><span><span class="tag official">공정거래위원회</span> 국번 없이 <b>1372</b> 소비자상담센터에 판매자 형태와 증거를 갖고 문의합니다. (<a href="https://www.gov.kr/portal/service/serviceInfo/PTR000051208" target="_blank" rel="noopener">정부24 1372 안내</a>)</span></li>
-<li><b>연락 두절·사기 의심 시 신고 검토</b><span>이체 내역과 대화 기록을 준비해 경찰 신고 경로를 확인합니다. 중고거래와 겹치는 수법은 아래 안전 체크리스트도 참고하세요.</span></li>
-</ol>
-</section>
-
-<section class="card" id="faq">
-<h2><span class="no">06</span> 자주 묻는 질문</h2>
-<details><summary>인플루언서가 진행하는 공구는 믿어도 되나요?</summary><p>주최자의 인지도와 실제 판매·배송·환불 책임 주체는 다를 수 있습니다. 체크리스트 4번처럼 누가 파는 사람인지, 사업자 정보와 환불 조건이 누구 기준으로 안내되는지 확인하세요.</p></details>
-<details><summary>“공구 특성상 환불 불가”라고 적혀 있으면 정말 안 되나요?</summary><p>통신판매업자와의 거래라면 전자상거래법상 청약철회 7일 기준이 있어 안내 문구만으로 결론이 정해지지 않을 수 있습니다. 다만 판매자 형태와 상품에 따라 달라지므로 기록을 남기고 1372에 확인하세요.</p></details>
-<details><summary>공정위 조회에서 판매자가 안 나오면 사기인가요?</summary><p>단정할 수 없습니다. 신고 면제 대상이거나 개인 판매자일 수도 있습니다. 다만 사업자 정보를 확인할 수 없다면 위험도가 높아지므로, 결제 수단과 금액을 더 보수적으로 판단하세요.</p></details>
-<details><summary>배송 예정일이 지났는데 답이 모호합니다.</summary><p>기록이 남는 방식으로 구체적인 출고일과 지연 사유를 묻고, 환불 의사가 있다면 그 의사와 기한을 명확히 남기세요. 해결되지 않으면 증거를 갖추어 1372에 상담하세요.</p></details>
-</section>
-
-<section class="card">
-<h2><span class="no">07</span> 함께 보면 좋은 욱컴퍼니 페이지</h2>
-<div class="links">
-<a href="/group-buy"><b>공동구매 똑똑하게 참여하기</b><span>가격 비교 방법·총비용 계산·비교표</span></a>
-<a href="/used-trade-safety"><b>중고거래 사기 예방 체크리스트</b><span>송금 전 조회·안전결제·경찰 신고 경로</span></a>
-<a href="/direct-buy-tax"><b>해외직구 관세·부가세 체크리스트</b><span>면세 한도와 합산과세 주의</span></a>
-<a href="/"><b>셀러 마진 계산기</b><span>스마트스토어·쿠팡 판매 마진 계산</span></a>
-<a href="/vat"><b>부가세·간이과세 계산기</b><span>일반과세와 간이과세 부담 비교</span></a>
-<a href="/about"><b>욱컴퍼니 소개</b><span>이 사이트를 만든 이유와 운영 원칙</span></a>
-</div>
-</section>
-
-<div class="callout warn"><b class="title">안내</b>이 페이지는 전자상거래법·공정거래위원회·정부24 공식 안내를 정리한 일반 정보이며 법률 자문이 아닙니다(2026-12-17 확인). 개인 판매자 등 거래 형태에 따라 적용 규정이 달라질 수 있고, 플랫폼별 결제 조건과 특정 업체 가격은 미확인이라 제시하지 않았습니다. 분쟁이 생기면 증거를 갖추어 1372 등 공식 창구에 확인하세요.</div>
-</div>
-
-<footer>욱컴퍼니 · <a href="https://uk-margin-calc.pages.dev/">uk-margin-calc.pages.dev</a> · <a href="/privacy">개인정보처리방침</a></footer>
-
-<script>
-(function(){
-var boxes=document.querySelectorAll('.checklist input[type=checkbox]');
-var count=document.getElementById('checkCount');
-var bar=document.getElementById('progressBar');
-var verdict=document.getElementById('verdict');
-function update(){
-  var done=0;
-  boxes.forEach(function(b){ if(b.checked) done++; b.closest('li').classList.toggle('done',b.checked); });
-  count.textContent=done+' / '+boxes.length;
-  bar.style.width=(boxes.length?done/boxes.length*100:0)+'%';
-  verdict.className='verdict show '+(done===boxes.length?'good':'mid');
-  if(done===boxes.length){
-    verdict.textContent='18가지 모두 확인했습니다. 캡처 증거를 저장한 뒤 참여하세요. 그래도 사기 신호 표에 강하게 걸리는 항목이 있으면 멈추는 편이 안전합니다.';
-  }else if(done===0){
-    verdict.textContent='아직 확인 전입니다. 판매자 확인(1~4번)부터 시작하세요.';
-  }else{
-    verdict.textContent=done+'가지 확인, '+(boxes.length-done)+'가지 남았습니다. 특히 판매자 정보·입금 명의·배송일·환불 조건은 건너뛰지 마세요.';
-  }
-}
-boxes.forEach(function(b){ b.addEventListener('change',update); });
-update();
-})();
-</script>
-</body>
-</html>
+var FIELDS=[{id:'inSeller',name:'판매자 정보',todo:'판매자에게 상호·대표자·연락처·사업자 정보를 요구하고 공정위 등록현황에서 조회하세요.'},
+{id:'inAccount',name:'계좌 명의',todo:'계좌 명의가 판매자와 어떻게 이어지는지 글로 설명받으세요. 모호하면 입금하지 마세요.'},
+{id:'inPay',name:'결제 수단',todo:'카드·플랫폼 등 기록 남는 결제를 요구하고, 공식 페이지에서 직접 진입해 결제하세요.'},
+{id:'inShipDate',name:'배송일 안내',todo:'출고·배송 예정일을 날짜나 기간으로 글로 받아 두세요.'},
+{id:'inRefund',name:'환불 조건',todo:'단순 변심·불량·지연 시 환불 조건과 반품비를 글로 확인하세요.'}];
+var PRESETS={'safe':{inSeller:0,inAccount:0,inPay:0,inShipDate:0,inRefund:0,label:'예시: 정보 공개·플랫폼 결제'},'mid':{inSeller:15,inAccount:0,inPay:10,inShipDate:8,inRefund:5,label:'예시: 일부 모호함'},'risky':{inSeller:30,inAccount:25,inPay:20,inShipDate:15,inRefund:10,label:'예시: 정보 없음·선입금만'}};
+var curLabel='직접 선택 (기본 예시값)';
+function num(id){var v=parseFloat($(id).value);return isNaN(v)?0:v}
+function updateRisk(){var rows=FIELDS.map(function(f){return{id:f.id,name:f.name,todo:f.todo,score:parseInt($(f.id).value,10)||0}});
+var total=rows.reduce(function(a,b){return a+b.score},0);
+var verdict=total<20?'낮음':total<45?'주의':total<70?'높음':'매우 높음';
+var sorted=rows.slice().sort(function(a,b){return b.score-a.score});
+$('kScore').textContent=total+'점';$('kVerdict').textContent=verdict;
+$('kTop').textContent=sorted[0].score>0?sorted[0].name+' '+sorted[0].score+'점':'없음';
+$('kpiScore').className='kpi'+(total>=45?' neg':'');$('scoreBar').style.width=total+'%';
+$('rTitle').textContent='위험 신호 '+total+'점 — '+verdict+' ('+curLabel+')';
+var todos=sorted.filter(function(r){return r.score>0}).slice(0,3).map(function(r){return r.todo});
+var fill=['상품·가격·배송·환불 안내 화면을 캡처해 증거를 남기세요.','배송비 포함 총비용을 같은 상품 최저가와 비교하세요.','마감 압박과 무관하게, 확인이 끝난 뒤에 입금 여부를 결정하세요.'];
+for(var i=0;todos.length<3;i++)todos.push(fill[i]);
+$('todoList').innerHTML=todos.map(function(t){return '<li>'+t+'</li>'}).join('')}
+function updateCost(){var q=Math.max(num('inQty'),0),g=q*num('inGroupPrice')+num('inGroupShip'),l=q*num('inLowPrice')+num('inLowShip'),diff=l-g;
+$('kGroup').textContent=won(g);$('kLow').textContent=won(l);$('kDiff').textContent=(diff>0?'+':'')+won(diff);
+$('kpiDiff').className='kpi'+(diff<0?' neg':'');
+if(diff>0){$('cTitle').textContent='공구가 총비용 기준 '+won(diff)+' 저렴합니다';$('cBody').textContent='최저가 총비용 대비 약 '+(l>0?(diff/l*100).toFixed(1):'0.0')+'% 저렴합니다. 다만 기다리는 기간, 묶음 수량 소진, 환불 조건까지 함께 봐야 합니다.'}
+else if(diff<0){$('cTitle').textContent='공구가 총비용 기준 '+won(-diff)+' 비쌉니다';$('cBody').textContent='배송비를 넣으면 최저가보다 비싼 구조입니다. 구성품이 정말 같은지 다시 맞추고, 그래도 비싸면 참여 이유를 다시 따져 보세요.'}
+else{$('cTitle').textContent='총비용이 같습니다';$('cBody').textContent='가격 이점이 없으므로 배송 기간과 환불 조건이 더 좋은 쪽을 고르세요.'}}
+function update(){updateRisk();updateCost()}
+document.querySelectorAll('.preset').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('.preset').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+var p=PRESETS[b.dataset.p];if(p){FIELDS.forEach(function(f){$(f.id).value=String(p[f.id])});curLabel=p.label}else curLabel='직접 선택';
+update()})});
+FIELDS.forEach(function(f){$(f.id).addEventListener('change',update)});
+['inQty','inGroupPrice','inGroupShip','inLowPrice','inLowShip'].forEach(function(id){$(id).addEventListener('input',update);$(id).addEventListener('change',update)});
+$('copyResult').addEventListener('click',function(){var todos=[].slice.call($('todoList').querySelectorAll('li')).map(function(li,i){return (i+1)+'. '+li.textContent}).join('\n');
+copyText('[공동구매 위험 신호] '+$('rTitle').textContent+'\n'+todos+'\nhttps://uk-margin-calc.pages.dev/group-buy-checklist',$('msg'))});
+setupCommon('group-buy-checklist','공동구매 체크리스트');setupCheck();update();
+</script></body></html>
