@@ -1,0 +1,200 @@
+<!-- 욱컴퍼니 신규 페이지: 새해 계획 작심삼일 방지 체크리스트 / 작성·기준일 2026-12-17 / 배포 예정: https://uk-margin-calc.pages.dev/newyear-plan / 통계 수치 없이 작성한 실천 가이드 -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>새해 계획 작심삼일 방지 체크리스트 — 목표 쪼개기·습관 설계·1월 점검표 | 욱컴퍼니</title>
+<meta name="description" content="새해 계획이 1월 중순에 무너지는 이유와, 목표를 오늘 할 일로 쪼개는 법, 습관을 붙이는 설계, 인쇄해 붙이는 1월 점검표까지 한 페이지에 정리했습니다.">
+<link rel="canonical" href="https://uk-margin-calc.pages.dev/newyear-plan">
+<meta property="og:title" content="새해 계획 작심삼일 방지 체크리스트">
+<meta property="og:description" content="목표 쪼개기, 습관 설계, 1월 점검표 — 의지가 아니라 구조로 버티는 새해 계획법.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://uk-margin-calc.pages.dev/newyear-plan">
+<meta name="theme-color" content="#113c32">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"새해 목표는 몇 개가 적당한가요?","acceptedAnswer":{"@type":"Answer","text":"처음에는 핵심 목표 1~3개로 줄이는 편이 유지에 유리합니다. 목표가 많으면 하루 에너지가 분산되고, 하나가 무너지면 전체를 포기하기 쉬워집니다."}},
+{"@type":"Question","name":"하루 빼먹으면 계획이 끝난 건가요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 하루를 빼먹은 것보다, 빼먹은 다음 날 다시 시작하지 못하는 것이 더 큰 문제입니다. 놓친 날은 표시만 하고 다음 날 최소 단위부터 재개하세요."}},
+{"@type":"Question","name":"목표를 어떻게 쪼개면 되나요?","acceptedAnswer":{"@type":"Answer","text":"연간 목표를 월 목표, 주 목표, 오늘 10분 안에 할 수 있는 행동으로 단계적으로 나누세요. 오늘 행동이 구체적일수록 시작 장벽이 낮아집니다."}}
+]}
+</script>
+<style>
+:root{--green:#113c32;--gold:#d9a441;--ink:#1a1d21;--sub:#5b6470;--line:#e3e7ec;--bg:#f6f8fa;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+nav.menu{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+nav.menu a{font-size:.85rem;color:var(--sub);text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px}
+nav.menu a.on{background:var(--green);color:#fff;border-color:var(--green);font-weight:700}
+.hero{background:var(--green);color:#fff;border-radius:16px;padding:24px 20px;margin:12px 0 16px;border-bottom:4px solid var(--gold)}
+.hero h1{font-size:1.5rem;line-height:1.35;margin:0 0 8px}.hero p{margin:0;color:#d8e6e0;font-size:.95rem}
+.hero .date{display:inline-block;margin-top:12px;font-size:.8rem;color:#3a2a05;background:var(--gold);border-radius:999px;padding:3px 12px;font-weight:700}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.tabs a{font-size:.88rem;text-decoration:none;color:var(--green);border:1px solid var(--gold);background:#fdf6e7;border-radius:999px;padding:6px 14px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+.card h2{font-size:1.1rem;margin:0 0 6px;color:var(--green)}
+.card .desc{font-size:.88rem;color:var(--sub);margin:0 0 12px}
+.card h3{font-size:1rem;color:var(--green);margin:18px 0 6px}
+.card ul{margin:8px 0 0 18px;padding:0}.card li{margin:5px 0}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--green);flex:none}
+.check input:checked+span{color:var(--sub);text-decoration:line-through}
+#result{font-weight:700;color:var(--green);min-height:1.4em}
+.game{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.game b{color:var(--green)}
+.game .meta{font-size:.82rem;color:var(--sub);margin-top:4px}
+.script{background:#fdf6e7;border:1px solid var(--gold);border-radius:12px;padding:14px 16px;margin:12px 0}
+.script p{margin:6px 0}
+.notice{background:#fff3d6;border:1px solid var(--gold);border-radius:14px;padding:16px 18px;font-size:.92rem;margin-bottom:16px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+th{background:var(--green);color:#fff}.scroll{overflow-x:auto}
+details{border-bottom:1px solid var(--line);padding:12px 0}details summary{font-weight:700;cursor:pointer}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.links{grid-template-columns:1fr}}
+.links a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink)}
+.links a b{display:block;margin-bottom:4px;color:var(--green)}.links a span{font-size:.88rem;color:var(--sub)}
+footer{font-size:.82rem;color:var(--sub);margin-top:24px}a{color:var(--green)}
+.print-btn{display:inline-block;background:var(--green);color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;font-size:.95rem}
+.week td{text-align:center;min-width:34px}.week td:first-child{text-align:left;min-width:120px}
+@media print{
+  body{background:#fff}.wrap{max-width:none;padding:0}
+  nav.menu,.tabs,.links,.print-btn,footer .noprint{display:none!important}
+  .hero{border-radius:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .card,.notice{break-inside:avoid;border-color:#bbb}
+  a{color:var(--ink);text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="menu">
+<a href="/newyear-plan" class="on">새해 계획 체크리스트</a><a href="/newyear-greeting">새해 인사말</a><a href="/christmas-greeting">크리스마스 인사말</a><a href="/year-end-party">송년회 체크리스트</a><a href="/yearend-checklist">연말 체크리스트</a>
+</nav>
+
+<div class="hero">
+<h1>새해 계획, 작심삼일로 끝내지 않는 법</h1>
+<p>새해 계획이 무너지는 건 의지가 약해서가 아닙니다. <b>목표가 너무 크고, 오늘 할 일이 안 보이기 때문</b>입니다. 목표 쪼개기부터 습관 설계, 1월 점검표까지 — 의지가 아니라 구조로 버티는 방법을 정리했습니다.</p>
+<span class="date">기준일 2026-12-17</span>
+</div>
+
+<div class="notice"><b>한 줄 원칙:</b> “올해는 운동 열심히”가 아니라 “저녁 먹고 10분 걷기”처럼, 오늘 바로 체크할 수 있는 문장으로 바꾸세요. 계획은 거창할수록 멋있고, 구체적일수록 오래갑니다.</div>
+
+<div class="tabs">
+<a href="#why">왜 무너질까</a><a href="#split">목표 쪼개기</a><a href="#habit">습관 설계</a><a href="#january">1월 점검표</a><a href="#restart">무너졌을 때</a>
+</div>
+
+<div class="card" id="why">
+<h2>작심삼일이 되는 흔한 패턴 4가지</h2>
+<p class="desc">내 계획이 어디에 해당하는지 먼저 확인해 보세요. 패턴을 알면 처방이 보입니다.</p>
+<div class="game"><b>1. 목표가 소원 수준이다</b>
+<p>“건강해지기”, “돈 모으기”, “영어 잘하기” — 방향은 있지만 오늘 뭘 해야 할지 알 수 없습니다. 측정할 수 없는 목표는 지켰는지조차 알 수 없습니다.</p>
+<p class="meta">처방: 숫자 + 행동으로 바꾸기 (아래 목표 쪼개기 참고)</p></div>
+<div class="game"><b>2. 첫 주부터 풀코스로 달린다</b>
+<p>1월 1일의 열정으로 매일 1시간씩 잡으면, 피곤한 날 한 번에 무너집니다. 시작 강도가 높을수록 중단 확률도 함께 오릅니다.</p>
+<p class="meta">처방: 최소 단위부터 시작해 2주 뒤에 늘리기</p></div>
+<div class="game"><b>3. 시간과 장소가 정해져 있지 않다</b>
+<p>“시간 날 때 해야지”는 사실상 “안 하겠다”와 같은 말입니다. 하루 일과에 붙어 있지 않은 행동은 매일 새로 결심해야 합니다.</p>
+<p class="meta">처방: 기존 습관 뒤에 붙이기 (습관 설계 참고)</p></div>
+<div class="game"><b>4. 한 번 놓치면 전체를 포기한다</b>
+<p>하루 빼먹은 것을 “올해도 망했다”로 해석하면, 작은 실패가 계획 전체의 종료 신호가 됩니다.</p>
+<p class="meta">처방: 놓친 날 표시만 하고 다음 날 최소 단위로 재개하기</p></div>
+</div>
+
+<div class="card" id="split">
+<h2>목표 쪼개기 — 연간 목표를 오늘 행동으로</h2>
+<p class="desc">큰 목표일수록 잘게 쪼개야 합니다. 아래 표처럼 네 단계로 내려오면, 오늘 할 일이 손에 잡힙니다.</p>
+<div class="scroll"><table>
+<tr><th>단계</th><th>예시 1 · 운동</th><th>예시 2 · 공부</th><th>예시 3 · 저축</th></tr>
+<tr><td><b>연간 목표</b></td><td>체력 키우기</td><td>자격증 취득</td><td>비상금 만들기</td></tr>
+<tr><td><b>월 목표</b></td><td>주 4회 운동 습관 만들기</td><td>교재 1회독</td><td>월급날 자동이체 설정</td></tr>
+<tr><td><b>주 목표</b></td><td>걷기 3회 + 근력 1회</td><td>챕터 2개 + 오답 정리</td><td>고정비 1개 점검</td></tr>
+<tr><td><b>오늘 행동</b></td><td>저녁 식사 후 10분 걷기</td><td>문제 10개 풀기</td><td>자동이체 금액 정하기</td></tr>
+</table></div>
+<h3>쪼갤 때 지키는 규칙</h3>
+<ul>
+<li><b>핵심 목표는 1~3개로:</b> 열 개를 세우면 열 개 다 흐려집니다. 올해 진짜 바꾸고 싶은 것만 남기세요.</li>
+<li><b>오늘 행동은 10분 안에 시작 가능하게:</b> 준비가 길면 시작이 미뤄집니다. “운동복 입기”까지가 오늘 목표여도 됩니다.</li>
+<li><b>완료 기준을 눈에 보이게:</b> “열심히”가 아니라 “문제 10개”, “10분 걷기”처럼 체크할 수 있어야 합니다.</li>
+<li><b>최소 단위와 목표 단위를 따로 정하기:</b> 바쁜 날용 최소 단위(예: 5분)가 있으면, 힘든 날에도 연속 기록이 끊기지 않습니다.</li>
+</ul>
+<div class="script">
+<p><b>바꿔 쓰기 예시:</b></p>
+<p>“올해는 책 많이 읽기” → “자기 전 침대에서 10쪽 읽기. 바쁜 날은 2쪽만 읽어도 완료로 친다.”</p>
+<p>“새벽형 인간 되기” → “평일 기상 시간을 15분씩 앞당기기. 첫 주는 알람을 15분만 당긴다.”</p>
+</div>
+</div>
+
+<div class="card" id="habit">
+<h2>습관 설계 체크리스트</h2>
+<p class="desc">새 습관은 의지로 밀어붙이는 게 아니라, 기존 일과에 얹는 것입니다. 아래 항목을 체크하며 내 계획을 점검해 보세요.</p>
+<label class="check"><input type="checkbox" class="chk"><span><b>기존 습관 뒤에 붙였다</b> — “양치 후”, “저녁 식사 후”, “출근 버스에서”처럼 이미 매일 하는 행동 뒤에 새 행동을 연결했습니다.</span></label>
+<label class="check"><input type="checkbox" class="chk"><span><b>시간·장소가 정해져 있다</b> — 언제, 어디서 할지 한 문장으로 말할 수 있습니다.</span></label>
+<label class="check"><input type="checkbox" class="chk"><span><b>준비물을 눈에 보이게 뒀다</b> — 운동화는 현관에, 책은 베개 옆에. 눈에 보이면 시작이 쉬워집니다.</span></label>
+<label class="check"><input type="checkbox" class="chk"><span><b>방해 요소를 미리 치웠다</b> — 공부 시간에는 휴대폰을 다른 방에 두는 식으로, 유혹과 거리를 뒀습니다.</span></label>
+<label class="check"><input type="checkbox" class="chk"><span><b>기록 방법을 정했다</b> — 달력에 동그라미, 메모 앱 체크 등 5초 안에 끝나는 기록 방식이 있습니다.</span></label>
+<label class="check"><input type="checkbox" class="chk"><span><b>최소 단위를 정했다</b> — 피곤한 날에도 할 수 있는 가장 작은 버전이 있습니다.</span></label>
+<label class="check"><input type="checkbox" class="chk"><span><b>보상이 붙어 있다</b> — 일주일을 채우면 좋아하는 간식, 영화 한 편처럼 작은 보상이 정해져 있습니다.</span></label>
+<label class="check"><input type="checkbox" class="chk"><span><b>주변에 알렸다</b> — 가족이나 친구 한 명에게라도 계획을 말해 두면, 혼자만의 약속보다 오래갑니다.</span></label>
+<p id="result" aria-live="polite"></p>
+</div>
+
+<div class="card" id="january">
+<h2>1월 점검표 — 인쇄해 붙여 두세요</h2>
+<p class="desc">핵심 습관을 최대 3개까지 적고, 지킨 날에 ○, 최소 단위만 지킨 날에 △, 놓친 날에 ×를 표시하세요. 완벽한 ○ 행렬보다, × 다음 날 다시 ○가 찍히는지가 중요합니다.</p>
+<p><button class="print-btn" onclick="window.print()">점검표 인쇄하기</button></p>
+<div class="scroll"><table class="week">
+<tr><th>습관 (직접 적기)</th><th>1주</th><th>2주</th><th>3주</th><th>4주</th><th>5주</th><th>한 달 회고</th></tr>
+<tr><td>예) 저녁 후 10분 걷기</td><td>○○△○×○○</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>1. ____________________</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>2. ____________________</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>3. ____________________</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table></div>
+<h3>주간 점검 질문 (일요일 5분)</h3>
+<ul>
+<li>이번 주에 가장 잘 지킨 날은 언제였고, 무엇이 도움이 됐나요?</li>
+<li>놓친 날에는 어떤 일이 있었나요? 시간·장소·강도 중 무엇을 조정하면 될까요?</li>
+<li>다음 주 최소 단위를 그대로 둘까요, 조금 늘릴까요?</li>
+</ul>
+<p class="desc">점검의 목적은 반성이 아니라 조정입니다. 안 지켜지는 계획은 의지 문제가 아니라 설계 문제일 때가 많으니, 강도를 낮추거나 시간을 옮기는 쪽으로 고쳐 보세요.</p>
+</div>
+
+<div class="card" id="restart">
+<h2>무너졌을 때 — 재시작 규칙</h2>
+<ul>
+<li><b>이틀 연속 놓치지 않기:</b> 하루는 누구나 놓칩니다. 이틀째가 진짜 분기점입니다. 둘째 날은 최소 단위라도 반드시 지키세요.</li>
+<li><b>놓친 분량을 몰아서 하지 않기:</b> 어제 못 한 것까지 오늘 두 배로 하면 오늘도 무너집니다. 오늘 분량만 하세요.</li>
+<li><b>계획을 줄이는 것도 실력:</b> 2주 연속 절반도 못 지켰다면, 목표를 절반으로 줄여 다시 시작하는 편이 낫습니다. 줄인 계획을 지키는 것이 큰 계획을 버리는 것보다 낫습니다.</li>
+<li><b>달의 중간에 다시 시작해도 됩니다:</b> 1월 1일이 아니어도, 월요일이 아니어도 괜찮습니다. 재시작에 좋은 날은 오늘입니다.</li>
+</ul>
+<div class="script">
+<p><b>스스로에게 건네는 한마디:</b> “어제 놓친 건 어제 일이고, 오늘 최소 단위 하나면 다시 궤도에 오른 거다.”</p>
+</div>
+</div>
+
+<div class="card">
+<h2>자주 묻는 질문</h2>
+<details><summary>목표가 너무 많아서 줄이기 어려워요.</summary><p>“올해 이것 하나만 바꿔도 성공”인 것을 먼저 고르고, 나머지는 2분기 이후 후보로 미뤄 두세요. 미루는 것과 포기하는 것은 다릅니다. 목록에 적어 두면 마음이 한결 가벼워집니다.</p></details>
+<details><summary>계획을 세우는 데 시간을 너무 쓰는 것 같아요.</summary><p>계획은 30분 안에 끝내는 것이 좋습니다. 완벽한 계획보다, 오늘 최소 단위 한 번 실행이 더 큰 진전입니다. 계획은 실행하면서 고치는 것입니다.</p></details>
+<details><summary>가족·동료와 함께하면 더 잘 지켜지나요?</summary><p>함께 기록을 공유하면 서로 자극이 됩니다. 다만 경쟁으로 변하면 부담이 될 수 있으니, “지켰는지”만 가볍게 공유하고 비교는 하지 않는 규칙을 정해 두세요.</p></details>
+</div>
+
+<div class="links">
+<a href="/newyear-greeting"><b>새해 인사말 모음</b><span>계획과 함께 전하는 새해 인사 문구</span></a>
+<a href="/christmas-greeting"><b>크리스마스 인사말 모음</b><span>연말 감사 인사 문구 정리</span></a>
+<a href="/year-end-party"><b>송년회 체크리스트</b><span>연말 모임 준비와 게임 아이디어</span></a>
+<a href="/yearend-checklist"><b>연말 체크리스트</b><span>새해 전에 놓치기 쉬운 일들</span></a>
+</div>
+
+<footer>
+이 페이지는 습관 형성을 돕는 일반 가이드이며, 건강·재무 등 전문 조언을 대신하지 않습니다. 통계 수치는 인용하지 않았습니다. 기준일 2026-12-17.<br>
+© 욱컴퍼니 · Instagram @ukcompany.tools
+</footer>
+</div>
+<script>
+(function(){var chks=document.querySelectorAll('.chk'),r=document.getElementById('result');
+function up(){var d=0;chks.forEach(function(c){if(c.checked)d++});
+r.textContent=d===0?'':(d<chks.length?d+'/'+chks.length+' 설계 완료 — 남은 항목도 채우면 계획이 훨씬 단단해집니다.':'설계 완료. 이제 오늘 최소 단위부터 시작하면 됩니다.');}
+chks.forEach(function(c){c.addEventListener('change',up)});})();
+</script>
+</body>
+</html>
