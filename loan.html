@@ -1,0 +1,357 @@
+<!--
+====================================================================
+욱컴퍼니 수익형 웹사이트 6호 — 대출 이자·전월세 전환율 계산기
+작성: 2026-12-17 (뮤즈) / 배포 예정 경로: https://uk-margin-calc.pages.dev/loan
+====================================================================
+[기준값 검증 — 2026-12-17 웹 검색]
+- 전월세 전환율 법정 상한: 주택임대차보호법 제7조의2 + 시행령 제9조.
+  보증금을 월차임으로 전환할 때 연 10%와 한국은행 기준금리+연 2% 중
+  낮은 비율을 초과할 수 없음. (법령 인용 출처 3곳 일치 확인)
+- 한국은행 기준금리 연 3.25% (2026-11-26 금융통화위원회 인상,
+  한국은행 공식 보도자료 bok.or.kr 확인) → 법정 상한 연 5.25%.
+  보증금 1억 원 전환 시 월세 상한 437,500원.
+- 대출 이자: 표준 상각 공식(원리금균등 PMT, 원금균등, 만기일시).
+  은행별 일수 계산·수수료·우대금리는 미반영으로 고지.
+[미확인] 없음. 기준금리 변경 시 상한 기본값 갱신 필요(다음 금통위 이후 점검).
+====================================================================
+-->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>대출 이자 계산기 · 전월세 전환율 계산기 — 월 상환액과 법정 상한 확인</title>
+<meta name="description" content="대출 원금·금리·기간을 넣으면 원리금균등·원금균등·만기일시 상환 방식별 월 상환액과 총 이자, 연 단위 상환 스케줄을 비교합니다. 전세 보증금을 월세로 바꿀 때 법정 전환율 상한(연 5.25%, 2026년 기준) 이내인지도 바로 확인하세요.">
+<style>
+  :root{--ink:#1a1d21;--sub:#5b6470;--line:#e3e7ec;--bg:#f6f8fa;--card:#fff;--accent:#0b6e4f;--accent-bg:#e7f4ee;--warn:#b42318;--warn-bg:#fef3f2}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+  nav.menu{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+  nav.menu a{font-size:.85rem;color:var(--sub);text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px}
+  nav.menu a.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
+  h1{font-size:1.55rem;line-height:1.35;margin:12px 0 6px}
+  .lead{color:var(--sub);margin:0 0 20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+  .card h2{font-size:1.1rem;margin:0 0 14px}
+  .tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+  .tabs button{flex:1;min-width:100px;padding:10px;border:1px solid var(--line);background:#fff;border-radius:10px;font-size:.98rem;cursor:pointer}
+  .tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
+  label{display:block;font-size:.92rem;font-weight:600;margin:14px 0 6px}
+  label:first-of-type{margin-top:0}
+  .hint{font-size:.82rem;color:var(--sub);font-weight:400}
+  input[type=number]{width:100%;padding:12px;font-size:1.05rem;border:1px solid var(--line);border-radius:10px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:560px){.row{grid-template-columns:1fr}}
+  .result{background:var(--accent-bg);border:1px solid #bfe0d1;border-radius:14px;padding:20px;margin-bottom:16px;text-align:center}
+  .result .cap{font-size:.92rem;color:var(--sub)}
+  .result .net{font-size:2rem;font-weight:800;color:var(--accent);margin:4px 0}
+  .result .sub{font-size:.9rem;color:var(--sub)}
+  .result.warn{background:var(--warn-bg);border-color:#f5c6c0}
+  .result.warn .net{color:var(--warn)}
+  .scroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:.95rem;white-space:nowrap}
+  th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  thead th{border-bottom:2px solid var(--line);color:var(--sub);font-size:.85rem}
+  tr.total td{font-weight:800;border-top:2px solid var(--line)}
+  tr.pick td{background:var(--accent-bg);font-weight:700}
+  .note{font-size:.85rem;color:var(--sub)}
+  .links{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:560px){.links{grid-template-columns:1fr}}
+  .links a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink)}
+  .links a b{display:block;margin-bottom:4px}
+  .links a span{font-size:.88rem;color:var(--sub)}
+  footer{font-size:.82rem;color:var(--sub);margin-top:24px}
+  ol,ul{padding-left:20px}
+  h3{font-size:1rem;margin:18px 0 6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="menu">
+    <a href="/">마진 계산기</a>
+    <a href="/vat">부가세 계산기</a>
+    <a href="/salary">연봉 실수령액</a>
+    <a href="/loan" class="on">대출·전월세</a>
+    <a href="/guide-smartstore">스마트스토어 가이드</a>
+    <a href="/guide-coupang">쿠팡 가이드</a>
+    <a href="/guide-vat">부가세 가이드</a>
+  </nav>
+
+  <h1>대출 이자 · 전월세 전환율 계산기</h1>
+  <p class="lead">대출은 상환 방식에 따라 매달 내는 돈과 총 이자가 크게 달라져요. 원금·금리·기간을 넣으면 원리금균등·원금균등·만기일시 세 방식을 한 번에 비교합니다. 아래에서는 전세 보증금을 월세로 바꿀 때 법정 전환율 상한(2026년 기준 연 5.25%)을 넘지 않는지도 확인할 수 있어요. 입력값은 서버로 전송되지 않습니다.</p>
+
+  <div class="card">
+    <h2>대출 조건</h2>
+    <div class="tabs">
+      <button type="button" id="tabEqualPay" class="on">원리금균등</button>
+      <button type="button" id="tabEqualPrin">원금균등</button>
+      <button type="button" id="tabBullet">만기일시</button>
+    </div>
+    <label>대출 원금 <span class="hint">원 단위</span></label>
+    <input type="number" id="principal" value="300000000" min="0" step="1000000" inputmode="numeric">
+    <div class="row">
+      <div>
+        <label>연 이율 (%) <span class="hint">은행에서 안내받은 금리</span></label>
+        <input type="number" id="rate" value="4.5" min="0" step="0.01" inputmode="decimal">
+      </div>
+      <div>
+        <label>대출 기간 (년)</label>
+        <input type="number" id="years" value="30" min="1" max="50" step="1" inputmode="numeric">
+      </div>
+    </div>
+    <label>거치 기간 (개월) <span class="hint">원금을 갚지 않고 이자만 내는 기간, 없으면 0</span></label>
+    <input type="number" id="grace" value="0" min="0" step="1" inputmode="numeric">
+  </div>
+
+  <div class="result">
+    <div class="cap" id="loanCap">원리금균등 · 월 상환액</div>
+    <div class="net" id="loanMonthly">-</div>
+    <div class="sub" id="loanSub">-</div>
+  </div>
+
+  <div class="card">
+    <h2>상환 방식 3가지 비교</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>방식</th><th>첫 달 상환액</th><th>마지막 달</th><th>총 이자</th><th>총 상환액</th></tr></thead>
+      <tbody id="compareBody"></tbody>
+    </table></div>
+    <p class="note">원금균등은 첫 달이 가장 크고 갈수록 줄어요. 총 이자는 원금균등이 가장 적고, 만기일시가 가장 많습니다. 거치 기간이 있으면 그 기간에는 이자만 냅니다.</p>
+  </div>
+
+  <div class="card">
+    <h2>연 단위 상환 스케줄 <span class="hint" id="schedTitle"></span></h2>
+    <div class="scroll"><table>
+      <thead><tr><th>연차</th><th>납입 원금</th><th>납입 이자</th><th>연 합계</th><th>연말 잔액</th></tr></thead>
+      <tbody id="schedBody"></tbody>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h2>전월세 전환 계산</h2>
+    <p class="note">보증금을 줄이고 월세를 올리는(또는 그 반대) 경우를 계산해요. 법정 상한은 주택임대차보호법 제7조의2와 시행령 제9조에 따라 <b>연 10%와 한국은행 기준금리 + 연 2% 중 낮은 비율</b>입니다. 기준금리가 연 3.25%(2026년 11월 26일 인상)라 지금 상한은 <b>연 5.25%</b>예요.</p>
+    <div class="row">
+      <div>
+        <label>기존 보증금 <span class="hint">원 단위</span></label>
+        <input type="number" id="oldDeposit" value="300000000" min="0" step="1000000" inputmode="numeric">
+      </div>
+      <div>
+        <label>변경 보증금 <span class="hint">원 단위</span></label>
+        <input type="number" id="newDeposit" value="200000000" min="0" step="1000000" inputmode="numeric">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>기존 월세 <span class="hint">전세면 0</span></label>
+        <input type="number" id="oldRent" value="0" min="0" step="10000" inputmode="numeric">
+      </div>
+      <div>
+        <label>전환율 (연 %) <span class="hint">법정 상한 5.25% 기본값</span></label>
+        <input type="number" id="convRate" value="5.25" min="0" step="0.01" inputmode="decimal">
+      </div>
+    </div>
+  </div>
+
+  <div class="result" id="rentResult">
+    <div class="cap">변경 후 월세</div>
+    <div class="net" id="newRent">-</div>
+    <div class="sub" id="rentSub">-</div>
+  </div>
+
+  <div class="card">
+    <h2>계산기 사용법</h2>
+    <ol>
+      <li><b>대출 조건 넣기</b> — 원금, 연 이율, 기간을 넣고 상환 방식을 고르세요. 거치 기간이 있으면 개월 수로 넣습니다.</li>
+      <li><b>방식 비교하기</b> — 세 방식의 첫 달 상환액과 총 이자를 비교해 내 현금 흐름에 맞는 쪽을 고르세요.</li>
+      <li><b>전월세 전환</b> — 기존·변경 보증금과 기존 월세를 넣으면 전환율에 따른 새 월세가 나옵니다. 전환율이 법정 상한 5.25%를 넘으면 경고가 떠요.</li>
+    </ol>
+
+    <h2 style="margin-top:24px">계산 기준</h2>
+    <h3>대출 이자</h3>
+    <ul>
+      <li><b>원리금균등</b> — 매달 같은 금액을 냅니다. 월 상환액 = 원금 × 월이율 × (1+월이율)<sup>개월수</sup> ÷ ((1+월이율)<sup>개월수</sup> − 1), 월이율은 연 이율을 12로 나눈 값이에요.</li>
+      <li><b>원금균등</b> — 매달 같은 원금을 갚고 이자는 남은 잔액에 붙습니다. 첫 달이 가장 크고 총 이자는 세 방식 중 가장 적어요.</li>
+      <li><b>만기일시</b> — 기간 내내 이자만 내고 만기에 원금을 한 번에 갚습니다. 월 부담은 가장 작지만 총 이자는 가장 많아요.</li>
+    </ul>
+    <p>예시로 3억 원을 연 4.5%, 30년 원리금균등으로 빌리면 월 상환액은 약 152만 원, 총 이자는 약 2억 4,700만 원입니다. 실제 은행 상환액은 대출 실행일·납입일 사이의 일수 계산, 중도상환수수료, 우대금리 조건에 따라 조금씩 달라져요.</p>
+    <h3>전월세 전환율 법정 상한</h3>
+    <p>주택임대차보호법 제7조의2는 보증금의 전부나 일부를 월세로 바꿀 때, 바꾸는 금액에 연 10%와 한국은행 기준금리 + 연 2% 가운데 낮은 비율을 곱한 금액을 넘지 못하게 정하고 있어요(비율은 같은 법 시행령 제9조). 한국은행 기준금리가 2026년 11월 26일 연 3.25%로 오르면서 지금 상한은 연 5.25%입니다. 보증금 1억 원을 월세로 돌리면 월세 상한은 1억 원 × 5.25% ÷ 12 = 437,500원이에요. 이 상한은 기존 계약을 바꾸거나 갱신할 때 적용되는 기준이고, 새 계약의 월세는 시장 가격으로 정해집니다. 반대로 월세를 보증금으로 돌리는 비율에는 법정 상한이 없어 합의로 정해요.</p>
+
+    <h2 style="margin-top:24px">자주 묻는 질문</h2>
+    <h3>원리금균등과 원금균등, 어느 쪽이 유리한가요?</h3>
+    <p>총 이자는 원금균등이 적지만 초반 월 부담이 커요. 소득이 일정하고 월 부담을 고르게 유지하고 싶으면 원리금균등, 초반에 여유가 있고 이자를 줄이고 싶으면 원금균등이 맞습니다. 위 비교표에서 같은 조건으로 두 방식의 총 이자 차이를 확인해 보세요.</p>
+    <h3>전세 3억을 보증금 2억 + 월세로 바꾸면 월세는 얼마까지 가능한가요?</h3>
+    <p>줄어드는 보증금 1억 원에 법정 상한 연 5.25%를 적용하면 월 437,500원이 상한이에요. 임대인이 이보다 높은 월세를 요구하면 상한을 넘는 부분은 효력이 없을 수 있으니, 계약 전에 전환율을 꼭 확인하세요.</p>
+    <h3>기준금리가 바뀌면 상한도 바뀌나요?</h3>
+    <p>네. 상한이 기준금리 + 2%로 정해져 있어 기준금리가 오르면 상한도 같이 오르고, 내리면 같이 내려요. 이 계산기의 기본값 5.25%는 2026년 12월 17일 기준이며, 전환율을 직접 바꿔 넣을 수도 있습니다.</p>
+    <h3>계산 결과와 은행 안내 금액이 왜 다른가요?</h3>
+    <p>은행은 실제 일수(365일 기준 등)로 이자를 계산하고, 대출 실행일과 첫 납입일 간격에 따라 첫 회차 금액이 달라져요. 이 계산기는 월 단위 표준 공식으로 계산한 참고값입니다.</p>
+  </div>
+
+  <div class="links">
+    <a href="/"><b>스마트스토어·쿠팡 마진 계산기</b><span>수수료·배송비를 넣고 셀러 순이익과 손익분기 판매가 계산</span></a>
+    <a href="/vat"><b>부가세·간이과세 비교 계산기</b><span>간이과세자와 일반과세자, 내 매출로는 어느 쪽이 유리할까</span></a>
+    <a href="/salary"><b>연봉 실수령액 계산기</b><span>2026년 4대보험·세금을 빼고 통장에 들어오는 월급 계산</span></a>
+    <a href="/guide-vat"><b>부가세 가이드</b><span>부가세 신고 전에 알아둘 기본 개념 정리</span></a>
+  </div>
+
+  <footer>
+    <nav class="menu" style="margin-bottom:12px">
+      <a href="/">마진 계산기</a>
+      <a href="/vat">부가세 계산기</a>
+      <a href="/salary">연봉 실수령액</a>
+      <a href="/loan" class="on">대출·전월세</a>
+      <a href="/guide-smartstore">스마트스토어 가이드</a>
+      <a href="/guide-coupang">쿠팡 가이드</a>
+      <a href="/guide-vat">부가세 가이드</a>
+    </nav>
+    <p>기준일 2026-12-17. 전월세 전환율 상한 근거: 주택임대차보호법 제7조의2, 같은 법 시행령 제9조(연 10%와 한국은행 기준금리 + 연 2% 중 낮은 비율), 한국은행 기준금리 연 3.25%(2026-11-26 금융통화위원회 결정, 한국은행 공식 보도자료 확인) → 상한 연 5.25%.</p>
+    <p>이 계산기는 참고용 추정 도구이며 <b>금융 자문이 아닙니다</b>. 실제 대출 금리·상환액·수수료는 금융기관 안내를, 임대차 계약의 법적 판단은 전문가 상담을 확인하세요.</p>
+  </footer>
+</div>
+
+<script>
+var LoanCalc = (function(){
+  "use strict";
+  // method: "equalPay"(원리금균등) | "equalPrin"(원금균등) | "bullet"(만기일시)
+  function amortize(principal, annualRatePct, months, graceMonths, method){
+    principal = Math.max(0, principal||0);
+    months = Math.max(1, Math.round(months||1));
+    graceMonths = Math.min(Math.max(0, Math.round(graceMonths||0)), months-1);
+    var r = Math.max(0, annualRatePct||0) / 100 / 12;
+    var repayMonths = months - graceMonths;
+    var balance = principal, totalInterest = 0, schedule = [];
+    var fixedPay = 0;
+    if (method === "equalPay") {
+      fixedPay = r > 0 ? principal * r * Math.pow(1+r, repayMonths) / (Math.pow(1+r, repayMonths) - 1)
+                       : principal / repayMonths;
+    }
+    var prinPerMonth = principal / repayMonths;
+    for (var m = 1; m <= months; m++) {
+      var interest = balance * r, prin = 0;
+      if (m > graceMonths) {
+        if (method === "equalPay") prin = fixedPay - interest;
+        else if (method === "equalPrin") prin = prinPerMonth;
+        else prin = (m === months) ? balance : 0;
+      }
+      if (m === months || prin > balance) prin = balance;
+      balance -= prin;
+      totalInterest += interest;
+      schedule.push({ month: m, principal: prin, interest: interest, payment: prin + interest, balance: Math.max(0, balance) });
+    }
+    var yearly = [];
+    schedule.forEach(function(s){
+      var y = Math.ceil(s.month / 12);
+      if (!yearly[y-1]) yearly[y-1] = { year: y, principal: 0, interest: 0, payment: 0, balance: 0 };
+      yearly[y-1].principal += s.principal;
+      yearly[y-1].interest += s.interest;
+      yearly[y-1].payment += s.payment;
+      yearly[y-1].balance = s.balance;
+    });
+    return {
+      method: method, schedule: schedule, yearly: yearly,
+      firstPayment: schedule[0].payment,
+      lastPayment: schedule[schedule.length-1].payment,
+      totalInterest: totalInterest,
+      totalPayment: principal + totalInterest
+    };
+  }
+  var LEGAL_CAP_PCT = 5.25; // 기준금리 3.25%(2026-11-26) + 2%, 연 10%와 비교해 낮은 쪽
+  function convertRent(oldDeposit, newDeposit, oldRent, ratePct){
+    var diff = (oldDeposit||0) - (newDeposit||0); // 양수: 보증금 감소 → 월세 증가
+    var monthlyChange = diff * (ratePct||0) / 100 / 12;
+    var capChange = diff > 0 ? diff * LEGAL_CAP_PCT / 100 / 12 : null;
+    return {
+      diff: diff, monthlyChange: monthlyChange,
+      newRent: (oldRent||0) + monthlyChange,
+      capMonthlyChange: capChange,
+      capRent: capChange === null ? null : (oldRent||0) + capChange,
+      overCap: diff > 0 && (ratePct||0) > LEGAL_CAP_PCT
+    };
+  }
+  return { amortize: amortize, convertRent: convertRent, LEGAL_CAP_PCT: LEGAL_CAP_PCT };
+})();
+
+if (typeof document !== "undefined") (function(){
+  "use strict";
+  var method = "equalPay";
+  var $ = function(id){ return document.getElementById(id); };
+  var fmt = function(n){ return Math.round(n).toLocaleString("ko-KR") + "원"; };
+  var NAMES = { equalPay: "원리금균등", equalPrin: "원금균등", bullet: "만기일시" };
+
+  function renderLoan(){
+    var principal = parseFloat($("principal").value) || 0;
+    var rate = parseFloat($("rate").value) || 0;
+    var months = Math.max(1, Math.round((parseFloat($("years").value) || 1) * 12));
+    var grace = parseFloat($("grace").value) || 0;
+    var results = {};
+    ["equalPay","equalPrin","bullet"].forEach(function(m){
+      results[m] = LoanCalc.amortize(principal, rate, months, grace, m);
+    });
+    var r = results[method];
+    $("loanCap").textContent = NAMES[method] + (method === "equalPay" && grace === 0 ? " · 월 상환액" : " · 첫 달 상환액");
+    $("loanMonthly").textContent = fmt(r.firstPayment);
+    $("loanSub").textContent = "총 이자 " + fmt(r.totalInterest) + " · 총 상환액 " + fmt(r.totalPayment)
+      + (method !== "equalPay" ? " · 마지막 달 " + fmt(r.lastPayment) : "");
+    var html = "";
+    ["equalPay","equalPrin","bullet"].forEach(function(m){
+      var x = results[m];
+      html += "<tr" + (m === method ? " class='pick'" : "") + "><td>" + NAMES[m] + "</td><td>" + fmt(x.firstPayment)
+        + "</td><td>" + fmt(x.lastPayment) + "</td><td>" + fmt(x.totalInterest) + "</td><td>" + fmt(x.totalPayment) + "</td></tr>";
+    });
+    $("compareBody").innerHTML = html;
+    $("schedTitle").textContent = "(" + NAMES[method] + " 기준)";
+    var sh = "";
+    r.yearly.forEach(function(y){
+      sh += "<tr><td>" + y.year + "년차</td><td>" + fmt(y.principal) + "</td><td>" + fmt(y.interest)
+        + "</td><td>" + fmt(y.payment) + "</td><td>" + fmt(y.balance) + "</td></tr>";
+    });
+    sh += "<tr class='total'><td>합계</td><td>" + fmt(principal) + "</td><td>" + fmt(r.totalInterest)
+      + "</td><td>" + fmt(r.totalPayment) + "</td><td>0원</td></tr>";
+    $("schedBody").innerHTML = sh;
+  }
+
+  function renderRent(){
+    var oldD = parseFloat($("oldDeposit").value) || 0;
+    var newD = parseFloat($("newDeposit").value) || 0;
+    var oldR = parseFloat($("oldRent").value) || 0;
+    var rate = parseFloat($("convRate").value) || 0;
+    var c = LoanCalc.convertRent(oldD, newD, oldR, rate);
+    $("newRent").textContent = fmt(Math.max(0, c.newRent));
+    var sub;
+    if (c.diff > 0) {
+      sub = "보증금 " + fmt(c.diff) + " 감소 × 전환율 연 " + rate + "% ÷ 12 = 월세 +" + fmt(c.monthlyChange)
+        + " · 법정 상한(연 " + LoanCalc.LEGAL_CAP_PCT + "%) 기준 최대 월세 " + fmt(c.capRent);
+      if (c.overCap) sub += " — 입력한 전환율이 법정 상한을 넘었어요. 상한 초과분은 효력이 없을 수 있습니다.";
+    } else if (c.diff < 0) {
+      sub = "보증금 " + fmt(-c.diff) + " 증가 × 전환율 연 " + rate + "% ÷ 12 = 월세 " + fmt(c.monthlyChange)
+        + " (월세를 보증금으로 돌리는 비율은 법정 상한 없이 합의로 정해요)";
+    } else {
+      sub = "보증금 변화가 없어 월세도 그대로예요.";
+    }
+    $("rentSub").textContent = sub;
+    $("rentResult").className = "result" + (c.overCap ? " warn" : "");
+  }
+
+  function setMethod(m){
+    method = m;
+    $("tabEqualPay").className = m === "equalPay" ? "on" : "";
+    $("tabEqualPrin").className = m === "equalPrin" ? "on" : "";
+    $("tabBullet").className = m === "bullet" ? "on" : "";
+    renderLoan();
+  }
+  $("tabEqualPay").addEventListener("click", function(){ setMethod("equalPay"); });
+  $("tabEqualPrin").addEventListener("click", function(){ setMethod("equalPrin"); });
+  $("tabBullet").addEventListener("click", function(){ setMethod("bullet"); });
+  ["principal","rate","years","grace"].forEach(function(id){
+    $(id).addEventListener("input", renderLoan);
+  });
+  ["oldDeposit","newDeposit","oldRent","convRate"].forEach(function(id){
+    $(id).addEventListener("input", renderRent);
+  });
+  renderLoan(); renderRent();
+})();
+</script>
+</body>
+</html>
