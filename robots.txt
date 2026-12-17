@@ -1,5 +1,31 @@
+# uk-margin-calc.pages.dev — robots.txt
+# 배포 전제: sitemap.xml을 pages.dev 전체 URL 목록으로 교체하는 커밋과 함께 레포 루트에 배포할 것.
+# (구 github.io sitemap을 가리키는 기존 Sitemap 줄은 이 파일로 제거됨)
+
 User-agent: *
 Allow: /
 
-Sitemap: https://kissholic918-create.github.io/uk-margin-calc/sitemap.xml
+# 네이버 검색 로봇
+User-agent: Yeti
+Allow: /
+
+# 구글 검색·애드센스 로봇
+User-agent: Googlebot
+Allow: /
+
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+
+# 빙 검색 로봇
+User-agent: Bingbot
+Allow: /
+
+# 대표 사이트맵 (검색콘솔·서치어드바이저 제출본도 이 주소로 통일)
+Sitemap: https://uk-margin-calc.pages.dev/sitemap.xml
+
+# 기존 제출본 호환용 — sitemap.xml과 내용이 완전히 동일할 때만 유지.
+# 서치콘솔·서치어드바이저에서 sitemap.xml 제출이 확인되면 이 줄과 파일은 제거 가능.
 Sitemap: https://uk-margin-calc.pages.dev/sitemap-pages.xml
