@@ -6,6 +6,9 @@
 ## 공개 URL
 
 - 서비스: https://kissholic918-create.github.io/uk-margin-calc/
+- 부가세·간이과세 비교 계산기: https://kissholic918-create.github.io/uk-margin-calc/vat.html
+- 가이드: guide-smartstore.html · guide-coupang.html · guide-vat.html
+- 소개·문의: about.html · 개인정보처리방침: privacy.html
 - GitHub Pages로 배포 (main 브랜치 루트, 빌드 없음)
 
 ## 주요 기능
@@ -21,9 +24,21 @@
 
 | 파일 | 설명 |
 |---|---|
-| `index.html` | 서비스 본체 (단일 정적 HTML, 외부 CDN·폰트·스크립트 호출 없음) |
+| `index.html` | 서비스 본체 — 마진 계산기 (단일 정적 HTML, 외부 CDN·폰트·스크립트 호출 없음) |
+| `vat.html` | 부가세·간이과세 비교 계산기 (2호, 동일 디자인) |
+| `guide-smartstore.html` | 스마트스토어 2025.06 개편 Npay·판매수수료 가이드 |
+| `guide-coupang.html` | 쿠팡 수수료 가이드 (×1.1 환산·서비스 이용료 100만/500만 기준) |
+| `guide-vat.html` | 초보 셀러 부가가치세 가이드 (일반 vs 간이·4,800만 원 면제) |
+| `about.html` | 사이트 소개·운영 원칙·문의 안내 |
+| `privacy.html` | 개인정보처리방침 (입력값 미저장·AdSense 쿠키 고지) |
 | `robots.txt` | 검색엔진 크롤링 허용 및 사이트맵 안내 |
-| `sitemap.xml` | 사이트맵 |
+| `sitemap.xml` | 사이트맵 (전체 7개 페이지) |
+
+모든 페이지 상단·하단에 공통 메뉴(마진 계산기 · 부가세 계산기 · 가이드 3종 · 소개 · 개인정보처리방침)가 연결되어 있습니다.
+
+## 쿠팡 서비스 이용료 기준 (2026-12-17 갱신)
+
+일반 카테고리는 배송비를 제외한 월 매출 100만 원 초과 시, 가전·디지털 카테고리는 500만 원 초과 시 서비스 이용료 월 55,000원(VAT 포함)이 별도로 부과될 수 있습니다. 계산기에는 반영하지 않고 고지 문구로만 표시합니다.
 
 ## 고지
 
