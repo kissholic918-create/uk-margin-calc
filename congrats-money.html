@@ -1,268 +1,200 @@
-<!--
-욱컴퍼니 웹사이트 신규 페이지 — 축의금·부의금 기준표
-작성: 2026-12-17 / 배포 예정 경로: https://uk-margin-calc.pages.dev/congrats-money
-[출처·미확인]
-- 축의금·부의금에는 공식(법정) 기준 금액이 없음. 본문 금액은 전부 '참고 범위'.
-- 신한은행 「보통사람 금융생활 보고서 2024」(2023.10~11, 만20~64세 경제활동자 1만 명 이메일 조사):
-  결혼식 참석 시 10만 원 67.4%·평균 11만 원, 불참(봉투만) 5만 원 52.8%·평균 8만 원,
-  호텔 결혼식 10만 원 57.2%·평균 12만 원. 2026-12-17 웹검색으로 언론 보도(서울신문 2024-11-05 등)
-  교차 확인. 보고서 원문 PDF 직접 확인은 못 함(미확인).
-- 인크루트 직장인 844명 설문(2025.5): 직장 동료 결혼식 참석·식사 시 10만 원 61.8%·5만 원 32.8%,
-  사적으로 친한 동료 10만 원 59.7%·20만 원 14.3%. 언론 보도 인용, 원문 미확인.
-- NH농협은행 트렌드 보고서(2026.5 발표, 2023~2025 축의금 이체 533만 건): 2025년 평균 11만 7천 원,
-  5만 원 42.3%·10만 원 39.7%. 언론 보도 인용, 원문 미확인. 현금 봉투 제외 통계임에 유의.
-- 부의금(조의금): 조선일보·틸리언 프로 1,500명 조사(2026.5) 평균 95,300원·10만 원 61.8%라는
-  2차 인용만 확인, 원문 미확인. 관계별 부의금 세부 범위는 조사 근거가 부족해 '참고 예시'로 표시.
-- 관계별(친구·친척·상사 등) 세부 범위는 위 조사들의 최빈값을 바탕으로 한 편집 참고 범위이며
-  조사 원수치가 아님을 본문에 명시.
--->
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>축의금·부의금 얼마가 적당할까 — 관계별 참고 범위와 봉투 문구·송금 인사말</title>
-<meta name="description" content="축의금·부의금에는 공식 기준이 없습니다. 신한은행·인크루트·NH농협은행 조사에서 가장 많이 선택된 금액을 관계·참석 여부별 참고 범위로 정리하고, 봉투 앞면 문구와 송금 인사말 복사 문구를 제공합니다.">
-<link rel="canonical" href="https://uk-margin-calc.pages.dev/congrats-money">
-<meta property="og:title" content="축의금·부의금 기준표 — 관계별 참고 범위 + 봉투 문구">
-<meta property="og:description" content="조사로 본 최빈 금액과 관계별 참고 범위, 봉투 문구·송금 인사말 복사형 모음.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://uk-margin-calc.pages.dev/congrats-money">
-<meta name="twitter:card" content="summary">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"축의금 공식 기준 금액이 있나요?","acceptedAnswer":{"@type":"Answer","text":"없습니다. 법이나 공공기관이 정한 금액은 없으며, 이 페이지의 금액은 설문·이체 통계에서 많이 선택된 값을 바탕으로 한 참고 범위입니다."}},
-{"@type":"Question","name":"결혼식에 가면 보통 얼마를 내나요?","acceptedAnswer":{"@type":"Answer","text":"신한은행 보통사람 금융생활 보고서 2024에서는 지인 결혼식에 직접 참석할 때 10만 원이 67.4%로 가장 많았고 평균은 11만 원이었습니다. 가지 않고 봉투만 보낼 때는 5만 원이 52.8%로 가장 많았습니다."}},
-{"@type":"Question","name":"부의금 봉투에는 뭐라고 쓰나요?","acceptedAnswer":{"@type":"Answer","text":"앞면에 부의(賻儀), 근조(謹弔), 조의(弔意) 중 하나를 쓰고, 뒷면 왼쪽 아래에 본인 이름을 씁니다. 소속을 함께 쓰면 유족이 확인하기 쉽습니다."}}
-]}
-</script>
-<style>
-:root{--green:#113c32;--gold:#d9a441;--ink:#1a1d21;--sub:#5b6470;--line:#e3e7ec;--bg:#f6f8fa;--card:#fff}
-*{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
-.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
-nav.menu{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-nav.menu a{font-size:.85rem;color:var(--sub);text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px}
-nav.menu a.on{background:var(--green);color:#fff;border-color:var(--green);font-weight:700}
-.hero{background:var(--green);color:#fff;border-radius:16px;padding:24px 20px;margin:12px 0 16px;border-bottom:4px solid var(--gold)}
-.hero h1{font-size:1.5rem;line-height:1.35;margin:0 0 8px}
-.hero p{margin:0;color:#d8e6e0;font-size:.95rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
-.card h2{font-size:1.1rem;margin:0 0 12px;color:var(--green)}
-.note{font-size:.85rem;color:var(--sub)}
-.scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:.95rem;white-space:nowrap}
-th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}
-thead th{border-bottom:2px solid var(--gold);color:var(--sub);font-size:.85rem}
-td.amt{font-weight:800;color:var(--green)}
-label{display:block;font-size:.92rem;font-weight:600;margin:14px 0 6px}
-select{width:100%;padding:12px;font-size:1rem;border:1px solid var(--line);border-radius:10px;background:#fff;font-family:inherit}
-.result{background:#fdf6e7;border:1px solid #ecd9ae;border-radius:12px;padding:16px;margin-top:16px}
-.result .big{font-size:1.5rem;font-weight:800;color:var(--green)}
-.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-button{padding:10px 16px;border-radius:10px;border:1px solid var(--green);background:var(--green);color:#fff;font-size:.92rem;font-weight:700;cursor:pointer}
-button.ghost{background:#fff;color:var(--green)}
-button:active{transform:translateY(1px)}
-.phrase{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
-.phrase p{margin:0 0 10px}
-.phrase .tag{font-size:.78rem;font-weight:700;color:var(--gold);letter-spacing:.02em}
-details{border-bottom:1px solid var(--line);padding:12px 0}
-details summary{font-weight:700;cursor:pointer}
-.links{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:560px){.links{grid-template-columns:1fr}}
-.links a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink)}
-.links a b{display:block;margin-bottom:4px;color:var(--green)}
-.links a span{font-size:.88rem;color:var(--sub)}
-footer{font-size:.82rem;color:var(--sub);margin-top:24px}
-a{color:var(--green)}
-</style>
-</head>
-<body>
-<div class="wrap">
-<nav class="menu">
-<a href="/">마진 계산기</a><a href="/vat">부가세 계산기</a><a href="/salary">연봉 실수령액</a><a href="/text-counter">글자수세기</a><a href="/congrats-money" class="on">축의금·부의금</a><a href="/moving-checklist">이사 체크리스트</a><a href="/newyear-greeting">새해 인사말</a>
-</nav>
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>축의금 얼마 — 결혼식 축의금 기준과 조의금, 관계별 결정 도구 | 욱컴퍼니</title><meta name="description" content="축의금 얼마 낼지 고민이라면: 결혼식 축의금 기준은 참석 10만 원 안팎·불참 5만 원 안팎이 관례 중심입니다. 조의금까지 관계·상황별 결정 도구, 봉투 문구, 송금 인사말을 정리했습니다. 공식 기준이 아닌 관례 범위입니다."><meta name="keywords" content="축의금 얼마, 결혼식 축의금 기준, 조의금, 부의금 얼마, 축의금 봉투 문구, 축의금 송금 인사말"><meta name="author" content="욱컴퍼니"><meta name="robots" content="index, follow">
+<link rel="canonical" href="https://uk-margin-calc.pages.dev/congrats-money"><meta property="og:type" content="article"><meta property="og:site_name" content="욱컴퍼니"><meta property="og:title" content="축의금 얼마 — 결혼식 축의금 기준과 조의금, 관계별 결정 도구"><meta property="og:description" content="축의금 얼마 낼지 고민이라면: 결혼식 축의금 기준은 참석 10만 원 안팎·불참 5만 원 안팎이 관례 중심입니다. 조의금까지 관계·상황별 결정 도구, 봉투 문구, 송금 인사말을 정리했습니다. 공식 기준이 아닌 관례 범위입니다."><meta property="og:url" content="https://uk-margin-calc.pages.dev/congrats-money"><meta property="og:locale" content="ko_KR"><meta property="og:image" content="https://uk-margin-calc.pages.dev/og-default.png"><meta property="og:image:alt" content="축의금 얼마 — 결혼식 축의금 기준과 조의금, 관계별 결정 도구"><meta property="article:modified_time" content="2026-12-17">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="축의금 얼마 — 결혼식 축의금 기준과 조의금, 관계별 결정 도구"><meta name="twitter:description" content="축의금 얼마 낼지 고민이라면: 결혼식 축의금 기준은 참석 10만 원 안팎·불참 5만 원 안팎이 관례 중심입니다. 조의금까지 관계·상황별 결정 도구, 봉투 문구, 송금 인사말을 정리했습니다. 공식 기준이 아닌 관례 범위입니다."><meta name="twitter:image" content="https://uk-margin-calc.pages.dev/og-default.png"><meta name="twitter:image:alt" content="축의금 얼마 — 결혼식 축의금 기준과 조의금, 관계별 결정 도구">
+<meta name="theme-color" content="#113c32">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M7M55C7SWH"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-M7M55C7SWH');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1646680746582409" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "축의금 얼마 — 결혼식 축의금 기준과 조의금, 관계별 결정 도구", "description": "축의금 얼마 낼지 고민이라면: 결혼식 축의금 기준은 참석 10만 원 안팎·불참 5만 원 안팎이 관례 중심입니다. 조의금까지 관계·상황별 결정 도구, 봉투 문구, 송금 인사말을 정리했습니다. 공식 기준이 아닌 관례 범위입니다.", "author": {"@type": "Organization", "name": "욱컴퍼니"}, "publisher": {"@type": "Organization", "name": "욱컴퍼니"}, "dateModified": "2026-12-17", "inLanguage": "ko-KR", "mainEntityOfPage": "https://uk-margin-calc.pages.dev/congrats-money", "image": "https://uk-margin-calc.pages.dev/og-default.png"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "욱컴퍼니", "item": "https://uk-margin-calc.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "축의금 얼마 — 결혼식 축의금 기준과 조의금, 관계별 결정 도구", "item": "https://uk-margin-calc.pages.dev/congrats-money"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "축의금 결정 도구", "url": "https://uk-margin-calc.pages.dev/congrats-money", "applicationCategory": "UtilityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "inLanguage": "ko-KR"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "결혼식 축의금 얼마가 적당한가요?", "acceptedAnswer": {"@type": "Answer", "text": "공식 기준은 없습니다. 관례 범위로는 참석·식사 시 10만 원 안팎, 불참 시 5만 원 안팎이 중심이고, 가까운 사이일수록 10만~30만 원까지 넓어집니다. 이 페이지의 금액은 통계가 아니라 관계·상황별 결정 기준입니다."}}, {"@type": "Question", "name": "조의금(부의금)은 얼마가 적당한가요?", "acceptedAnswer": {"@type": "Answer", "text": "공식 기준은 없습니다. 관례 범위로는 참석 시 10만 원 안팎, 불참 시 5만 원 안팎이 중심이며, 가까운 사이·가족 단위 조문이면 올려 잡는 경우가 많습니다. 지역·집안 관행은 미확인이라 단정하지 않습니다."}}, {"@type": "Question", "name": "식사를 안 하고 얼굴만 비치면 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "정해진 규칙은 없습니다. 식사 없이 인사만 한다면 불참 쪽 관례 범위인 5만 원 안팎을 보는 경우가 많고, 가까운 사이면 참석 기준으로 올려 잡기도 합니다."}}, {"@type": "Question", "name": "부부가 함께 참석하면 두 배로 내야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "정해진 규칙은 없습니다. 두 사람 몫의 식대를 감안해 1인 참석보다 올려 잡는 경우가 많습니다. 가족 단위 참석이면 인원수를 감안해 정하면 됩니다."}}, {"@type": "Question", "name": "송금으로 축의금을 보내도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "최근에는 계좌이체·송금 봉투가 흔합니다. 입금자명에 본인 이름을 정확히 남기고 짧은 축하·위로 메시지를 함께 보내는 것이 좋습니다. 상대가 송금을 받는지는 청첩장·부고 안내를 확인하세요."}}, {"@type": "Question", "name": "예전에 받은 금액이 있으면 얼마를 돌려줘야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "받은 만큼 돌려주는 관행이 널리 알려져 있어, 기록이 있으면 그 금액을 기준선으로 삼는 것이 무난합니다. 물가·관계 변화를 감안해 조금 올려 잡는 경우도 있습니다."}}, {"@type": "Question", "name": "봉투 앞면에는 뭐라고 쓰나요?", "acceptedAnswer": {"@type": "Answer", "text": "결혼식은 축 결혼(祝 結婚)·축 화혼(祝 華婚), 장례식은 부의(賻儀)·근조(謹弔)·조의(弔意)를 씁니다. 한글로 써도 무방하고, 뒷면 왼쪽 아래에 본인 이름과 소속을 적으면 받는 쪽이 정리하기 쉽습니다."}}, {"@type": "Question", "name": "금액을 홀수·짝수로 맞춰야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "홀수·짝수 관행은 지역·집안마다 달라 단정할 수 없습니다(미확인). 5만 원·10만 원처럼 관례 범위 안의 깔끔한 금액을 고르는 것이 일반적입니다."}}]}</script>
+<style>:root{--deep:#113c32;--gold:#d9a441;--ivory:#f7f2e7;--paper:#fffdf7;--ink:#1d2b26;--muted:#5d6b64;--line:#ddd2b8;--soft:#eaf0e6;--r:18px;--sh:0 10px 28px rgba(17,60,50,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ivory);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;line-height:1.68;padding-bottom:84px}
+a{color:#14532d}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+#readbar{position:fixed;top:0;left:0;height:4px;background:var(--gold);width:0;z-index:99}
+.skip{position:absolute;left:-9999px;background:var(--gold);padding:10px 16px;z-index:60;font-weight:800}.skip:focus{left:12px;top:12px}
+.topbar{background:var(--deep);color:#fff;position:sticky;top:0;z-index:30}.topbar .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px;align-items:center}
+.logo{color:#fff;font-weight:900;font-size:20px;text-decoration:none}.logo span{color:var(--gold)}.topnav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}.topnav a{color:#eef3ea;text-decoration:none}
+.hero{background:linear-gradient(135deg,var(--deep) 55%,#1d5a49);color:#fff;padding:48px 0 40px}.hero.alt{background:radial-gradient(circle at 85% 15%,rgba(217,164,65,.45),transparent 34%),linear-gradient(120deg,var(--deep),#1d5a49)}
+.eyebrow{display:inline-block;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.13);padding:3px 12px;border-radius:999px;font-size:13px;font-weight:700}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.18;margin:12px 0;letter-spacing:-.02em}h1 em{font-style:normal;color:var(--gold)}
+.lead{max-width:800px;color:#edf3ec;font-size:17px}.cta{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.btn{display:inline-block;padding:11px 20px;border-radius:999px;font-weight:800;text-decoration:none;border:1px solid transparent;cursor:pointer;font-size:15px;background:var(--paper);color:var(--deep)}
+.btn-gold{background:var(--gold);color:#2a1d03}.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}.btn-acc{background:var(--deep);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:800px}.stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:var(--r);padding:14px}.stat b{display:block;font-size:24px;color:var(--gold)}.stat span{font-size:13px}
+.answer{background:var(--paper);border:2px solid var(--gold);border-radius:var(--r);padding:20px;margin:-22px auto 8px;position:relative;box-shadow:var(--sh)}
+.toc{position:sticky;top:52px;z-index:20;background:var(--ivory);padding:12px 0 4px}.toc .row{display:flex;gap:8px;flex-wrap:wrap}.toc a{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none}
+section{margin:36px 0;scroll-margin-top:125px}h2{font-size:clamp(21px,3.4vw,28px);margin:0 0 12px;padding-left:14px;border-left:6px solid var(--gold);letter-spacing:-.02em}h3{font-size:18px;margin:20px 0 8px}.sub{color:var(--muted)}
+.notice,.factcard{background:var(--soft);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:var(--r);padding:16px 18px;margin:18px 0}
+.cards,.linkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:14px;margin:16px 0}.card,.linkgrid a{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh);text-decoration:none;color:var(--ink)}.card h3{margin-top:0}.card[hidden]{display:none}
+.tag{display:inline-block;background:var(--soft);color:var(--deep);border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-size:12px;font-weight:800;margin:2px}
+.ok{color:#166534;font-weight:800}.un{color:#b45309;font-weight:800}.small{color:var(--muted);font-size:13.5px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px}.step{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--sh)}.step .n{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--deep);color:var(--gold);align-items:center;justify-content:center;font-weight:900}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);box-shadow:var(--sh);margin:14px 0}table{border-collapse:collapse;width:100%;min-width:620px}th{background:var(--deep);color:#fff;text-align:left;padding:11px 14px;font-size:14px}td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}tr:nth-child(even) td{background:#f3efe2}caption{text-align:left;font-weight:800;padding:12px 14px 4px}
+.chips,.recipe{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.chip,.recipe button{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;color:var(--ink)}.chip[aria-pressed="true"]{background:var(--deep);color:#fff}
+figure{margin:16px 0;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh)}figcaption{font-size:13.5px;color:var(--muted);margin-top:10px}svg{width:100%;height:auto;display:block}
+details{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;margin:10px 0}summary{cursor:pointer;font-weight:800}
+.check{list-style:none;padding:0}.check li{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:8px 0}.check label{display:flex;gap:10px;cursor:pointer}.check input{width:20px;height:20px;flex:none}
+.progress{height:12px;background:var(--soft);border:1px solid var(--line);border-radius:999px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:var(--deep);transition:width .3s}
+.calc,.scorecard,.srcbox{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--sh)}
+.calc .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}.calc label,.scorecard label{font-weight:700;font-size:14px;display:block;margin:8px 0}
+.calc select,.calc input,.scorecard select,.scorecard input{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font-size:15px;margin-top:6px;background:#fff;color:var(--ink)}
+.toolout{background:var(--soft);border-left:6px solid var(--deep);border-radius:12px;padding:14px 16px;margin-top:16px}
+.scoregrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.scoreout{font-size:18px;font-weight:900;color:var(--deep)}
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:60;display:flex;gap:6px;background:rgba(17,60,50,.95);padding:8px;border-radius:999px;box-shadow:0 12px 32px rgba(0,0,0,.28);max-width:97vw;flex-wrap:wrap;justify-content:center}
+.dock button{background:var(--paper);border:0;border-radius:999px;padding:9px 13px;font-weight:800;font-size:13px;cursor:pointer}
+footer{background:var(--deep);color:#dbe4ea;margin-top:44px;padding:30px 0}footer a{color:#fff}footer .cols{display:flex;gap:28px;flex-wrap:wrap}
+@media(max-width:640px){.toc{top:94px}section{scroll-margin-top:175px}.hero{padding:34px 0 38px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.topbar,.toc,.cta,footer,.dock,#readbar{display:none!important}body{background:#fff;padding:0}}
 
-<div class="hero">
-<h1>축의금·부의금, 얼마가 적당할까</h1>
-<p>공식 기준 금액은 없습니다. 대신 최근 조사에서 실제로 가장 많이 오간 금액을 관계·참석 여부별 <b>참고 범위</b>로 정리했습니다. 봉투 문구와 송금 인사말은 복사해서 바로 쓸 수 있습니다.</p>
-</div>
+.bigout{font-size:clamp(30px,6vw,46px);font-weight:900;color:var(--deep);line-height:1.15}
+.bigout small{font-size:16px;color:var(--muted);font-weight:700}
+.preset{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.preset button{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-weight:800;cursor:pointer;color:var(--deep)}
+.preset button:hover{background:var(--gold)}
+.phrase{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:12px 0;box-shadow:var(--sh)}
+.phrase p{margin:8px 0}.ghost{background:var(--deep);color:#fff;border:0;border-radius:999px;padding:8px 16px;font-weight:800;cursor:pointer}
+input[type=range]{width:100%} .warn{background:#fdf3e3;border:1px solid #e8cf9f;border-left:6px solid var(--gold);border-radius:var(--r);padding:14px 18px;margin:16px 0}
+td.amt,th.amt{font-weight:800;color:var(--deep);white-space:nowrap} .linkgrid a b{display:block;margin-bottom:4px}
+</style></head><body data-summary="축의금 핵심입니다. 공식 기준 금액은 없습니다. 관례 범위로는 결혼식 참석과 식사 시 10만 원 안팎, 불참 시 5만 원 안팎이 중심이고 가까운 사이일수록 올려 잡습니다. 조의금도 비슷한 중심 범위입니다. 예전에 받은 금액이 있으면 그만큼 돌려주는 관행을 기준선으로 삼으세요."><div id="readbar" aria-hidden="true"></div><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="topbar"><div class="wrap"><a class="logo" href="https://uk-margin-calc.pages.dev/">욱<span>컴퍼니</span></a><nav class="topnav" aria-label="욱컴퍼니 도구"><a href="https://uk-margin-calc.pages.dev/pyeong-converter">평수 계산기</a><a href="https://uk-margin-calc.pages.dev/congrats-money" aria-current="page">축의금 얼마</a><a href="https://uk-margin-calc.pages.dev/">마진 계산기</a><a href="https://uk-margin-calc.pages.dev/vat">부가세</a><a href="https://uk-margin-calc.pages.dev/salary">연봉 실수령액</a><a href="https://uk-margin-calc.pages.dev/moving-checklist">이사 체크리스트</a></nav></div></header>
+<div class="hero alt"><div class="wrap"><span class="eyebrow">생활 결정 도구 · 최종 확인 2026-12-17</span>
+<h1>축의금 얼마, <em>결혼식 축의금 기준</em>과<br>조의금까지 관계별로</h1>
+<p class="lead">답 먼저: 공식 기준은 없습니다. 관례 범위의 중심은 <b>참석·식사 10만 원 안팎, 불참 5만 원 안팎</b>입니다. 가까운 사이, 부부 동반, 예전에 받은 금액이 있으면 그만큼 올려 잡으세요. 아래 도구가 관계·상황을 넣어 범위를 좁혀 드립니다.</p>
+<div class="cta"><a class="btn btn-gold" href="#tool">내 상황으로 정하기</a><a class="btn btn-ghost" href="#table">관계별 표</a><a class="btn btn-ghost" href="#envelope">봉투 문구</a></div>
+<div class="stats"><div class="stat"><b>10만 원 안팎</b><span>참석·식사 관례 중심</span></div><div class="stat"><b>5만 원 안팎</b><span>불참·송금만 관례 중심</span></div><div class="stat"><b>받은 만큼</b><span>돌려주는 관행이 기준선</span></div><div class="stat"><b>공식 기준 없음</b><span>법·기관이 정한 금액 없음</span></div></div>
+</div></div>
+<main id="main"><div class="wrap">
+<div class="answer"><b>첫 화면 결론</b> — 축의금·조의금은 통계로 정답이 있는 금액이 아니라 <b>관계와 상황으로 정하는 관례</b>입니다. 이 페이지의 범위는 출처 없는 통계를 지어낸 것이 아니라, 널리 통용되는 관례 범위를 관계·참석·동반 여부로 나눈 <b>결정 기준</b>입니다. 세부 관행은 지역·집안·모임마다 달라 <span class="un">미확인</span> 항목으로 표시했습니다.</div>
+<nav class="toc" aria-label="목차"><div class="row"><a href="#tool">결정 도구</a><a href="#table">관계별 표</a><a href="#adjust">상황 조정</a><a href="#envelope">봉투 문구</a><a href="#phrases">송금 인사말</a><a href="#todo">딱 3개 할일</a><a href="#checklist">체크리스트</a><a href="#faq">FAQ</a><a href="#sources">출처</a></div></nav>
 
-<div class="card">
-<h2>내 상황으로 참고 범위 보기</h2>
-<label for="kind">종류</label>
-<select id="kind">
-<option value="wedding">결혼식 축의금</option>
-<option value="funeral">장례식 부의금(조의금)</option>
-</select>
-<label for="rel">관계</label>
-<select id="rel">
-<option value="coworker">직장 동료 (일로 아는 사이)</option>
-<option value="closeCoworker">직장 동료 (사적으로도 친함)</option>
-<option value="friend">친구·지인</option>
-<option value="closeFriend">가까운 친구·절친</option>
-<option value="relative">친척</option>
-<option value="boss">상사·선배·거래처</option>
-</select>
-<label for="attend">참석 여부</label>
-<select id="attend">
-<option value="yes">직접 참석 (식사 포함)</option>
-<option value="no">불참, 봉투·송금만</option>
-</select>
-<div class="result" aria-live="polite">
-<div class="note">참고 범위 (공식 기준 아님)</div>
-<div class="big" id="rangeOut"></div>
-<p class="note" id="rangeNote" style="margin:6px 0 0"></p>
+<section id="tool"><h2>축의금 결정 도구 — 관계·상황을 넣으면 범위가 좁혀집니다</h2><p class="sub">프리셋을 누르거나 직접 고르세요. 결과는 공식 기준이 아닌 관례 참고 범위입니다.</p>
+<div class="calc">
+<div class="preset" aria-label="상황 프리셋"><button type="button" data-preset="wedding,coworker,yes">동료 결혼식 참석</button><button type="button" data-preset="wedding,friend,no">친구 결혼식 불참</button><button type="button" data-preset="wedding,closeFriend,yes">절친 결혼식 참석</button><button type="button" data-preset="funeral,coworker,yes">동료 조문</button><button type="button" data-preset="funeral,relative,no">친척 부의금 송금</button></div>
+<div class="grid">
+<div><label for="c-kind">종류<select id="c-kind"><option value="wedding">결혼식 축의금</option><option value="funeral">장례식 조의금(부의금)</option></select></label></div>
+<div><label for="c-rel">관계<select id="c-rel"><option value="coworker">직장 동료 (일로 아는 사이)</option><option value="closeCoworker">직장 동료 (사적으로도 친함)</option><option value="friend">친구·지인</option><option value="closeFriend">가까운 친구·절친</option><option value="relative">친척</option><option value="boss">상사·선배·거래처</option></select></label></div>
+<div><label for="c-attend">참석 여부<select id="c-attend"><option value="yes">직접 참석 (식사 포함)</option><option value="no">불참, 봉투·송금만</option></select></label></div>
+<div><label for="c-plus">추가 상황<select id="c-plus"><option value="none">해당 없음</option><option value="couple">부부·가족 동반 참석</option><option value="received">예전에 받은 금액이 있음</option><option value="host">주례·사회·축가 등 역할 맡음</option><option value="tight">이번 달 경조사비가 빠듯함</option></select></label></div>
 </div>
-<p class="note">아래 범위는 조사 최빈값을 바탕으로 한 편집 참고 범위입니다. 받은 만큼 돌려주는 관행, 식대 수준, 본인 예산에 따라 달라지는 게 자연스럽습니다. 금액을 단정하는 표가 아닙니다.</p>
+<div class="toolout" aria-live="polite"><div class="small">관례 참고 범위 (공식 기준 아님)</div><div class="bigout" id="c-out">10만 원 안팎</div><p id="c-note" style="margin:8px 0 0"></p><p class="small" id="c-envelope"></p></div>
+<div class="cta"><button type="button" class="btn btn-acc" id="copy-decision">결정 결과 복사</button></div>
+<p class="small" id="recent-decision"></p>
 </div>
+<figure><svg viewBox="0 0 760 270" role="img" aria-label="관계별 축의금 관례 범위 막대그래프"><text x="0" y="20" font-size="16" font-weight="700" fill="#113c32">관계별 관례 범위 (편집 기준, 통계 아님)</text><text x="0" y="59" font-size="13.5" fill="#333">동료 참석</text><rect x="230" y="44" width="80" height="20" rx="6" fill="#113c32"/><text x="318" y="59" font-size="13" fill="#555">5만~10만 원</text><text x="0" y="95" font-size="13.5" fill="#333">친구 참석</text><circle cx="317" cy="90" r="9" fill="#d9a441"/><text x="334" y="95" font-size="13" fill="#555">10만 원 안팎</text><text x="0" y="131" font-size="13.5" fill="#333">친한 동료 참석</text><rect x="310" y="116" width="160" height="20" rx="6" fill="#113c32"/><text x="478" y="131" font-size="13" fill="#555">10만~20만 원</text><text x="0" y="167" font-size="13.5" fill="#333">절친·친척 참석</text><rect x="310" y="152" width="320" height="20" rx="6" fill="#113c32"/><text x="638" y="167" font-size="13" fill="#555">10만~30만 원</text><text x="0" y="203" font-size="13.5" fill="#333">불참(일반)</text><circle cx="237" cy="198" r="9" fill="#d9a441"/><text x="254" y="203" font-size="13" fill="#555">5만 원 안팎</text><text x="0" y="239" font-size="13.5" fill="#333">불참(가까운 사이)</text><circle cx="317" cy="234" r="9" fill="#d9a441"/><text x="334" y="239" font-size="13" fill="#555">10만 원 안팎</text></svg>
+<figcaption>막대는 이 가이드의 편집 기준인 관례 범위입니다. 실측 통계가 아니며, 지역·모임 관행에 따라 달라질 수 있습니다(미확인). 점은 “안팎” 중심값 표시입니다.</figcaption></figure>
+</section>
 
-<div class="card">
-<h2>조사로 본 실제 금액 (출처·시점)</h2>
-<div class="scroll"><table>
-<thead><tr><th>조사</th><th>상황</th><th>가장 많은 금액</th><th>평균</th></tr></thead>
-<tbody>
-<tr><td>신한은행 「보통사람 금융생활 보고서 2024」<br><span class="note">2023.10~11, 만 20~64세 경제활동자 1만 명</span></td><td>지인 결혼식 직접 참석</td><td class="amt">10만 원 (67.4%)</td><td>11만 원</td></tr>
-<tr><td>같은 조사</td><td>불참, 봉투만</td><td class="amt">5만 원 (52.8%)</td><td>8만 원</td></tr>
-<tr><td>같은 조사</td><td>호텔 결혼식 참석</td><td class="amt">10만 원 (57.2%)</td><td>12만 원</td></tr>
-<tr><td>인크루트 직장인 설문<br><span class="note">2025.5, 직장인 844명</span></td><td>직장 동료 결혼식 참석·식사</td><td class="amt">10만 원 (61.8%)</td><td>5만 원 32.8%</td></tr>
-<tr><td>같은 조사</td><td>사적으로 친한 동료</td><td class="amt">10만 원 (59.7%)</td><td>20만 원 14.3%</td></tr>
-<tr><td>NH농협은행 이체 분석<br><span class="note">2026.5 발표, 2023~2025년 이체 533만 건</span></td><td>2025년 축의금 이체</td><td class="amt">5만 원 (42.3%)</td><td>11만 7천 원</td></tr>
-<tr><td>조선일보·틸리언 프로 조사<br><span class="note">2026.5, 1,500명 (2차 인용, 원문 미확인)</span></td><td>조의금(부의금)</td><td class="amt">10만 원 (61.8%)</td><td>95,300원</td></tr>
+<section id="table"><h2>결혼식 축의금 기준·조의금 관계별 표</h2><p class="sub">참석 10만 원 안팎, 불참 5만 원 안팎을 중심에 두고 친분 정도에 따라 넓힌 관례 참고 범위입니다. 관계별 세부 금액을 직접 조사한 공개 자료는 확인하지 못해 <span class="un">미확인</span>으로 둡니다.</p>
+<div class="tw"><table><caption>관계별 축의금·조의금 관례 참고 범위</caption><thead><tr><th>관계</th><th>결혼식 참석</th><th>결혼식 불참</th><th>조의금 참석</th><th>조의금 불참</th></tr></thead><tbody><tr><td>직장 동료 (일로 아는 사이)</td><td class="amt">5만~10만 원</td><td>5만 원 안팎</td><td class="amt">5만~10만 원</td><td>5만 원 안팎</td></tr><tr><td>직장 동료 (사적으로도 친함)</td><td class="amt">10만~20만 원</td><td>5만~10만 원</td><td class="amt">10만 원 안팎</td><td>5만~10만 원</td></tr><tr><td>친구·지인</td><td class="amt">10만 원 안팎</td><td>5만 원 안팎</td><td class="amt">10만 원 안팎</td><td>5만 원 안팎</td></tr><tr><td>가까운 친구·절친</td><td class="amt">10만~30만 원</td><td>10만 원 안팎</td><td class="amt">10만~20만 원</td><td>10만 원 안팎</td></tr><tr><td>친척</td><td class="amt">10만~30만 원</td><td>10만 원 안팎</td><td class="amt">10만~30만 원</td><td>10만 원 안팎</td></tr><tr><td>상사·선배·거래처</td><td class="amt">10만~20만 원</td><td>5만~10만 원</td><td class="amt">10만 원 안팎</td><td>5만~10만 원</td></tr></tbody></table></div>
+<div class="warn"><b>읽는 법</b> — 표의 범위는 “이만큼 내야 한다”는 규칙이 아닙니다. 같은 관계라도 평소 왕래, 모임 관행, 본인 예산에 따라 달라지는 것이 자연스럽습니다. 금액보다 이름·소속을 정확히 남기고 축하·위로를 전하는 것이 먼저입니다.</div>
+</section>
+
+<section id="adjust"><h2>상황 조정표 — 올릴 때와 내릴 때</h2>
+<div class="tw"><table><caption>상황별 조정 기준 (관례 설명, 규칙 아님)</caption><thead><tr><th>상황</th><th>조정 방향</th><th>이유·메모</th></tr></thead><tbody>
+<tr><td>예전에 받은 금액이 있음</td><td class="amt">받은 금액을 기준선으로</td><td>받은 만큼 돌려주는 관행. 기록이 있으면 그 금액부터 보세요.</td></tr>
+<tr><td>부부·가족 동반 참석</td><td class="amt">1인보다 올려 잡기</td><td>식대 인원수를 감안하는 경우가 많습니다. 두 배가 규칙은 아닙니다.</td></tr>
+<tr><td>식사 없이 인사만</td><td class="amt">불참 쪽 범위로</td><td>5만 원 안팎을 보는 경우가 많고, 가까운 사이면 참석 기준 유지.</td></tr>
+<tr><td>주례·사회·축가 역할</td><td class="amt">범위 상단으로</td><td>역할을 맡으면 마음을 더 얹는 경우가 많습니다.</td></tr>
+<tr><td>호텔·고급 예식장</td><td class="amt">범위 상단 검토</td><td>식대 수준을 감안하는 경우가 있으나 의무는 아닙니다.</td></tr>
+<tr><td>경조사가 겹치는 달</td><td class="amt">범위 하단도 무방</td><td>예산 안에서 정하는 것이 지속 가능합니다. 메시지로 마음을 보태세요.</td></tr>
+<tr><td>오래 연락 없던 지인</td><td class="amt">범위 하단·불참 기준</td><td>관계의 현재 거리를 기준으로 정하면 됩니다.</td></tr>
 </tbody></table></div>
-<p class="note">출처 표기: 위 수치는 2026-12-17 기준 언론 보도를 통해 확인한 값으로, 각 보고서 원문 직접 확인은 하지 못했습니다(미확인). NH농협은행 통계는 계좌이체만 집계해 현금 봉투가 빠져 있습니다. 조사마다 대상·질문이 달라 숫자를 하나로 합쳐 비교하면 안 됩니다.</p>
-</div>
+<figure><svg viewBox="0 0 990 130" role="img" aria-label="축의금 결정 흐름도"><rect x="10" y="28" width="172" height="74" rx="14" fill="#f7f2e7" stroke="#113c32" stroke-width="2"/><circle cx="36" cy="52" r="13" fill="#113c32"/><text x="36" y="57" text-anchor="middle" font-size="13" font-weight="bold" fill="#d9a441">1</text><text x="106" y="72" text-anchor="middle" font-size="15" font-weight="bold" fill="#113c32">관계 확인</text><text x="194" y="72" font-size="20" fill="#d9a441">›</text><rect x="206" y="28" width="172" height="74" rx="14" fill="#f7f2e7" stroke="#113c32" stroke-width="2"/><circle cx="232" cy="52" r="13" fill="#113c32"/><text x="232" y="57" text-anchor="middle" font-size="13" font-weight="bold" fill="#d9a441">2</text><text x="302" y="72" text-anchor="middle" font-size="15" font-weight="bold" fill="#113c32">참석 여부</text><text x="390" y="72" font-size="20" fill="#d9a441">›</text><rect x="402" y="28" width="172" height="74" rx="14" fill="#f7f2e7" stroke="#113c32" stroke-width="2"/><circle cx="428" cy="52" r="13" fill="#113c32"/><text x="428" y="57" text-anchor="middle" font-size="13" font-weight="bold" fill="#d9a441">3</text><text x="498" y="72" text-anchor="middle" font-size="15" font-weight="bold" fill="#113c32">받은 금액</text><text x="586" y="72" font-size="20" fill="#d9a441">›</text><rect x="598" y="28" width="172" height="74" rx="14" fill="#f7f2e7" stroke="#113c32" stroke-width="2"/><circle cx="624" cy="52" r="13" fill="#113c32"/><text x="624" y="57" text-anchor="middle" font-size="13" font-weight="bold" fill="#d9a441">4</text><text x="694" y="72" text-anchor="middle" font-size="15" font-weight="bold" fill="#113c32">예산 점검</text><text x="782" y="72" font-size="20" fill="#d9a441">›</text><rect x="794" y="28" width="172" height="74" rx="14" fill="#f7f2e7" stroke="#113c32" stroke-width="2"/><circle cx="820" cy="52" r="13" fill="#113c32"/><text x="820" y="57" text-anchor="middle" font-size="13" font-weight="bold" fill="#d9a441">5</text><text x="890" y="72" text-anchor="middle" font-size="15" font-weight="bold" fill="#113c32">봉투·송금</text></svg>
+<figcaption>간편금융 앱의 딱 3개 할일 구조와 포털 검색칩 구조를 변형했습니다. 금액부터 정하지 말고 관계·참석·받은 금액 순서로 좁히세요.</figcaption></figure>
+</section>
 
-<div class="card">
-<h2>관계별 참고 범위 한눈에</h2>
-<div class="scroll"><table>
-<thead><tr><th>관계</th><th>결혼식 참석</th><th>결혼식 불참</th><th>부의금 참석</th><th>부의금 불참</th></tr></thead>
-<tbody>
-<tr><td>직장 동료 (일로 아는 사이)</td><td class="amt">5만~10만 원</td><td>5만 원 안팎</td><td class="amt">5만~10만 원</td><td>5만 원 안팎</td></tr>
-<tr><td>직장 동료 (사적으로 친함)</td><td class="amt">10만~20만 원</td><td>5만~10만 원</td><td class="amt">10만 원 안팎</td><td>5만~10만 원</td></tr>
-<tr><td>친구·지인</td><td class="amt">10만 원 안팎</td><td>5만 원 안팎</td><td class="amt">10만 원 안팎</td><td>5만 원 안팎</td></tr>
-<tr><td>가까운 친구·절친</td><td class="amt">10만~30만 원</td><td>10만 원 안팎</td><td class="amt">10만~20만 원</td><td>10만 원 안팎</td></tr>
-<tr><td>친척</td><td class="amt">10만~30만 원</td><td>10만 원 안팎</td><td class="amt">10만~30만 원</td><td>10만 원 안팎</td></tr>
-<tr><td>상사·선배·거래처</td><td class="amt">10만~20만 원</td><td>5만~10만 원</td><td class="amt">10만 원 안팎</td><td>5만~10만 원</td></tr>
+<section id="envelope"><h2>봉투 문구 — 앞면·뒷면 쓰는 법</h2>
+<div class="tw"><table><caption>종류별 봉투 문구</caption><thead><tr><th>종류</th><th>앞면 문구</th><th>뒷면</th></tr></thead><tbody>
+<tr><td class="amt">결혼식</td><td>축 결혼(祝 結婚) · 축 화혼(祝 華婚) · 하의(賀儀)</td><td>왼쪽 아래에 본인 이름 (소속 병기 권장)</td></tr>
+<tr><td class="amt">장례식</td><td>부의(賻儀) · 근조(謹弔) · 조의(弔意)</td><td>왼쪽 아래에 본인 이름 (소속 병기 권장)</td></tr>
+<tr><td class="amt">돌잔치·회갑 등</td><td>축 수연(祝 壽宴, 회갑·칠순) · 축 돌</td><td>왼쪽 아래에 본인 이름</td></tr>
 </tbody></table></div>
-<p class="note">이 표는 조사 최빈값(참석 10만 원, 불참 5만 원)을 중심에 두고 친분 정도에 따라 넓힌 <b>참고 예시</b>입니다. 관계별 세부 금액을 직접 조사한 공개 자료는 직장 동료 항목 외에는 확인하지 못했습니다(미확인). 부부 동반 참석, 가족 단위 참석이면 그만큼 올려 잡는 경우가 많습니다.</p>
-</div>
+<figure><svg viewBox="0 0 760 250" role="img" aria-label="축의금 봉투 앞면 뒷면 도식"><text x="8" y="26" font-size="16" font-weight="700" fill="#113c32">봉투 도식 — 앞면 문구, 뒷면 이름</text>
+<rect x="60" y="50" width="260" height="160" rx="10" fill="#fffdf7" stroke="#113c32" stroke-width="3"/><text x="190" y="125" text-anchor="middle" font-size="26" font-weight="900" fill="#113c32">祝 結婚</text><text x="190" y="158" text-anchor="middle" font-size="13" fill="#555">앞면 가운데 (한글 “축 결혼”도 무방)</text>
+<rect x="440" y="50" width="260" height="160" rx="10" fill="#f7f2e7" stroke="#d9a441" stroke-width="3"/><text x="490" y="150" font-size="16" font-weight="800" fill="#113c32">홍길동</text><text x="490" y="176" font-size="13" fill="#555">(○○회사)</text><text x="570" y="90" text-anchor="middle" font-size="13" fill="#555">뒷면 왼쪽 아래에 이름·소속</text></svg>
+<figcaption>한자 대신 한글로 써도 무방합니다. 동명이인이 있을 수 있어 소속(회사·모임명)을 함께 적으면 받는 쪽이 정리하기 쉽습니다. 지폐는 접힌 것을 펴서 넣는 편이 예의로 여겨집니다.</figcaption></figure>
+<p class="small">홀수·짝수 금액 관행(부의금은 홀수 단위 등)은 지역·집안마다 달라 단정할 수 없습니다(<span class="un">미확인</span>). 화환·조화는 받는 쪽 안내(사양 여부)를 먼저 확인하세요.</p>
+</section>
 
-<div class="card">
-<h2>봉투 문구 (앞면·뒷면)</h2>
-<div class="scroll"><table>
-<thead><tr><th>종류</th><th>앞면 문구</th><th>뒷면</th></tr></thead>
-<tbody>
-<tr><td>결혼식</td><td>축 결혼(祝 結婚) · 축 화혼(祝 華婚) · 하의(賀儀)</td><td>왼쪽 아래에 본인 이름 (소속 병기 권장)</td></tr>
-<tr><td>장례식</td><td>부의(賻儀) · 근조(謹弔) · 조의(弔意)</td><td>왼쪽 아래에 본인 이름 (소속 병기 권장)</td></tr>
-<tr><td>돌잔치·회갑 등</td><td>축 수연(祝 壽宴, 회갑·칠순) · 축 돌</td><td>왼쪽 아래에 본인 이름</td></tr>
-</tbody></table></div>
-<p class="note">한자 대신 한글로 써도 무방합니다. 이름은 봉투 뒷면 왼쪽 아래에 세로로 쓰는 것이 일반적이며, 동명이인이 있을 수 있어 소속(회사·모임명)을 함께 적으면 받는 쪽이 정리하기 쉽습니다. 지폐는 새 지폐가 아니어도 되지만, 접힌 지폐는 펴서 넣는 편이 예의로 여겨집니다. 홀수·짝수 금액 관행(부의금은 홀수 단위 등)은 지역·집안마다 달라 단정할 수 없습니다.</p>
-</div>
+<section id="phrases"><h2>송금 인사말 복사형</h2><p class="small">버튼을 누르면 문구가 복사됩니다. 이름 부분만 바꿔 쓰세요. 송금할 때는 입금자명에 본인 이름을 정확히 남기세요.</p>
+<div class="phrase"><span class="tag">결혼 · 참석 못 할 때</span><p>결혼 진심으로 축하해! 직접 가서 축하하지 못해 아쉽지만, 마음만은 가득 담아 보낸다. 두 사람 앞날에 좋은 일만 가득하길 바랄게.</p><button type="button" class="ghost copy-phrase" data-text="결혼 진심으로 축하해! 직접 가서 축하하지 못해 아쉽지만, 마음만은 가득 담아 보낸다. 두 사람 앞날에 좋은 일만 가득하길 바랄게.">복사하기</button></div><div class="phrase"><span class="tag">결혼 · 직장 동료/선배</span><p>결혼을 진심으로 축하드립니다. 참석해 축하드리지 못해 죄송한 마음에 작은 정성을 보냅니다. 행복한 가정 이루시길 바랍니다.</p><button type="button" class="ghost copy-phrase" data-text="결혼을 진심으로 축하드립니다. 참석해 축하드리지 못해 죄송한 마음에 작은 정성을 보냅니다. 행복한 가정 이루시길 바랍니다.">복사하기</button></div><div class="phrase"><span class="tag">결혼 · 송금 메모 짧은 버전</span><p>축하합니다. 행복하세요! - ○○○</p><button type="button" class="ghost copy-phrase" data-text="축하합니다. 행복하세요! - ○○○">복사하기</button></div><div class="phrase"><span class="tag">부의 · 참석 못 할 때</span><p>갑작스러운 소식에 마음이 무겁습니다. 직접 찾아뵙고 위로하지 못해 죄송합니다. 고인의 명복을 빌며, 유가족분들께 깊은 위로를 전합니다.</p><button type="button" class="ghost copy-phrase" data-text="갑작스러운 소식에 마음이 무겁습니다. 직접 찾아뵙고 위로하지 못해 죄송합니다. 고인의 명복을 빌며, 유가족분들께 깊은 위로를 전합니다.">복사하기</button></div><div class="phrase"><span class="tag">부의 · 직장 동료/상사</span><p>삼가 고인의 명복을 빕니다. 직접 조문하지 못해 죄송한 마음에 조의금을 보냅니다. 부디 마음 잘 추스르시길 바랍니다.</p><button type="button" class="ghost copy-phrase" data-text="삼가 고인의 명복을 빕니다. 직접 조문하지 못해 죄송한 마음에 조의금을 보냅니다. 부디 마음 잘 추스르시길 바랍니다.">복사하기</button></div><div class="phrase"><span class="tag">부의 · 송금 메모 짧은 버전</span><p>삼가 조의를 표합니다. - ○○○</p><button type="button" class="ghost copy-phrase" data-text="삼가 조의를 표합니다. - ○○○">복사하기</button></div>
+</section>
 
-<div class="card">
-<h2>송금 인사말 복사형</h2>
-<p class="note" id="copyMsg" aria-live="polite">버튼을 누르면 문구가 복사됩니다. 이름 부분만 바꿔 쓰세요.</p>
+<section id="todo"><h2>봉투 준비 전 딱 3개 할일</h2><div class="steps">
+<div class="step"><span class="n">1</span><h3>관계·참석으로 범위 정하기</h3><p>위 도구로 관례 범위를 좁히고, 받은 금액 기록이 있으면 기준선으로 삼으세요.</p></div>
+<div class="step"><span class="n">2</span><h3>전달 방식 확인</h3><p>청첩장·부고 안내에서 계좌 송금 가능 여부와 화환 사양 여부를 확인하세요.</p></div>
+<div class="step"><span class="n">3</span><h3>이름·소속·메시지</h3><p>봉투 뒷면 이름·소속, 또는 송금 입금자명과 짧은 인사말을 빠뜨리지 마세요.</p></div>
+</div></section>
 
-<div class="phrase"><span class="tag">결혼 · 참석 못 할 때</span>
-<p>결혼 진심으로 축하해! 직접 가서 축하하지 못해 아쉽지만, 마음만은 가득 담아 보낸다. 두 사람 앞날에 좋은 일만 가득하길 바랄게.</p>
-<button type="button" class="ghost copyBtn">복사하기</button></div>
+<section id="checklist"><h2>경조사 준비 체크리스트</h2><div data-checklist><div class="progress" aria-hidden="true"><i></i></div><p class="small" data-progress-text></p><ul class="check">
+<li><label><input type="checkbox"><span>관계와 참석 여부로 관례 범위를 정했다</span></label></li>
+<li><label><input type="checkbox"><span>예전에 받은 금액 기록을 확인했다</span></label></li>
+<li><label><input type="checkbox"><span>부부·가족 동반이면 인원수를 감안했다</span></label></li>
+<li><label><input type="checkbox"><span>청첩장·부고 안내에서 송금 계좌와 화환 안내를 확인했다</span></label></li>
+<li><label><input type="checkbox"><span>봉투 앞면 문구와 뒷면 이름·소속을 적었다</span></label></li>
+<li><label><input type="checkbox"><span>송금이면 입금자명과 인사말을 준비했다</span></label></li>
+<li><label><input type="checkbox"><span>이번 달 경조사 예산 안에서 정했다</span></label></li>
+<li><label><input type="checkbox"><span>보낸 금액을 기록해 다음 경조사 기준선으로 남겼다</span></label></li>
+</ul></div></section>
 
-<div class="phrase"><span class="tag">결혼 · 직장 동료/선배</span>
-<p>결혼을 진심으로 축하드립니다. 참석해 축하드리지 못해 죄송한 마음에 작은 정성을 보냅니다. 행복한 가정 이루시길 바랍니다.</p>
-<button type="button" class="ghost copyBtn">복사하기</button></div>
-
-<div class="phrase"><span class="tag">결혼 · 송금 메모 짧은 버전</span>
-<p>축하합니다. 행복하세요! - ○○○</p>
-<button type="button" class="ghost copyBtn">복사하기</button></div>
-
-<div class="phrase"><span class="tag">부의 · 참석 못 할 때</span>
-<p>갑작스러운 소식에 마음이 무겁습니다. 직접 찾아뵙고 위로하지 못해 죄송합니다. 고인의 명복을 빌며, 유가족분들께 깊은 위로를 전합니다.</p>
-<button type="button" class="ghost copyBtn">복사하기</button></div>
-
-<div class="phrase"><span class="tag">부의 · 직장 동료/상사</span>
-<p>삼가 고인의 명복을 빕니다. 직접 조문하지 못해 죄송한 마음에 조의금을 보냅니다. 부디 마음 잘 추스르시길 바랍니다.</p>
-<button type="button" class="ghost copyBtn">복사하기</button></div>
-
-<div class="phrase"><span class="tag">부의 · 송금 메모 짧은 버전</span>
-<p>삼가 조의를 표합니다. - ○○○</p>
-<button type="button" class="ghost copyBtn">복사하기</button></div>
-</div>
-
-<div class="card">
-<h2>자주 묻는 질문</h2>
-<details><summary>공식 기준 금액이 있나요?</summary><p>없습니다. 법이나 공공기관이 정한 축의금·부의금 금액은 없습니다. 이 페이지의 금액은 설문·이체 통계에서 많이 선택된 값을 바탕으로 한 참고 범위이며, 관계와 예산에 따라 달라지는 것이 자연스럽습니다.</p></details>
-<details><summary>식사를 안 하고 얼굴만 비치면 얼마가 적당한가요?</summary><p>조사에서 참석·불참을 가른 기준이 대개 식사 여부와 맞물려 있어, 식사 없이 인사만 한다면 불참(봉투만) 쪽 참고 범위인 5만 원 안팎을 보는 경우가 많습니다. 다만 이는 관행 설명일 뿐 정해진 규칙은 아닙니다.</p></details>
-<details><summary>부부가 함께 참석하면 두 배로 내야 하나요?</summary><p>정해진 규칙은 없습니다. 두 사람 몫의 식대를 감안해 1인 참석보다 올려 잡는 경우가 많고, 기혼 응답자가 미혼보다 적정 금액을 높게 답한 조사도 있습니다. 가족 단위 참석이면 인원수를 감안해 정하면 됩니다.</p></details>
-<details><summary>송금으로 보내도 예의에 어긋나지 않나요?</summary><p>최근에는 계좌이체·송금 봉투가 흔해졌습니다. NH농협은행 이체 분석만 2023~2025년 533만 건에 이를 정도입니다. 송금할 때는 입금자명에 본인 이름을 정확히 남기고, 짧은 축하·위로 메시지를 함께 보내는 것이 좋습니다.</p></details>
-<details><summary>부의금도 축의금과 같은 금액이면 되나요?</summary><p>2026년 5월 조사(2차 인용, 원문 미확인)에서는 조의금도 10만 원이 가장 많았고 평균은 95,300원으로 축의금과 비슷한 수준이었습니다. 다만 장례는 관계의 깊이에 따라 편차가 커서, 가까운 사이일수록 올려 잡는 경우가 많습니다.</p></details>
-</div>
-
-<div class="links">
-<a href="/moving-checklist"><b>이사 체크리스트 D-30~D+14</b><span>전입신고 14일·확정일자까지 순서대로</span></a>
-<a href="/newyear-greeting"><b>2027 새해 인사말 모음</b><span>상사·거래처·가족·친구 상황별 문구</span></a>
-<a href="/salary"><b>연봉 실수령액 계산기</b><span>경조사비 예산 짜기 전에 월급 확인</span></a>
-<a href="/text-counter"><b>글자수세기</b><span>인사말 길이 다듬을 때</span></a>
-</div>
-
-<footer>금액은 2026-12-17 기준 언론 보도로 확인한 조사 수치이며 보고서 원문은 미확인입니다. 공식 기준이 아니므로 참고 범위로만 활용하세요. <a href="/about">소개</a> · <a href="/privacy">개인정보처리방침</a></footer>
-</div>
+<section id="faq"><h2>자주 묻는 질문</h2><details><summary>결혼식 축의금 얼마가 적당한가요?</summary><p>공식 기준은 없습니다. 관례 범위로는 참석·식사 시 10만 원 안팎, 불참 시 5만 원 안팎이 중심이고, 가까운 사이일수록 10만~30만 원까지 넓어집니다. 이 페이지의 금액은 통계가 아니라 관계·상황별 결정 기준입니다.</p></details><details><summary>조의금(부의금)은 얼마가 적당한가요?</summary><p>공식 기준은 없습니다. 관례 범위로는 참석 시 10만 원 안팎, 불참 시 5만 원 안팎이 중심이며, 가까운 사이·가족 단위 조문이면 올려 잡는 경우가 많습니다. 지역·집안 관행은 미확인이라 단정하지 않습니다.</p></details><details><summary>식사를 안 하고 얼굴만 비치면 얼마인가요?</summary><p>정해진 규칙은 없습니다. 식사 없이 인사만 한다면 불참 쪽 관례 범위인 5만 원 안팎을 보는 경우가 많고, 가까운 사이면 참석 기준으로 올려 잡기도 합니다.</p></details><details><summary>부부가 함께 참석하면 두 배로 내야 하나요?</summary><p>정해진 규칙은 없습니다. 두 사람 몫의 식대를 감안해 1인 참석보다 올려 잡는 경우가 많습니다. 가족 단위 참석이면 인원수를 감안해 정하면 됩니다.</p></details><details><summary>송금으로 축의금을 보내도 되나요?</summary><p>최근에는 계좌이체·송금 봉투가 흔합니다. 입금자명에 본인 이름을 정확히 남기고 짧은 축하·위로 메시지를 함께 보내는 것이 좋습니다. 상대가 송금을 받는지는 청첩장·부고 안내를 확인하세요.</p></details><details><summary>예전에 받은 금액이 있으면 얼마를 돌려줘야 하나요?</summary><p>받은 만큼 돌려주는 관행이 널리 알려져 있어, 기록이 있으면 그 금액을 기준선으로 삼는 것이 무난합니다. 물가·관계 변화를 감안해 조금 올려 잡는 경우도 있습니다.</p></details><details><summary>봉투 앞면에는 뭐라고 쓰나요?</summary><p>결혼식은 축 결혼(祝 結婚)·축 화혼(祝 華婚), 장례식은 부의(賻儀)·근조(謹弔)·조의(弔意)를 씁니다. 한글로 써도 무방하고, 뒷면 왼쪽 아래에 본인 이름과 소속을 적으면 받는 쪽이 정리하기 쉽습니다.</p></details><details><summary>금액을 홀수·짝수로 맞춰야 하나요?</summary><p>홀수·짝수 관행은 지역·집안마다 달라 단정할 수 없습니다(미확인). 5만 원·10만 원처럼 관례 범위 안의 깔끔한 금액을 고르는 것이 일반적입니다.</p></details></section>
+<section id="sources"><h2>출처와 확인 범위</h2><div class="srcbox"><ul>
+<li><span class="ok">공식 기준 없음</span> 법이나 공공기관이 정한 축의금·조의금 금액은 없습니다. 이 페이지의 금액은 널리 통용되는 관례 범위를 관계·상황별로 나눈 편집 결정 기준입니다.</li>
+<li><span class="un">미확인</span> 관계별 세부 금액을 직접 조사한 공개 자료와 지역·집안별 홀수/짝수 관행은 원문을 확인하지 못해 통계로 제시하지 않았습니다. 출처 없는 평균·비율은 싣지 않습니다.</li>
+<li>봉투 문구(축 결혼·부의·근조 등)는 관례 표기를 정리한 것입니다. 받는 쪽의 화환 사양, 송금 계좌 안내는 청첩장·부고 원문을 확인하세요.</li>
+<li><span class="ok">구조 참고</span> 간편금융 앱의 답 먼저·프리셋, 포털의 검색칩·공유 구조를 변형했습니다. 문장은 새로 썼습니다.</li>
+</ul></div></section>
+<section id="related"><h2>함께 보면 좋은 도구·가이드</h2><p class="small" id="recent"></p><div class="linkgrid">
+<a href="https://uk-margin-calc.pages.dev/pyeong-converter"><b>평수 계산기</b>평↔제곱미터 양방향 변환, 전용·공급면적 차이</a>
+<a href="https://uk-margin-calc.pages.dev/congrats-money"><b>축의금 얼마</b>관계·참석별 축의금·조의금 결정 도구와 봉투 문구</a>
+<a href="https://uk-margin-calc.pages.dev/"><b>마진 계산기</b>스마트스토어·쿠팡 판매 마진과 수수료 계산</a>
+<a href="https://uk-margin-calc.pages.dev/vat"><b>부가세·간이과세 비교</b>일반과세와 간이과세 세액 비교 계산</a>
+<a href="https://uk-margin-calc.pages.dev/salary"><b>연봉 실수령액 계산기</b>4대보험·세금 공제 후 월 실수령액</a>
+<a href="https://uk-margin-calc.pages.dev/moving-checklist"><b>이사 체크리스트</b>전입신고·확정일자까지 순서대로 점검</a>
+<a href="https://uk-margin-calc.pages.dev/text-counter"><b>글자수세기</b>인사말·자기소개서 글자 수 확인</a>
+<a href="https://uk-margin-calc.pages.dev/newyear-greeting"><b>새해 인사말 모음</b>상사·거래처·가족·친구 상황별 문구</a>
+</div></section>
+</div></main>
+<footer><div class="wrap"><div class="cols"><div><b>욱컴퍼니 도구</b><br><a href="https://uk-margin-calc.pages.dev/">마진 계산기</a><br><a href="https://uk-margin-calc.pages.dev/vat">부가세 계산기</a><br><a href="https://uk-margin-calc.pages.dev/salary">연봉 실수령액</a></div>
+<div><b>생활 계산·가이드</b><br><a href="https://uk-margin-calc.pages.dev/pyeong-converter">평수 계산기</a><br><a href="https://uk-margin-calc.pages.dev/congrats-money">축의금 얼마</a><br><a href="https://uk-margin-calc.pages.dev/moving-checklist">이사 체크리스트</a></div>
+<div><b>안내</b><br><a href="https://uk-margin-calc.pages.dev/about">소개</a><br><a href="https://uk-margin-calc.pages.dev/privacy">개인정보처리방침</a></div></div>
+<p class="small" style="color:#cbd8cf">© 욱컴퍼니. 정보 제공용이며 공식 기준을 대신하지 않습니다. 출처가 확인되지 않은 항목은 미확인으로 표시했습니다. 최종 확인일 2026-12-17.</p></div></footer>
+<nav class="dock" aria-label="빠른 도구"><button type="button" id="dock-tts">음성 핵심</button><button type="button" id="dock-check">체크 복사</button><button type="button" id="dock-tool">도구로 이동</button><button type="button" id="dock-fav">즐겨찾기</button><button type="button" id="dock-share">공유</button><button type="button" id="dock-print">인쇄·PDF</button></nav>
 <script>
-(function(){
-var data={
-wedding:{
-coworker:{yes:['5만~10만 원','인크루트 2025 조사에서 동료 결혼식 참석·식사 시 10만 원 61.8%, 5만 원 32.8%였습니다.'],
-no:['5만 원 안팎','신한은행 2024 조사에서 불참 시 5만 원이 52.8%로 가장 많았습니다.']},
-closeCoworker:{yes:['10만~20만 원','인크루트 2025 조사에서 사적으로 친한 동료는 10만 원 59.7%, 20만 원 14.3%였습니다.'],
-no:['5만~10만 원','불참 최빈값 5만 원(신한은행 2024)에 친분을 감안한 참고 범위입니다.']},
-friend:{yes:['10만 원 안팎','신한은행 2024 조사에서 지인 결혼식 참석 시 10만 원이 67.4%로 가장 많았습니다.'],
-no:['5만 원 안팎','신한은행 2024 조사에서 불참 시 5만 원이 52.8%, 평균 8만 원이었습니다.']},
-closeFriend:{yes:['10만~30만 원','가까운 사이일수록 편차가 큽니다. 받은 금액과 본인 예산을 함께 보세요.'],
-no:['10만 원 안팎','불참이어도 가까운 사이는 참석 최빈값 수준으로 보는 경우가 많습니다(참고 예시).']},
-relative:{yes:['10만~30만 원','친척은 집안 관행 차이가 커서 부모님께 여쭙는 것이 가장 정확합니다.'],
-no:['10만 원 안팎','집안 관행에 따라 달라지는 참고 예시입니다.']},
-boss:{yes:['10만~20만 원','상사·거래처는 참석 최빈값 10만 원에 예의를 더한 참고 범위입니다.'],
-no:['5만~10만 원','불참 최빈값 5만 원(신한은행 2024)을 바탕으로 한 참고 범위입니다.']}
-},
-funeral:{
-coworker:{yes:['5만~10만 원','2026.5 조사(2차 인용)에서 조의금은 10만 원이 가장 많았습니다.'],
-no:['5만 원 안팎','불참 시 축의금과 비슷한 수준으로 보는 참고 예시입니다.']},
-closeCoworker:{yes:['10만 원 안팎','조의금 최빈값 10만 원(2026.5 조사, 2차 인용)을 기준으로 한 참고 범위입니다.'],
-no:['5만~10만 원','친분을 감안한 참고 예시입니다.']},
-friend:{yes:['10만 원 안팎','조의금 평균 95,300원, 10만 원 61.8%(2026.5 조사, 2차 인용·원문 미확인).'],
-no:['5만 원 안팎','불참 시 참고 예시입니다.']},
-closeFriend:{yes:['10만~20만 원','가까운 사이는 편차가 큽니다. 본인 예산과 관계를 함께 보세요.'],
-no:['10만 원 안팎','가까운 사이 불참 시 참고 예시입니다.']},
-relative:{yes:['10만~30만 원','친척은 집안 관행 차이가 큽니다.'],
-no:['10만 원 안팎','집안 관행에 따라 달라지는 참고 예시입니다.']},
-boss:{yes:['10만 원 안팎','조의금 최빈값 10만 원을 기준으로 한 참고 범위입니다.'],
-no:['5만~10만 원','불참 시 참고 예시입니다.']}
-}};
-var kind=document.getElementById('kind'),rel=document.getElementById('rel'),attend=document.getElementById('attend');
-function render(){
-var r=data[kind.value][rel.value][attend.value];
-document.getElementById('rangeOut').textContent=r[0];
-document.getElementById('rangeNote').textContent=r[1];
-}
-[kind,rel,attend].forEach(function(el){el.addEventListener('change',render);});
-render();
-var msg=document.getElementById('copyMsg');
-document.querySelectorAll('.copyBtn').forEach(function(btn){
-btn.addEventListener('click',function(){
-var text=btn.parentElement.querySelector('p').textContent.trim();
-function done(){msg.textContent='복사했습니다. 이름 부분만 바꿔 쓰세요.';}
-function fail(){msg.textContent='복사에 실패했습니다. 직접 선택해 복사해 주세요.';}
-if(navigator.clipboard&&navigator.clipboard.writeText){
-navigator.clipboard.writeText(text).then(done).catch(function(){fallback();});
-}else{fallback();}
-function fallback(){
-var tmp=document.createElement('textarea');tmp.value=text;tmp.style.position='fixed';tmp.style.opacity='0';
-document.body.appendChild(tmp);tmp.select();
-try{document.execCommand('copy')?done():fail();}catch(e){fail();}
-document.body.removeChild(tmp);}
-});
-});
-})();
-</script>
-</body>
-</html>
+function copyText(t,msg){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){alert(msg)},function(){prompt('복사하세요',t)})}else{prompt('복사하세요',t)}}
+document.querySelectorAll('[data-checklist]').forEach(function(box){var items=box.querySelectorAll('input[type=checkbox]'),bar=box.querySelector('.progress i'),txt=box.querySelector('[data-progress-text]');function upd(){var n=0;items.forEach(function(i){if(i.checked)n++});var p=items.length?Math.round(n/items.length*100):0;if(bar)bar.style.width=p+'%';if(txt)txt.textContent=n+' / '+items.length+' 완료 ('+p+'%)'+(p===100?' — 준비 끝!':'')}items.forEach(function(i){i.addEventListener('change',upd)});upd()});
+var bar=document.getElementById('readbar');addEventListener('scroll',function(){var h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100)+'%'},{passive:true});
+var speaking=false,tts=document.getElementById('dock-tts');tts.addEventListener('click',function(){if(!('speechSynthesis' in window)){alert('이 브라우저는 음성 읽기를 지원하지 않습니다.');return}if(speaking){speechSynthesis.cancel();speaking=false;tts.textContent='음성 핵심';return}var u=new SpeechSynthesisUtterance(document.body.dataset.summary||document.title);u.lang='ko-KR';u.onend=function(){speaking=false;tts.textContent='음성 핵심'};speechSynthesis.speak(u);speaking=true;tts.textContent='음성 멈춤'});
+document.getElementById('dock-check').addEventListener('click',function(){var el=document.getElementById('checklist');copyText(el?el.innerText.replace(/\n{2,}/g,'\n'):'','체크리스트가 복사됐습니다.')});
+document.getElementById('dock-tool').addEventListener('click',function(){document.getElementById('tool').scrollIntoView({behavior:'smooth'})});
+document.getElementById('dock-print').addEventListener('click',function(){window.print()});
+document.getElementById('dock-share').addEventListener('click',function(){var d={title:document.title,url:location.href};if(navigator.share){navigator.share(d).catch(function(){})}else{copyText(location.href,'링크가 복사됐습니다.')}});
+document.getElementById('dock-fav').addEventListener('click',function(){try{var k='uk-fav';var a=JSON.parse(localStorage.getItem(k)||'[]');if(a.indexOf(location.pathname)<0)a.push(location.pathname);localStorage.setItem(k,JSON.stringify(a));alert('즐겨찾기에 저장했습니다. 저장된 페이지 '+a.length+'개')}catch(e){alert('이 브라우저에서는 저장이 막혀 있습니다.')}});
+try{var rk='uk-recent',r=JSON.parse(localStorage.getItem(rk)||'[]').filter(function(x){return x!==location.pathname});r.unshift(location.pathname);localStorage.setItem(rk,JSON.stringify(r.slice(0,5)));var rel=document.getElementById('recent');if(rel&&r.length>1)rel.textContent='최근 본 가이드: '+r.slice(1).join(', ')}catch(e){}
+
+var DATA={
+wedding:{coworker:{yes:['5만~10만 원','일로 아는 동료는 참석·식사 시 이 범위가 관례 중심입니다. 평소 왕래가 있으면 상단으로 보세요.'],no:['5만 원 안팎','불참이면 5만 원 안팎이 관례 중심입니다. 축하 메시지를 함께 보내세요.']},
+closeCoworker:{yes:['10만~20만 원','사적으로도 친한 동료는 10만 원을 중심에 두고 친분에 따라 올려 잡습니다.'],no:['5만~10만 원','불참이어도 친분을 감안해 범위 안에서 정하세요.']},
+friend:{yes:['10만 원 안팎','친구·지인 참석은 10만 원 안팎이 관례 중심입니다.'],no:['5만 원 안팎','불참·송금만이면 5만 원 안팎이 관례 중심입니다.']},
+closeFriend:{yes:['10만~30만 원','가까운 친구·절친은 편차가 큽니다. 받은 금액과 본인 예산을 함께 보세요.'],no:['10만 원 안팎','불참이어도 가까운 사이는 10만 원 안팎을 보는 경우가 많습니다.']},
+relative:{yes:['10만~30만 원','친척은 촌수와 집안 관행에 따라 편차가 큽니다. 가족과 상의해 정하세요.'],no:['10만 원 안팎','불참 시에도 친척은 10만 원 안팎부터 보는 경우가 많습니다.']},
+boss:{yes:['10만~20만 원','상사·선배·거래처는 모임 관행을 먼저 확인하고 범위 안에서 정하세요.'],no:['5만~10만 원','불참이면 범위 안에서 정하고 축하 메시지를 남기세요.']}},
+funeral:{coworker:{yes:['5만~10만 원','일로 아는 동료 조문은 이 범위가 관례 중심입니다.'],no:['5만 원 안팎','조문하지 못하면 5만 원 안팎과 위로 메시지를 함께 보내세요.']},
+closeCoworker:{yes:['10만 원 안팎','사적으로 친한 동료는 10만 원 안팎이 관례 중심입니다.'],no:['5만~10만 원','불참이면 친분을 감안해 범위 안에서 정하세요.']},
+friend:{yes:['10만 원 안팎','친구·지인 조문은 10만 원 안팎이 관례 중심입니다.'],no:['5만 원 안팎','불참·송금만이면 5만 원 안팎이 관례 중심입니다.']},
+closeFriend:{yes:['10만~20만 원','가까운 친구는 관계 깊이에 따라 올려 잡는 경우가 많습니다.'],no:['10만 원 안팎','불참이어도 가까운 사이는 10만 원 안팎을 봅니다.']},
+relative:{yes:['10만~30만 원','친척은 촌수와 집안 관행에 따라 편차가 큽니다.'],no:['10만 원 안팎','불참 시에도 친척은 10만 원 안팎부터 보는 경우가 많습니다.']},
+boss:{yes:['10만 원 안팎','상사·선배·거래처는 모임 관행을 확인하고 정하세요.'],no:['5만~10만 원','불참이면 범위 안에서 정하고 위로 메시지를 남기세요.']}}};
+var PLUS={none:'',couple:' 부부·가족 동반이면 1인 참석보다 올려 잡는 경우가 많습니다(두 배가 규칙은 아닙니다).',received:' 예전에 받은 금액이 있으면 그 금액을 기준선으로 삼으세요.',host:' 주례·사회·축가 등 역할을 맡으면 범위 상단을 검토하세요.',tight:' 경조사비가 빠듯한 달이면 범위 하단도 무방합니다. 메시지로 마음을 보태세요.'};
+function decide(){var k=document.getElementById('c-kind').value,r=document.getElementById('c-rel').value,a=document.getElementById('c-attend').value,plus=document.getElementById('c-plus').value;
+var d=DATA[k][r][a];document.getElementById('c-out').textContent=d[0];
+document.getElementById('c-note').textContent=d[1]+PLUS[plus];
+document.getElementById('c-envelope').textContent=k==='wedding'?'봉투 앞면: 축 결혼(祝 結婚) · 뒷면 왼쪽 아래에 이름과 소속':'봉투 앞면: 부의(賻儀) 또는 근조(謹弔) · 뒷면 왼쪽 아래에 이름과 소속';
+return d[0]}
+['c-kind','c-rel','c-attend','c-plus'].forEach(function(id){document.getElementById(id).addEventListener('change',decide)});
+document.querySelectorAll('[data-preset]').forEach(function(b){b.addEventListener('click',function(){var v=b.dataset.preset.split(',');document.getElementById('c-kind').value=v[0];document.getElementById('c-rel').value=v[1];document.getElementById('c-attend').value=v[2];decide()})});
+document.getElementById('copy-decision').addEventListener('click',function(){var t='축의금 결정: '+document.getElementById('c-out').textContent+' — '+document.getElementById('c-note').textContent+' '+document.getElementById('c-envelope').textContent+' (관례 참고 범위, 욱컴퍼니)';copyText(t,'결정 결과가 복사됐습니다.');
+try{var k='uk-congrats-recent',a=JSON.parse(localStorage.getItem(k)||'[]');a.unshift(document.getElementById('c-out').textContent);localStorage.setItem(k,JSON.stringify(a.slice(0,5)));document.getElementById('recent-decision').textContent='최근 결정: '+a.slice(0,5).join(' · ')}catch(e){}});
+document.querySelectorAll('.copy-phrase').forEach(function(b){b.addEventListener('click',function(){copyText(b.dataset.text,'인사말이 복사됐습니다. 이름 부분만 바꿔 쓰세요.')})});
+decide();
+try{var a=JSON.parse(localStorage.getItem('uk-congrats-recent')||'[]');if(a.length)document.getElementById('recent-decision').textContent='최근 결정: '+a.join(' · ')}catch(e){}
+</script></body></html>

@@ -1,458 +1,221 @@
-<!--
-====================================================================
-욱컴퍼니 새 유형 페이지 — 평수 변환 도구 (변환 도구·기준표 유형)
-작성: 2026-12-17 (뮤즈) / 배포 예정 경로: https://uk-margin-calc.pages.dev/pyeong-converter
-상태: 미배포 (제작만 완료, 배포는 피클/대표이사 승인 후)
-====================================================================
-[기준값]
-- 1평 = 400/121 ㎡ = 3.3057851239…㎡ (약 3.3058㎡)
-- 1㎡ = 121/400 평 = 0.3025평 (정확값)
-- 표시 반올림: 소수 둘째 자리, 반올림(half-up). 예) 전용 74㎡×0.3025=22.385평 → 22.39평
-- 전용 85㎡ 이하는 국민주택규모로 통용되는 기준이라 84㎡가 대표 국민평형으로 불림.
-- '흔히 부르는 평형'은 공급면적(전용+주거공용) 기준 통칭으로 단지·설계마다
-  달라지므로 표에 범위+주의 문구로만 표기, 단정하지 않음.
-[검산 케이스 — python + node JS 로직 대조, 2026-12-17]
-- 84㎡ → 25.41평 / 59㎡ → 17.85평 / 74㎡ → 22.39평 / 101㎡ → 30.55평
-- 1평 → 3.31㎡ / 24평 → 79.34㎡ / 34평 → 112.40㎡ / 100평 → 330.58㎡
-- 왕복: 25.41평 → 84.00㎡
-====================================================================
--->
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>평수 변환 — 평↔㎡ 양방향 변환과 59·74·84㎡ 국민평형 기준표</title>
-<meta name="description" content="평을 제곱미터(㎡)로, ㎡를 평으로 바로 변환합니다. 1평=3.3058㎡, 1㎡=0.3025평 기준. 전용면적 59㎡·74㎡·84㎡ 등 국민평형이 몇 평인지, 자주 찾는 평형 표와 전용·공급면적 차이까지 정리했습니다.">
-<link rel="canonical" href="https://uk-margin-calc.pages.dev/pyeong-converter">
-<meta property="og:title" content="평수 변환 — 평↔㎡ 양방향 변환·국민평형 기준표">
-<meta property="og:description" content="84㎡는 몇 평? 25.41평. 평↔㎡ 즉시 변환과 전용면적 59·74·84·101㎡ 기준표를 한 페이지에서 확인하세요.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://uk-margin-calc.pages.dev/pyeong-converter">
-<meta name="twitter:card" content="summary">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"84㎡는 몇 평인가요?","acceptedAnswer":{"@type":"Answer","text":"전용면적 84㎡는 84×0.3025=25.41평입니다. 다만 흔히 말하는 33~34평형은 공급면적 기준 통칭이라 전용면적 환산값과 다릅니다."}},
-{"@type":"Question","name":"1평은 몇 ㎡인가요?","acceptedAnswer":{"@type":"Answer","text":"1평은 약 3.3058㎡(정확히는 400/121㎡)이고, 반대로 1㎡는 0.3025평입니다."}},
-{"@type":"Question","name":"59㎡는 몇 평인가요?","acceptedAnswer":{"@type":"Answer","text":"전용면적 59㎡는 59×0.3025=17.85평입니다. 공급면적 기준으로는 흔히 24~25평형으로 불립니다."}}
-]}
-</script>
-<style>
-:root{
-  --green:#113c32; --green-2:#0b2c24; --gold:#d9a441; --gold-soft:#f3e3c2;
-  --ivory:#f7f5ef; --card:#ffffff; --ink:#1c2420; --muted:#5d6b64; --line:#e4e0d4;
-  --radius:16px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:var(--ivory);color:var(--ink);line-height:1.6}
-a{text-decoration:none;color:inherit}
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>평수 계산기 — 제곱미터 평 변환, 아파트 평수 84㎡는 몇 평 | 욱컴퍼니</title><meta name="description" content="평수 계산: 전용 84㎡=25.41평, 59㎡=17.85평. 제곱미터 평 변환을 양방향으로 즉시 계산하고 아파트 평수 기준표, 전용·공급면적 차이, 평당 가격까지 한 번에 확인하세요. 1평=3.305785㎡ 정확 환산."><meta name="keywords" content="평수 계산, 제곱미터 평 변환, 아파트 평수, 평수 계산기, 84㎡ 몇 평, 59㎡ 몇 평, 전용면적 공급면적, 평당 가격"><meta name="author" content="욱컴퍼니"><meta name="robots" content="index, follow">
+<link rel="canonical" href="https://uk-margin-calc.pages.dev/pyeong-converter"><meta property="og:type" content="article"><meta property="og:site_name" content="욱컴퍼니"><meta property="og:title" content="평수 계산기 — 제곱미터 평 변환, 아파트 평수 84㎡는 몇 평"><meta property="og:description" content="평수 계산: 전용 84㎡=25.41평, 59㎡=17.85평. 제곱미터 평 변환을 양방향으로 즉시 계산하고 아파트 평수 기준표, 전용·공급면적 차이, 평당 가격까지 한 번에 확인하세요. 1평=3.305785㎡ 정확 환산."><meta property="og:url" content="https://uk-margin-calc.pages.dev/pyeong-converter"><meta property="og:locale" content="ko_KR"><meta property="og:image" content="https://uk-margin-calc.pages.dev/og-default.png"><meta property="og:image:alt" content="평수 계산기 — 제곱미터 평 변환, 아파트 평수 84㎡는 몇 평"><meta property="article:modified_time" content="2026-12-17">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="평수 계산기 — 제곱미터 평 변환, 아파트 평수 84㎡는 몇 평"><meta name="twitter:description" content="평수 계산: 전용 84㎡=25.41평, 59㎡=17.85평. 제곱미터 평 변환을 양방향으로 즉시 계산하고 아파트 평수 기준표, 전용·공급면적 차이, 평당 가격까지 한 번에 확인하세요. 1평=3.305785㎡ 정확 환산."><meta name="twitter:image" content="https://uk-margin-calc.pages.dev/og-default.png"><meta name="twitter:image:alt" content="평수 계산기 — 제곱미터 평 변환, 아파트 평수 84㎡는 몇 평">
+<meta name="theme-color" content="#113c32">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M7M55C7SWH"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-M7M55C7SWH');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1646680746582409" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "평수 계산기 — 제곱미터 평 변환, 아파트 평수 84㎡는 몇 평", "description": "평수 계산: 전용 84㎡=25.41평, 59㎡=17.85평. 제곱미터 평 변환을 양방향으로 즉시 계산하고 아파트 평수 기준표, 전용·공급면적 차이, 평당 가격까지 한 번에 확인하세요. 1평=3.305785㎡ 정확 환산.", "author": {"@type": "Organization", "name": "욱컴퍼니"}, "publisher": {"@type": "Organization", "name": "욱컴퍼니"}, "dateModified": "2026-12-17", "inLanguage": "ko-KR", "mainEntityOfPage": "https://uk-margin-calc.pages.dev/pyeong-converter", "image": "https://uk-margin-calc.pages.dev/og-default.png"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "욱컴퍼니", "item": "https://uk-margin-calc.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "평수 계산기 — 제곱미터 평 변환, 아파트 평수 84㎡는 몇 평", "item": "https://uk-margin-calc.pages.dev/pyeong-converter"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "평수 계산기", "url": "https://uk-margin-calc.pages.dev/pyeong-converter", "applicationCategory": "UtilityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "inLanguage": "ko-KR"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "84㎡는 몇 평인가요?", "acceptedAnswer": {"@type": "Answer", "text": "전용면적 84㎡ × 0.3025 = 25.41평입니다. 흔히 말하는 33~34평형은 공급면적(전용+주거공용) 기준 통칭이라 전용면적 환산값 25.41평과 다릅니다."}}, {"@type": "Question", "name": "1평은 몇 제곱미터(㎡)인가요?", "acceptedAnswer": {"@type": "Answer", "text": "1평 = 400/121㎡ = 약 3.305785㎡입니다. 반대로 1㎡ = 0.3025평으로 정확히 떨어집니다. 암산할 때는 ㎡에 0.3을 곱하면 대략적인 평수가 나옵니다."}}, {"@type": "Question", "name": "59㎡와 74㎡는 몇 평인가요?", "acceptedAnswer": {"@type": "Answer", "text": "59㎡ × 0.3025 = 17.85평, 74㎡ × 0.3025 = 22.39평입니다. 공급면적 기준으로는 각각 흔히 24~25평형, 29~30평형으로 불리지만 단지마다 다릅니다."}}, {"@type": "Question", "name": "전용면적과 공급면적은 뭐가 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "전용면적은 거실·방·주방·화장실 등 내 집 내부 공간입니다. 공급면적은 전용면적에 계단·복도·엘리베이터 같은 주거공용면적을 더한 값으로, 평형 통칭은 보통 공급면적 기준입니다."}}, {"@type": "Question", "name": "34평은 몇 ㎡인가요?", "acceptedAnswer": {"@type": "Answer", "text": "34평 × 400/121 = 약 112.40㎡입니다. 다만 아파트에서 말하는 34평형은 공급면적 약 112㎡ 안팎이라는 뜻이라 전용면적은 그보다 작은 84㎡ 안팎인 경우가 많습니다."}}, {"@type": "Question", "name": "평은 공식 단위인가요?", "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. 넓이의 법정단위는 제곱미터(㎡)이고 평은 비법정단위입니다. 계약서·청약 공고·등기부는 ㎡로 표기되므로, 비교할 때는 전용면적 ㎡를 기준으로 맞추는 것이 정확합니다."}}, {"@type": "Question", "name": "국민평형·국민주택규모는 무슨 뜻인가요?", "acceptedAnswer": {"@type": "Answer", "text": "전용면적 85㎡ 이하를 국민주택규모로 통용하며 청약·세제 등 각종 기준선으로 쓰입니다. 그래서 전용 84㎡가 대표 국민평형으로 불립니다."}}, {"@type": "Question", "name": "발코니 확장 면적은 전용면적에 포함되나요?", "acceptedAnswer": {"@type": "Answer", "text": "포함되지 않습니다. 발코니는 서비스면적으로 분류돼 전용면적에 들어가지 않지만, 확장하면 실제 사용 공간은 넓어집니다. 같은 전용 84㎡라도 발코니 구조에 따라 체감이 달라집니다."}}]}</script>
+<style>:root{--deep:#113c32;--gold:#d9a441;--ivory:#f7f2e7;--paper:#fffdf7;--ink:#1d2b26;--muted:#5d6b64;--line:#ddd2b8;--soft:#eaf0e6;--r:18px;--sh:0 10px 28px rgba(17,60,50,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ivory);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;line-height:1.68;padding-bottom:84px}
+a{color:#14532d}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+#readbar{position:fixed;top:0;left:0;height:4px;background:var(--gold);width:0;z-index:99}
+.skip{position:absolute;left:-9999px;background:var(--gold);padding:10px 16px;z-index:60;font-weight:800}.skip:focus{left:12px;top:12px}
+.topbar{background:var(--deep);color:#fff;position:sticky;top:0;z-index:30}.topbar .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px;align-items:center}
+.logo{color:#fff;font-weight:900;font-size:20px;text-decoration:none}.logo span{color:var(--gold)}.topnav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}.topnav a{color:#eef3ea;text-decoration:none}
+.hero{background:linear-gradient(135deg,var(--deep) 55%,#1d5a49);color:#fff;padding:48px 0 40px}.hero.alt{background:radial-gradient(circle at 85% 15%,rgba(217,164,65,.45),transparent 34%),linear-gradient(120deg,var(--deep),#1d5a49)}
+.eyebrow{display:inline-block;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.13);padding:3px 12px;border-radius:999px;font-size:13px;font-weight:700}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.18;margin:12px 0;letter-spacing:-.02em}h1 em{font-style:normal;color:var(--gold)}
+.lead{max-width:800px;color:#edf3ec;font-size:17px}.cta{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.btn{display:inline-block;padding:11px 20px;border-radius:999px;font-weight:800;text-decoration:none;border:1px solid transparent;cursor:pointer;font-size:15px;background:var(--paper);color:var(--deep)}
+.btn-gold{background:var(--gold);color:#2a1d03}.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}.btn-acc{background:var(--deep);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:800px}.stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:var(--r);padding:14px}.stat b{display:block;font-size:24px;color:var(--gold)}.stat span{font-size:13px}
+.answer{background:var(--paper);border:2px solid var(--gold);border-radius:var(--r);padding:20px;margin:-22px auto 8px;position:relative;box-shadow:var(--sh)}
+.toc{position:sticky;top:52px;z-index:20;background:var(--ivory);padding:12px 0 4px}.toc .row{display:flex;gap:8px;flex-wrap:wrap}.toc a{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none}
+section{margin:36px 0;scroll-margin-top:125px}h2{font-size:clamp(21px,3.4vw,28px);margin:0 0 12px;padding-left:14px;border-left:6px solid var(--gold);letter-spacing:-.02em}h3{font-size:18px;margin:20px 0 8px}.sub{color:var(--muted)}
+.notice,.factcard{background:var(--soft);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:var(--r);padding:16px 18px;margin:18px 0}
+.cards,.linkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:14px;margin:16px 0}.card,.linkgrid a{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh);text-decoration:none;color:var(--ink)}.card h3{margin-top:0}.card[hidden]{display:none}
+.tag{display:inline-block;background:var(--soft);color:var(--deep);border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-size:12px;font-weight:800;margin:2px}
+.ok{color:#166534;font-weight:800}.un{color:#b45309;font-weight:800}.small{color:var(--muted);font-size:13.5px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px}.step{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--sh)}.step .n{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--deep);color:var(--gold);align-items:center;justify-content:center;font-weight:900}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);box-shadow:var(--sh);margin:14px 0}table{border-collapse:collapse;width:100%;min-width:620px}th{background:var(--deep);color:#fff;text-align:left;padding:11px 14px;font-size:14px}td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}tr:nth-child(even) td{background:#f3efe2}caption{text-align:left;font-weight:800;padding:12px 14px 4px}
+.chips,.recipe{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.chip,.recipe button{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;color:var(--ink)}.chip[aria-pressed="true"]{background:var(--deep);color:#fff}
+figure{margin:16px 0;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh)}figcaption{font-size:13.5px;color:var(--muted);margin-top:10px}svg{width:100%;height:auto;display:block}
+details{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;margin:10px 0}summary{cursor:pointer;font-weight:800}
+.check{list-style:none;padding:0}.check li{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:8px 0}.check label{display:flex;gap:10px;cursor:pointer}.check input{width:20px;height:20px;flex:none}
+.progress{height:12px;background:var(--soft);border:1px solid var(--line);border-radius:999px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:var(--deep);transition:width .3s}
+.calc,.scorecard,.srcbox{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--sh)}
+.calc .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}.calc label,.scorecard label{font-weight:700;font-size:14px;display:block;margin:8px 0}
+.calc select,.calc input,.scorecard select,.scorecard input{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font-size:15px;margin-top:6px;background:#fff;color:var(--ink)}
+.toolout{background:var(--soft);border-left:6px solid var(--deep);border-radius:12px;padding:14px 16px;margin-top:16px}
+.scoregrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.scoreout{font-size:18px;font-weight:900;color:var(--deep)}
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:60;display:flex;gap:6px;background:rgba(17,60,50,.95);padding:8px;border-radius:999px;box-shadow:0 12px 32px rgba(0,0,0,.28);max-width:97vw;flex-wrap:wrap;justify-content:center}
+.dock button{background:var(--paper);border:0;border-radius:999px;padding:9px 13px;font-weight:800;font-size:13px;cursor:pointer}
+footer{background:var(--deep);color:#dbe4ea;margin-top:44px;padding:30px 0}footer a{color:#fff}footer .cols{display:flex;gap:28px;flex-wrap:wrap}
+@media(max-width:640px){.toc{top:94px}section{scroll-margin-top:175px}.hero{padding:34px 0 38px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.topbar,.toc,.cta,footer,.dock,#readbar{display:none!important}body{background:#fff;padding:0}}
 
-/* Header */
-header{position:sticky;top:0;z-index:50;background:var(--green);color:#fff;box-shadow:0 2px 12px rgba(11,44,36,.25)}
-.header-in{max-width:880px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.3px}
-.logo-mark{width:38px;height:38px;border-radius:10px;background:var(--green-2);border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;color:#fff}
-.logo-mark b{color:var(--gold)}
-.logo small{display:block;font-size:11px;font-weight:600;color:var(--gold-soft);letter-spacing:.4px}
-.header-links{margin-left:auto;display:flex;gap:4px;font-size:13.5px;font-weight:600}
-.header-links a{padding:7px 10px;border-radius:999px;color:#e8f0ec}
-.header-links a:hover{background:rgba(255,255,255,.12)}
+.bigout{font-size:clamp(30px,6vw,46px);font-weight:900;color:var(--deep);line-height:1.15}
+.bigout small{font-size:16px;color:var(--muted);font-weight:700}
+.preset{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.preset button{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-weight:800;cursor:pointer;color:var(--deep)}
+.preset button:hover{background:var(--gold)}
+.phrase{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:12px 0;box-shadow:var(--sh)}
+.phrase p{margin:8px 0}.ghost{background:var(--deep);color:#fff;border:0;border-radius:999px;padding:8px 16px;font-weight:800;cursor:pointer}
+input[type=range]{width:100%} .warn{background:#fdf3e3;border:1px solid #e8cf9f;border-left:6px solid var(--gold);border-radius:var(--r);padding:14px 18px;margin:16px 0}
+td.amt,th.amt{font-weight:800;color:var(--deep);white-space:nowrap} .linkgrid a b{display:block;margin-bottom:4px}
+</style></head><body data-summary="평수 계산 핵심입니다. 1평은 약 3.305785제곱미터, 1제곱미터는 0.3025평입니다. 전용 84제곱미터는 25.41평, 59제곱미터는 17.85평입니다. 흔히 말하는 34평형은 공급면적 기준 통칭이라 전용면적 환산값과 다릅니다. 집을 비교할 때는 전용면적 제곱미터로 맞추세요."><div id="readbar" aria-hidden="true"></div><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="topbar"><div class="wrap"><a class="logo" href="https://uk-margin-calc.pages.dev/">욱<span>컴퍼니</span></a><nav class="topnav" aria-label="욱컴퍼니 도구"><a href="https://uk-margin-calc.pages.dev/pyeong-converter" aria-current="page">평수 계산기</a><a href="https://uk-margin-calc.pages.dev/congrats-money">축의금 얼마</a><a href="https://uk-margin-calc.pages.dev/">마진 계산기</a><a href="https://uk-margin-calc.pages.dev/vat">부가세</a><a href="https://uk-margin-calc.pages.dev/salary">연봉 실수령액</a><a href="https://uk-margin-calc.pages.dev/moving-checklist">이사 체크리스트</a></nav></div></header>
+<div class="hero"><div class="wrap"><span class="eyebrow">생활 계산 도구 · 최종 확인 2026-12-17</span>
+<h1>평수 계산, <em>84㎡는 몇 평?</em><br>제곱미터 평 변환 한 번에</h1>
+<p class="lead">답 먼저: 전용면적 <b>84㎡ = 25.41평</b>, 59㎡ = 17.85평, 74㎡ = 22.39평입니다. 1평 = 3.305785㎡(400/121㎡), 1㎡ = 0.3025평으로 정확히 환산합니다. 입력값은 서버로 전송되지 않습니다.</p>
+<div class="cta"><a class="btn btn-gold" href="#tool">바로 변환하기</a><a class="btn btn-ghost" href="#table">아파트 평수 기준표</a><a class="btn btn-ghost" href="#area">전용·공급 차이</a></div>
+<div class="stats"><div class="stat"><b>3.305785㎡</b><span>1평의 정확한 값 (400/121㎡)</span></div><div class="stat"><b>0.3025평</b><span>1㎡의 정확한 값</span></div><div class="stat"><b>25.41평</b><span>전용 84㎡ 환산값</span></div><div class="stat"><b>85㎡ 이하</b><span>국민주택규모 기준선</span></div></div>
+</div></div>
+<main id="main"><div class="wrap">
+<div class="answer"><b>첫 화면 결론</b> — 아파트 평수가 헷갈리는 이유는 숫자가 두 종류이기 때문입니다. 청약·매물의 <b>전용면적 ㎡</b>를 평으로 바꾸면 84㎡=25.41평이지만, 부동산에서 말하는 <b>34평형</b>은 공급면적(약 112㎡) 기준 통칭입니다. 아래 도구에서 양방향으로 바꾸고, 비교할 때는 전용면적 ㎡로 기준을 맞추세요.</div>
+<nav class="toc" aria-label="목차"><div class="row"><a href="#tool">변환 도구</a><a href="#table">기준표</a><a href="#area">전용·공급·계약</a><a href="#price">평당 가격</a><a href="#cases">사례</a><a href="#todo">딱 3개 할일</a><a href="#checklist">체크리스트</a><a href="#faq">FAQ</a><a href="#sources">출처</a></div></nav>
 
-/* Category nav */
-.catnav{background:var(--green-2)}
-.catnav-in{max-width:880px;margin:0 auto;padding:8px 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
-.catnav-in::-webkit-scrollbar{display:none}
-.catnav a{flex:0 0 auto;padding:8px 14px;border-radius:999px;font-size:13.5px;font-weight:700;color:#cfe0d8;border:1px solid rgba(255,255,255,.18)}
-.catnav a:hover,.catnav a.on{background:var(--gold);border-color:var(--gold);color:var(--green-2)}
-
-/* Hero */
-.hero{background:linear-gradient(160deg,var(--green) 0%,var(--green-2) 100%);color:#fff}
-.hero-in{max-width:880px;margin:0 auto;padding:34px 16px 30px}
-.hero .badge{display:inline-block;background:rgba(217,164,65,.18);color:var(--gold-soft);border:1px solid rgba(217,164,65,.45);font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:999px;margin-bottom:14px}
-.hero h1{font-size:clamp(26px,5.4vw,38px);line-height:1.25;letter-spacing:-.6px;font-weight:900}
-.hero h1 .gold{color:var(--gold)}
-.hero p{margin-top:12px;color:#d7e4dd;font-size:15.5px;max-width:640px}
-.hero p b{color:#fff}
-
-main{max-width:880px;margin:0 auto;padding:22px 16px 56px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px;margin-bottom:16px}
-.card h2{font-size:19px;font-weight:900;letter-spacing:-.4px;color:var(--green-2);margin-bottom:6px}
-.card .desc{font-size:14px;color:var(--muted);margin-bottom:16px}
-.note{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.65}
-.note b{color:var(--ink)}
-
-/* Converter */
-.conv{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end}
-@media(max-width:560px){.conv{grid-template-columns:1fr;gap:6px}.swap{transform:rotate(90deg);justify-self:center}}
-.field label{display:block;font-size:13px;font-weight:800;color:var(--green);margin-bottom:6px}
-.inputbox{display:flex;align-items:center;border:2px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
-.inputbox:focus-within{border-color:var(--gold)}
-.inputbox input{flex:1;min-width:0;border:0;outline:0;padding:15px 14px;font-size:22px;font-weight:800;color:var(--ink);background:transparent}
-.inputbox .unit{padding:0 14px;font-size:15px;font-weight:800;color:var(--muted)}
-.swap{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold);background:var(--gold-soft);color:var(--green-2);font-size:19px;font-weight:900;cursor:pointer;margin-bottom:6px}
-.result{margin-top:16px;background:var(--green);color:#fff;border-radius:14px;padding:18px;text-align:center}
-.result .cap{font-size:13px;color:var(--gold-soft);font-weight:700}
-.result .big{font-size:clamp(22px,5vw,30px);font-weight:900;letter-spacing:-.4px;margin:4px 0}
-.result .big .gold{color:var(--gold)}
-.result .sub{font-size:13.5px;color:#cfe0d8}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.chips span{font-size:13px;font-weight:700;color:var(--muted);align-self:center}
-.chip{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--ivory);font-size:13.5px;font-weight:700;cursor:pointer;color:var(--ink)}
-.chip:hover,.chip.on{border-color:var(--gold);background:var(--gold-soft)}
-.formula{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-@media(max-width:560px){.formula{grid-template-columns:1fr}}
-.formula div{background:var(--ivory);border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:14.5px}
-.formula b{color:var(--green)}
-
-/* Tables */
-.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-table{width:100%;border-collapse:collapse;font-size:14.5px;white-space:nowrap}
-th,td{padding:10px 10px;border-bottom:1px solid var(--line);text-align:right}
-th:first-child,td:first-child{text-align:left}
-thead th{border-bottom:2px solid var(--gold);color:var(--muted);font-size:12.5px;letter-spacing:.2px}
-tbody tr:hover td{background:#fffdf6}
-tr.hot td{background:#fff8ea;font-weight:800}
-tr.hot td:first-child{color:var(--green)}
-.tag{display:inline-block;font-size:11px;font-weight:800;color:var(--green-2);background:var(--gold);padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:1px}
-td .dim{color:var(--muted);font-weight:400;font-size:13px}
-
-/* Area types */
-.types{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-@media(max-width:640px){.types{grid-template-columns:1fr}}
-.type{background:var(--ivory);border:1px solid var(--line);border-radius:12px;padding:15px}
-.type h3{font-size:15px;font-weight:900;color:var(--green);margin-bottom:5px}
-.type p{font-size:13.5px;color:var(--muted);line-height:1.6}
-.check{list-style:none;margin-top:14px}
-.check li{padding:8px 0 8px 28px;position:relative;font-size:14.5px;border-bottom:1px dashed var(--line)}
-.check li:last-child{border-bottom:0}
-.check li::before{content:"✓";position:absolute;left:4px;color:var(--gold);font-weight:900}
-
-/* FAQ */
-details{border-bottom:1px solid var(--line);padding:14px 2px}
-details:last-of-type{border-bottom:0}
-summary{font-weight:800;font-size:15px;cursor:pointer;list-style:none;padding-right:24px;position:relative}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:4px;color:var(--gold);font-weight:900;font-size:18px}
-details[open] summary::after{content:"−"}
-details p{margin-top:8px;font-size:14.5px;color:var(--muted);line-height:1.7}
-details p b{color:var(--ink)}
-
-/* Internal links */
-.links{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:560px){.links{grid-template-columns:1fr}}
-.links a{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:17px;transition:.15s}
-.links a:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(17,60,50,.12);border-color:var(--gold)}
-.links a b{display:block;font-size:15.5px;margin-bottom:4px;color:var(--green-2)}
-.links a b::after{content:" →";color:var(--gold)}
-.links a span{font-size:13.5px;color:var(--muted)}
-
-footer{background:var(--green-2);color:#a9bfb4}
-.footer-in{max-width:880px;margin:0 auto;padding:30px 16px 40px;font-size:13px}
-.footer-links{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:14px;font-weight:700;color:#e8f0ec}
-footer p{line-height:1.7}
-</style>
-</head>
-<body>
-
-<header>
-  <div class="header-in">
-    <a class="logo" href="/">
-      <span class="logo-mark">U<b>K</b></span>
-      <span>욱컴퍼니<small>UK COMPANY</small></span>
-    </a>
-    <nav class="header-links">
-      <a href="/about">소개</a>
-      <a href="/privacy">개인정보처리방침</a>
-    </nav>
-  </div>
-</header>
-
-<nav class="catnav" aria-label="관련 도구">
-  <div class="catnav-in">
-    <a href="/pyeong-converter" class="on">평수 변환</a>
-    <a href="/housing-score">청약 가점</a>
-    <a href="/brokerage-fee">중개보수</a>
-    <a href="/loan">대출·전월세</a>
-    <a href="/dsr-loan-limit">DSR 대출한도</a>
-    <a href="/guide-housing-score">청약 가이드</a>
-  </div>
-</nav>
-
-<section class="hero">
-  <div class="hero-in">
-    <span class="badge">변환 도구 · 기준표</span>
-    <h1>평수 변환, <span class="gold">84㎡는 몇 평?</span></h1>
-    <p>전용면적 <b>84㎡ = 25.41평</b>, 59㎡ = 17.85평입니다. 평과 제곱미터(㎡)를 양방향으로 바로 바꾸고, 국민평형 기준표까지 한 번에 확인하세요. 입력값은 서버로 전송되지 않습니다.</p>
-  </div>
+<section id="tool"><h2>평수 계산기 — 평 ↔ 제곱미터 양방향 변환</h2><p class="sub">한쪽에 숫자를 넣으면 반대쪽이 바로 바뀝니다. 프리셋을 누르면 국민평형부터 확인할 수 있습니다.</p>
+<div class="calc">
+<div class="preset" aria-label="전용면적 프리셋"><button type="button" data-preset-m="59">전용 59㎡</button><button type="button" data-preset-m="74">전용 74㎡</button><button type="button" data-preset-m="84">전용 84㎡</button><button type="button" data-preset-m="101">전용 101㎡</button><button type="button" data-preset-m="114">전용 114㎡</button></div>
+<div class="preset" aria-label="평수 프리셋"><button type="button" data-preset-p="18">18평</button><button type="button" data-preset-p="24">24평</button><button type="button" data-preset-p="32">32평</button><button type="button" data-preset-p="34">34평</button><button type="button" data-preset-p="42">42평</button></div>
+<div class="grid">
+<div><label for="in-m">제곱미터 (㎡)<input id="in-m" type="number" inputmode="decimal" min="0" step="0.01" value="84"></label></div>
+<div><label for="in-p">평<input id="in-p" type="number" inputmode="decimal" min="0" step="0.01" value="25.41"></label></div>
+<div><label for="in-rate">전용률 가정 (%)<input id="in-rate" type="range" min="65" max="90" step="1" value="76"></label><span class="small" id="rate-label">전용률 76% 가정</span></div>
+</div>
+<div class="toolout" aria-live="polite"><div class="bigout" id="out-big">84㎡ = 25.41평</div><p id="out-sub" style="margin:8px 0 0">전용면적 기준 환산입니다. 공급면적 기준 평형 통칭과는 다릅니다.</p><p class="small" id="out-supply"></p></div>
+<div class="cta"><button type="button" class="btn btn-acc" id="copy-result">결과 복사</button><button type="button" class="btn" id="swap-note">암산법 보기</button></div>
+<p class="small" id="recent-calc"></p>
+</div>
+<div class="notice"><b>계산식</b> — 평 → ㎡: 평 × 400/121 (약 ×3.305785). ㎡ → 평: ㎡ × 0.3025. 표시는 소수 둘째 자리 반올림(half-up)입니다. 예) 74㎡ × 0.3025 = 22.385평 → 22.39평. 암산은 ㎡ × 0.3이면 대략 맞습니다(84㎡ × 0.3 = 25.2평, 실제 25.41평).</div>
+<figure><svg viewBox="0 0 760 230" role="img" aria-label="1평 정사각형 도식"><text x="8" y="26" font-size="16" font-weight="700" fill="#113c32">1평은 한 변 약 1.82m인 정사각형</text>
+<rect x="60" y="50" width="150" height="150" fill="#eaf0e6" stroke="#113c32" stroke-width="3"/><text x="135" y="120" text-anchor="middle" font-size="20" font-weight="900" fill="#113c32">1평</text><text x="135" y="146" text-anchor="middle" font-size="13" fill="#555">약 3.305785㎡</text>
+<text x="135" y="222" text-anchor="middle" font-size="13" fill="#555">한 변 20/11m ≈ 1.818m</text>
+<rect x="300" y="50" width="150" height="150" fill="#fffdf7" stroke="#d9a441" stroke-width="3" stroke-dasharray="7 5"/><text x="375" y="120" text-anchor="middle" font-size="17" font-weight="800" fill="#113c32">방 3평</text><text x="375" y="146" text-anchor="middle" font-size="13" fill="#555">약 9.92㎡</text><text x="375" y="222" text-anchor="middle" font-size="13" fill="#555">침대·책상·옷장 배치 감각</text>
+<rect x="540" y="50" width="150" height="150" fill="#113c32"/><text x="615" y="120" text-anchor="middle" font-size="17" font-weight="800" fill="#d9a441">전용 84㎡</text><text x="615" y="146" text-anchor="middle" font-size="13" fill="#fff">25.41평</text><text x="615" y="222" text-anchor="middle" font-size="13" fill="#555">1평의 약 25.4배</text></svg>
+<figcaption>1평의 크기를 몸으로 느끼는 도식입니다. 성인 한 명이 누우면 조금 남는 정도가 1평입니다. 도식 비율은 개념 표시입니다.</figcaption></figure>
 </section>
 
-<main>
+<section id="table"><h2>아파트 평수 기준표 — 전용면적 ㎡는 몇 평?</h2><p class="sub">청약 공고·매물에서 보는 숫자는 대부분 전용면적(㎡)입니다. 평 환산값과 공급면적 기준 통칭을 함께 보세요. 통칭은 단지·설계마다 달라 범위로 적었습니다.</p>
+<div class="tw"><table><caption>전용면적 기준표 (㎡ × 0.3025, 소수 둘째 자리 반올림)</caption><thead><tr><th>전용면적</th><th>평으로 환산</th><th>흔히 부르는 평형 (공급 기준, 단지별 상이)</th><th>메모</th></tr></thead><tbody><tr><td class="amt">39㎡</td><td>11.80평</td><td>흔히 16~17평형</td><td>소형·신혼 수요</td></tr><tr><td class="amt">49㎡</td><td>14.82평</td><td>흔히 20~21평형</td><td>1~2인 가구</td></tr><tr class=hot><td class="amt">59㎡</td><td>17.85평</td><td>흔히 24~25평형</td><td>대표 소형 국민평형</td></tr><tr><td class="amt">74㎡</td><td>22.39평</td><td>흔히 29~30평형</td><td>84㎡ 대안으로 인기</td></tr><tr class=hot><td class="amt">84㎡</td><td>25.41평</td><td>흔히 33~34평형</td><td>대표 국민평형(전용 85㎡ 이하)</td></tr><tr><td class="amt">101㎡</td><td>30.55평</td><td>흔히 38~40평형</td><td>4인 가구 중형</td></tr><tr><td class="amt">114㎡</td><td>34.49평</td><td>흔히 43~45평형</td><td>대형 평형</td></tr><tr><td class="amt">134㎡</td><td>40.54평</td><td>흔히 50평형 안팎</td><td>대형·펜트하우스급</td></tr></tbody></table></div>
+<figure><svg viewBox="0 0 760 235" role="img" aria-label="국민평형 전용면적 평 환산 막대그래프"><text x="0" y="20" font-size="16" font-weight="700" fill="#113c32">전용면적별 평 환산값 비교</text><text x="0" y="59" font-size="14" fill="#333">59㎡</text><rect x="70" y="44" width="265" height="20" rx="6" fill="#113c32"/><text x="343" y="59" font-size="13" fill="#555">17.85평</text><text x="0" y="95" font-size="14" fill="#333">74㎡</text><rect x="70" y="80" width="332" height="20" rx="6" fill="#113c32"/><text x="410" y="95" font-size="13" fill="#555">22.39평</text><text x="0" y="131" font-size="14" fill="#333">84㎡</text><rect x="70" y="116" width="377" height="20" rx="6" fill="#113c32"/><text x="455" y="131" font-size="13" fill="#555">25.41평</text><text x="0" y="167" font-size="14" fill="#333">101㎡</text><rect x="70" y="152" width="453" height="20" rx="6" fill="#113c32"/><text x="531" y="167" font-size="13" fill="#555">30.55평</text><text x="0" y="203" font-size="14" fill="#333">114㎡</text><rect x="70" y="188" width="512" height="20" rx="6" fill="#113c32"/><text x="590" y="203" font-size="13" fill="#555">34.49평</text></svg>
+<figcaption>전용 59㎡(17.85평)부터 114㎡(34.49평)까지, ㎡ × 0.3025로 계산한 값입니다. 공급면적 기준 평형 통칭보다 숫자가 작게 나오는 것이 정상입니다.</figcaption></figure>
+<div class="tw"><table><caption>자주 찾는 평수 → ㎡ 표 (평 × 400/121)</caption><thead><tr><th>평수</th><th>제곱미터</th><th>계산식</th></tr></thead><tbody><tr><td class="amt">10평</td><td>33.06㎡</td><td>10 × 400/121</td></tr><tr><td class="amt">15평</td><td>49.59㎡</td><td>15 × 400/121</td></tr><tr><td class="amt">18평</td><td>59.50㎡</td><td>18 × 400/121</td></tr><tr><td class="amt">20평</td><td>66.12㎡</td><td>20 × 400/121</td></tr><tr><td class="amt">24평</td><td>79.34㎡</td><td>24 × 400/121</td></tr><tr><td class="amt">25평</td><td>82.64㎡</td><td>25 × 400/121</td></tr><tr><td class="amt">28평</td><td>92.56㎡</td><td>28 × 400/121</td></tr><tr><td class="amt">30평</td><td>99.17㎡</td><td>30 × 400/121</td></tr><tr><td class="amt">32평</td><td>105.79㎡</td><td>32 × 400/121</td></tr><tr><td class="amt">34평</td><td>112.40㎡</td><td>34 × 400/121</td></tr><tr><td class="amt">38평</td><td>125.62㎡</td><td>38 × 400/121</td></tr><tr><td class="amt">40평</td><td>132.23㎡</td><td>40 × 400/121</td></tr><tr><td class="amt">42평</td><td>138.84㎡</td><td>42 × 400/121</td></tr><tr><td class="amt">45평</td><td>148.76㎡</td><td>45 × 400/121</td></tr><tr><td class="amt">50평</td><td>165.29㎡</td><td>50 × 400/121</td></tr><tr><td class="amt">60평</td><td>198.35㎡</td><td>60 × 400/121</td></tr></tbody></table></div>
+<p class="small">검산: 18평 × 3.305785 = 59.50㎡ · 24평 = 79.34㎡ · 32평 = 105.79㎡ · 34평 = 112.40㎡ · 42평 = 138.84㎡. 토지·상가 면적도 같은 환산식을 씁니다.</p>
+</section>
 
-  <!-- 변환 도구 -->
-  <section class="card" aria-label="평수 변환 도구">
-    <h2>평 ↔ ㎡ 변환</h2>
-    <p class="desc">어느 쪽에 숫자를 넣어도 반대쪽이 자동으로 바뀝니다.</p>
-    <div class="conv">
-      <div class="field">
-        <label for="pyeongInput">평 (坪)</label>
-        <div class="inputbox">
-          <input type="number" id="pyeongInput" value="25.41" min="0" step="0.01" inputmode="decimal" aria-label="평 입력">
-          <span class="unit">평</span>
-        </div>
-      </div>
-      <button type="button" class="swap" id="swapBtn" aria-label="평과 제곱미터 자리 바꾸기" title="자리 바꾸기">⇄</button>
-      <div class="field">
-        <label for="m2Input">제곱미터 (㎡)</label>
-        <div class="inputbox">
-          <input type="number" id="m2Input" value="84" min="0" step="0.01" inputmode="decimal" aria-label="제곱미터 입력">
-          <span class="unit">㎡</span>
-        </div>
-      </div>
-    </div>
+<section id="area"><h2>전용면적·공급면적·계약면적, 뭐가 다른가요?</h2>
+<div class="cards">
+<div class="card"><h3>전용면적</h3><p>거실·방·주방·화장실 등 <b>내 집 내부</b> 공간입니다. 청약 공고·등기부·건축물대장의 기준 면적이며, 이 페이지 표의 ㎡가 전용면적입니다.</p><span class="tag">비교 기준은 이것</span></div>
+<div class="card"><h3>공급면적</h3><p>전용면적 + <b>주거공용면적</b>(계단·복도·엘리베이터 등)입니다. “34평형” 같은 평형 통칭은 보통 공급면적을 평으로 바꾼 값입니다.</p><span class="tag">평형 통칭의 기준</span></div>
+<div class="card"><h3>계약면적</h3><p>공급면적 + <b>기타공용면적</b>(주차장·관리사무소 등)입니다. 오피스텔·상가 분양에서 자주 쓰이며 전용률이 낮아 보일 수 있습니다.</p><span class="tag">오피스텔·상가 주의</span></div>
+</div>
+<figure><svg viewBox="0 0 760 260" role="img" aria-label="전용 공급 계약면적 포함 관계 도식"><text x="8" y="26" font-size="16" font-weight="700" fill="#113c32">면적 포함 관계 — 안쪽부터 전용 → 공급 → 계약</text>
+<rect x="40" y="50" width="680" height="180" rx="16" fill="#f7f2e7" stroke="#d9a441" stroke-width="3"/><text x="60" y="78" font-size="14" font-weight="800" fill="#8a6414">계약면적 = 공급 + 기타공용 (주차장·관리사무소)</text>
+<rect x="90" y="92" width="580" height="122" rx="14" fill="#eaf0e6" stroke="#113c32" stroke-width="2"/><text x="110" y="118" font-size="14" font-weight="800" fill="#113c32">공급면적 = 전용 + 주거공용 (계단·복도·엘리베이터) → 평형 통칭</text>
+<rect x="150" y="132" width="460" height="66" rx="12" fill="#113c32"/><text x="380" y="160" text-anchor="middle" font-size="16" font-weight="900" fill="#d9a441">전용면적 — 내 집 내부</text><text x="380" y="184" text-anchor="middle" font-size="13" fill="#fff">예) 84㎡ = 25.41평 · 청약·등기 기준</text></svg>
+<figcaption>같은 집이라도 어떤 면적을 평으로 바꾸느냐에 따라 숫자가 달라집니다. 공급·계약면적은 단지 설계마다 달라 전용면적만으로 정확히 역산할 수 없습니다.</figcaption></figure>
+<div class="tw"><table><caption>전용 84㎡ 예시로 본 세 가지 면적</caption><thead><tr><th>구분</th><th>포함 범위</th><th>주로 쓰는 곳</th><th>전용 84㎡ 예시</th></tr></thead><tbody>
+<tr><td class="amt">전용면적</td><td>거실·방·주방·화장실 등 내부</td><td>청약 공고·등기부 기준</td><td>84㎡ = 25.41평</td></tr>
+<tr><td class="amt">공급면적</td><td>전용 + 주거공용</td><td>“33~34평형” 통칭</td><td>약 109~115㎡ (단지별 상이, 미확인 범위)</td></tr>
+<tr><td class="amt">계약면적</td><td>공급 + 기타공용</td><td>오피스텔·상가 분양</td><td>공급면적보다 큼 (단지별 상이)</td></tr>
+</tbody></table></div>
+<div class="warn"><b>자주 하는 실수</b> — “34평형이라는데 왜 전용이 25.41평이죠?”는 오류가 아닙니다. 34평형은 공급면적 약 112㎡를 평으로 바꾼 통칭이고, 25.41평은 전용 84㎡의 환산값입니다. 매물끼리 비교할 때는 전용면적 ㎡와 전용률을 같은 기준으로 맞추세요. 발코니 확장 면적은 전용면적에 포함되지 않지만 실제 사용 공간은 넓어집니다.</div>
+</section>
 
-    <div class="result" aria-live="polite">
-      <div class="cap">변환 결과</div>
-      <div class="big" id="resultBig">84㎡ = <span class="gold">25.41평</span></div>
-      <div class="sub" id="resultSub">전용면적 84㎡ 기준 · 흔히 33~34평형으로 불리는 국민평형이에요</div>
-    </div>
+<section id="price"><h2>평당 가격 계산 — 분양가·매매가를 평으로 나눠 보기</h2><p class="sub">평당 가격은 어떤 면적으로 나누느냐에 따라 달라집니다. 아래에서 기준을 바꿔 보세요.</p>
+<div class="calc"><div class="grid">
+<div><label for="pr-total">총 가격 (만원)<input id="pr-total" type="number" inputmode="numeric" min="0" step="100" value="60000"></label></div>
+<div><label for="pr-m">전용면적 (㎡)<input id="pr-m" type="number" inputmode="decimal" min="0" step="0.01" value="84"></label></div>
+<div><label for="pr-supply">공급면적 (㎡, 모르면 비움)<input id="pr-supply" type="number" inputmode="decimal" min="0" step="0.01" value="112"></label></div>
+</div><div class="toolout" aria-live="polite" id="pr-out"></div>
+<div class="cta"><button type="button" class="btn btn-acc" id="copy-price">평당 가격 복사</button></div></div>
+<p class="small">예시: 6억 원, 전용 84㎡(25.41평), 공급 112㎡(33.88평)라면 전용 기준 평당 약 2,361만 원, 공급 기준 평당 약 1,771만 원입니다. 광고의 “평당 ○○만 원”이 어느 기준인지 먼저 확인하세요. 실제 거래가·시세는 이 페이지에서 다루지 않으며 <span class="un">미확인</span>입니다.</p>
+</section>
 
-    <div class="chips" aria-label="자주 찾는 평형 바로 넣기">
-      <span>자주 찾는 전용면적</span>
-      <button type="button" class="chip" data-m2="39">39㎡</button>
-      <button type="button" class="chip" data-m2="49">49㎡</button>
-      <button type="button" class="chip" data-m2="59">59㎡</button>
-      <button type="button" class="chip" data-m2="74">74㎡</button>
-      <button type="button" class="chip on" data-m2="84">84㎡</button>
-      <button type="button" class="chip" data-m2="101">101㎡</button>
-      <button type="button" class="chip" data-m2="114">114㎡</button>
-    </div>
-    <div class="chips" aria-label="자주 찾는 평수 바로 넣기">
-      <span>자주 찾는 평수</span>
-      <button type="button" class="chip" data-pyeong="10">10평</button>
-      <button type="button" class="chip" data-pyeong="20">20평</button>
-      <button type="button" class="chip" data-pyeong="24">24평</button>
-      <button type="button" class="chip" data-pyeong="30">30평</button>
-      <button type="button" class="chip" data-pyeong="34">34평</button>
-      <button type="button" class="chip" data-pyeong="40">40평</button>
-      <button type="button" class="chip" data-pyeong="50">50평</button>
-    </div>
+<section id="cases"><h2>사례로 익히기 — 검색에서 자주 헷갈리는 4가지</h2>
+<div class="steps">
+<div class="step"><span class="n">1</span><h3>청약 공고 “84A”</h3><p>전용 84㎡대 타입이라는 뜻입니다. 평으로 바꾸면 약 25.41평이지만, 공급 기준으로는 33~34평형으로 불립니다. 타입별 전용면적 소수점(84.97㎡ 등)은 공고 원문을 확인하세요.</p></div>
+<div class="step"><span class="n">2</span><h3>오피스텔 “전용 29㎡”</h3><p>29 × 0.3025 = 8.77평입니다. 계약면적 기준으로 “15평형”이라 광고해도 실제 내부 공간은 8.77평이니 전용률(전용÷계약)을 꼭 계산하세요.</p></div>
+<div class="step"><span class="n">3</span><h3>토지 “300평”</h3><p>300 × 400/121 = 약 991.74㎡입니다. 토지는 전용·공급 구분이 없어 환산이 단순합니다. 등기부 면적(㎡)이 법적 기준입니다.</p></div>
+<div class="step"><span class="n">4</span><h3>상가 “전용 15평”</h3><p>15평 = 49.59㎡입니다. 임대료 평당 단가가 전용 기준인지 계약면적 기준인지에 따라 실제 부담이 달라지니 계약서 면적 정의를 확인하세요.</p></div>
+</div>
+<figure><svg viewBox="0 0 990 130" role="img" aria-label="면적 비교 결정 흐름도"><rect x="10" y="28" width="172" height="74" rx="14" fill="#f7f2e7" stroke="#113c32" stroke-width="2"/><circle cx="36" cy="52" r="13" fill="#113c32"/><text x="36" y="57" text-anchor="middle" font-size="13" font-weight="bold" fill="#d9a441">1</text><text x="106" y="72" text-anchor="middle" font-size="15" font-weight="bold" fill="#113c32">전용 ㎡ 확인</text><text x="194" y="72" font-size="20" fill="#d9a441">›</text><rect x="206" y="28" width="172" height="74" rx="14" fill="#f7f2e7" stroke="#113c32" stroke-width="2"/><circle cx="232" cy="52" r="13" fill="#113c32"/><text x="232" y="57" text-anchor="middle" font-size="13" font-weight="bold" fill="#d9a441">2</text><text x="302" y="72" text-anchor="middle" font-size="15" font-weight="bold" fill="#113c32">평 환산</text><text x="390" y="72" font-size="20" fill="#d9a441">›</text><rect x="402" y="28" width="172" height="74" rx="14" fill="#f7f2e7" stroke="#113c32" stroke-width="2"/><circle cx="428" cy="52" r="13" fill="#113c32"/><text x="428" y="57" text-anchor="middle" font-size="13" font-weight="bold" fill="#d9a441">3</text><text x="498" y="72" text-anchor="middle" font-size="15" font-weight="bold" fill="#113c32">전용률 비교</text><text x="586" y="72" font-size="20" fill="#d9a441">›</text><rect x="598" y="28" width="172" height="74" rx="14" fill="#f7f2e7" stroke="#113c32" stroke-width="2"/><circle cx="624" cy="52" r="13" fill="#113c32"/><text x="624" y="57" text-anchor="middle" font-size="13" font-weight="bold" fill="#d9a441">4</text><text x="694" y="72" text-anchor="middle" font-size="15" font-weight="bold" fill="#113c32">평당가 기준</text><text x="782" y="72" font-size="20" fill="#d9a441">›</text><rect x="794" y="28" width="172" height="74" rx="14" fill="#f7f2e7" stroke="#113c32" stroke-width="2"/><circle cx="820" cy="52" r="13" fill="#113c32"/><text x="820" y="57" text-anchor="middle" font-size="13" font-weight="bold" fill="#d9a441">5</text><text x="890" y="72" text-anchor="middle" font-size="15" font-weight="bold" fill="#113c32">원문 검증</text></svg>
+<figcaption>간편금융 앱의 답 먼저·프리셋 구조와 지도 앱의 비교 필터 구조를 변형했습니다. 순서를 건너뛰고 평형 통칭만 보면 비교가 어긋납니다.</figcaption></figure>
+</section>
 
-    <div class="formula">
-      <div><b>평 → ㎡</b> &nbsp;평 × 3.3058 = ㎡<br><span class="dim" style="color:var(--muted);font-size:13px">예) 34평 × 3.3058 = 112.40㎡</span></div>
-      <div><b>㎡ → 평</b> &nbsp;㎡ × 0.3025 = 평<br><span style="color:var(--muted);font-size:13px">예) 84㎡ × 0.3025 = 25.41평</span></div>
-    </div>
-    <p class="note">정확한 환산값은 <b>1평 = 400/121㎡ ≈ 3.305785㎡</b>, <b>1㎡ = 0.3025평</b>입니다. 이 도구는 정확한 값으로 계산하고 소수 둘째 자리에서 반올림해 보여줍니다. 암산할 때는 ㎡에 0.3을 곱하면 대략적인 평수가 나옵니다(84㎡ × 0.3 = 25.2평).</p>
-  </section>
+<section id="todo"><h2>집 보러 가기 전 딱 3개 할일</h2><div class="steps">
+<div class="step"><span class="n">1</span><h3>전용면적 ㎡ 적기</h3><p>후보마다 전용면적(㎡)과 평 환산값을 한 줄로 적어 같은 기준으로 맞추세요.</p></div>
+<div class="step"><span class="n">2</span><h3>전용률·발코니 확인</h3><p>공급·계약면적 대비 전용률과 발코니 확장 여부를 확인하면 체감 넓이가 보입니다.</p></div>
+<div class="step"><span class="n">3</span><h3>평당가 기준 통일</h3><p>가격을 전용 평으로 나눈 값끼리, 또는 공급 평으로 나눈 값끼리만 비교하세요.</p></div>
+</div></section>
 
-  <!-- 전용면적 기준표 -->
-  <section class="card" aria-label="전용면적 기준표">
-    <h2>전용면적 기준표 — 국민평형은 몇 평?</h2>
-    <p class="desc">아파트 청약·매물에서 보는 숫자는 대부분 전용면적(㎡)입니다. 전용면적을 평으로 바꾼 값과, 공급면적 기준으로 흔히 부르는 평형을 함께 정리했습니다.</p>
-    <div class="scroll"><table>
-      <thead><tr><th>전용면적</th><th>평으로 환산</th><th>흔히 부르는 평형 <span style="font-weight:400">(공급 기준)</span></th></tr></thead>
-      <tbody>
-        <tr><td>29㎡</td><td>8.77평</td><td>약 13평형</td></tr>
-        <tr><td>39㎡</td><td>11.80평</td><td>약 16평형</td></tr>
-        <tr><td>49㎡</td><td>14.82평</td><td>약 20평형</td></tr>
-        <tr class="hot"><td>59㎡<span class="tag">인기</span></td><td>17.85평</td><td>약 24~25평형</td></tr>
-        <tr class="hot"><td>74㎡</td><td>22.39평</td><td>약 29~30평형</td></tr>
-        <tr class="hot"><td>84㎡<span class="tag">국민평형</span></td><td>25.41평</td><td>약 33~34평형</td></tr>
-        <tr><td>85㎡ <span class="dim">국민주택규모 상한</span></td><td>25.71평</td><td>약 34평형</td></tr>
-        <tr><td>101㎡</td><td>30.55평</td><td>약 38~40평형</td></tr>
-        <tr><td>114㎡</td><td>34.49평</td><td>약 43~45평형</td></tr>
-        <tr><td>134㎡</td><td>40.54평</td><td>약 50평형 안팎</td></tr>
-        <tr><td>164㎡</td><td>49.61평</td><td>약 60평형 안팎</td></tr>
-      </tbody>
-    </table></div>
-    <p class="note"><b>주의:</b> “33평형” 같은 통칭은 전용면적이 아니라 공급면적(전용 + 주거공용면적) 기준이라 단지 설계마다 달라집니다. 같은 전용 84㎡라도 공급면적은 단지마다 차이가 있어 33평형으로 부르는 곳도, 34평형으로 부르는 곳도 있습니다. 정확한 면적은 청약 공고·등기부·건축물대장의 전용면적(㎡)으로 확인하세요. 전용 85㎡ 이하는 국민주택규모로 통용돼 청약·세제 등 각종 기준선으로 자주 쓰입니다.</p>
-  </section>
+<section id="checklist"><h2>면적 비교 체크리스트</h2><div data-checklist><div class="progress" aria-hidden="true"><i></i></div><p class="small" data-progress-text></p><ul class="check">
+<li><label><input type="checkbox"><span>전용면적(㎡)을 확인하고 평으로 환산했다 (㎡ × 0.3025)</span></label></li>
+<li><label><input type="checkbox"><span>평형 통칭(예: 34평형)이 공급면적 기준임을 구분했다</span></label></li>
+<li><label><input type="checkbox"><span>공급·계약면적과 전용률을 확인했다</span></label></li>
+<li><label><input type="checkbox"><span>발코니 확장 여부와 서비스면적을 확인했다</span></label></li>
+<li><label><input type="checkbox"><span>평당 가격이 전용 기준인지 공급 기준인지 확인했다</span></label></li>
+<li><label><input type="checkbox"><span>청약 공고·등기부·건축물대장의 전용면적 원문을 확인했다</span></label></li>
+<li><label><input type="checkbox"><span>오피스텔·상가는 계약면적 광고와 전용면적을 구분했다</span></label></li>
+<li><label><input type="checkbox"><span>비교 후보를 모두 전용면적 ㎡ 기준으로 통일했다</span></label></li>
+</ul></div></section>
 
-  <!-- 평 -> ㎡ 표 -->
-  <section class="card" aria-label="평을 제곱미터로 바꾸는 표">
-    <h2>자주 찾는 평수 → ㎡ 표</h2>
-    <p class="desc">상가·토지·인테리어 견적처럼 아직 평으로 말하는 곳에서 쓸 수 있는 환산표입니다.</p>
-    <div class="scroll"><table>
-      <thead><tr><th>평</th><th>㎡</th><th>평</th><th>㎡</th></tr></thead>
-      <tbody>
-        <tr><td>1평</td><td>3.31㎡</td><td>30평</td><td>99.17㎡</td></tr>
-        <tr><td>5평</td><td>16.53㎡</td><td>32평</td><td>105.79㎡</td></tr>
-        <tr><td>10평</td><td>33.06㎡</td><td>34평</td><td>112.40㎡</td></tr>
-        <tr><td>15평</td><td>49.59㎡</td><td>40평</td><td>132.23㎡</td></tr>
-        <tr><td>18평</td><td>59.50㎡</td><td>45평</td><td>148.76㎡</td></tr>
-        <tr><td>20평</td><td>66.12㎡</td><td>50평</td><td>165.29㎡</td></tr>
-        <tr><td>24평</td><td>79.34㎡</td><td>60평</td><td>198.35㎡</td></tr>
-        <tr><td>25평</td><td>82.64㎡</td><td>100평</td><td>330.58㎡</td></tr>
-      </tbody>
-    </table></div>
-    <p class="note">1평은 한 변이 약 1.82m인 정사각형 넓이(약 3.31㎡)로, 성인 한 명이 누우면 조금 남는 정도입니다. 방 하나가 3평이면 약 9.92㎡예요.</p>
-  </section>
-
-  <!-- 면적 종류 -->
-  <section class="card" aria-label="전용면적 공급면적 계약면적 차이">
-    <h2>전용·공급·계약면적, 뭐가 다른가요?</h2>
-    <p class="desc">같은 집인데 숫자가 세 개로 보이는 이유입니다. 평형 통칭이 헷갈리는 것도 이 차이 때문이에요.</p>
-    <div class="types">
-      <div class="type">
-        <h3>전용면적</h3>
-        <p>내 집 안에서 실제로 쓰는 공간(거실·방·주방·화장실). 청약 공고와 등기부의 기준 면적이며, 이 페이지 표의 ㎡가 전용면적입니다.</p>
-      </div>
-      <div class="type">
-        <h3>공급면적</h3>
-        <p>전용면적 + 주거공용면적(계단·복도·엘리베이터 등). “34평형” 같은 통칭은 보통 이 공급면적을 평으로 바꾼 값입니다.</p>
-      </div>
-      <div class="type">
-        <h3>계약면적</h3>
-        <p>공급면적 + 기타공용면적(주차장·관리사무소 등). 오피스텔·상가 분양에서 자주 쓰이며 전용률이 낮아 보일 수 있습니다.</p>
-      </div>
-    </div>
-    <ul class="check">
-      <li>매물을 비교할 때는 <b>전용면적(㎡)</b>을 같은 기준으로 맞춰 보세요.</li>
-      <li>발코니 확장 면적은 전용면적에 포함되지 않지만 실제 사용 공간은 넓어집니다.</li>
-      <li>평당 가격을 따질 때는 분양가 ÷ 공급면적(평)인지 전용면적(평)인지 먼저 확인하세요.</li>
-    </ul>
-  </section>
-
-  <!-- FAQ -->
-  <section class="card" aria-label="자주 묻는 질문">
-    <h2>자주 묻는 질문</h2>
-    <details open>
-      <summary>84㎡는 몇 평인가요? 왜 34평형이라고 하나요?</summary>
-      <p>전용면적 84㎡를 평으로 바꾸면 <b>25.41평</b>입니다. 그런데도 33~34평형이라 부르는 건, 계단·복도 같은 주거공용면적을 더한 <b>공급면적(약 109~115㎡)</b>을 평으로 바꾼 통칭이기 때문입니다. 두 숫자 모두 맞지만 기준이 다릅니다.</p>
-    </details>
-    <details>
-      <summary>59㎡와 74㎡는 몇 평인가요?</summary>
-      <p>전용 59㎡ = <b>17.85평</b>(공급 기준 약 24~25평형), 전용 74㎡ = <b>22.39평</b>(공급 기준 약 29~30평형)입니다. 59㎡는 신혼부부·1~2인 가구, 74㎡는 84㎡보다 분양가를 낮추면서 방 3개를 확보하려는 수요가 많은 평형입니다.</p>
-    </details>
-    <details>
-      <summary>1평은 정확히 몇 ㎡인가요?</summary>
-      <p><b>1평 = 400/121㎡ ≈ 3.305785㎡</b>입니다. 반대로 1㎡ = 0.3025평으로 딱 떨어집니다. 그래서 ㎡를 평으로 바꿀 때는 0.3025를 곱하면 정확하고, 암산용으로는 0.3을 곱해 대략 잡으면 됩니다.</p>
-    </details>
-    <details>
-      <summary>국민평형·국민주택규모가 뭔가요?</summary>
-      <p>전용면적 <b>85㎡ 이하</b> 주택을 국민주택규모라고 하며, 청약 자격·세제 등 여러 제도의 기준선으로 쓰입니다. 그중 전용 84㎡가 가장 많이 공급돼 “국민평형”으로 불립니다.</p>
-    </details>
-    <details>
-      <summary>토지 100평은 몇 ㎡인가요?</summary>
-      <p>100평 × 3.3058 = <b>330.58㎡</b>입니다. 토지 대장·등기부는 ㎡로 표기되므로, 평으로 들은 땅 크기는 이 페이지에서 ㎡로 바꿔 서류와 맞춰 보세요.</p>
-    </details>
-    <details>
-      <summary>오피스텔·상가도 같은 기준으로 보면 되나요?</summary>
-      <p>환산 자체는 같습니다. 다만 오피스텔·상가는 전용면적보다 계약면적으로 광고하는 경우가 많아, 같은 “20평”이라도 실제 사용 공간(전용면적)이 아파트보다 작을 수 있습니다. 전용률을 함께 확인하세요.</p>
-    </details>
-  </section>
-
-  <!-- 내부 링크 -->
-  <section aria-label="함께 보면 좋은 도구">
-    <div class="links">
-      <a href="/housing-score"><b>청약 가점 계산기</b><span>무주택 기간·부양가족·청약통장 가입기간으로 내 가점 확인</span></a>
-      <a href="/brokerage-fee"><b>부동산 중개보수 계산기</b><span>매매·전세·월세 복비 상한요율과 한도액 계산</span></a>
-      <a href="/loan"><b>대출·전월세 계산기</b><span>원리금 상환액과 전세·월세 전환 비교</span></a>
-      <a href="/dsr-loan-limit"><b>DSR 대출한도 계산기</b><span>연소득 대비 대출 가능 한도 가늠하기</span></a>
-      <a href="/guide-housing-score"><b>청약 가점 가이드</b><span>가점 항목별 기준과 자주 하는 실수 정리</span></a>
-      <a href="/"><b>욱컴퍼니 도구 모음</b><span>셀러·직장인·생활 무료 도구 전체 보기</span></a>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  <div class="footer-in">
-    <nav class="footer-links">
-      <a href="/">홈</a>
-      <a href="/about">소개</a>
-      <a href="/privacy">개인정보처리방침</a>
-      <a href="/housing-score">청약 가점</a>
-      <a href="/brokerage-fee">중개보수</a>
-    </nav>
-    <p>이 페이지는 면적 단위 환산과 일반적인 평형 통칭을 안내하는 참고 자료입니다. “흔히 부르는 평형”은 공급면적 기준 통칭으로 단지마다 다를 수 있으며, 실제 거래·청약에서는 공고문·등기부·건축물대장의 전용면적(㎡)을 기준으로 확인하세요.</p>
-    <p>© 욱컴퍼니 (UK Company)</p>
-  </div>
-</footer>
-
+<section id="faq"><h2>자주 묻는 질문</h2><details><summary>84㎡는 몇 평인가요?</summary><p>전용면적 84㎡ × 0.3025 = 25.41평입니다. 흔히 말하는 33~34평형은 공급면적(전용+주거공용) 기준 통칭이라 전용면적 환산값 25.41평과 다릅니다.</p></details><details><summary>1평은 몇 제곱미터(㎡)인가요?</summary><p>1평 = 400/121㎡ = 약 3.305785㎡입니다. 반대로 1㎡ = 0.3025평으로 정확히 떨어집니다. 암산할 때는 ㎡에 0.3을 곱하면 대략적인 평수가 나옵니다.</p></details><details><summary>59㎡와 74㎡는 몇 평인가요?</summary><p>59㎡ × 0.3025 = 17.85평, 74㎡ × 0.3025 = 22.39평입니다. 공급면적 기준으로는 각각 흔히 24~25평형, 29~30평형으로 불리지만 단지마다 다릅니다.</p></details><details><summary>전용면적과 공급면적은 뭐가 다른가요?</summary><p>전용면적은 거실·방·주방·화장실 등 내 집 내부 공간입니다. 공급면적은 전용면적에 계단·복도·엘리베이터 같은 주거공용면적을 더한 값으로, 평형 통칭은 보통 공급면적 기준입니다.</p></details><details><summary>34평은 몇 ㎡인가요?</summary><p>34평 × 400/121 = 약 112.40㎡입니다. 다만 아파트에서 말하는 34평형은 공급면적 약 112㎡ 안팎이라는 뜻이라 전용면적은 그보다 작은 84㎡ 안팎인 경우가 많습니다.</p></details><details><summary>평은 공식 단위인가요?</summary><p>아닙니다. 넓이의 법정단위는 제곱미터(㎡)이고 평은 비법정단위입니다. 계약서·청약 공고·등기부는 ㎡로 표기되므로, 비교할 때는 전용면적 ㎡를 기준으로 맞추는 것이 정확합니다.</p></details><details><summary>국민평형·국민주택규모는 무슨 뜻인가요?</summary><p>전용면적 85㎡ 이하를 국민주택규모로 통용하며 청약·세제 등 각종 기준선으로 쓰입니다. 그래서 전용 84㎡가 대표 국민평형으로 불립니다.</p></details><details><summary>발코니 확장 면적은 전용면적에 포함되나요?</summary><p>포함되지 않습니다. 발코니는 서비스면적으로 분류돼 전용면적에 들어가지 않지만, 확장하면 실제 사용 공간은 넓어집니다. 같은 전용 84㎡라도 발코니 구조에 따라 체감이 달라집니다.</p></details></section>
+<section id="sources"><h2>출처와 확인 범위</h2><div class="srcbox"><ul>
+<li><span class="ok">환산 기준</span> 1평 = 400/121㎡ ≈ 3.305785㎡, 1㎡ = 0.3025평. 한 변 6자(1자=10/33m → 한 변 20/11m)의 정사각형에서 유도되는 고정 환산값입니다.</li>
+<li><span class="ok">법정단위</span> 넓이의 법정단위는 제곱미터(㎡)이며 평은 비법정단위입니다. 계량에 관한 법률은 국가법령정보센터에서 확인할 수 있습니다: <a href="https://www.law.go.kr/" rel="noopener">https://www.law.go.kr/</a></li>
+<li><span class="ok">법정단위 안내</span> 국가기술표준원: <a href="https://www.kats.go.kr/" rel="noopener">https://www.kats.go.kr/</a></li>
+<li>전용·공급·계약면적 구분과 국민주택규모(전용 85㎡ 이하)는 주택 공급 관련 제도에서 통용되는 기준입니다. 개별 단지의 공급·계약면적, 타입별 소수점 면적, 시세·거래가는 <span class="un">미확인</span>이라 청약 공고·등기부 원문으로 확인하세요.</li>
+<li><span class="ok">구조 참고</span> 간편금융 앱의 답 먼저·프리셋, 지도 앱의 비교 구조를 변형했습니다. 문장은 새로 썼습니다.</li>
+</ul></div></section>
+<section id="related"><h2>함께 보면 좋은 도구·가이드</h2><p class="small" id="recent"></p><div class="linkgrid">
+<a href="https://uk-margin-calc.pages.dev/pyeong-converter"><b>평수 계산기</b>평↔제곱미터 양방향 변환, 전용·공급면적 차이</a>
+<a href="https://uk-margin-calc.pages.dev/congrats-money"><b>축의금 얼마</b>관계·참석별 축의금·조의금 결정 도구와 봉투 문구</a>
+<a href="https://uk-margin-calc.pages.dev/"><b>마진 계산기</b>스마트스토어·쿠팡 판매 마진과 수수료 계산</a>
+<a href="https://uk-margin-calc.pages.dev/vat"><b>부가세·간이과세 비교</b>일반과세와 간이과세 세액 비교 계산</a>
+<a href="https://uk-margin-calc.pages.dev/salary"><b>연봉 실수령액 계산기</b>4대보험·세금 공제 후 월 실수령액</a>
+<a href="https://uk-margin-calc.pages.dev/moving-checklist"><b>이사 체크리스트</b>전입신고·확정일자까지 순서대로 점검</a>
+<a href="https://uk-margin-calc.pages.dev/text-counter"><b>글자수세기</b>인사말·자기소개서 글자 수 확인</a>
+<a href="https://uk-margin-calc.pages.dev/newyear-greeting"><b>새해 인사말 모음</b>상사·거래처·가족·친구 상황별 문구</a>
+</div></section>
+</div></main>
+<footer><div class="wrap"><div class="cols"><div><b>욱컴퍼니 도구</b><br><a href="https://uk-margin-calc.pages.dev/">마진 계산기</a><br><a href="https://uk-margin-calc.pages.dev/vat">부가세 계산기</a><br><a href="https://uk-margin-calc.pages.dev/salary">연봉 실수령액</a></div>
+<div><b>생활 계산·가이드</b><br><a href="https://uk-margin-calc.pages.dev/pyeong-converter">평수 계산기</a><br><a href="https://uk-margin-calc.pages.dev/congrats-money">축의금 얼마</a><br><a href="https://uk-margin-calc.pages.dev/moving-checklist">이사 체크리스트</a></div>
+<div><b>안내</b><br><a href="https://uk-margin-calc.pages.dev/about">소개</a><br><a href="https://uk-margin-calc.pages.dev/privacy">개인정보처리방침</a></div></div>
+<p class="small" style="color:#cbd8cf">© 욱컴퍼니. 정보 제공용이며 공식 기준을 대신하지 않습니다. 출처가 확인되지 않은 항목은 미확인으로 표시했습니다. 최종 확인일 2026-12-17.</p></div></footer>
+<nav class="dock" aria-label="빠른 도구"><button type="button" id="dock-tts">음성 핵심</button><button type="button" id="dock-check">체크 복사</button><button type="button" id="dock-tool">도구로 이동</button><button type="button" id="dock-fav">즐겨찾기</button><button type="button" id="dock-share">공유</button><button type="button" id="dock-print">인쇄·PDF</button></nav>
 <script>
-(function(){
-  var M2_PER_PYEONG = 400/121;      // 1평 = 3.305785...㎡
-  var PYEONG_PER_M2 = 0.3025;       // 1㎡ = 0.3025평 (정확값)
-  var pyeongInput = document.getElementById('pyeongInput');
-  var m2Input = document.getElementById('m2Input');
-  var resultBig = document.getElementById('resultBig');
-  var resultSub = document.getElementById('resultSub');
-  var chips = document.querySelectorAll('.chip');
+function copyText(t,msg){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){alert(msg)},function(){prompt('복사하세요',t)})}else{prompt('복사하세요',t)}}
+document.querySelectorAll('[data-checklist]').forEach(function(box){var items=box.querySelectorAll('input[type=checkbox]'),bar=box.querySelector('.progress i'),txt=box.querySelector('[data-progress-text]');function upd(){var n=0;items.forEach(function(i){if(i.checked)n++});var p=items.length?Math.round(n/items.length*100):0;if(bar)bar.style.width=p+'%';if(txt)txt.textContent=n+' / '+items.length+' 완료 ('+p+'%)'+(p===100?' — 준비 끝!':'')}items.forEach(function(i){i.addEventListener('change',upd)});upd()});
+var bar=document.getElementById('readbar');addEventListener('scroll',function(){var h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100)+'%'},{passive:true});
+var speaking=false,tts=document.getElementById('dock-tts');tts.addEventListener('click',function(){if(!('speechSynthesis' in window)){alert('이 브라우저는 음성 읽기를 지원하지 않습니다.');return}if(speaking){speechSynthesis.cancel();speaking=false;tts.textContent='음성 핵심';return}var u=new SpeechSynthesisUtterance(document.body.dataset.summary||document.title);u.lang='ko-KR';u.onend=function(){speaking=false;tts.textContent='음성 핵심'};speechSynthesis.speak(u);speaking=true;tts.textContent='음성 멈춤'});
+document.getElementById('dock-check').addEventListener('click',function(){var el=document.getElementById('checklist');copyText(el?el.innerText.replace(/\n{2,}/g,'\n'):'','체크리스트가 복사됐습니다.')});
+document.getElementById('dock-tool').addEventListener('click',function(){document.getElementById('tool').scrollIntoView({behavior:'smooth'})});
+document.getElementById('dock-print').addEventListener('click',function(){window.print()});
+document.getElementById('dock-share').addEventListener('click',function(){var d={title:document.title,url:location.href};if(navigator.share){navigator.share(d).catch(function(){})}else{copyText(location.href,'링크가 복사됐습니다.')}});
+document.getElementById('dock-fav').addEventListener('click',function(){try{var k='uk-fav';var a=JSON.parse(localStorage.getItem(k)||'[]');if(a.indexOf(location.pathname)<0)a.push(location.pathname);localStorage.setItem(k,JSON.stringify(a));alert('즐겨찾기에 저장했습니다. 저장된 페이지 '+a.length+'개')}catch(e){alert('이 브라우저에서는 저장이 막혀 있습니다.')}});
+try{var rk='uk-recent',r=JSON.parse(localStorage.getItem(rk)||'[]').filter(function(x){return x!==location.pathname});r.unshift(location.pathname);localStorage.setItem(rk,JSON.stringify(r.slice(0,5)));var rel=document.getElementById('recent');if(rel&&r.length>1)rel.textContent='최근 본 가이드: '+r.slice(1).join(', ')}catch(e){}
 
-  // 반올림(half-up)으로 소수 둘째 자리 표시 — 표의 값과 일치시키기 위함
-  function fmt(v){
-    if(!isFinite(v)) return '-';
-    var r = Math.round((v + 1e-9) * 100) / 100;
-    return r.toLocaleString('ko-KR',{minimumFractionDigits:2, maximumFractionDigits:2});
-  }
-  function trimNum(v){
-    if(!isFinite(v)) return '';
-    var r = Math.round((v + 1e-9) * 100) / 100;
-    return String(r);
-  }
-  // 전용면적 통칭 안내 (공급면적 기준, 단지마다 다름)
-  function nickname(m2){
-    var table = {29:'약 13평형',39:'약 16평형',49:'약 20평형',59:'약 24~25평형',74:'약 29~30평형',84:'약 33~34평형',85:'약 34평형',101:'약 38~40평형',114:'약 43~45평형'};
-    var key = Math.round(m2);
-    if(Math.abs(m2-key) < 0.005 && table[key]) return '전용면적 ' + key + '㎡ 기준 · 흔히 ' + table[key] + '으로 불리는 평형이에요';
-    return '1평 = 3.3058㎡ · 1㎡ = 0.3025평 기준으로 계산했어요';
-  }
-  function clearChips(){ chips.forEach(function(c){ c.classList.remove('on'); }); }
-  function markChip(attr, val){
-    clearChips();
-    chips.forEach(function(c){
-      if(c.getAttribute(attr) !== null && parseFloat(c.getAttribute(attr)) === val) c.classList.add('on');
-    });
-  }
-  function showFromM2(m2){
-    var p = m2 * PYEONG_PER_M2;
-    resultBig.innerHTML = fmt(m2).replace(/\.00$/,'') + '㎡ = <span class="gold">' + fmt(p) + '평</span>';
-    resultSub.textContent = nickname(m2);
-  }
-  function showFromPyeong(p){
-    var m2 = p * M2_PER_PYEONG;
-    resultBig.innerHTML = fmt(p).replace(/\.00$/,'') + '평 = <span class="gold">' + fmt(m2) + '㎡</span>';
-    resultSub.textContent = '1평 = 3.3058㎡ · 1㎡ = 0.3025평 기준으로 계산했어요';
-  }
-  function onM2(){
-    var m2 = parseFloat(m2Input.value);
-    if(isNaN(m2) || m2 < 0){ pyeongInput.value=''; resultBig.textContent='숫자를 입력해 주세요'; resultSub.textContent=''; clearChips(); return; }
-    pyeongInput.value = trimNum(m2 * PYEONG_PER_M2);
-    showFromM2(m2);
-    markChip('data-m2', m2);
-  }
-  function onPyeong(){
-    var p = parseFloat(pyeongInput.value);
-    if(isNaN(p) || p < 0){ m2Input.value=''; resultBig.textContent='숫자를 입력해 주세요'; resultSub.textContent=''; clearChips(); return; }
-    m2Input.value = trimNum(p * M2_PER_PYEONG);
-    showFromPyeong(p);
-    markChip('data-pyeong', p);
-  }
-  m2Input.addEventListener('input', onM2);
-  pyeongInput.addEventListener('input', onPyeong);
-
-  chips.forEach(function(c){
-    c.addEventListener('click', function(){
-      if(c.getAttribute('data-m2') !== null){
-        m2Input.value = c.getAttribute('data-m2');
-        onM2();
-      }else{
-        pyeongInput.value = c.getAttribute('data-pyeong');
-        onPyeong();
-      }
-    });
-  });
-
-  document.getElementById('swapBtn').addEventListener('click', function(){
-    var p = pyeongInput.value, m = m2Input.value;
-    pyeongInput.value = m; m2Input.value = p;
-    // 자리만 바꾸면 단위가 달라지므로, 바꾼 평 값 기준으로 다시 변환
-    onPyeong();
-  });
-
-  onM2(); // 초기값 84㎡ = 25.41평
-})();
-</script>
-</body>
-</html>
+function fmt(n){return (Math.round((n+Number.EPSILON)*100)/100).toFixed(2)}
+var inM=document.getElementById('in-m'),inP=document.getElementById('in-p'),rate=document.getElementById('in-rate');
+function saveRecent(t){try{var k='uk-pyeong-recent',a=JSON.parse(localStorage.getItem(k)||'[]').filter(function(x){return x!==t});a.unshift(t);localStorage.setItem(k,JSON.stringify(a.slice(0,5)));document.getElementById('recent-calc').textContent='최근 변환: '+a.join(' · ')}catch(e){}}
+function render(from){var m=parseFloat(inM.value),p=parseFloat(inP.value);
+if(from==='m'&&isFinite(m)){p=m*0.3025;inP.value=fmt(p)}else if(from==='p'&&isFinite(p)){m=p*400/121;inM.value=fmt(m)}
+if(!isFinite(m)||!isFinite(p)||m<0||p<0){document.getElementById('out-big').textContent='숫자를 입력하세요';document.getElementById('out-sub').textContent='0 이상의 면적을 넣으면 바로 환산됩니다.';document.getElementById('out-supply').textContent='';return}
+document.getElementById('out-big').innerHTML=fmt(m)+'㎡ <small>=</small> '+fmt(p)+'평';
+var note='전용면적 기준 환산입니다. 공급면적 기준 평형 통칭과는 다릅니다.';
+if(Math.abs(m-84)<0.6)note='대표 국민평형입니다. 공급 기준으로는 흔히 33~34평형으로 불립니다(단지별 상이).';
+else if(Math.abs(m-59)<0.6)note='대표 소형 평형입니다. 공급 기준으로는 흔히 24~25평형으로 불립니다(단지별 상이).';
+else if(m<=85&&m>0)note='전용 85㎡ 이하라 국민주택규모 기준선 안에 들어갑니다.';
+document.getElementById('out-sub').textContent=note;
+var r=+rate.value;document.getElementById('rate-label').textContent='전용률 '+r+'% 가정';
+var supply=m/(r/100);document.getElementById('out-supply').textContent='전용률 '+r+'%를 가정하면 공급면적은 약 '+fmt(supply)+'㎡ ('+fmt(supply*0.3025)+'평형 통칭 수준)로 추정됩니다. 실제 공급면적은 단지 설계마다 달라 추정값입니다.';
+}
+inM.addEventListener('input',function(){render('m')});inP.addEventListener('input',function(){render('p')});rate.addEventListener('input',function(){render('m')});
+document.querySelectorAll('[data-preset-m]').forEach(function(b){b.addEventListener('click',function(){inM.value=b.dataset.presetM;render('m');saveRecent(b.dataset.presetM+'㎡ = '+fmt(b.dataset.presetM*0.3025)+'평')})});
+document.querySelectorAll('[data-preset-p]').forEach(function(b){b.addEventListener('click',function(){inP.value=b.dataset.presetP;render('p');saveRecent(b.dataset.presetP+'평 = '+fmt(b.dataset.presetP*400/121)+'㎡')})});
+document.getElementById('copy-result').addEventListener('click',function(){var t=document.getElementById('out-big').innerText+' — '+document.getElementById('out-sub').textContent+' (1평=3.305785㎡, 욱컴퍼니 평수 계산기)';copyText(t,'변환 결과가 복사됐습니다.');saveRecent(document.getElementById('out-big').innerText)});
+document.getElementById('swap-note').addEventListener('click',function(){alert('암산법: ㎡ × 0.3 ≈ 평수 (84㎡ × 0.3 = 25.2평, 실제 25.41평). 평 × 3.3 ≈ ㎡ (34평 × 3.3 = 112.2㎡, 실제 112.40㎡).')});
+function price(){var total=parseFloat(document.getElementById('pr-total').value),m=parseFloat(document.getElementById('pr-m').value),s=parseFloat(document.getElementById('pr-supply').value),out=document.getElementById('pr-out');
+if(!isFinite(total)||!isFinite(m)||total<=0||m<=0){out.textContent='총 가격과 전용면적을 입력하세요.';return}
+var py=m*0.3025,txt='전용 기준: '+fmt(py)+'평, 평당 약 '+Math.round(total/py).toLocaleString('ko-KR')+'만 원';
+if(isFinite(s)&&s>0){var sp=s*0.3025;txt+='<br>공급 기준: '+fmt(sp)+'평, 평당 약 '+Math.round(total/sp).toLocaleString('ko-KR')+'만 원 (전용률 약 '+fmt(m/s*100)+'%)'}
+out.innerHTML='<b>'+txt+'</b><br><span class="small">기준이 다르면 평당 가격이 달라집니다. 같은 기준끼리만 비교하세요.</span>';return out.innerText}
+['pr-total','pr-m','pr-supply'].forEach(function(id){document.getElementById(id).addEventListener('input',price)});
+document.getElementById('copy-price').addEventListener('click',function(){copyText(price()||'','평당 가격이 복사됐습니다.')});
+render('m');price();
+try{var a=JSON.parse(localStorage.getItem('uk-pyeong-recent')||'[]');if(a.length)document.getElementById('recent-calc').textContent='최근 변환: '+a.join(' · ')}catch(e){}
+</script></body></html>
