@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>자동차세 연납 가이드 — 1월 연납 실효 할인 4.58%, 배기량·차령별 연세액 | 욱컴퍼니 셀러 도구</title>
+<meta name="description" content="비영업용 승용차 자동차세 cc당 세액(80·140·200원)과 지방교육세 30%, 차령 경감 최대 50%, 전기차 정액 13만 원, 1월 연납 실효 할인 약 4.58%의 계산 구조를 정리했습니다.">
+<link rel="canonical" href="https://uk-margin-calc.pages.dev/guide-car-tax">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="욱컴퍼니 셀러 도구">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="자동차세 연납 가이드 — 1월 연납 실효 할인 4.58%, 배기량·차령별 연세액">
+<meta property="og:description" content="비영업용 승용차 자동차세 cc당 세액(80·140·200원)과 지방교육세 30%, 차령 경감 최대 50%, 전기차 정액 13만 원, 1월 연납 실효 할인 약 4.58%의 계산 구조를 정리했습니다.">
+<meta property="og:url" content="https://uk-margin-calc.pages.dev/guide-car-tax">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "1월 연납하면 정말 5% 할인인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아닙니다. 5%는 이자율이고 이미 지난 1월분을 뺀 나머지 기간(334일)에만 적용돼 실제 할인은 연세액의 약 4.58%입니다. 그래도 네 번의 연납 시기 중 1월이 가장 유리합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "전기차 자동차세는 왜 13만 원인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "배기량이 없어 「그 밖의 승용자동차」로 분류돼 연 100,000원 정액에 지방교육세 30,000원이 붙기 때문입니다. 차 가격이나 배터리 용량과 상관없고, 오래 타도 차령 경감이 없습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "중고차를 사면 차령 경감이 초기화되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아닙니다. 차령은 이전등록일이 아니라 최초등록 기준으로 세므로, 중고로 사도 경감 단계는 그대로 이어집니다."
+      }
+    }
+  ]
+}
+</script>
+<style>
+  :root{--ink:#1a1d21;--sub:#5b6470;--line:#e3e7ec;--bg:#f6f8fa;--card:#fff;--accent:#0b6e4f;--accent-bg:#e7f4ee}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+  nav.top{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+  nav.top a{font-size:.88rem;color:var(--sub);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px}
+  nav.top a:hover{color:var(--accent);border-color:var(--accent)}
+  nav.top a.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
+  h1{font-size:1.55rem;line-height:1.35;margin:12px 0 6px}
+  .lead{color:var(--sub);margin:0 0 20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+  .card h2{font-size:1.1rem;margin:24px 0 10px}
+  .card h2:first-child{margin-top:0}
+  .card h3{font-size:1rem;margin:18px 0 6px}
+  .card p{margin:0 0 12px}
+  .card p:last-child{margin-bottom:0}
+  .tbl{overflow-x:auto;margin:12px 0;-webkit-overflow-scrolling:touch}
+  table{width:100%;border-collapse:collapse;font-size:.95rem;min-width:520px}
+  th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+  th:first-child,td:first-child{text-align:left}
+  thead th{border-bottom:2px solid var(--line);color:var(--sub);font-size:.85rem;white-space:nowrap}
+  blockquote{margin:12px 0;padding:14px 16px;background:var(--accent-bg);border-left:4px solid var(--accent);border-radius:0 10px 10px 0}
+  blockquote p{margin:0 0 8px}
+  blockquote p:last-child{margin-bottom:0}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+  .cta{display:block;background:var(--accent-bg);border:1px solid #bfe0d1;border-radius:14px;padding:16px 20px;text-decoration:none;color:var(--ink);margin:16px 0}
+  .cta b{color:var(--accent)}
+  .note{font-size:.85rem;color:var(--sub)}
+  .src{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:20px}
+  .src h2{font-size:.95rem;margin:0 0 8px}
+  .src ul{margin:0;font-size:.85rem;color:var(--sub);word-break:break-all}
+  details{border-bottom:1px solid var(--line);padding:12px 0}
+  details:last-child{border-bottom:0;padding-bottom:0}
+  summary{font-weight:700;cursor:pointer}
+  details p{margin:8px 0 0;color:var(--ink)}
+  .links{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+  @media(max-width:560px){.links{grid-template-columns:1fr}h1{font-size:1.35rem}.card{padding:16px}}
+  .links a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink)}
+  .links a b{display:block;margin-bottom:4px;color:var(--accent)}
+  .links a span{font-size:.88rem;color:var(--sub)}
+  h2.rel{font-size:1.1rem;margin:24px 0 12px}
+  footer{font-size:.82rem;color:var(--sub);margin-top:24px}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  footer nav a{color:var(--sub);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 11px}
+  ol,ul{padding-left:20px;margin:0 0 12px}
+  li{margin-bottom:6px}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top">
+    <a href="/">마진 계산기</a>
+    <a href="/vat">부가세 계산기</a>
+    <a href="/salary">연봉 실수령액</a>
+    <a href="/retirement">퇴직금·실업급여</a>
+    <a href="/freelancer">프리랜서 세금</a>
+    <a href="/loan">대출·전월세</a>
+    <a href="/car-tax">자동차세·연납</a>
+    <a href="/housing-score">청약 가점</a>
+    <a href="/yearend-tax">연말정산 환급</a>
+    <a href="/guide-car-tax" class="on">자동차세 연납 가이드</a>
+  </nav>
+
+  <h1>자동차세 연납 가이드 — 1월 연납 실효 할인 4.58%, 배기량·차령별 연세액</h1>
+  <p class="lead">연납 공제 「5%」는 이자율이라 실제 할인은 약 4.58%입니다. 배기량 구간, 차령 경감, 연납 시기별 절감액을 정리했습니다.</p>
+
+  <div class="card">
+    <h2>자동차세는 차 가격이 아니라 배기량으로 매긴다</h2>
+    <p>비영업용 승용차 자동차세는 배기량에 cc당 세액을 곱해 정합니다. 구간 단가는 배기량 전체에 곱하므로, 경계에서 1cc 차이로 세액이 크게 뜁니다. 여기에 지방교육세 30%가 함께 고지됩니다.</p>
+    <div class="tbl"><table><thead><tr><th>배기량 (비영업용 승용)</th><th>cc당 세액</th><th>연세액 예시</th><th>지방교육세 포함</th></tr></thead><tbody>
+      <tr><td>1,000cc 이하</td><td>80원</td><td>1,000cc → 80,000원</td><td>104,000원</td></tr>
+      <tr><td>1,600cc 이하</td><td>140원</td><td>1,600cc → 224,000원</td><td>291,200원</td></tr>
+      <tr><td>1,600cc 초과</td><td>200원</td><td>2,000cc → 400,000원</td><td>520,000원</td></tr>
+      <tr><td>전기·수소 (그 밖의 승용)</td><td>정액</td><td>100,000원</td><td>130,000원</td></tr>
+    </tbody></table></div>
+    <p>차령 경감 전, 새 차 기준입니다. 1,600cc는 cc당 140원이지만 1,601cc부터는 200원이 적용돼 연세액이 224,000원에서 320,200원으로 뜁니다. 전기차는 배기량이 없어 연 100,000원 정액에 지방교육세 30,000원이 붙은 130,000원이 전부이고, 차 가격·배터리 용량과 무관합니다.</p>
+  <a class="cta" href="/car-tax">→ <b>자동차세·연납 할인 계산기로 내 차 연세액과 절감액 확인하기</b></a>
+
+    <h2>차령 경감: 3년차부터 매년 5%, 12년 이상이면 절반</h2>
+    <p>오래된 차는 차령 경감으로 세액이 줄어듭니다. 차령 3년차부터 매년 5%씩 깎여 12년 이상이면 50%까지 경감됩니다. 차령은 이전등록일이 아니라 최초등록(차령기산일) 기준으로 세므로, 중고로 사도 경감 단계는 초기화되지 않고 그대로 이어집니다. 하반기에 최초등록한 차는 1기분 차령이 한 살 어리게 계산됩니다. 정액 차량인 전기차에는 차령 경감이 없습니다.</p>
+    <p>납기는 1기분(1~6월분)이 6월 16~30일, 2기분(7~12월분)이 12월 16~31일입니다. 연세액이 10만 원 이하인 차는 6월에 한 번에 부과될 수 있습니다.</p>
+
+    <h2>연납 「5% 할인」의 정체: 실효 할인은 약 4.58%</h2>
+    <p>연납은 1년치 세금을 1월·3월·6월·9월 각 16일부터 말일 사이에 미리 내고, 남은 기간 세액에 연 5% 이자율을 적용한 금액을 공제받는 제도입니다. 5%가 연세액 전체에 붙는 것이 아니라 이미 지난 기간을 뺀 나머지에만 붙기 때문에, 시기마다 실효 할인이 다릅니다.</p>
+    <div class="tbl"><table><thead><tr><th>연납 시기</th><th>공제 대상</th><th>연세액 대비 실효 할인</th></tr></thead><tbody>
+      <tr><td>1월 연납</td><td>2월 1일~12월 31일 (334일)</td><td>약 4.58%</td></tr>
+      <tr><td>3월 연납</td><td>4월 1일~12월 31일 (275일)</td><td>약 3.77%</td></tr>
+      <tr><td>6월 연납</td><td>제2기분 전액</td><td>약 2.5%</td></tr>
+      <tr><td>9월 연납</td><td>제2기분 중 10월 1일~12월 31일 (92일)</td><td>약 1.25%</td></tr>
+    </tbody></table></div>
+    <p>예를 들어 1,998cc 새 차(연세액 399,600원, 지방교육세 포함 519,480원)를 1월에 연납하면 자동차세에서 약 18,280원이 공제되고 지방교육세까지 합쳐 약 23,760원을 덜 냅니다. 네 시기 중 1월이 가장 유리하고, 신청이 늦어질수록 절감액이 줄어듭니다. 연납한 뒤 차를 팔면 소유하지 않은 기간의 세액은 일할 계산해 돌려받을 수 있으니, 이전등록 후 관할 시·군·구청에 환급을 신청하세요.</p>
+  <a class="cta" href="/car-tax">→ <b>1월·3월·6월·9월 연납 절감액 한 번에 비교하기</b></a>
+
+    <h2>신청 전 체크리스트</h2>
+    <ul>
+      <li><strong>배기량·최초등록 연도</strong> — 자동차등록증의 배기량과 최초등록 연도를 확인하세요. 중고차도 처음 등록한 해가 기준입니다.</li>
+      <li><strong>감면 여부</strong> — 장애인·국가유공자 등 감면, 영업용·승합·화물·이륜차는 표준세율 계산과 다릅니다.</li>
+      <li><strong>지자체 조례</strong> — 지자체가 표준세율의 50% 범위에서 세율을 올려 정할 수 있어 실제 고지서와 다를 수 있습니다.</li>
+      <li><strong>2027년 운영 안내</strong> — 현행 시행령 조문에 종료 시한이 없어 2027년 1월 연납도 연 5% 이자율 기준이지만, 신청 기간 연장 여부 등 행정안전부·위택스의 2027년 운영 안내는 <strong>미확인</strong>입니다. 신청 전에 위택스 공지를 확인하세요.</li>
+    </ul>
+    <p>차 할부까지 포함한 유지비가 궁금하면 <a href="/loan">대출 이자·전월세 전환 계산기</a>에서 상환 방식별 월 상환액을 비교해 보세요.</p>
+
+    <div class="src">
+    <h2>출처·확인 상태</h2>
+    <ul>
+      <li>세율·차령 경감·납기·연납: 지방세법 제127조(세율·차령 경감)·제128조(납기·연납), 지방교육세 30%: 같은 법 제150조·제151조, 차령 계산: 시행령 제122조, 연납 이자율 연 5%: 시행령 제125조 제6항. 자동차세 계산기(/car-tax) 하단 근거 표기(국가법령정보센터 조문 확인)와 동일합니다.</li>
+      <li>cc당 세액 80·140·200원, 전기차 정액 100,000원, 1월 연납 실효 약 4.58%: 법령 조문을 인용한 출처 3곳 이상에서 수치 일치를 교차 확인했습니다.</li>
+      <li>2027년 연납 신청 기간·연장 여부 등 운영 안내는 <strong>미확인</strong>입니다. 위택스·관할 지자체 공지가 최종 기준입니다.</li>
+    </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>자주 묻는 질문 (FAQ)</h2>
+    <details><summary>1월 연납하면 정말 5% 할인인가요?</summary><p>아닙니다. 5%는 이자율이고 이미 지난 1월분을 뺀 나머지 기간(334일)에만 적용돼 실제 할인은 연세액의 약 4.58%입니다. 그래도 네 번의 연납 시기 중 1월이 가장 유리합니다.</p></details>
+    <details><summary>전기차 자동차세는 왜 13만 원인가요?</summary><p>배기량이 없어 「그 밖의 승용자동차」로 분류돼 연 100,000원 정액에 지방교육세 30,000원이 붙기 때문입니다. 차 가격이나 배터리 용량과 상관없고, 오래 타도 차령 경감이 없습니다.</p></details>
+    <details><summary>중고차를 사면 차령 경감이 초기화되나요?</summary><p>아닙니다. 차령은 이전등록일이 아니라 최초등록 기준으로 세므로, 중고로 사도 경감 단계는 그대로 이어집니다.</p></details>
+  </div>
+
+  <h2 class="rel">관련 계산기·가이드</h2>
+  <div class="links">
+    <a href="/car-tax"><b>자동차세·연납 할인 계산기</b><span>배기량·최초등록 연도로 연세액과 연납 절감액 비교</span></a>
+    <a href="/loan"><b>대출 이자·전월세 전환 계산기</b><span>차 할부 이자까지 합친 유지비 비교</span></a>
+    <a href="/salary"><b>연봉 실수령액 계산기</b><span>2026년 4대보험·세금을 뺀 월급 계산</span></a>
+    <a href="/guide-yearend-tax"><b>연말정산 가이드</b><span>카드공제 자녀 한도와 환급 구조 정리</span></a>
+  </div>
+
+  <footer>
+    <nav>
+      <a href="/">마진 계산기</a>
+      <a href="/vat">부가세 계산기</a>
+      <a href="/salary">연봉 실수령액</a>
+      <a href="/retirement">퇴직금·실업급여</a>
+      <a href="/freelancer">프리랜서 세금</a>
+      <a href="/loan">대출·전월세</a>
+      <a href="/car-tax">자동차세·연납</a>
+      <a href="/housing-score">청약 가점</a>
+      <a href="/yearend-tax">연말정산 환급</a>
+      <a href="/guide-smartstore">스마트스토어 수수료 가이드</a>
+      <a href="/guide-coupang">쿠팡 수수료 가이드</a>
+      <a href="/guide-vat">부가세 가이드</a>
+      <a href="/guide-rocket">로켓그로스 가이드</a>
+      <a href="/guide-start">사업자등록 가이드</a>
+      <a href="/guide-roas">손익분기 ROAS</a>
+      <a href="/guide-vat-january">1월 부가세 신고</a>
+      <a href="/guide-insurance-2026">2026 4대보험 요율표</a>
+      <a href="/guide-unemployment">실업급여 수급조건</a>
+      <a href="/guide-salary-table">연봉 실수령액 구간표</a>
+      <a href="/guide-yearend-tax">연말정산 가이드</a>
+      <a href="/guide-car-tax">자동차세 연납 가이드</a>
+      <a href="/guide-housing-score">청약 가점 가이드</a>
+      <a href="/about">소개</a>
+      <a href="/privacy">개인정보처리방침</a>
+    </nav>
+    <p>※ 기준일 2026-12-17. 본 페이지는 참고용 일반 정보이며, 개별 사안은 담당 기관·전문가 확인이 필요합니다. 요율·기준은 정책 변경에 따라 달라질 수 있으니 공식 안내를 함께 확인하세요.</p>
+  </footer>
+</div>
+</body>
+</html>
