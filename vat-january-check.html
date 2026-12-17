@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>부가세 확정신고 1월 25일 체크리스트 — 일반·간이과세자 신고대상·준비물 | 욱컴퍼니 셀러 도구</title>
+<meta name="description" content="2027년 1월 25일 부가가치세 확정신고 체크리스트. 일반과세자는 2026년 7~12월분, 간이과세자는 2026년 1년분이 대상이며, 매출 0원·납부면제여도 신고가 필요한 이유와 준비 자료를 국세청 안내 기준으로 정리했습니다.">
+<link rel="canonical" href="https://uk-margin-calc.pages.dev/vat-january-check">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="욱컴퍼니 셀러 도구">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="부가세 확정신고 1월 25일 체크리스트">
+<meta property="og:description" content="일반과세자 7~12월분, 간이과세자 1년분. 신고대상·기간·준비물을 한 번에 점검하세요.">
+<meta property="og:url" content="https://uk-margin-calc.pages.dev/vat-january-check">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"1월 부가세 확정신고 기한은 언제인가요?","acceptedAnswer":{"@type":"Answer","text":"국세청 안내 기준 다음 해 1월 1일부터 1월 25일까지입니다. 2027년 1월 25일은 월요일이라 주말로 인한 기한 연장은 없습니다."}},
+{"@type":"Question","name":"일반과세자와 간이과세자는 각각 무엇을 신고하나요?","acceptedAnswer":{"@type":"Answer","text":"일반과세자는 제2기인 7월 1일부터 12월 31일까지의 실적을, 간이과세자는 1월 1일부터 12월 31일까지 1년 실적을 다음 해 1월 25일까지 확정신고합니다(국세청 안내)." }},
+{"@type":"Question","name":"매출이 없거나 납부면제여도 신고해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"간이과세자는 공급대가 합계 4,800만 원 미만이면 납부의무가 면제되지만 신고 자체는 해야 하는 것으로 안내돼 있습니다. 매출이 없는 경우도 무실적 신고 대상이 될 수 있으니 홈택스 안내를 확인하세요."}},
+{"@type":"Question","name":"면세사업자도 1월에 부가세를 신고하나요?","acceptedAnswer":{"@type":"Answer","text":"부가세가 면제되는 사업만 하는 면세사업자는 부가세 신고 대상이 아니며, 개인 면세사업자는 대신 다음 해 2월 10일까지 사업장현황신고를 하는 것으로 인용 안내돼 있습니다."}}
+]}
+</script>
+<style>
+:root{--green:#113c32;--green2:#1a5445;--gold:#d9a441;--gold-d:#a87a24;--ivory:#faf6ec;--paper:#fffdf7;--ink:#20302b;--sub:#5f6f68;--line:#e5dcc6;--warn:#8a4b12;--warn-bg:#fdf1df}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--ivory);line-height:1.65}
+.wrap{max-width:820px;margin:0 auto;padding:16px 14px 48px}
+nav.top{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+nav.top a{font-size:.86rem;color:var(--green);text-decoration:none;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px}
+nav.top a:hover{border-color:var(--gold);color:var(--gold-d)}
+nav.top a.on{background:var(--green);color:#fff;border-color:var(--green);font-weight:700}
+.hero{background:var(--green);color:#f7f1de;border-radius:18px;padding:24px 20px 20px;margin-bottom:16px;border-bottom:5px solid var(--gold)}
+.badge{display:inline-block;background:var(--gold);color:#2c2108;font-weight:800;font-size:.82rem;border-radius:999px;padding:4px 12px;margin-bottom:12px}
+h1{font-size:1.5rem;line-height:1.35;margin:0 0 8px;color:#fff}
+.hero p{margin:0;color:#d9e4dc}
+.formula{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch;margin:18px 0 6px;text-align:center}
+.formula .box{background:rgba(255,255,255,.08);border:1px solid rgba(217,164,65,.55);border-radius:14px;padding:14px 6px}
+.formula .box b{display:block;font-size:1.08rem;color:#fff}
+.formula .box span{font-size:.8rem;color:#cfdcd2}
+.formula .op{align-self:center;font-size:1.2rem;font-weight:800;color:var(--gold)}
+.hero .fine{font-size:.82rem;color:#b9c9bf;margin-top:10px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 18px;margin-bottom:16px}
+.card h2{font-size:1.16rem;margin:0 0 10px;color:var(--green);border-left:5px solid var(--gold);padding-left:10px}
+.card h3{font-size:1rem;margin:18px 0 6px;color:var(--green)}
+.card p{margin:0 0 12px}.card p:last-child{margin-bottom:0}
+.tbl{overflow-x:auto;margin:12px -4px}
+table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:600px}
+th,td{padding:10px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{background:var(--green);color:#fff;font-size:.85rem;white-space:nowrap}
+tbody th{color:var(--green);white-space:nowrap}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.pick div{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--ivory)}
+.pick b{display:block;color:var(--green);margin-bottom:4px}
+.pick span{font-size:.9rem;color:var(--sub)}
+.warn{background:var(--warn-bg);border:1px solid #eccfa5;border-left:5px solid var(--gold);border-radius:0 14px 14px 0;padding:16px 18px;margin-bottom:16px}
+.warn h2{font-size:1.08rem;margin:0 0 8px;color:var(--warn)}
+.warn p{margin:0 0 8px}.warn p:last-child{margin-bottom:0}
+ol.steps{list-style:none;counter-reset:step;padding:0;margin:0}
+ol.steps li{counter-increment:step;position:relative;padding:12px 0 12px 46px;border-bottom:1px solid var(--line)}
+ol.steps li:last-child{border-bottom:0;padding-bottom:0}
+ol.steps li::before{content:counter(step);position:absolute;left:0;top:10px;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+ol.steps label{cursor:pointer}
+ol.steps input{width:18px;height:18px;vertical-align:-3px;accent-color:var(--green);margin-right:6px}
+ol.steps .sub{display:block;font-size:.88rem;color:var(--sub);margin-top:2px}
+.progress{font-size:.9rem;color:var(--green);font-weight:700;margin-top:14px}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+details:last-child{border-bottom:0;padding-bottom:0}
+summary{font-weight:700;cursor:pointer;color:var(--green)}
+details p{margin:8px 0 0}
+.cta{display:block;background:var(--green);color:#fff;border-radius:14px;padding:16px 18px;text-decoration:none;margin:14px 0}
+.cta b{color:var(--gold)}
+.src{background:var(--ivory);border:1px dashed var(--gold);border-radius:14px;padding:16px 18px}
+.src h2{border:0;padding:0;font-size:1rem}
+.src ul{margin:0;padding-left:18px;font-size:.87rem;color:var(--sub);word-break:break-all}
+.src li{margin-bottom:7px}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.links a{display:block;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink)}
+.links a b{display:block;color:var(--green);margin-bottom:4px}
+.links a span{font-size:.88rem;color:var(--sub)}
+h2.rel{font-size:1.12rem;color:var(--green);margin:24px 0 12px}
+footer{font-size:.82rem;color:var(--sub);margin-top:24px}
+footer nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+footer nav a{color:var(--sub);text-decoration:none;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 11px}
+a{color:var(--green2)}
+@media(max-width:560px){h1{font-size:1.32rem}.card{padding:17px 15px}.pick,.links{grid-template-columns:1fr}.formula{grid-template-columns:1fr;gap:6px}.formula .op{transform:rotate(90deg);line-height:1}table{min-width:540px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top" aria-label="주요 메뉴">
+<a href="/">마진 계산기</a><a href="/vat">부가세 계산기</a><a href="/salary">연봉 실수령액</a><a href="/car-tax-january">자동차세 연납 체크</a><a href="/vat-january-check" class="on">부가세 1/25 체크</a>
+</nav>
+
+<header class="hero">
+<span class="badge">2027년 1월 25일(월) 신고·납부 마감</span>
+<h1>부가세 확정신고 1월 25일 체크리스트 — 나는 몇 개월치를 신고하나</h1>
+<p>1월 신고는 사업자 유형에 따라 대상 기간이 다릅니다. <strong>일반과세자는 하반기 6개월, 간이과세자는 1년 전체</strong>가 대상입니다(국세청 안내 기준).</p>
+<div class="formula" aria-label="사업자 유형별 신고 대상 기간">
+<div class="box"><b>일반과세자: 2026년 7~12월분</b><span>제2기 확정신고</span></div>
+<div class="op">·</div>
+<div class="box"><b>간이과세자: 2026년 1~12월분</b><span>1년분 확정신고</span></div>
+</div>
+<p class="fine">신고·납부기한은 다음 해 1월 1일~1월 25일(국세청 안내). 2027년 1월 25일은 월요일이라 주말 연장 없이 이날이 마감입니다.</p>
+</header>
+
+<section class="card">
+<h2>신고대상·기간 한눈에 보기</h2>
+<div class="tbl"><table>
+<thead><tr><th>사업자 구분</th><th>과세기간</th><th>2027년 1월 신고 대상</th><th>기한</th></tr></thead>
+<tbody>
+<tr><th>일반과세자</th><td>6개월(제1기 1~6월, 제2기 7~12월)</td><td>2026년 7월 1일~12월 31일 실적</td><td>2027년 1월 1~25일</td></tr>
+<tr><th>간이과세자</th><td>1년(1월 1일~12월 31일)</td><td>2026년 1월 1일~12월 31일 실적</td><td>2027년 1월 1~25일</td></tr>
+<tr><th>개인 면세사업자</th><td>1년</td><td>부가세 신고 대상 아님 — 사업장현황신고로 대체*</td><td>2027년 2월 10일*</td></tr>
+<tr><th>폐업한 사업자</th><td>폐업일까지</td><td>직전 신고 이후~폐업일 실적*</td><td>폐업일이 속한 달의 다음 달 25일*</td></tr>
+</tbody></table></div>
+<p>일반·간이과세자의 과세기간과 기한은 국세청 부가가치세 안내에서 직접 확인했습니다. * 표시 항목은 인용 출처 기준이며 국세청 원문 직접 대조는 <strong>미확인</strong>입니다. 법인사업자는 예정신고 여부에 따라 확정신고 대상 기간이 달라질 수 있어(인용 기준, 미확인) 법인이라면 세무 대리인·홈택스 안내를 먼저 확인하세요.</p>
+<a class="cta" href="/vat">→ <b>부가세·간이과세 비교 계산기</b>에서 신고 전 납부세액 규모 먼저 추정하기</a>
+</section>
+
+<section class="warn">
+<h2>주의 — 납부면제·매출 0원이어도 신고는 별개입니다</h2>
+<p>간이과세자는 해당 과세기간 공급대가 합계가 <strong>4,800만 원 미만이면 납부의무가 면제</strong>됩니다(국세청 안내 확인). 다만 면제는 "낼 세금"의 면제일 뿐, <strong>신고서 제출까지 면제되는 것은 아닌 것으로 안내</strong>돼 있습니다. 매출이 전혀 없는 경우도 무실적 신고 대상이 될 수 있으니, "낼 게 없으니 안 해도 되겠지"로 넘기지 말고 홈택스에서 본인 신고 대상 여부를 확인하세요.</p>
+</section>
+
+<section class="card">
+<h2>신고 전 준비 체크리스트</h2>
+<ol class="steps">
+<li><label><input type="checkbox" class="chk"><strong>내 과세유형 확인 — 일반 vs 간이</strong></label><span class="sub">유형에 따라 대상 기간(6개월 vs 1년)과 세액 계산 방식이 다릅니다. 연중 유형이 전환됐다면 전환 시점 처리(미확인)를 홈택스에서 확인하세요.</span></li>
+<li><label><input type="checkbox" class="chk"><strong>매출 자료 모으기</strong></label><span class="sub">세금계산서·카드 매출·현금영수증·플랫폼(스마트스토어·쿠팡 등) 정산 내역을 대상 기간 기준으로 대조하세요. 플랫폼 매출 누락이 흔한 실수입니다.</span></li>
+<li><label><input type="checkbox" class="chk"><strong>매입 자료 모으기</strong></label><span class="sub">매입 세금계산서·카드 매입·현금영수증(지출증빙). 일반과세자는 매입세액 공제, 간이과세자는 공급대가의 0.5% 차감 구조입니다(국세청 안내).</span></li>
+<li><label><input type="checkbox" class="chk"><strong>이미 낸 세액 확인</strong></label><span class="sub">일반과세자는 10월 예정고지·예정신고로 낸 금액이 확정신고 세액에서 차감되는 구조로 인용돼 있습니다. 납부 내역을 먼저 확인하세요(차감 세부 미확인).</span></li>
+<li><label><input type="checkbox" class="chk"><strong>공제 항목 점검</strong></label><span class="sub">신용카드 등 발행세액공제는 발급금액의 1%(2026년 12월 31일까지 1.3%)로 국세청 안내에 표기돼 있습니다. 적용 한도·대상은 신고 화면에서 확인하세요.</span></li>
+<li><label><input type="checkbox" class="chk"><strong>홈택스에서 신고서 작성·제출</strong></label><span class="sub">사업장 소재지 관할 세무서 또는 홈택스로 신고·납부합니다(국세청 안내). 마감일인 1월 25일에는 접속이 몰릴 수 있으니 며칠 여유를 두세요.</span></li>
+<li><label><input type="checkbox" class="chk"><strong>납부까지 완료하고 접수증 보관</strong></label><span class="sub">신고와 납부는 별개 단계입니다. 환급 대상이면 환급 시기(인용 기준 신고기한 후 30일 이내, 미확인)를 확인하세요.</span></li>
+</ol>
+<p class="progress" id="progress">체크 0 / 7 완료</p>
+</section>
+
+<section class="card">
+<h2>셀러가 자주 놓치는 지점</h2>
+<div class="pick">
+<div><b>플랫폼 정산일 ≠ 매출일</b><span>12월 판매분이 1월에 정산돼도 매출은 12월 귀속일 수 있습니다. 정산 내역의 기준일을 확인하세요(개별 기준 미확인).</span></div>
+<div><b>간이과세자도 1년치 전부</b><span>7월에 예정부과를 냈어도 1월에는 1년 실적 전체를 신고하고 이미 낸 금액을 조정하는 구조로 인용돼 있습니다.</span></div>
+<div><b>카드·현금영수증 매출 중복</b><span>플랫폼 매출과 카드 매출이 겹쳐 잡히면 이중 신고가 됩니다. 채널별 합계를 대조하세요.</span></div>
+<div><b>사업용 카드 매입 누락</b><span>홈택스에 사업용 신용카드를 등록해 두면 매입 자료 조회가 쉬워집니다(등록 절차 미확인).</span></div>
+</div>
+</section>
+
+<section class="card">
+<h2>자주 묻는 질문 (FAQ)</h2>
+<details><summary>기한이 주말이면 어떻게 되나요?</summary><p>기한이 토·일요일·공휴일이면 다음 날이 기한이 되는 것으로 인용 안내돼 있습니다. 다만 2027년 1월 25일은 월요일이라 이번에는 연장이 없습니다.</p></details>
+<details><summary>간이과세자 납부면제 기준은요?</summary><p>해당 과세기간(1월 1일~12월 31일) 공급대가 합계액이 4,800만 원 미만이면 납부의무가 면제됩니다(국세청 안내 확인). 신고 의무는 별개이니 신고서는 제출하세요.</p></details>
+<details><summary>일반과세자와 간이과세자 세액 계산이 어떻게 다른가요?</summary><p>일반과세자는 매출세액에서 매입세액을 차감하고, 간이과세자는 업종별 부가가치율을 적용한 매출세액에서 매입 관련 금액(공급대가의 0.5%)을 차감합니다(국세청 안내). 업종별 부가가치율은 신고 화면에서 확인하세요.</p></details>
+<details><summary>면세사업자는 1월에 뭘 하나요?</summary><p>부가세 신고 대상이 아니며, 개인 면세사업자는 다음 해 2월 10일까지 사업장현황신고를 하는 것으로 인용 안내돼 있습니다(국세청 원문 직접 대조 미확인).</p></details>
+<details><summary>기한을 넘기면요?</summary><p>무신고·납부지연 가산세가 붙을 수 있습니다. 가산세율 등 세부 수치는 이 페이지에서 확정하지 않으니(미확인), 늦었다면 빨리 신고하고 홈택스·세무서 안내를 확인하세요.</p></details>
+</section>
+
+<section class="card src">
+<h2>출처·확인 상태</h2>
+<ul>
+<li>과세기간·확정신고 기한(일반 제2기 7.1.~12.31. → 다음 해 1.1.~1.25., 간이 1.1.~12.31. → 다음 해 1.1.~1.25.), 간이과세자 납부면제(공급대가 4,800만 원 미만), 세액 계산 구조, 신용카드 발행세액공제율 표기: 국세청 부가가치세 안내에서 직접 확인했습니다.
+<br>· https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7806&amp;mi=2272</li>
+<li>면세사업자 사업장현황신고(2월 10일), 폐업자 기한, 예정고지 차감, 환급 시기, 무실적 신고: 아래 인용 출처 기준이며 국세청 원문 직접 대조는 <strong>미확인</strong>입니다.
+<br>· https://beetip.org/tax/vat-final-return/
+<br>· https://www.marketpilot.it/guide/column-tax/vat-return</li>
+<li><strong>미확인 항목</strong>: 2027년 1월 신고 관련 국세청 별도 공지(지원·연장 여부), 법인사업자 유형별 대상 기간 세부, 가산세율, 업종별 부가가치율 전체 표. 신고 전 홈택스·국세청 공지를 확인하세요.</li>
+<li>기준일 2026-12-17. 본 페이지는 참고용 일반 정보이며 개별 세무 판단이 아닙니다.</li>
+</ul>
+</section>
+
+<h2 class="rel">관련 계산기·체크리스트</h2>
+<div class="links">
+<a href="/vat"><b>부가세·간이과세 비교 계산기</b><span>매출을 넣으면 유형별 납부세액 추정</span></a>
+<a href="/guide-vat"><b>부가세 가이드</b><span>간이·일반 선택 기준과 신고 흐름</span></a>
+<a href="/car-tax-january"><b>자동차세 연납 1월 체크</b><span>1월 16일 신청, 절감률 약 4.58%의 정체</span></a>
+<a href="/"><b>스마트스토어·쿠팡 마진 계산기</b><span>수수료·배송비를 넣으면 순이익과 마진율 계산</span></a>
+</div>
+
+<footer>
+<nav><a href="/">마진 계산기</a><a href="/vat">부가세 계산기</a><a href="/car-tax-january">자동차세 연납 체크</a><a href="/vat-january-check">부가세 1/25 체크</a><a href="/about">소개</a><a href="/privacy">개인정보처리방침</a></nav>
+<p>※ 기준일 2026-12-17. 국세청 안내 확인 항목과 인용·미확인 항목을 본문에 구분해 표시했습니다. 신고 전 홈택스 공지를 함께 확인하세요.</p>
+</footer>
+</div>
+<script>
+(function(){var boxes=document.querySelectorAll('.chk'),out=document.getElementById('progress');
+function update(){var done=0;boxes.forEach(function(b){if(b.checked)done++;});
+out.textContent='체크 '+done+' / '+boxes.length+' 완료'+(done===boxes.length?' — 신고 준비가 끝났습니다. 1월 25일 마감 전에 제출·납부까지 마치세요.':'');}
+boxes.forEach(function(b){b.addEventListener('change',update);});update();})();
+</script>
+</body>
+</html>
