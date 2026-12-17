@@ -1,1371 +1,296 @@
-<!DOCTYPE html>
-<html lang="ko" data-wide>
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<title>스마트스토어·쿠팡 마진 계산기 | 수수료·부가세 시뮬레이터</title>
-<meta name="description" content="스마트스토어·쿠팡 셀러를 위한 무료 마진 계산기. 스마트스토어 Npay 수수료(매출 등급별)와 판매수수료(유입 경로별) 분리 계산, 쿠팡 카테고리별 수수료(부가세 별도 ×1.1 환산), 간이과세 납부면제까지 최신 기준으로 반영해 예상 순수익, 순마진율, 예상 부가세 납부액, 손익분기 판매가, 목표 마진 기준 권장 판매가를 바로 계산합니다.">
-<meta name="keywords" content="마진 계산기, 스마트스토어 마진, 스마트스토어 수수료, Npay 수수료, 판매수수료, 쿠팡 마진, 쿠팡 수수료, 수수료 계산기, 부가세 계산, 간이과세, 손익분기 판매가, 셀러 계산기">
-<meta name="robots" content="index, follow">
-<meta name="naver-site-verification" content="7c5fe4130c83c9a3c36a9efce1fadeda5cea3338" />
-<meta name="theme-color" content="#f4f6fa" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0c0f14" media="(prefers-color-scheme: dark)">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="스마트스토어·쿠팡 마진 계산기">
-<meta property="og:description" content="스마트스토어 Npay·판매수수료 분리 계산, 쿠팡 카테고리별 수수료(부가세 별도 ×1.1), 간이과세 납부면제까지 반영한 마진 계산기.">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%EC%9A%B1%3C/text%3E%3C/svg%3E">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "스마트스토어·쿠팡 마진 계산기",
-  "applicationCategory": "FinanceApplication",
-  "operatingSystem": "Any",
-  "inLanguage": "ko",
-  "isAccessibleForFree": true,
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
-  "description": "스마트스토어·쿠팡 셀러를 위한 무료 마진 계산기. 스마트스토어 Npay 수수료(매출 등급별)와 판매수수료(유입 경로별) 분리 계산, 쿠팡 카테고리별 수수료(부가세 별도 ×1.1 환산), 간이과세 납부면제를 반영해 예상 순수익, 순마진율, 예상 부가세 납부액, 손익분기 판매가, 목표 마진 기준 권장 판매가를 계산합니다."
-}
-</script>
-<style>
-:root{
-  --bg:#f4f6fa;
-  --head-bg:rgba(244,246,250,.92);
-  --surface:#ffffff;
-  --surface-2:#f7f9fc;
-  --text:#14181f;
-  --muted:#5f6b7a;
-  --border:#e2e7ef;
-  --accent:#2563eb;
-  --accent-ink:#ffffff;
-  --accent-soft:#e8f0fe;
-  --pos:#0f8a4c;
-  --neg:#d23b3b;
-  --shadow:0 1px 2px rgba(16,24,40,.05),0 10px 28px rgba(16,24,40,.06);
-  --radius:18px;
-  --radius-sm:12px;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0c0f14;
-    --head-bg:rgba(12,15,20,.9);
-    --surface:#141922;
-    --surface-2:#1a202b;
-    --text:#e9eef6;
-    --muted:#96a2b4;
-    --border:#263041;
-    --accent:#6b9bff;
-    --accent-ink:#0b1020;
-    --accent-soft:#1b2a4a;
-    --pos:#4cd08a;
-    --neg:#ff7b7b;
-    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35);
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0c0f14;
-  --head-bg:rgba(12,15,20,.9);
-  --surface:#141922;
-  --surface-2:#1a202b;
-  --text:#e9eef6;
-  --muted:#96a2b4;
-  --border:#263041;
-  --accent:#6b9bff;
-  --accent-ink:#0b1020;
-  --accent-soft:#1b2a4a;
-  --pos:#4cd08a;
-  --neg:#ff7b7b;
-  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35);
-}
-*,*::before,*::after{ box-sizing:border-box; }
-html{ -webkit-text-size-adjust:100%; }
-@media (prefers-reduced-motion: no-preference){ html{ scroll-behavior:smooth; } }
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,sans-serif;
-  font-size:16px;
-  line-height:1.55;
-  word-break:keep-all;
-  overflow-wrap:anywhere;
-  padding-bottom:calc(24px + env(safe-area-inset-bottom));
-}
-[hidden]{ display:none !important; }
-a{ color:var(--accent); }
-button,input{ font:inherit; color:inherit; }
-img,svg{ display:block; }
-.skip{
-  position:absolute; left:-9999px; top:8px; z-index:100;
-  background:var(--accent); color:var(--accent-ink); padding:8px 12px; border-radius:8px;
-}
-.skip:focus{ left:8px; }
-.sr-only{
-  position:absolute; width:1px; height:1px; padding:0; margin:-1px;
-  overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;
-}
-.wrap{ width:100%; max-width:1080px; margin:0 auto; padding-left:16px; padding-right:16px; }
-.wrap.wrap--narrow{ max-width:880px; }
-
-/* ---------- Header ---------- */
-.site-head{
-  position:sticky; top:0; z-index:30;
-  background:var(--head-bg);
-  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--border);
-  padding-top:env(safe-area-inset-top);
-}
-.head-inner{ display:flex; align-items:center; justify-content:space-between; gap:12px; height:56px; }
-.brand{ display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); min-width:0; }
-.brand-mark{
-  width:32px; height:32px; border-radius:10px; flex:none;
-  display:inline-flex; align-items:center; justify-content:center;
-  background:var(--accent); color:var(--accent-ink); font-weight:800; font-size:15px;
-}
-.brand-name{ display:flex; flex-direction:column; line-height:1.15; min-width:0; }
-.brand-name b{ font-size:14px; font-weight:800; letter-spacing:-0.01em; }
-.brand-name small{ font-size:11px; color:var(--muted); font-weight:500; }
-.theme-btn{
-  width:40px; height:40px; border-radius:12px; flex:none;
-  border:1px solid var(--border); background:var(--surface); color:var(--text);
-  display:inline-flex; align-items:center; justify-content:center; cursor:pointer;
-}
-.theme-btn:hover{ border-color:var(--accent); }
-.theme-btn .icon-sun{ display:none; }
-.theme-btn .icon-moon{ display:block; }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]) .theme-btn .icon-sun{ display:block; }
-  :root:not([data-theme="light"]) .theme-btn .icon-moon{ display:none; }
-}
-:root[data-theme="dark"] .theme-btn .icon-sun{ display:block; }
-:root[data-theme="dark"] .theme-btn .icon-moon{ display:none; }
-:root[data-theme="light"] .theme-btn .icon-sun{ display:none; }
-:root[data-theme="light"] .theme-btn .icon-moon{ display:block; }
-
-/* ---------- Ad slots ---------- */
-.ad-slot{ margin:14px 0; }
-.ad-box{
-  border:1px dashed var(--border);
-  border-radius:var(--radius-sm);
-  background:var(--surface-2);
-  min-height:96px;
-  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
-  padding:14px; text-align:center; color:var(--muted);
-  position:relative;
-}
-.ad-tag{
-  position:absolute; top:8px; left:8px;
-  font-size:10px; font-weight:700; letter-spacing:.06em;
-  padding:1px 6px; border-radius:4px; border:1px solid var(--border); background:var(--surface);
-}
-.ad-box p{ margin:0; font-size:13px; font-weight:600; }
-.ad-box small{ font-size:11px; opacity:.85; }
-.ad-slot--bottom{ margin-top:24px; padding-bottom:calc(8px + env(safe-area-inset-bottom)); }
-
-/* ---------- Hero ---------- */
-.hero{ padding:14px 0 18px; }
-.eyebrow{
-  display:inline-flex; align-items:center; gap:6px;
-  margin:0 0 10px; padding:4px 10px; border-radius:999px;
-  background:var(--accent-soft); color:var(--accent);
-  font-size:12px; font-weight:700; letter-spacing:.01em;
-}
-.hero h1{
-  margin:0 0 10px;
-  font-size:clamp(26px, 6.6vw, 40px);
-  line-height:1.2; letter-spacing:-0.025em; font-weight:800;
-}
-.lede{ margin:0 0 14px; max-width:640px; color:var(--muted); font-size:15px; line-height:1.6; }
-.chips{ list-style:none; display:flex; flex-wrap:wrap; gap:6px; margin:0; padding:0; }
-.chips li{
-  font-size:12px; font-weight:600; color:var(--muted);
-  background:var(--surface); border:1px solid var(--border);
-  border-radius:999px; padding:4px 10px;
-}
-
-/* ---------- Panels / calculator ---------- */
-.calc-grid{ display:grid; gap:16px; grid-template-columns:1fr; }
-@media (min-width:900px){
-  .calc-grid{ grid-template-columns:minmax(0,1.08fr) minmax(0,0.92fr); align-items:start; }
-  .result-panel{ position:sticky; top:72px; }
-}
-.panel{
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-  box-shadow:var(--shadow);
-  padding:18px;
-}
-@media (min-width:560px){ .panel{ padding:22px; } }
-.panel-head{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:14px; }
-.panel-head h2{ margin:0; font-size:17px; font-weight:800; letter-spacing:-0.01em; }
-.panel-head .panel-note{ font-size:12px; color:var(--muted); font-weight:500; }
-
-.field{ display:flex; flex-direction:column; gap:6px; min-width:0; }
-.field > label, .field-label{ font-size:13px; font-weight:700; color:var(--text); }
-.field .req{ color:var(--muted); font-weight:500; font-size:11px; margin-left:4px; }
-.input-wrap{ position:relative; }
-.input-wrap input{
-  width:100%; height:48px;
-  padding:0 42px 0 14px;
-  border-radius:var(--radius-sm);
-  border:1px solid var(--border);
-  background:var(--surface-2);
-  font-size:16px; font-weight:700; font-variant-numeric:tabular-nums;
-  transition:border-color .15s ease, background-color .15s ease;
-}
-.input-wrap input::placeholder{ color:var(--muted); opacity:.55; font-weight:500; }
-.input-wrap input:focus{ outline:2px solid var(--accent); outline-offset:1px; border-color:transparent; background:var(--surface); }
-.input-wrap .unit{
-  position:absolute; right:12px; top:50%; transform:translateY(-50%);
-  color:var(--muted); font-size:13px; font-weight:600; pointer-events:none;
-}
-.hint{ margin:0; font-size:12px; line-height:1.5; color:var(--muted); }
-.form-stack{ display:flex; flex-direction:column; gap:14px; }
-.fields-2{ display:grid; grid-template-columns:1fr; gap:12px; }
-@media (min-width:520px){ .fields-2{ grid-template-columns:1fr 1fr; } }
-
-.seg{ border:0; margin:0; padding:0; min-width:0; }
-.seg legend{ font-size:13px; font-weight:700; padding:0; margin-bottom:6px; }
-.seg-opts{
-  display:flex; gap:4px;
-  background:var(--surface-2);
-  border:1px solid var(--border);
-  border-radius:var(--radius-sm);
-  padding:4px;
-}
-.seg label{ flex:1 1 0; position:relative; min-width:0; }
-.seg input{ position:absolute; inset:0; width:100%; height:100%; opacity:0; margin:0; cursor:pointer; }
-.seg .seg-txt{
-  display:flex; flex-direction:column; align-items:center; justify-content:center;
-  min-height:44px; padding:5px 4px; border-radius:9px;
-  text-align:center; line-height:1.2;
-  font-size:13px; font-weight:700; color:var(--muted);
-  transition:background-color .15s ease, color .15s ease;
-}
-.seg .seg-txt small{ font-size:11px; font-weight:600; opacity:.85; }
-.seg input:checked + .seg-txt{
-  background:var(--surface); color:var(--text);
-  box-shadow:0 1px 3px rgba(16,24,40,.14);
-}
-.seg input:focus-visible + .seg-txt{ outline:2px solid var(--accent); outline-offset:1px; }
-.seg input:hover + .seg-txt{ color:var(--text); }
-
-.actions{ display:flex; flex-wrap:wrap; gap:8px; margin-top:4px; }
-.btn{
-  display:inline-flex; align-items:center; justify-content:center; gap:6px;
-  min-height:44px; padding:0 16px; border-radius:var(--radius-sm);
-  border:1px solid var(--border); background:var(--surface); color:var(--text);
-  font-size:14px; font-weight:700; cursor:pointer; text-decoration:none;
-}
-.btn:hover{ border-color:var(--accent); }
-.btn:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
-.btn--primary{ background:var(--accent); color:var(--accent-ink); border-color:transparent; }
-.btn--primary:hover{ filter:brightness(1.05); }
-.btn--ghost{ background:transparent; color:var(--muted); }
-
-/* ---------- Results ---------- */
-.result-hero{
-  background:var(--accent-soft);
-  border-radius:14px;
-  padding:16px;
-}
-.result-hero .r-label{ font-size:12px; font-weight:700; color:var(--muted); letter-spacing:.02em; }
-.profit{
-  margin:2px 0 8px;
-  font-size:clamp(32px, 8.6vw, 44px);
-  font-weight:800; letter-spacing:-0.025em; line-height:1.1;
-  font-variant-numeric:tabular-nums;
-  color:var(--pos);
-}
-.profit.is-neg{ color:var(--neg); }
-.profit.is-zero{ color:var(--text); }
-.result-badges{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
-.badge{
-  display:inline-flex; align-items:center; gap:5px;
-  padding:4px 10px; border-radius:999px;
-  background:var(--surface); border:1px solid var(--border);
-  font-size:12px; font-weight:600; color:var(--muted);
-  font-variant-numeric:tabular-nums;
-}
-.badge b{ color:var(--text); font-weight:800; }
-.badge b.is-neg{ color:var(--neg); }
-
-.result-note{
-  margin:10px 2px 0; font-size:12.5px; line-height:1.5; color:var(--muted);
-}
-.result-note.is-warn{ color:var(--neg); font-weight:600; }
-
-.stat-grid{ display:grid; gap:10px; margin-top:12px; }
-.stat{
-  border:1px solid var(--border); border-radius:var(--radius-sm);
-  background:var(--surface-2); padding:12px 14px;
-}
-.stat-label{ font-size:12px; font-weight:700; color:var(--muted); }
-.stat-value{
-  margin:2px 0 2px; font-size:21px; font-weight:800; letter-spacing:-0.01em;
-  font-variant-numeric:tabular-nums; line-height:1.25;
-}
-.stat-value.is-neg{ color:var(--neg); }
-.stat-value.is-na{ color:var(--muted); font-size:17px; }
-.stat-sub{ font-size:11.5px; line-height:1.45; color:var(--muted); }
-
-.breakdown{ margin:14px 0 0; padding:0; border-top:1px solid var(--border); }
-.bd-row{
-  display:flex; align-items:baseline; justify-content:space-between; gap:12px;
-  padding:9px 0; border-bottom:1px dashed var(--border);
-  font-size:14px;
-}
-.bd-row dt{ color:var(--muted); font-weight:500; min-width:0; }
-.bd-row dt .bd-sub{ font-size:11px; opacity:.85; }
-.bd-row dd{ margin:0; font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; }
-.bd-row.is-total{ border-bottom:0; padding-top:11px; font-size:15px; }
-.bd-row.is-total dt{ color:var(--text); font-weight:800; }
-.bd-row.is-total dd{ font-weight:800; font-size:17px; }
-.bd-row dd.is-neg{ color:var(--neg); }
-.bd-row dd.is-pos{ color:var(--pos); }
-.fineprint{ margin:12px 0 0; font-size:11.5px; line-height:1.55; color:var(--muted); }
-
-/* ---------- Sections ---------- */
-.section{ margin-top:30px; }
-.section-head{ margin-bottom:12px; }
-.section-head h2{ margin:0 0 4px; font-size:clamp(19px, 4.4vw, 24px); font-weight:800; letter-spacing:-0.02em; }
-.section-head p{ margin:0; font-size:13.5px; color:var(--muted); }
-
-.guide-grid{ display:grid; gap:12px; grid-template-columns:1fr; }
-@media (min-width:860px){ .guide-grid{ grid-template-columns:repeat(3, minmax(0,1fr)); } }
-.guide-card{
-  background:var(--surface); border:1px solid var(--border); border-radius:16px;
-  padding:18px; box-shadow:var(--shadow);
-}
-.guide-num{
-  display:inline-flex; align-items:center; justify-content:center;
-  width:30px; height:30px; border-radius:9px;
-  background:var(--accent-soft); color:var(--accent);
-  font-size:14px; font-weight:800; margin-bottom:10px;
-}
-.guide-card h3{ margin:0 0 8px; font-size:16px; font-weight:800; letter-spacing:-0.01em; line-height:1.35; }
-.guide-card p{ margin:0; font-size:13.5px; line-height:1.65; color:var(--muted); }
-
-.affiliate{
-  margin-top:14px;
-  background:var(--surface); border:1px solid var(--border);
-  border-radius:16px; padding:18px;
-}
-.affiliate h3{ margin:0 0 4px; font-size:16px; font-weight:800; }
-.affiliate > p{ margin:0 0 12px; font-size:13px; color:var(--muted); }
-.aff-grid{ display:grid; gap:10px; grid-template-columns:1fr; }
-@media (min-width:640px){ .aff-grid{ grid-template-columns:1fr 1fr; } }
-.aff-card{
-  border:1px solid var(--border); border-radius:14px; padding:14px;
-  background:var(--surface-2);
-  display:flex; flex-direction:column; gap:6px;
-}
-.aff-card h4{ margin:0; font-size:15px; font-weight:800; }
-.aff-card p{ margin:0; font-size:13px; line-height:1.55; color:var(--muted); flex:1; }
-.aff-tag{
-  align-self:flex-start;
-  font-size:11px; font-weight:700; color:var(--muted);
-  border:1px dashed var(--border); border-radius:999px; padding:3px 9px;
-  background:var(--surface);
-}
-
-.faq{ display:grid; gap:8px; }
-.faq details{
-  background:var(--surface); border:1px solid var(--border); border-radius:14px;
-  padding:0 16px;
-}
-.faq summary{
-  cursor:pointer; list-style:none; padding:14px 28px 14px 0; position:relative;
-  font-size:14.5px; font-weight:700; line-height:1.45;
-}
-.faq summary::-webkit-details-marker{ display:none; }
-.faq summary::after{
-  content:"+"; position:absolute; right:4px; top:50%; transform:translateY(-50%);
-  font-size:20px; font-weight:500; color:var(--muted); line-height:1;
-}
-.faq details[open] summary::after{ content:"−"; }
-.faq details p{ margin:0 0 14px; font-size:13.5px; line-height:1.65; color:var(--muted); }
-
-/* ---------- Footer ---------- */
-.site-foot{
-  margin-top:28px; padding:20px 0 calc(28px + env(safe-area-inset-bottom));
-  border-top:1px solid var(--border);
-  color:var(--muted); font-size:12px; line-height:1.65;
-}
-.site-foot .foot-brand{ font-weight:800; color:var(--text); font-size:13px; margin:0 0 6px; }
-.site-foot p{ margin:0 0 8px; }
-.site-foot .foot-meta{ opacity:.85; }
-
-/* ---------- Platform option boxes ---------- */
-.option-box{
-  border:1px solid var(--border);
-  border-radius:var(--radius-sm);
-  background:var(--surface-2);
-  padding:14px;
-  display:flex; flex-direction:column; gap:12px;
-}
-.option-title{
-  margin:0; font-size:13px; font-weight:800; display:flex; flex-wrap:wrap; align-items:center; gap:6px;
-}
-.option-box .pill{
-  display:inline-flex; align-items:center;
-  font-size:11px; font-weight:700; color:var(--accent);
-  background:var(--accent-soft); border-radius:999px; padding:2px 8px;
-}
-.select-wrap{ position:relative; }
-.select-wrap select{
-  width:100%; min-height:46px;
-  padding:0 38px 0 12px;
-  border-radius:var(--radius-sm);
-  border:1px solid var(--border);
-  background:var(--surface);
-  font-size:14px; font-weight:700; color:var(--text);
-  appearance:none; -webkit-appearance:none; cursor:pointer;
-}
-.select-wrap select:focus{ outline:2px solid var(--accent); outline-offset:1px; border-color:transparent; }
-.select-wrap::after{
-  content:""; position:absolute; right:14px; top:50%; width:8px; height:8px;
-  border-right:2px solid var(--muted); border-bottom:2px solid var(--muted);
-  transform:translateY(-65%) rotate(45deg); pointer-events:none;
-}
-.check-line{
-  display:flex; align-items:flex-start; gap:8px;
-  font-size:12.5px; line-height:1.45; color:var(--text); font-weight:600; cursor:pointer;
-}
-.check-line input[type="checkbox"]{
-  width:18px; height:18px; margin:1px 0 0; flex:none; accent-color:var(--accent);
-}
-.option-summary{
-  margin:0; font-size:12.5px; color:var(--muted); font-weight:600;
-}
-.option-summary b{ color:var(--text); font-size:14px; font-variant-numeric:tabular-nums; }
-.option-box .hint b{ color:var(--text); font-weight:700; }
-
-/* ---------- 공통 내비게이션 ---------- */
-.site-nav{ border-bottom:1px solid var(--border); background:var(--surface); }
-.site-nav .nav-inner{ display:flex; flex-wrap:wrap; gap:2px 4px; padding:7px 0; }
-.site-nav a{
-  display:inline-flex; align-items:center; padding:6px 11px; border-radius:999px;
-  font-size:13px; font-weight:600; color:var(--muted); text-decoration:none; white-space:nowrap;
-}
-.site-nav a:hover{ color:var(--text); background:var(--surface-2); }
-.site-nav a:focus-visible{ outline:2px solid var(--accent); outline-offset:1px; }
-.site-nav a[aria-current="page"]{ color:var(--accent); background:var(--accent-soft); font-weight:700; }
-.foot-nav{ display:flex; flex-wrap:wrap; gap:4px 14px; margin:0 0 12px; }
-.foot-nav a{ color:var(--muted); text-decoration:none; }
-.foot-nav a:hover{ color:var(--text); text-decoration:underline; }
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>마진 계산기 — 스마트스토어·쿠팡 수수료 빼고 순이익 계산 | 욱컴퍼니</title>
+<meta name="description" content="판매가·원가·배송비를 넣으면 스마트스토어·쿠팡 수수료와 부가세를 빼고 건당 순이익, 마진율, 손익분기 판매가를 바로 계산합니다. 가입 없이 무료.">
+<link rel="canonical" href="https://uk-margin-calc.pages.dev/margin">
+<meta property="og:title" content="마진 계산기 — 스마트스토어·쿠팡 수수료 빼고 순이익 계산">
+<meta property="og:description" content="건당 순이익·마진율·손익분기 판매가를 10초 만에. 네이버·쿠팡 수수료 비교표와 체크리스트 포함.">
+<meta property="og:url" content="https://uk-margin-calc.pages.dev/margin"><meta property="og:type" content="website">
+<meta property="og:image" content="https://uk-margin-calc.pages.dev/og-default.png">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M7M55C7SWH"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-M7M55C7SWH');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1646680746582409" crossorigin="anonymous"></script>
+<style>:root{--g:#0e3b2e;--g2:#082a20;--gold:#c9a24b;--gold2:#f0dfb8;--cream:#faf7ef;--ink:#1d2622;--mut:#5c6a63;--line:#e6dfcd;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;font-family:Pretendard,-apple-system,"Malgun Gothic",sans-serif;background:var(--cream);color:var(--ink);line-height:1.55}
+a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(250,247,239,.97);border-bottom:2px solid var(--gold)}
+header .wrap{display:flex;align-items:center;gap:18px;padding:12px 18px;flex-wrap:wrap}.logo{font-weight:900;color:var(--g);text-decoration:none;font-size:20px}.logo small{display:block;font-size:12px;color:#8a6d2f;font-weight:700}
+nav{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap;font-weight:700;font-size:14.5px}nav a{text-decoration:none}nav a:hover{color:#8a6d2f}
+.hero{background:linear-gradient(150deg,var(--g),var(--g2));color:#fff;padding:40px 0 34px}.eyebrow{color:var(--gold2);font-weight:800;font-size:13px}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.18;margin:10px 0 12px}h1 em{color:var(--gold);font-style:normal}.hero p{color:#dce8e1;max-width:700px;margin:0}
+main{padding:6px 0 56px}h2{font-size:24px;color:var(--g);margin:38px 0 6px;border-left:5px solid var(--gold);padding-left:12px}h3{color:var(--g)}
+.sub{color:var(--mut);margin:0 0 16px}.crumb{font-size:13.5px;color:var(--mut);padding-top:16px}.crumb a{color:#8a6d2f;font-weight:700}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:16px;overflow-x:auto}
+.cols{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}@media(max-width:860px){.cols{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}th{color:var(--g);background:#fbf6e9}td.r,th.r{text-align:right}
+label{display:block;font-weight:750;font-size:14px;color:var(--g);margin:13px 0 5px}label small{color:var(--mut);font-weight:600}
+input[type=number],select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;font-size:16px;background:#fff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.btn{cursor:pointer;border:0;border-radius:999px;padding:11px 20px;font-weight:900;background:var(--g);color:#fff}.btn.gold{background:var(--gold);color:var(--g2)}.btn.ghost{background:#fff;color:var(--g);border:1.5px solid var(--g)}
+.quick{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}.quick button{cursor:pointer;border:1px solid var(--gold);background:#fff8e6;border-radius:999px;padding:5px 12px;font-weight:700}
+.preset{display:flex;gap:8px;flex-wrap:wrap}.preset button{cursor:pointer;border:1.5px solid var(--g);background:#fff;color:var(--g);border-radius:999px;padding:9px 15px;font-weight:850}.preset button.on{background:var(--g);color:#fff}
+.stickybar{position:sticky;top:66px;z-index:15;background:var(--g);color:#fff;border-radius:14px;padding:14px 18px;display:flex;gap:26px;flex-wrap:wrap;box-shadow:0 10px 24px rgba(0,0,0,.18);margin-top:16px}
+.stickybar b{color:var(--gold);font-size:22px;display:block;line-height:1.15}.stickybar span{font-size:12.5px;color:#dce8e1}
+.big{font-size:32px;font-weight:950;color:var(--g)}.neg{color:var(--red)!important}
+.tgl{display:flex;gap:8px;align-items:flex-start;font-weight:700;font-size:14.5px;margin-top:14px;color:var(--ink)}.tgl input{width:20px;height:20px;flex:0 0 20px}
+.note{background:#fff8e6;border:1px solid var(--gold);border-radius:12px;padding:14px 18px;font-size:14.5px;margin-top:14px}
+.chk{list-style:none;padding:0;margin:0}.chk li{padding:7px 0;border-bottom:1px dashed var(--line)}.chk li:before{content:"☐ ";color:#8a6d2f;font-weight:900}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:10px}summary{cursor:pointer;font-weight:800;color:var(--g)}
+.core{display:grid;grid-template-columns:repeat(auto-fit,minmax(198px,1fr));gap:13px}
+.card{background:#fff;border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:16px;padding:18px;text-decoration:none;display:block}.card:hover{border-color:var(--gold)}
+.card .tag{font-size:12px;font-weight:900;color:#8a6d2f}.card b{display:block;font-size:17px;color:var(--g);margin:6px 0}.card span{color:var(--mut);font-size:14px}
+footer{background:var(--g2);color:#dce8e1;padding:30px 0;font-size:14px}footer a{color:var(--gold2)}
 </style>
-</head>
-<body>
-<a class="skip" href="#calc">본문으로 건너뛰기</a>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"욱컴퍼니 마진 계산기","url":"https://uk-margin-calc.pages.dev/margin","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"스마트스토어·쿠팡 수수료와 부가세를 빼고 건당 순이익, 마진율, 손익분기 판매가를 계산하는 무료 계산기"},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://uk-margin-calc.pages.dev/"},{"@type":"ListItem","position":2,"name":"마진 계산기","item":"https://uk-margin-calc.pages.dev/margin"}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"마진율은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"마진율 = 건당 순이익 ÷ (판매가+고객 배송비) × 100입니다. 순이익은 정산액에서 상품원가, 택배비, 포장비, 부가세 추정액을 뺀 값입니다."}},
+{"@type":"Question","name":"스마트스토어 수수료 4.947%는 확정 수치인가요?","acceptedAnswer":{"@type":"Answer","text":"영세 등급에 일반 유입을 가정한 권고값으로, 2026년 12월 정리 출처 4곳이 일치했지만 스마트스토어센터 공식 도움말을 직접 확인하지 못해 미확인으로 표기합니다. 본인 등급과 유입 경로에 맞는 요율로 바꿔 계산하세요."}},
+{"@type":"Question","name":"쿠팡 배송비 수수료 3%는 항상 붙나요?","acceptedAnswer":{"@type":"Answer","text":"판매자가 설정한 배송료에 3%(부가세 별도, 포함 3.3%)가 붙는다는 안내가 여러 곳에서 확인되지만 쿠팡 공식 입점 FAQ 문구와 충돌합니다. 이 계산기는 토글로 켜고 끌 수 있게 했으니 윙 정산 내역에서 실제 적용 여부를 확인하세요."}},
+{"@type":"Question","name":"손익분기 판매가는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"순이익이 0원이 되는 최소 판매가입니다. 이보다 낮게 팔면 수수료와 원가를 빼고 손해가 납니다."}},
+{"@type":"Question","name":"부가세는 어떻게 반영되나요?","acceptedAnswer":{"@type":"Answer","text":"일반과세 선택 시 매출세액(판매가+배송비의 1/11)에서 매입세액(원가의 1/11, 원가가 부가세 포함 가격이라는 가정)을 뺀 추정액을 반영합니다. 간이과세·면세는 별도 계산이 필요해 반영하지 않는 선택지를 뒀습니다."}}]}]}
+</script></head><body>
+<header><div class="wrap"><a class="logo" href="/">욱컴퍼니<small>유쾌하게 돈 새는 구멍 막는 중</small></a>
+<nav><a href="/margin">마진 계산기</a><a href="/hometown-tax-2026">고향사랑기부</a><a href="/car-tax">자동차세</a><a href="/holiday-2027">2027 공휴일</a><a href="/yearend-tax">연말정산</a><a href="/about">소개</a></nav></div></header>
+<section class="hero"><div class="wrap"><div class="eyebrow">셀러 도구 · 가입 없이 무료 · 기준일 2026-12-17</div>
+<h1>마진 계산기 — 수수료 빼고<br><em>실제로 남는 돈</em>부터 보세요</h1>
+<p>판매가와 원가만 넣으면 스마트스토어·쿠팡 수수료, 배송비, 부가세를 빼고 건당 순이익·마진율·손익분기 판매가를 바로 보여줍니다.</p></div></section>
+<main class="wrap">
+<p class="crumb"><a href="/">홈</a> › 마진 계산기</p>
+<div class="stickybar" aria-live="polite">
+<div><span>건당 순이익</span><b id="barProfit">-</b></div>
+<div><span>마진율</span><b id="barRate">-</b></div>
+<div><span>손익분기 판매가</span><b id="barBE">-</b></div>
+<div><span>정산액(수수료 차감 후)</span><b id="barSettle">-</b></div>
+</div>
 
-<header class="site-head">
-  <div class="wrap head-inner">
-    <a class="brand" href="#top" aria-label="욱컴퍼니 셀러 도구 홈">
-      <span class="brand-mark" aria-hidden="true">욱</span>
-      <span class="brand-name"><b>욱컴퍼니</b><small>셀러 도구</small></span>
-    </a>
-    <button id="themeToggle" class="theme-btn" type="button" aria-label="다크 모드로 전환" title="라이트/다크 모드 전환">
-      <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
-      <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8Z"/></svg>
-    </button>
-  </div>
-</header>
+<div class="cols">
+<section class="box" aria-label="입력">
+<h2 style="margin-top:0;border:0;padding:0;font-size:20px">1. 채널 프리셋 고르기</h2>
+<div class="preset">
+<button type="button" id="pNaver" class="on">스마트스토어 영세+일반 4.947%*</button>
+<button type="button" id="pCoupang">쿠팡 예시 10% (직접 수정)</button>
+<button type="button" id="pCustom">직접 입력</button>
+</div>
+<p class="sub" style="font-size:13px;margin-top:8px">* 네이버 권고값은 공식 도움말 직접 확인 전이라 <b>미확인</b> 표기. 아래 비교표 참고.</p>
+<div class="grid2">
+<div><label for="price">판매가 (원)</label><input type="number" id="price" value="29900" min="0" step="100">
+<div class="quick"><button type="button" data-add="price:1000">+1천</button><button type="button" data-add="price:10000">+1만</button><button type="button" data-add="price:-1000">−1천</button></div></div>
+<div><label for="cost">상품원가 (원) <small>부가세 포함 매입가 가정</small></label><input type="number" id="cost" value="12000" min="0" step="100">
+<div class="quick"><button type="button" data-add="cost:1000">+1천</button><button type="button" data-add="cost:-1000">−1천</button></div></div>
+<div><label for="shipFee">고객이 내는 배송비 (원)</label><input type="number" id="shipFee" value="3000" min="0" step="500"></div>
+<div><label for="shipCost">실제 택배비 (원)</label><input type="number" id="shipCost" value="3200" min="0" step="100"></div>
+<div><label for="pack">포장·기타 건당 비용 (원)</label><input type="number" id="pack" value="500" min="0" step="100"></div>
+<div><label for="fee">판매 수수료율 (%)</label><input type="number" id="fee" value="4.947" min="0" step="0.001"></div>
+</div>
+<label class="tgl"><input type="checkbox" id="feeVat"><span>수수료율이 <b>부가세 별도</b> 표기라 ×1.1로 환산 (쿠팡 카테고리 요율 등)</span></label>
+<label class="tgl"><input type="checkbox" id="shipFeeToggle"><span>배송비 수수료 3% 적용 (부가세 포함 3.3%, 쿠팡 — 윙 정산에서 실제 적용 확인 필요)</span></label>
+<label for="vatMode">부가세 반영 방식</label>
+<select id="vatMode">
+<option value="general" selected>일반과세 추정 (매출세액 − 매입세액)</option>
+<option value="none">반영 안 함 (간이과세·면세·별도 계산 시)</option>
+</select>
+<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:18px">
+<button type="button" class="btn gold" id="copyBtn">결과 복사하기</button>
+<button type="button" class="btn ghost" id="resetBtn">초기화</button>
+</div>
+<p id="copyMsg" class="sub" style="margin-top:10px" aria-live="polite"></p>
+</section>
 
-<nav class="site-nav" aria-label="주요 메뉴">
-  <div class="wrap nav-inner">
-    <a href="index.html" aria-current="page">마진 계산기</a>
-    <a href="vat.html">부가세 계산기</a>
-    <a href="salary.html">연봉 실수령액</a>
-    <a href="retirement.html">퇴직금·실업급여</a>
-    <a href="freelancer.html">프리랜서 세금</a>
-    <a href="loan.html">대출 이자</a>        <a href="car-tax.html">자동차세</a> <a href="housing-score.html">청약 가점</a> <a href="yearend-tax.html">연말정산</a> <a href="/weekly-holiday-pay">주휴수당 계산기</a> <a href="/dsr-loan-limit">DSR 대출한도 계산기</a> <a href="/four-insurance">4대보험료 계산기</a>
-    <a href="guide-smartstore.html">스마트스토어 수수료</a>
-    <a href="guide-coupang.html">쿠팡 수수료</a>
-    <a href="guide-vat.html">부가세·간이과세</a>
-    <a href="guide-rocket.html">로켓그로스</a>
-    <a href="guide-start.html">사업자등록</a> <a href="/guide-yearend-tax">연말정산 가이드</a> <a href="/guide-car-tax">자동차세 가이드</a> <a href="/guide-housing-score">청약가점 가이드</a>
-    <a href="about.html">소개</a>
-    <a href="privacy.html">개인정보처리방침</a>
-  </div>
-</nav>
+<section class="box" aria-label="결과">
+<h2 style="margin-top:0;border:0;padding:0;font-size:20px">2. 결과 — 답 먼저</h2>
+<p style="margin:4px 0"><span class="sub">건당 순이익</span><br><span class="big" id="rProfit">-</span> <b id="rRate"></b></p>
+<table>
+<tr><th>항목</th><th class="r">금액</th></tr>
+<tr><td>매출 (판매가+고객 배송비)</td><td class="r" id="rSales">-</td></tr>
+<tr><td>판매 수수료</td><td class="r" id="rFee">-</td></tr>
+<tr><td>배송비 수수료</td><td class="r" id="rShipFee">-</td></tr>
+<tr><td><b>정산액</b></td><td class="r" id="rSettle">-</td></tr>
+<tr><td>상품원가</td><td class="r" id="rCost">-</td></tr>
+<tr><td>택배비+포장비</td><td class="r" id="rShip">-</td></tr>
+<tr><td>부가세 추정 납부액</td><td class="r" id="rVat">-</td></tr>
+<tr><td><b>건당 순이익</b></td><td class="r" id="rProfit2">-</td></tr>
+<tr><td>월 100건 판매 시 순이익</td><td class="r" id="rMonth">-</td></tr>
+<tr><td><b>손익분기 판매가</b> (순이익 0원)</td><td class="r" id="rBE">-</td></tr>
+</table>
+<h3>매출 1건, 어디로 가나요?</h3>
+<svg id="chart" viewBox="0 0 560 210" width="100%" role="img" aria-label="매출 구성 막대 그래프"></svg>
+<p class="sub" style="font-size:13px">막대는 매출 대비 각 항목 비중입니다. 순이익이 음수면 빨간 막대로 표시됩니다.</p>
+<div class="note" id="verdict"></div>
+</section>
+</div>
 
-<main id="top">
-  <div class="wrap">
+<h2>네이버 스마트스토어 vs 쿠팡 — 수수료 비교표</h2>
+<p class="sub">같은 상품이라도 채널마다 남는 돈이 다릅니다. 아래 기준값은 2026-12-17 검증본이며, 미확인 항목은 그대로 표시했습니다.</p>
+<div class="box" style="margin-top:0"><table>
+<tr><th>구분</th><th>네이버 스마트스토어</th><th>쿠팡 (마켓플레이스)</th></tr>
+<tr><td><b>판매 수수료</b></td><td>영세 등급 + 일반 유입 가정 <b>4.947%</b> 권고값<br><span style="color:var(--red);font-weight:800">미확인</span> — 정리 출처 4곳 일치, 스마트스토어센터 공식 도움말 직접 확인 못 함. 등급·유입 경로별 상이</td>
+<td>카테고리별 요율 상이, 공식 표 기준 <b>부가세 별도</b> 표기로 안내됨(2차 출처 일치). 본인 카테고리 요율은 공식 표에서 확인 후 입력<br><a href="https://cloud.mkt.coupang.com/Fee-Table" target="_blank" rel="noopener">쿠팡 공식 수수료표 열기</a></td></tr>
+<tr><td><b>배송비 수수료</b></td><td>별도 항목 없음으로 계산 (본인 정산 내역 확인)</td><td>판매자 설정 배송료의 <b>3%</b>(부가세 별도, 포함 3.3%) 안내 다수. 단 공식 입점 FAQ 문구와 충돌 → 토글로 제공, 윙 정산 확인 필요<br><a href="https://marketplace.coupang.com/faq" target="_blank" rel="noopener">쿠팡 입점 FAQ 열기</a></td></tr>
+<tr><td><b>월 고정비</b></td><td>판매자서비스이용료 없음으로 계산</td><td>월 매출 기준 도달 시 <b>월 55,000원</b>(부가세 포함). 일반 카테고리 월 100만 원, 가전·컴퓨터·디지털 월 500만 원 기준(배송비 제외). 경계 표현은 출처마다 상이</td></tr>
+<tr><td><b>이 계산기 기본값</b></td><td>4.947% 프리셋 (미확인 표기)</td><td>예시 10% 입력값 — 확정 요율이 아니므로 카테고리 요율로 교체 필수</td></tr>
+</table></div>
 
-    <!-- 광고 슬롯(상단): Google AdSense 승인 후 .ad-box 내부에 <ins class="adsbygoogle"> 코드 삽입 -->
-    <aside class="ad-slot ad-slot--top" aria-label="광고 영역 (상단)">
-      <div class="ad-box" data-ad-slot="top">
-        <span class="ad-tag" aria-hidden="true">AD</span>
-        <p>Google AdSense 광고 슬롯 · 상단</p>
-        <small>광고 단위 코드 삽입 예정</small>
-      </div>
-    </aside>
+<h2>같은 조건, 채널만 바꾸면?</h2>
+<p class="sub">위 입력값 그대로, 수수료 조건만 바꿔 비교합니다. 쿠팡 쪽은 예시 요율 10%(부가세 별도 환산)+배송비 수수료 3.3% 적용 기준입니다.</p>
+<div class="box" style="margin-top:0"><table>
+<tr><th>채널 조건</th><th class="r">수수료 합계</th><th class="r">정산액</th><th class="r">건당 순이익</th><th class="r">마진율</th></tr>
+<tr><td>스마트스토어 4.947%*</td><td class="r" id="cNaverFee">-</td><td class="r" id="cNaverSettle">-</td><td class="r" id="cNaverProfit">-</td><td class="r" id="cNaverRate">-</td></tr>
+<tr><td>쿠팡 예시 10%×1.1 + 배송비 3.3%</td><td class="r" id="cCoupangFee">-</td><td class="r" id="cCoupangSettle">-</td><td class="r" id="cCoupangProfit">-</td><td class="r" id="cCoupangRate">-</td></tr>
+</table><p class="sub" style="font-size:13px;margin:8px 0 0">* 미확인 권고값. 실제 요율은 본인 등급·카테고리·정산 내역으로 확인하세요.</p></div>
 
-    <section class="hero" aria-labelledby="page-title">
-      <p class="eyebrow">무료 셀러 계산기</p>
-      <h1 id="page-title">스마트스토어·쿠팡 마진 계산기</h1>
-      <p class="lede">판매가와 매입원가, 배송비, 광고비, 수수료율, 부가세를 넣으면 건당 예상 순수익과 순마진율, 손익분기 판매가, 목표 마진 기준 권장 판매가를 바로 보여 드립니다.</p>
-      <ul class="chips" aria-label="이용 안내">
-        <li>무료</li>
-        <li>가입 없음</li>
-        <li>모바일 최적화</li>
-        <li>입력값 서버 전송 없음</li>
-      </ul>
-    </section>
+<h2>상품 등록 전 체크리스트</h2>
+<div class="box" style="margin-top:0"><ul class="chk">
+<li>수수료율이 본인 등급·카테고리·유입 경로 기준인지 확인했나요?</li>
+<li>쿠팡이면 배송비 수수료와 월 55,000원 이용료 기준(100만/500만 원)을 확인했나요?</li>
+<li>원가에 포장재·완충재·반품 예상 비용까지 넣었나요?</li>
+<li>손익분기 판매가보다 쿠폰·할인 적용가가 낮아지지 않나요?</li>
+<li>부가세 방식(일반/간이)이 본인 사업자 유형과 맞나요?</li>
+</ul></div>
 
-    <div class="calc-grid">
+<h2>자주 묻는 질문</h2>
+<details><summary>마진율은 어떻게 계산하나요?</summary><p>마진율 = 건당 순이익 ÷ (판매가+고객 배송비) × 100입니다. 순이익은 정산액에서 원가·택배비·포장비·부가세 추정액을 뺀 값입니다.</p></details>
+<details><summary>스마트스토어 4.947%는 확정 수치인가요?</summary><p>아닙니다. 영세 등급+일반 유입 가정의 권고값으로 정리 출처 4곳이 일치했지만, 공식 도움말을 직접 확인하지 못해 <b>미확인</b>으로 표기합니다. 본인 요율로 바꿔 계산하세요.</p></details>
+<details><summary>쿠팡 배송비 수수료 3%는 항상 붙나요?</summary><p>붙는다는 안내가 여러 곳에서 확인되지만 공식 FAQ 문구와 충돌합니다. 토글로 켜고 끌 수 있게 했으니 윙 정산 내역에서 실제 적용 여부를 확인하세요.</p></details>
+<details><summary>손익분기 판매가란?</summary><p>순이익이 0원이 되는 최소 판매가입니다. 쿠폰·할인 후 가격이 이보다 낮으면 팔수록 손해입니다.</p></details>
+<details><summary>부가세는 어떻게 반영되나요?</summary><p>일반과세 선택 시 매출세액(매출의 1/11)에서 매입세액(원가의 1/11, 원가가 부가세 포함 가격이라는 가정)을 뺀 추정액을 반영합니다. 간이과세·면세는 "반영 안 함"을 고르고 별도로 계산하세요.</p></details>
 
-      <!-- ================= 계산 조건 ================= -->
-      <section class="panel" id="calc" aria-labelledby="calc-title">
-        <div class="panel-head">
-          <h2 id="calc-title">계산 조건</h2>
-          <span class="panel-note">모든 금액은 부가세 포함 기준</span>
-        </div>
-
-        <div class="form-stack">
-
-          <fieldset class="seg">
-            <legend>플랫폼 프리셋</legend>
-            <div class="seg-opts">
-              <label>
-                <input type="radio" name="preset" value="smartstore" checked>
-                <span class="seg-txt"><b>스마트스토어</b><small>기본 4.947%</small></span>
-              </label>
-              <label>
-                <input type="radio" name="preset" value="coupang">
-                <span class="seg-txt"><b>쿠팡</b><small>카테고리별</small></span>
-              </label>
-              <label>
-                <input type="radio" name="preset" value="custom">
-                <span class="seg-txt"><b>직접 입력</b><small>요율 직접</small></span>
-              </label>
-            </div>
-          </fieldset>
-
-          <div class="option-box" id="smartstoreOptions">
-            <p class="option-title">스마트스토어 수수료 <span class="pill">Npay 수수료 + 판매수수료</span></p>
-            <div class="fields-2">
-              <div class="field">
-                <label for="npayTier">Npay 수수료 (매출 등급별)</label>
-                <div class="select-wrap">
-                  <select id="npayTier" aria-describedby="npayHint">
-                    <option value="1.947" selected>영세 · 1.947% (연매출 3억 이하)</option>
-                    <option value="2.563">중소1 · 2.563% (3억~5억)</option>
-                    <option value="2.728">중소2 · 2.728% (5억~10억)</option>
-                    <option value="3.003">중소3 · 3.003% (10억~30억)</option>
-                    <option value="3.63">일반·신규 · 3.630% (30억 초과·신규 사업자)</option>
-                  </select>
-                </div>
-              </div>
-              <div class="field">
-                <label for="salesInflow">판매수수료 (유입 경로별)</label>
-                <div class="select-wrap">
-                  <select id="salesInflow" aria-describedby="npayHint">
-                    <option value="3" selected>일반 유입 · 3.0% (네이버 검색·가격비교)</option>
-                    <option value="1">마케팅·광고 링크 유입 · 1.0%</option>
-                  </select>
-                </div>
-              </div>
-            </div>
-            <p class="hint" id="npayHint">2025년 6월 판매수수료 개편 기준. <b>Npay 수수료는 상품금액 + 고객 부담 배송비(초기배송비)</b>에, <b>판매수수료는 상품금액</b>에만 부과됩니다. (모두 부가세 포함 요율 · 매출 등급은 국세청 신고 총매출로 연 2회 갱신)</p>
-            <p class="option-summary">적용 수수료율 <b id="smartFeeSummary">4.947%</b> <span id="smartFeeBreak">(Npay 1.947% + 판매수수료 3%)</span></p>
-          </div>
-
-          <div class="option-box" id="coupangOptions" hidden>
-            <p class="option-title">쿠팡 카테고리 수수료 <span class="pill">공식 요율표 · 부가세 별도</span></p>
-            <div class="field">
-              <label for="coupangCategory">카테고리</label>
-              <div class="select-wrap">
-                <select id="coupangCategory" aria-describedby="coupangNotice">
-                  <option value="7.8">가전·디지털 / 생활용품 · 7.8%</option>
-                  <option value="9.6">뷰티 · 9.6%</option>
-                  <option value="10">출산·유아 / 자동차용품 · 10.0%</option>
-                  <option value="10.5">패션 · 10.5%</option>
-                  <option value="10.6">식품 · 10.6%</option>
-                  <option value="10.8" selected>가구·주방·문구·반려·완구 등 · 10.8%</option>
-                  <option value="5">컴퓨터·태블릿PC · 5.0%</option>
-                  <option value="4.5">모니터 · 4.5%</option>
-                  <option value="4">순금·골드바 · 4.0%</option>
-                </select>
-              </div>
-            </div>
-            <label class="check-line" for="coupangVat">
-              <input type="checkbox" id="coupangVat" checked>
-              <span>공식표 요율은 부가세 별도 → ×1.1 환산 적용 (기본 켜짐)</span>
-            </label>
-            <p class="option-summary">적용 수수료율 <b id="coupangFeeSummary">11.88%</b> <span id="coupangFeeBreak">(10.8% × 1.1)</span></p>
-            <p class="hint" id="coupangNotice">실제 요율은 쿠팡 윙 로그인 후 카테고리별 수수료 확인 필요 (일반 카테고리 월 매출 100만 원 초과 시(가전·디지털은 500만 원 초과 시) 서비스 이용료 월 55,000원(VAT 포함) 별도 가능)</p>
-          </div>
-
-          <div class="field" id="feeRateField" hidden>
-            <label for="feeRate">플랫폼 수수료율 <span class="req">직접 입력</span></label>
-            <div class="input-wrap">
-              <input id="feeRate" type="text" inputmode="decimal" autocomplete="off" value="4.947" aria-describedby="feeHint">
-              <span class="unit" aria-hidden="true">%</span>
-            </div>
-            <p class="hint" id="feeHint">직접 입력 모드에서 적용하는 단일 수수료율(총 결제금액 기준)입니다. 프리셋 모드에서는 등급·유입 경로·카테고리 선택값으로 자동 계산됩니다.</p>
-          </div>
-
-          <div class="fields-2">
-            <div class="field">
-              <label for="price">판매가</label>
-              <div class="input-wrap">
-                <input id="price" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 20,000" aria-describedby="priceHint">
-                <span class="unit" aria-hidden="true">원</span>
-              </div>
-              <p class="hint" id="priceHint">고객이 결제하는 상품 가격 (부가세 포함)</p>
-            </div>
-            <div class="field">
-              <label for="cost">매입원가</label>
-              <div class="input-wrap">
-                <input id="cost" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 10,000" aria-describedby="costHint">
-                <span class="unit" aria-hidden="true">원</span>
-              </div>
-              <p class="hint" id="costHint">건당 상품 매입가 (부가세 포함)</p>
-            </div>
-          </div>
-
-          <fieldset class="seg">
-            <legend>배송 유형</legend>
-            <div class="seg-opts">
-              <label>
-                <input type="radio" name="shippingMode" value="free" checked>
-                <span class="seg-txt"><b>무료배송</b><small>셀러 부담</small></span>
-              </label>
-              <label>
-                <input type="radio" name="shippingMode" value="paid">
-                <span class="seg-txt"><b>유료배송</b><small>고객 부담</small></span>
-              </label>
-            </div>
-          </fieldset>
-
-          <div class="fields-2">
-            <div class="field">
-              <label for="shippingCost">배송비 <span class="req">셀러 실지출</span></label>
-              <div class="input-wrap">
-                <input id="shippingCost" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 3,000" aria-describedby="shipHint">
-                <span class="unit" aria-hidden="true">원</span>
-              </div>
-              <p class="hint" id="shipHint">택배비·포장비 등 건당 실제로 나가는 비용</p>
-            </div>
-            <div class="field" id="customerShippingField" hidden>
-              <label for="customerShipping">고객 부담 배송비</label>
-              <div class="input-wrap">
-                <input id="customerShipping" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 3,000">
-                <span class="unit" aria-hidden="true">원</span>
-              </div>
-              <p class="hint">유료배송 시 고객이 추가로 결제하는 배송비</p>
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="adCost">광고비 <span class="req">건당</span></label>
-            <div class="input-wrap">
-              <input id="adCost" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 1,000" aria-describedby="adHint">
-              <span class="unit" aria-hidden="true">원</span>
-            </div>
-            <p class="hint" id="adHint">키워드 광고·판촉비 등 판매 한 건에 배분되는 금액 (없으면 비워 두세요)</p>
-          </div>
-
-          <fieldset class="seg">
-            <legend>과세유형</legend>
-            <div class="seg-opts">
-              <label>
-                <input type="radio" name="taxType" value="general" checked>
-                <span class="seg-txt"><b>일반과세자</b><small>매출−매입 부가세</small></span>
-              </label>
-              <label>
-                <input type="radio" name="taxType" value="simple">
-                <span class="seg-txt"><b>간이과세자</b><small>부가가치율 방식</small></span>
-              </label>
-            </div>
-          </fieldset>
-
-          <div class="field" id="vaRateField" hidden>
-            <label for="vaRate">간이과세 업종별 부가가치율</label>
-            <div class="input-wrap">
-              <input id="vaRate" type="text" inputmode="decimal" autocomplete="off" value="15" aria-describedby="vaHint">
-              <span class="unit" aria-hidden="true">%</span>
-            </div>
-            <p class="hint" id="vaHint">예상 부가세 = 총 결제금액 × 부가가치율 × 10%. 소매업·전자상거래 소매 부가가치율은 15%(실효 1.5%)입니다. 전체 업종별 부가가치율·납부의무 면제 여부는 국세청 기준을 확인해 주세요.</p>
-            <label class="check-line" for="simpleExempt">
-              <input type="checkbox" id="simpleExempt">
-              <span>연매출 4,800만 원 미만 — 간이과세 부가가치세 납부면제 대상 (체크 시 부가세 0원으로 계산)</span>
-            </label>
-          </div>
-
-          <div class="field">
-            <label for="targetMargin">목표 마진율</label>
-            <div class="input-wrap">
-              <input id="targetMargin" type="text" inputmode="decimal" autocomplete="off" value="20" aria-describedby="targetHint">
-              <span class="unit" aria-hidden="true">%</span>
-            </div>
-            <p class="hint" id="targetHint">권장 판매가를 계산할 기준입니다. 순마진율 = 예상 순수익 ÷ 총 결제금액.</p>
-            <p class="hint" id="maxMarginHint" aria-live="polite"></p>
-          </div>
-
-          <div class="actions">
-            <button id="btnExample" class="btn btn--primary" type="button">예시 값 불러오기</button>
-            <button id="btnReset" class="btn" type="button">초기화</button>
-          </div>
-
-        </div>
-      </section>
-
-      <!-- ================= 계산 결과 ================= -->
-      <section class="panel result-panel" id="resultPanel" aria-labelledby="result-title">
-        <div class="panel-head">
-          <h2 id="result-title">예상 결과</h2>
-          <span class="panel-note">건당 · 부가세 포함 기준</span>
-        </div>
-
-        <div class="result-hero" aria-live="polite">
-          <div class="r-label">예상 순수익</div>
-          <div class="profit" id="outProfit">0원</div>
-          <div class="result-badges">
-            <span class="badge">순마진율 <b id="outMargin">0.0%</b></span>
-            <span class="badge" id="outTaxBadge">일반과세자</span>
-          </div>
-        </div>
-        <p class="result-note" id="resultNote">판매가를 입력하면 결과가 바로 계산됩니다.</p>
-
-        <div class="stat-grid">
-          <div class="stat">
-            <div class="stat-label">예상 부가세 납부액</div>
-            <div class="stat-value" id="outVat">0원</div>
-            <div class="stat-sub" id="outVatSub">일반과세자 · 매출세액 − 매입세액</div>
-          </div>
-          <div class="stat">
-            <div class="stat-label">손익분기 판매가</div>
-            <div class="stat-value" id="outBe">0원</div>
-            <div class="stat-sub" id="outBeSub">순수익 0원이 되는 최저 판매가 (10원 단위 올림)</div>
-          </div>
-          <div class="stat">
-            <div class="stat-label">목표 마진 권장 판매가</div>
-            <div class="stat-value" id="outRec">0원</div>
-            <div class="stat-sub" id="outRecSub">목표 마진율 20% 기준 (100원 단위 올림)</div>
-          </div>
-        </div>
-
-        <dl class="breakdown" aria-label="건당 손익 상세">
-          <div class="bd-row">
-            <dt>총 결제금액 <span class="bd-sub" id="bdRevNote"></span></dt>
-            <dd id="bdRevenue">0원</dd>
-          </div>
-          <div class="bd-row">
-            <dt>매입원가</dt>
-            <dd id="bdCost">0원</dd>
-          </div>
-          <div class="bd-row">
-            <dt>배송비 (셀러 부담)</dt>
-            <dd id="bdShip">0원</dd>
-          </div>
-          <div class="bd-row">
-            <dt>광고비</dt>
-            <dd id="bdAd">0원</dd>
-          </div>
-          <div class="bd-row">
-            <dt id="bdFeeLabel">플랫폼 수수료 (Npay 1.947% + 판매 3%)</dt>
-            <dd id="bdFee">0원</dd>
-          </div>
-          <div class="bd-row">
-            <dt id="bdVatLabel">예상 부가세</dt>
-            <dd id="bdVat">0원</dd>
-          </div>
-          <div class="bd-row is-total">
-            <dt>예상 순수익</dt>
-            <dd id="bdProfit">0원</dd>
-          </div>
-        </dl>
-
-        <p class="fineprint">표시 금액은 1원 단위 반올림으로 합계가 1~2원 차이날 수 있습니다. 스마트스토어는 Npay 수수료(상품금액 + 고객 부담 배송비)와 판매수수료(상품금액)를 분리 적용하고, 쿠팡·직접 입력은 총 결제금액 기준 단일 수수료율로 계산합니다. 쿠팡 공식 요율표는 부가세 별도 기준이라 ×1.1 환산을 기본 적용했습니다. 매입원가·배송비·광고비는 매입세액 공제가 가능한 부가세 포함 금액으로 가정했으며, 쿠폰·프로모션 부담, 반품, 수수료율 변동, 쿠팡 서비스 이용료(일반 카테고리 월 매출 100만 원 초과 시, 가전·디지털은 500만 원 초과 시 월 55,000원 VAT 포함) 등은 반영하지 않은 건당 추정치입니다.</p>
-      </section>
-
-    </div>
-
-    <!-- ================= 가이드 ================= -->
-    <section class="section" id="guide" aria-labelledby="guide-title">
-      <div class="section-head">
-        <h2 id="guide-title">초보 셀러가 자주 놓치는 마진·부가세 함정 3가지</h2>
-        <p>계산기에 숫자를 넣기 전에 한 번 짚어 두면 좋은 항목입니다.</p>
-      </div>
-      <div class="guide-grid">
-        <article class="guide-card">
-          <span class="guide-num" aria-hidden="true">1</span>
-          <h3>판매 수수료만 보고 계산하면 안 됩니다</h3>
-          <p>스마트스토어는 2025년 6월 개편 이후 Npay 수수료(매출 등급별 1.947%~3.63%)와 판매수수료(유입 경로별 일반 3%·마케팅·광고 1%)로 나뉩니다. 과금 대상도 달라서 Npay 수수료는 상품금액과 고객 부담 배송비에, 판매수수료는 상품금액에만 붙습니다. 쿠팡은 카테고리별 요율표(부가세 별도)가 적용되며, 실제 요율은 판매자센터·쿠팡 윙 로그인 후 최신 요율표에서 확인해야 합니다.</p>
-        </article>
-        <article class="guide-card">
-          <span class="guide-num" aria-hidden="true">2</span>
-          <h3>무료배송·반품은 ‘공짜’가 아닙니다</h3>
-          <p>무료배송은 판매가 안에 택배비가 포함된 구조입니다. 택배비뿐 아니라 박스·완충재 같은 부자재, 반품 시 왕복 배송비까지 계산에 넣어야 남는 장사를 놓치지 않습니다. 유료배송이어도 고객이 낸 배송비에 Npay 수수료가 붙는다는 점도 기억하세요. 구체적인 택배 단가는 물류사 계약 조건에 따라 달라질 수 있습니다.</p>
-        </article>
-        <article class="guide-card">
-          <span class="guide-num" aria-hidden="true">3</span>
-          <h3>부가세는 매출 전체가 아니라 ‘공급가액’에서 떼는 세금입니다</h3>
-          <p>입금된 금액 전부가 순수익이 아니라, 그 안에 부가가치세가 들어 있습니다. 일반과세자는 매출세액에서 매입세액을 뺀 금액을 납부하고, 간이과세자는 매출과 업종별 부가가치율로 계산합니다. 소매업·전자상거래 소매 부가가치율은 15%(실효 1.5%)이며, 연매출 4,800만 원 미만은 납부면제 대상입니다. 최종 신고 기준은 국세청 안내나 세무 전문가의 확인을 받으세요.</p>
-        </article>
-      </div>
-    </section>
-
-    
-
-    <!-- ================= FAQ ================= -->
-    <section class="section" id="faq" aria-labelledby="faq-title">
-      <div class="section-head">
-        <h2 id="faq-title">자주 묻는 질문</h2>
-      </div>
-      <div class="faq">
-        <details>
-          <summary>부가세는 어떤 기준으로 계산되나요?</summary>
-          <p>입력하는 판매가·매입원가·배송비·광고비는 모두 부가세 포함 금액으로 봅니다. 일반과세자는 (매출 − 매입) ÷ 11로 예상 납부액을 추정하고, 간이과세자는 총 결제금액 × 업종별 부가가치율 × 10%로 추정합니다. 소매업·전자상거래 소매 부가가치율은 15%(실효 1.5%)이며, 연매출 4,800만 원 미만은 부가가치세 납부면제 대상입니다. 실제 납부액은 세금계산서 수취 내역과 연간 매출에 따라 달라지므로 국세청 안내나 세무 전문가의 확인을 받으세요.</p>
-        </details>
-        <details>
-          <summary>손익분기 판매가와 권장 판매가는 어떻게 계산되나요?</summary>
-          <p>손익분기 판매가는 예상 순수익이 0원이 되는 최저 판매가이고, 권장 판매가는 목표 마진율(순수익 ÷ 총 결제금액)을 달성하는 판매가를 100원 단위로 올린 금액입니다. 수수료율과 과세유형, 배송 유형에 따라 달라지므로 조건을 바꿔 가며 확인해 보세요.</p>
-        </details>
-        <details>
-          <summary>수수료율에는 어떤 숫자를 넣어야 하나요?</summary>
-          <p>스마트스토어는 2025년 6월 개편 기준으로 Npay 수수료(영세 1.947% / 중소1 2.563% / 중소2 2.728% / 중소3 3.003% / 일반·신규 3.630%)와 판매수수료(일반 유입 3.0% / 마케팅·광고 링크 1.0%)를 선택하면 자동으로 합산됩니다. 기본값은 영세 + 일반 유입(4.947%)이며, 유료배송 시 Npay 수수료는 상품금액과 고객 부담 배송비에, 판매수수료는 상품금액에만 부과됩니다. 쿠팡은 공식 요율표의 카테고리별 요율(가전·생활 7.8%, 뷰티 9.6%, 패션 10.5%, 식품 10.6%, 가구·주방·문구·반려·완구 10.8% 등)이 부가세 별도 기준이라 ×1.1 환산을 기본으로 적용합니다. 실제 요율은 스마트스토어센터·쿠팡 윙의 최신 요율표에서 확인하세요. (쿠팡은 일반 카테고리 월 매출 100만 원 초과 시, 가전·디지털은 500만 원 초과 시 서비스 이용료 월 55,000원(VAT 포함)이 별도로 붙을 수 있습니다.)</p>
-        </details>
-      </div>
-    </section>
-
-    <!-- 광고 슬롯(하단): Google AdSense 승인 후 .ad-box 내부에 <ins class="adsbygoogle"> 코드 삽입 -->
-    <aside class="ad-slot ad-slot--bottom" aria-label="광고 영역 (하단)">
-      <div class="ad-box" data-ad-slot="bottom">
-        <span class="ad-tag" aria-hidden="true">AD</span>
-        <p>Google AdSense 광고 슬롯 · 하단</p>
-        <small>광고 단위 코드 삽입 예정</small>
-      </div>
-    </aside>
-
-  </div>
+<h2>다음에 볼 계산기</h2>
+<p class="sub">마진을 봤다면 세금과 시즌 일정도 이어서 확인하세요.</p>
+<div class="core">
+<a class="card" href="/hometown-tax-2026"><span class="tag">12/31 마감</span><b>고향사랑기부 44% 계산기</b><span>기부액별 세액공제와 답례품 혜택 비교</span></a>
+<a class="card" href="/car-tax"><span class="tag">1월 연납</span><b>자동차세 연납 계산기</b><span>연세액과 연납 실효 할인 약 4.58% 계산</span></a>
+<a class="card" href="/holiday-2027"><span class="tag">연차 설계</span><b>2027 공휴일 총정리</b><span>대체공휴일 7일, 연차 황금연휴 조합표</span></a>
+<a class="card" href="/yearend-tax"><span class="tag">환급 미리보기</span><b>연말정산 환급금 계산기</b><span>결정세액과 환급/추가납부 추정</span></a>
+</div>
+<p class="note"><b>출처·기준:</b> 쿠팡 공식 수수료표(cloud.mkt.coupang.com/Fee-Table), 쿠팡 입점 FAQ(marketplace.coupang.com/faq), 2026-12-17 욱컴퍼니 기준값 교차 검증본. 네이버 요율은 공식 도움말 직접 확인 전이라 미확인으로 표기합니다. 이 계산기는 추정치이며 실제 정산·세금 신고는 공식 안내와 정산 내역이 우선합니다.</p>
 </main>
-
-<footer class="site-foot">
-  <div class="wrap">
-    <nav class="foot-nav" aria-label="하단 메뉴">
-      <a href="index.html">마진 계산기</a>
-      <a href="vat.html">부가세 계산기</a>
-      <a href="salary.html">연봉 실수령액</a>
-      <a href="retirement.html">퇴직금·실업급여</a>
-      <a href="freelancer.html">프리랜서 세금</a>
-      <a href="loan.html">대출 이자</a>        <a href="car-tax.html">자동차세</a> <a href="housing-score.html">청약 가점</a> <a href="yearend-tax.html">연말정산</a> <a href="/weekly-holiday-pay">주휴수당 계산기</a> <a href="/dsr-loan-limit">DSR 대출한도 계산기</a> <a href="/four-insurance">4대보험료 계산기</a>
-      <a href="guide-smartstore.html">스마트스토어 수수료</a>
-      <a href="guide-coupang.html">쿠팡 수수료</a>
-      <a href="guide-vat.html">부가세·간이과세</a>
-      <a href="guide-rocket.html">로켓그로스</a>
-      <a href="guide-start.html">사업자등록</a> <a href="/guide-yearend-tax">연말정산 가이드</a> <a href="/guide-car-tax">자동차세 가이드</a> <a href="/guide-housing-score">청약가점 가이드</a>
-      <a href="about.html">소개</a>
-      <a href="privacy.html">개인정보처리방침</a>
-    </nav>
-    <p class="foot-brand">욱컴퍼니 · 셀러 도구</p>
-    <p>본 웹사이트의 마진 계산기와 시뮬레이터 결과는 정보 제공을 목적으로 하며, 정확성이나 완전성을 보증하지 않습니다. 계산 결과를 바탕으로 한 사업적 의사결정과 그 결과에 대해 욱컴퍼니는 법적 책임을 지지 않습니다. 정확한 세무·재무 사항은 반드시 관련 전문가와 상담하시기 바랍니다.</p>
-    <p class="foot-meta">모든 계산은 이 브라우저 안에서만 이루어지며 입력값은 서버로 전송되지 않습니다.</p>
-  </div>
-</footer>
-
-<noscript>
-  <div class="wrap"><p style="padding:12px;border:1px solid #d23b3b;border-radius:10px;">이 계산기는 JavaScript가 켜져 있어야 동작합니다.</p></div>
-</noscript>
-
+<footer><div class="wrap"><b>욱컴퍼니</b> · 가입 없이 바로 쓰는 무료 계산기<br>
+<a href="/">홈</a> · <a href="/about">소개</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/links">링크 모음</a></div></footer>
 <script>
-(function (global) {
-  'use strict';
-
-  /* ============================================================
-   * 1) 순수 계산 로직 (DOM 비의존 · 검증용으로 global.MarginCalc에 공개)
-   * ============================================================ */
-  var DEFAULTS = {
-    price: 0, cost: 0, shippingCost: 0, shippingMode: 'free', customerShipping: 0,
-    adCost: 0,
-    feeMode: 'custom',        /* 'smartstore' | 'coupang' | 'custom' */
-    feeRate: 5.63,            /* 직접 입력 단일 수수료율(%) — 총 결제금액 기준 */
-    npayRate: 1.947,          /* 스마트스토어 Npay 수수료(%) — 매출 등급별 */
-    salesFeeRate: 3.0,        /* 스마트스토어 판매수수료(%) — 유입 경로별 */
-    coupangRate: 10.8,        /* 쿠팡 카테고리 수수료(%) — 공식 요율표(부가세 별도) */
-    coupangVat: true,         /* 쿠팡 공식표 부가세 별도 → ×1.1 환산 적용 */
-    taxType: 'general', vaRate: 15,
-    simpleExempt: false,      /* 간이과세 납부면제(연매출 4,800만 원 미만) */
-    targetMargin: 20
-  };
-
-  function toNum(v) {
-    var n = Number(v);
-    return isFinite(n) ? n : 0;
-  }
-  function clamp(v, min, max) {
-    return Math.min(Math.max(v, min), max);
-  }
-
-  /**
-   * 입력값은 모두 부가세 포함 금액.
-   * - 판매가 P: 고객이 결제하는 상품 가격. 유료배송이면 고객 부담 배송비 Bc를 더해 총 결제금액 R = P + Bc
-   * - 수수료
-   *   · smartstore: Npay 수수료 = (P + Bc) × npayRate, 판매수수료 = P × salesFeeRate
-   *       → fee = R × (npay + sales) − Bc × sales
-   *   · coupang: (카테고리 요율 × (부가세 환산 시 1.1)) × R
-   *   · custom: feeRate × R
-   * - 일반과세자: 부가세 = (R − (매입원가+배송비+광고비)) / 11
-   * - 간이과세자: 부가세 = R × 부가가치율 × 10% (납부면제 체크 시 0)
-   * - 순수익 = R − 매입원가 − 배송비 − 광고비 − 수수료 − 부가세
-   * - 손익분기 판매가 / 목표 마진 권장 판매가는 위 식을 판매가에 대해 역산.
-   */
-  function compute(input) {
-    var s = {};
-    for (var k in DEFAULTS) {
-      s[k] = (input && input[k] !== undefined && input[k] !== null) ? input[k] : DEFAULTS[k];
-    }
-    var P = Math.max(0, toNum(s.price));
-    var Bc = (s.shippingMode === 'paid') ? Math.max(0, toNum(s.customerShipping)) : 0;
-    var R = P + Bc;
-    var C = Math.max(0, toNum(s.cost));
-    var S = Math.max(0, toNum(s.shippingCost));
-    var A = Math.max(0, toNum(s.adCost));
-    var costBase = C + S + A;
-
-    var mode = (s.feeMode === 'smartstore' || s.feeMode === 'coupang') ? s.feeMode : 'custom';
-    var npayPct = 0, salesPct = 0, coupangPct = 0, coupangVatApplied = false;
-    var kRate = 0;        /* fee = kRate × R + feeConst */
-    var feeConst = 0;
-    if (mode === 'smartstore') {
-      npayPct = clamp(toNum(s.npayRate), 0, 100);
-      salesPct = clamp(toNum(s.salesFeeRate), 0, 100);
-      kRate = (npayPct + salesPct) / 100;
-      feeConst = -Bc * (salesPct / 100);
-    } else if (mode === 'coupang') {
-      coupangPct = clamp(toNum(s.coupangRate), 0, 100);
-      coupangVatApplied = !!s.coupangVat;
-      var effPct = coupangVatApplied ? coupangPct * 1.1 : coupangPct;
-      kRate = effPct / 100;
-    } else {
-      kRate = clamp(toNum(s.feeRate), 0, 100) / 100;
-    }
-
-    var exempt = (s.taxType === 'simple') && !!s.simpleExempt;
-    var vat = 0;
-    var aCoeff;
-    var bCoeff;
-    if (s.taxType === 'simple') {
-      var v = clamp(toNum(s.vaRate), 0, 100) / 100;
-      var q = exempt ? 0 : v * 0.1;
-      aCoeff = 1 - q - kRate;
-      bCoeff = 1;
-      vat = R > 0 ? R * q : 0;
-    } else {
-      aCoeff = 10 / 11 - kRate;
-      bCoeff = 10 / 11;
-      vat = R > 0 ? (R - costBase) / 11 : 0;
-    }
-
-    var hasSales = R > 0;
-    var fee = hasSales ? (R * kRate + feeConst) : 0;
-    var profit = hasSales ? (R - costBase - fee - vat) : 0;
-    var margin = hasSales ? (profit / R) * 100 : 0;
-
-    /* 순수익 = aCoeff × R − bCoeff × costBase − feeConst 를 R에 대해 역산 */
-    var constNum = bCoeff * costBase + feeConst;
-
-    var breakEvenPrice = null;
-    if (aCoeff > 1e-9) {
-      var beR = constNum / aCoeff;
-      var pBe = beR - Bc;
-      breakEvenPrice = pBe <= 0 ? 0 : Math.ceil(pBe / 10 - 1e-9) * 10;
-    }
-
-    var m = clamp(toNum(s.targetMargin), 0, 100) / 100;
-    var recommendedPrice = null;
-    var denom = aCoeff - m;
-    if (denom > 1e-9) {
-      var recR = constNum / denom;
-      var pRec = recR - Bc;
-      recommendedPrice = pRec <= 0 ? 0 : Math.ceil(pRec / 100 - 1e-9) * 100;
-    }
-
-    return {
-      revenue: R,
-      price: P,
-      customerShipping: Bc,
-      cost: C,
-      shippingCost: S,
-      adCost: A,
-      feeMode: mode,
-      fee: fee,
-      feeRate: kRate * 100,
-      npayRate: npayPct,
-      salesFeeRate: salesPct,
-      coupangRate: coupangPct,
-      coupangVatApplied: coupangVatApplied,
-      vat: vat,
-      profit: profit,
-      margin: margin,
-      breakEvenPrice: breakEvenPrice,
-      recommendedPrice: recommendedPrice,
-      costBase: costBase,
-      maxMargin: aCoeff * 100,
-      taxType: s.taxType === 'simple' ? 'simple' : 'general',
-      simpleExempt: exempt
-    };
-  }
-
-  global.MarginCalc = { compute: compute, DEFAULTS: DEFAULTS };
-
-  /* Node/QuickJS 같은 DOM 없는 환경에서는 여기서 종료 */
-  if (typeof document === 'undefined' || !document.getElementById) return;
-
-  /* ============================================================
-   * 2) DOM 연결
-   * ============================================================ */
-  function $(id) { return document.getElementById(id); }
-  var wonFmt = new Intl.NumberFormat('ko-KR');
-  function fmtWon(n) { return wonFmt.format(Math.round(n)) + '원'; }
-  function qs(sel) { return document.querySelector(sel); }
-  function qsa(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
-
-  function parseMoney(v) {
-    var n = Number(String(v == null ? '' : v).replace(/[^\d]/g, ''));
-    return isFinite(n) ? n : 0;
-  }
-  function fmtRate(n) {
-    return String(Math.round(n * 1000) / 1000);
-  }
-
-  function readState() {
-    var shipEl = qs('input[name="shippingMode"]:checked');
-    var taxEl = qs('input[name="taxType"]:checked');
-    var presetEl = qs('input[name="preset"]:checked');
-    var preset = presetEl ? presetEl.value : 'smartstore';
-    return {
-      price: parseMoney($('price').value),
-      cost: parseMoney($('cost').value),
-      shippingCost: parseMoney($('shippingCost').value),
-      shippingMode: shipEl ? shipEl.value : 'free',
-      customerShipping: parseMoney($('customerShipping').value),
-      adCost: parseMoney($('adCost').value),
-      feeMode: preset === 'smartstore' ? 'smartstore' : (preset === 'coupang' ? 'coupang' : 'custom'),
-      feeRate: parseFloat($('feeRate').value) || 0,
-      npayRate: parseFloat($('npayTier').value) || 0,
-      salesFeeRate: parseFloat($('salesInflow').value) || 0,
-      coupangRate: parseFloat($('coupangCategory').value) || 0,
-      coupangVat: $('coupangVat').checked,
-      taxType: taxEl ? taxEl.value : 'general',
-      vaRate: parseFloat($('vaRate').value) || 0,
-      simpleExempt: $('simpleExempt').checked,
-      targetMargin: parseFloat($('targetMargin').value) || 0
-    };
-  }
-
-  function expenseText(v) {
-    var r = Math.round(v);
-    if (r >= 0) return '−' + wonFmt.format(r) + '원';
-    return '+' + wonFmt.format(-r) + '원';
-  }
-
-  function setText(el, text) { if (el) el.textContent = text; }
-  function toggleClass(el, cls, on) { if (el) el.classList.toggle(cls, !!on); }
-
-  var outProfit = $('outProfit');
-  var outMargin = $('outMargin');
-  var outTaxBadge = $('outTaxBadge');
-  var resultNote = $('resultNote');
-  var outVat = $('outVat');
-  var outVatSub = $('outVatSub');
-  var outBe = $('outBe');
-  var outBeSub = $('outBeSub');
-  var outRec = $('outRec');
-  var outRecSub = $('outRecSub');
-  var bdRevNote = $('bdRevNote');
-  var bdRevenue = $('bdRevenue');
-  var bdCost = $('bdCost');
-  var bdShip = $('bdShip');
-  var bdAd = $('bdAd');
-  var bdFeeLabel = $('bdFeeLabel');
-  var bdFee = $('bdFee');
-  var bdVatLabel = $('bdVatLabel');
-  var bdVat = $('bdVat');
-  var bdProfit = $('bdProfit');
-  var maxMarginHint = $('maxMarginHint');
-  var smartFeeSummary = $('smartFeeSummary');
-  var smartFeeBreak = $('smartFeeBreak');
-  var coupangFeeSummary = $('coupangFeeSummary');
-  var coupangFeeBreak = $('coupangFeeBreak');
-
-  function update() {
-    var s = readState();
-    var r = compute(s);
-
-    var profitR = Math.round(r.profit) || 0;
-    var marginShown = Math.abs(r.margin) < 0.05 ? 0 : r.margin;
-    var marginTxt = marginShown.toFixed(1) + '%';
-
-    setText(outProfit, fmtWon(profitR));
-    toggleClass(outProfit, 'is-neg', profitR < 0);
-    toggleClass(outProfit, 'is-zero', profitR === 0);
-    setText(outMargin, marginTxt);
-    toggleClass(outMargin, 'is-neg', marginShown < 0);
-    if (r.taxType === 'simple') {
-      setText(outTaxBadge, r.simpleExempt ? '간이과세자 · 납부면제' : '간이과세자');
-    } else {
-      setText(outTaxBadge, '일반과세자');
-    }
-
-    if (r.revenue <= 0) {
-      setText(resultNote, '판매가를 입력하면 결과가 바로 계산됩니다.');
-      resultNote.classList.remove('is-warn');
-    } else if (profitR < 0) {
-      setText(resultNote, '이 조건에서는 판매할수록 손해입니다. 손익분기 판매가 이상으로 판매가를 올려 보세요.');
-      resultNote.classList.add('is-warn');
-    } else if (profitR === 0) {
-      setText(resultNote, '손익분기점입니다. 예상 순수익이 0원입니다.');
-      resultNote.classList.remove('is-warn');
-    } else {
-      setText(resultNote, '판매가 ' + fmtWon(r.price) + ' 기준 건당 예상 순수익입니다.');
-      resultNote.classList.remove('is-warn');
-    }
-
-    /* 프리셋 요약 + 수수료율 동기화 */
-    if (r.feeMode === 'smartstore') {
-      setText(smartFeeSummary, fmtRate(r.npayRate + r.salesFeeRate) + '%');
-      setText(smartFeeBreak, '(Npay ' + fmtRate(r.npayRate) + '% + 판매수수료 ' + fmtRate(r.salesFeeRate) + '%)');
-      $('feeRate').value = fmtRate(r.feeRate);
-    } else if (r.feeMode === 'coupang') {
-      setText(coupangFeeSummary, fmtRate(r.feeRate) + '%');
-      setText(coupangFeeBreak, '(' + fmtRate(r.coupangRate) + '%' + (r.coupangVatApplied ? ' × 1.1' : '') + ')');
-      $('feeRate').value = fmtRate(r.feeRate);
-    }
-
-    /* 부가세 타일 */
-    var vatRounded = Math.round(r.vat) || 0;
-    setText(outVat, fmtWon(vatRounded));
-    toggleClass(outVat, 'is-neg', vatRounded < 0);
-    if (r.taxType === 'simple') {
-      if (r.simpleExempt) {
-        setText(outVatSub, '간이과세자 · 연매출 4,800만 원 미만 납부면제 (부가세 0원)');
-      } else {
-        setText(outVatSub, '간이과세자 · 총 결제금액 × 부가가치율 ' + (Math.round(s.vaRate * 100) / 100) + '% × 10%');
-      }
-    } else if (vatRounded < 0) {
-      setText(outVatSub, '매입세액이 더 많아 환급 예상 (일반과세자)');
-    } else if (r.revenue <= 0) {
-      setText(outVatSub, '일반과세자 · 매출세액 − 매입세액');
-    } else {
-      setText(outVatSub, '일반과세자 · 매출세액 − 매입세액 (매입세액 공제 가정)');
-    }
-
-    /* 손익분기 판매가 타일 */
-    if (r.breakEvenPrice === null) {
-      setText(outBe, '계산 불가');
-      outBe.classList.add('is-na');
-      setText(outBeSub, '수수료율이 너무 높아 손익분기 판매가가 없습니다.');
-    } else {
-      setText(outBe, fmtWon(r.breakEvenPrice));
-      outBe.classList.remove('is-na');
-      setText(outBeSub, '순수익 0원이 되는 최저 판매가 (10원 단위 올림)');
-    }
-
-    /* 목표 마진 권장 판매가 타일 */
-    var targetShown = Math.round((parseFloat($('targetMargin').value) || 0) * 100) / 100;
-    if (r.recommendedPrice === null) {
-      setText(outRec, '달성 불가');
-      outRec.classList.add('is-na');
-      setText(outRecSub, '목표 마진율이 현재 조건의 최대 마진율(' + (isFinite(r.maxMargin) ? r.maxMargin.toFixed(1) : '0.0') + '%)을 넘습니다.');
-    } else {
-      setText(outRec, fmtWon(r.recommendedPrice));
-      outRec.classList.remove('is-na');
-      setText(outRecSub, '목표 마진율 ' + targetShown + '% 기준 (100원 단위 올림)');
-    }
-
-    /* 최대 마진율 힌트 */
-    if (r.maxMargin > 0) {
-      setText(maxMarginHint, '현재 조건에서 가능한 최대 순마진율은 약 ' + r.maxMargin.toFixed(1) + '%입니다.');
-    } else {
-      setText(maxMarginHint, '현재 수수료율·부가세 조건에서는 판매해도 이익이 남지 않습니다.');
-    }
-
-    /* 상세 내역 */
-    var paidExtra = r.customerShipping > 0;
-    setText(bdRevNote, paidExtra ? '(판매가 ' + fmtWon(r.price) + ' + 고객 부담 배송비 ' + fmtWon(r.customerShipping) + ')' : '');
-    setText(bdRevenue, fmtWon(r.revenue));
-    setText(bdCost, expenseText(r.cost));
-    setText(bdShip, expenseText(r.shippingCost));
-    setText(bdAd, expenseText(r.adCost));
-    if (r.feeMode === 'smartstore') {
-      setText(bdFeeLabel, '플랫폼 수수료 (Npay ' + fmtRate(r.npayRate) + '% + 판매수수료 ' + fmtRate(r.salesFeeRate) + '%)');
-    } else if (r.feeMode === 'coupang') {
-      setText(bdFeeLabel, '플랫폼 수수료 (쿠팡 ' + fmtRate(r.coupangRate) + '%' + (r.coupangVatApplied ? ' × 1.1' : '') + ')');
-    } else {
-      setText(bdFeeLabel, '플랫폼 수수료 (' + (Math.round(r.feeRate * 100) / 100) + '%)');
-    }
-    setText(bdFee, expenseText(r.fee));
-    setText(bdVatLabel, '예상 부가세' + (vatRounded < 0 ? ' (환급 예상)' : ''));
-    setText(bdVat, expenseText(r.vat));
-    setText(bdProfit, fmtWon(profitR));
-    toggleClass(bdProfit, 'is-neg', profitR < 0);
-    toggleClass(bdProfit, 'is-pos', profitR > 0);
-  }
-
-  /* ---------- 입력 이벤트 ---------- */
-  ['price', 'cost', 'shippingCost', 'customerShipping', 'adCost'].forEach(function (id) {
-    var el = $(id);
-    if (!el) return;
-    el.addEventListener('input', function () {
-      var digits = el.value.replace(/[^\d]/g, '').slice(0, 12);
-      el.value = digits ? Number(digits).toLocaleString('ko-KR') : '';
-      update();
-    });
-  });
-
-  ['feeRate', 'vaRate', 'targetMargin'].forEach(function (id) {
-    var el = $(id);
-    if (!el) return;
-    el.addEventListener('input', function () {
-      var v = String(el.value).replace(/[^\d.]/g, '');
-      var i = v.indexOf('.');
-      if (i !== -1) v = v.slice(0, i + 1) + v.slice(i + 1).replace(/\./g, '');
-      el.value = v;
-      update();
-    });
-    el.addEventListener('blur', function () {
-      if (el.value === '' || el.value === '.') return;
-      var n = parseFloat(el.value);
-      if (!isFinite(n)) n = 0;
-      var max = (id === 'targetMargin') ? 99.9 : 100;
-      n = clamp(n, 0, max);
-      el.value = String(Math.round(n * 100) / 100);
-      update();
-    });
-  });
-
-  qsa('input[name="preset"]').forEach(function (rad) {
-    rad.addEventListener('change', function () {
-      if (!rad.checked) return;
-      syncVisibility();
-      if (rad.value === 'custom') {
-        if ($('feeRate').focus) $('feeRate').focus();
-        if ($('feeRate').select) $('feeRate').select();
-      }
-      update();
-    });
-  });
-
-  ['npayTier', 'salesInflow', 'coupangCategory'].forEach(function (id) {
-    var el = $(id);
-    if (!el) return;
-    el.addEventListener('change', function () { update(); });
-  });
-
-  ['coupangVat', 'simpleExempt'].forEach(function (id) {
-    var el = $(id);
-    if (!el) return;
-    el.addEventListener('change', function () { update(); });
-  });
-
-  function syncVisibility() {
-    var shipEl = qs('input[name="shippingMode"]:checked');
-    var taxEl = qs('input[name="taxType"]:checked');
-    var presetEl = qs('input[name="preset"]:checked');
-    var paid = shipEl && shipEl.value === 'paid';
-    var simple = taxEl && taxEl.value === 'simple';
-    var preset = presetEl ? presetEl.value : 'smartstore';
-    $('customerShippingField').hidden = !paid;
-    $('vaRateField').hidden = !simple;
-    $('smartstoreOptions').hidden = preset !== 'smartstore';
-    $('coupangOptions').hidden = preset !== 'coupang';
-    $('feeRateField').hidden = preset !== 'custom';
-  }
-
-  qsa('input[name="shippingMode"], input[name="taxType"]').forEach(function (rad) {
-    rad.addEventListener('change', function () {
-      syncVisibility();
-      update();
-    });
-  });
-
-  /* 예시 값: 판매가 20,000 / 매입원가 10,000 / 수수료율 10% / 일반과세자 / 목표 마진 20% */
-  $('btnExample').addEventListener('click', function () {
-    $('price').value = '20,000';
-    $('cost').value = '10,000';
-    $('shippingCost').value = '';
-    $('customerShipping').value = '';
-    $('adCost').value = '';
-    qs('input[name="shippingMode"][value="free"]').checked = true;
-    qs('input[name="taxType"][value="general"]').checked = true;
-    qs('input[name="preset"][value="custom"]').checked = true;
-    $('feeRate').value = '10';
-    $('npayTier').value = '1.947';
-    $('salesInflow').value = '3';
-    $('coupangCategory').value = '10.8';
-    $('coupangVat').checked = true;
-    $('vaRate').value = '15';
-    $('simpleExempt').checked = false;
-    $('targetMargin').value = '20';
-    syncVisibility();
-    update();
-  });
-
-  $('btnReset').addEventListener('click', function () {
-    $('price').value = '';
-    $('cost').value = '';
-    $('shippingCost').value = '';
-    $('customerShipping').value = '';
-    $('adCost').value = '';
-    qs('input[name="shippingMode"][value="free"]').checked = true;
-    qs('input[name="taxType"][value="general"]').checked = true;
-    qs('input[name="preset"][value="smartstore"]').checked = true;
-    $('npayTier').value = '1.947';
-    $('salesInflow').value = '3';
-    $('coupangCategory').value = '10.8';
-    $('coupangVat').checked = true;
-    $('simpleExempt').checked = false;
-    $('feeRate').value = '4.947';
-    $('vaRate').value = '15';
-    $('targetMargin').value = '20';
-    syncVisibility();
-    update();
-  });
-
-  /* ---------- 라이트/다크 모드 ---------- */
-  var themeBtn = $('themeToggle');
-  var root = document.documentElement;
-  var mqDark = global.matchMedia ? global.matchMedia('(prefers-color-scheme: dark)') : null;
-
-  function storedTheme() {
-    try { return global.localStorage.getItem('mc-theme'); } catch (e) { return null; }
-  }
-  function effectiveTheme() {
-    var attr = root.getAttribute('data-theme');
-    if (attr === 'dark' || attr === 'light') return attr;
-    return (mqDark && mqDark.matches) ? 'dark' : 'light';
-  }
-  function updateThemeBtn() {
-    var cur = effectiveTheme();
-    themeBtn.setAttribute('aria-label', cur === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환');
-  }
-  (function initTheme() {
-    var saved = storedTheme();
-    if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved);
-    updateThemeBtn();
-  })();
-  themeBtn.addEventListener('click', function () {
-    var next = effectiveTheme() === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { global.localStorage.setItem('mc-theme', next); } catch (e) { /* 저장 불가 시 무시 */ }
-    updateThemeBtn();
-  });
-  if (mqDark && mqDark.addEventListener) {
-    mqDark.addEventListener('change', updateThemeBtn);
-  }
-
-  /* ---------- 시작 ---------- */
-  syncVisibility();
-  update();
-})(typeof window !== 'undefined' ? window : globalThis);
+function num(id){var v=parseFloat(document.getElementById(id).value);return isNaN(v)||v<0?0:v}
+function won(v){return Math.round(v).toLocaleString('ko-KR')+'원'}
+function calc(price,cost,shipFee,shipCost,pack,feeRate,feeVat,shipToggle,vatMode){
+  var sales=price+shipFee;
+  var fee=sales*(feeRate/100)*(feeVat?1.1:1);
+  var shipFeeCharge=shipToggle?shipFee*0.033:0;
+  var settle=sales-fee-shipFeeCharge;
+  var vat=vatMode==='general'?Math.max(0,sales/11-cost/11):0;
+  var profit=settle-cost-shipCost-pack-vat;
+  return {sales:sales,fee:fee,shipFeeCharge:shipFeeCharge,settle:settle,vat:vat,profit:profit,rate:sales>0?profit/sales*100:0};
+}
+function breakEven(cost,shipFee,shipCost,pack,feeRate,feeVat,shipToggle,vatMode){
+  var lo=0,hi=100000000;
+  for(var i=0;i<60;i++){var mid=(lo+hi)/2;
+    if(calc(mid,cost,shipFee,shipCost,pack,feeRate,feeVat,shipToggle,vatMode).profit>=0)hi=mid;else lo=mid;}
+  return hi;
+}
+function bar(svg,y,label,val,max,color){
+  var w=max>0?Math.max(2,Math.abs(val)/max*300):2;
+  return '<text x="0" y="'+(y+14)+'" font-size="13">'+label+'</text>'+
+    '<rect x="110" y="'+y+'" width="'+w+'" height="17" rx="4" fill="'+color+'"/>'+
+    '<text x="'+(118+w)+'" y="'+(y+14)+'" font-size="12.5">'+won(val)+'</text>';
+}
+function render(){
+  var price=num('price'),cost=num('cost'),shipFee=num('shipFee'),shipCost=num('shipCost'),pack=num('pack'),feeRate=num('fee');
+  var feeVat=document.getElementById('feeVat').checked,shipToggle=document.getElementById('shipFeeToggle').checked;
+  var vatMode=document.getElementById('vatMode').value;
+  var r=calc(price,cost,shipFee,shipCost,pack,feeRate,feeVat,shipToggle,vatMode);
+  var be=breakEven(cost,shipFee,shipCost,pack,feeRate,feeVat,shipToggle,vatMode);
+  var neg=r.profit<0;
+  document.getElementById('barProfit').textContent=won(r.profit);
+  document.getElementById('barProfit').className=neg?'neg':'';
+  document.getElementById('barRate').textContent=r.rate.toFixed(1)+'%';
+  document.getElementById('barBE').textContent=won(be);
+  document.getElementById('barSettle').textContent=won(r.settle);
+  var rp=document.getElementById('rProfit');rp.textContent=won(r.profit);rp.className='big'+(neg?' neg':'');
+  document.getElementById('rRate').textContent='(마진율 '+r.rate.toFixed(1)+'%)';
+  document.getElementById('rSales').textContent=won(r.sales);
+  document.getElementById('rFee').textContent='−'+won(r.fee);
+  document.getElementById('rShipFee').textContent='−'+won(r.shipFeeCharge);
+  document.getElementById('rSettle').textContent=won(r.settle);
+  document.getElementById('rCost').textContent='−'+won(cost);
+  document.getElementById('rShip').textContent='−'+won(shipCost+pack);
+  document.getElementById('rVat').textContent='−'+won(r.vat);
+  document.getElementById('rProfit2').textContent=won(r.profit);
+  document.getElementById('rMonth').textContent=won(r.profit*100);
+  document.getElementById('rBE').textContent=won(be);
+  document.getElementById('verdict').innerHTML=neg
+    ? '<b>지금 가격이면 건당 '+won(-r.profit)+' 손해입니다.</b> 판매가를 손익분기 '+won(be)+' 이상으로 올리거나 원가·배송비를 줄이세요.'
+    : '<b>건당 '+won(r.profit)+' 남습니다.</b> 쿠폰·광고비를 넣어도 손익분기 '+won(be)+' 아래로 내려가지 않는지 확인하세요.';
+  var max=Math.max(r.sales,1);
+  document.getElementById('chart').innerHTML=
+    bar(null,8,'매출',r.sales,max,'#0e3b2e')+
+    bar(null,42,'수수료',r.fee+r.shipFeeCharge,max,'#c9a24b')+
+    bar(null,76,'원가',cost,max,'#8a6d2f')+
+    bar(null,110,'배송·포장',shipCost+pack,max,'#5c6a63')+
+    bar(null,144,'부가세 추정',r.vat,max,'#b8a888')+
+    bar(null,178,'순이익',r.profit,max,neg?'#b42318':'#1d7a4f');
+  var n=calc(price,cost,shipFee,shipCost,pack,4.947,false,false,vatMode);
+  var c=calc(price,cost,shipFee,shipCost,pack,10,true,true,vatMode);
+  document.getElementById('cNaverFee').textContent=won(n.fee+n.shipFeeCharge);
+  document.getElementById('cNaverSettle').textContent=won(n.settle);
+  document.getElementById('cNaverProfit').textContent=won(n.profit);
+  document.getElementById('cNaverRate').textContent=n.rate.toFixed(1)+'%';
+  document.getElementById('cCoupangFee').textContent=won(c.fee+c.shipFeeCharge);
+  document.getElementById('cCoupangSettle').textContent=won(c.settle);
+  document.getElementById('cCoupangProfit').textContent=won(c.profit);
+  document.getElementById('cCoupangRate').textContent=c.rate.toFixed(1)+'%';
+  return {r:r,be:be,price:price,feeRate:feeRate};
+}
+['price','cost','shipFee','shipCost','pack','fee','feeVat','shipFeeToggle','vatMode'].forEach(function(id){
+  document.getElementById(id).addEventListener('input',render);
+  document.getElementById(id).addEventListener('change',render);
+});
+document.querySelectorAll('[data-add]').forEach(function(b){b.addEventListener('click',function(){
+  var p=b.dataset.add.split(':'),el=document.getElementById(p[0]);
+  el.value=Math.max(0,(parseFloat(el.value)||0)+parseFloat(p[1]));render();});});
+function preset(id,fee,feeVat,shipToggle){
+  ['pNaver','pCoupang','pCustom'].forEach(function(x){document.getElementById(x).className=x===id?'on':''});
+  if(fee!==null)document.getElementById('fee').value=fee;
+  document.getElementById('feeVat').checked=feeVat;
+  document.getElementById('shipFeeToggle').checked=shipToggle;
+  render();
+}
+document.getElementById('pNaver').addEventListener('click',function(){preset('pNaver',4.947,false,false)});
+document.getElementById('pCoupang').addEventListener('click',function(){preset('pCoupang',10,true,true)});
+document.getElementById('pCustom').addEventListener('click',function(){preset('pCustom',null,false,false)});
+document.getElementById('resetBtn').addEventListener('click',function(){
+  document.getElementById('price').value=29900;document.getElementById('cost').value=12000;
+  document.getElementById('shipFee').value=3000;document.getElementById('shipCost').value=3200;
+  document.getElementById('pack').value=500;document.getElementById('vatMode').value='general';
+  preset('pNaver',4.947,false,false);});
+document.getElementById('copyBtn').addEventListener('click',function(){
+  var o=render();
+  var text='[욱컴퍼니 마진 계산] 판매가 '+won(o.price)+' · 수수료율 '+o.feeRate+'% · 정산액 '+won(o.r.settle)+
+    ' · 건당 순이익 '+won(o.r.profit)+' (마진율 '+o.r.rate.toFixed(1)+'%) · 손익분기 판매가 '+won(o.be)+
+    ' https://uk-margin-calc.pages.dev/margin';
+  function done(){document.getElementById('copyMsg').textContent='복사했습니다: '+text}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){document.getElementById('copyMsg').textContent=text});}
+  else{document.getElementById('copyMsg').textContent=text}
+});
+render();
 </script>
-</body>
-</html>
+<!-- bigcorp-benchmark: Toss/Banksalad/Naver/Kakao patterns, varied -->
+<section id="bigcorp" style="max-width:960px;margin:24px auto;padding:20px;background:#fff;border:1px solid #e5e7eb;border-radius:20px;font-family:system-ui">
+<h2 style="font-size:22px;margin:0 0 8px">딱 3개만 하면, 놓치는 돈이 보여요</h2>
+<p style="color:#555;margin:0 0 14px">큰 금융 앱처럼 할 일·기한·즐겨찾기를 한 화면에 모았어요. 입력값은 서버에 저장되지 않아요.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+<a href="/hometown-tax-2026" style="padding:16px;background:#113c32;color:#fff;border-radius:16px;text-decoration:none"><b>올해 안에</b><br>고향사랑기부 20만 원 → 혜택 204,000원</a>
+<a href="/yearend-tax" style="padding:16px;background:#f6f1e7;border-radius:16px;text-decoration:none;color:#111"><b>1월 제출 전</b><br>연말정산 카드 문턱부터 확인</a>
+<a href="/car-tax" style="padding:16px;background:#f6f1e7;border-radius:16px;text-decoration:none;color:#111"><b>1월 16~31일</b><br>자동차세 연납 약 4.58% 절감</a>
+</div>
+<div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
+<button onclick="ukFav()" style="padding:10px 14px;border-radius:999px;border:1px solid #113c32;background:#fff;cursor:pointer">★ 즐겨찾기에 넣기</button>
+<button onclick="ukShare()" style="padding:10px 14px;border-radius:999px;border:0;background:#d9a441;cursor:pointer">공유하기</button>
+<span id="ukFavMsg" style="align-self:center;color:#555"></span>
+</div>
+<p style="color:#777;font-size:13px;margin-top:12px">최근 본 도구: <span id="ukRecent">없음</span></p>
+</section>
+<script>
+(function(){try{var k='uk-recent',a=JSON.parse(localStorage.getItem(k)||'[]');var p=location.pathname;if(a[0]!==p){a=[p].concat(a.filter(function(x){return x!==p})).slice(0,5);localStorage.setItem(k,JSON.stringify(a));}var e=document.getElementById('ukRecent');if(e)e.textContent=a.join(' · ');}catch(e){}})();
+function ukFav(){try{var k='uk-fav',a=JSON.parse(localStorage.getItem(k)||'[]');if(a.indexOf(location.pathname)<0)a.push(location.pathname);localStorage.setItem(k,JSON.stringify(a));document.getElementById('ukFavMsg').textContent='즐겨찾기에 넣었어요';}catch(e){}}
+function ukShare(){if(navigator.share){navigator.share({title:document.title,url:location.href})}else if(navigator.clipboard){navigator.clipboard.writeText(location.href);document.getElementById('ukFavMsg').textContent='링크를 복사했어요'}}
+</script>
+</body></html>
