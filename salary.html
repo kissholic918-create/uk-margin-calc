@@ -122,14 +122,49 @@ ol,ul{padding-left:22px}li{margin:5px 0}
 <meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="욱컴퍼니">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com">
-</head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "연봉 4,000만 원이면 월 실수령액은 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "식대 비과세 월 20만 원, 부양가족 본인 1명 기준 월 약 2,935,803원입니다."}}, {"@type": "Question", "name": "성과급이 있는 달은 왜 공제가 커지나요?", "acceptedAnswer": {"@type": "Answer", "text": "그달 과세 급여가 커져 간이세액표 구간과 보험료 기준이 함께 오르기 때문입니다. 연간 세금은 연말정산에서 정산됩니다."}}, {"@type": "Question", "name": "2027년에는 실수령액이 달라지나요?", "acceptedAnswer": {"@type": "Answer", "text": "국민연금 근로자 요율이 5.0%로 오를 예정이라 같은 연봉이면 월 실수령액이 과세 급여의 약 0.25%만큼 줄어듭니다."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "연봉 실수령액 계산 방법", "step": [{"@type": "HowToStep", "name": "계약 금액 입력", "text": "세전 연봉 또는 월급을 입력하고 퇴직금 포함 여부를 확인합니다."}, {"@type": "HowToStep", "name": "조건 맞추기", "text": "월 비과세액과 부양가족 수, 자녀 수를 회사 신고 기준으로 입력합니다."}, {"@type": "HowToStep", "name": "결과 확인", "text": "월 실수령액과 항목별 공제, 연봉 구간표를 확인합니다."}]}</script><style>body{padding-bottom:64px}</style></head>
 <body>
 <div class="wrap">
   <h1>연봉 실수령액 계산기 2026</h1>
   <p class="lead">연봉 계약서에 적힌 금액은 세전 금액이에요. 매달 국민연금·건강보험·장기요양·고용보험과 소득세·지방소득세가 빠지고 남은 돈이 실제 통장에 들어오는 실수령액입니다. 연봉이나 월급을 넣으면 2026년 요율 기준으로 바로 계산해 드려요. 입력값은 서버로 전송되지 않습니다.</p>
 
   <div class="meta-bar"><span><b>2026년 요율</b> 반영</span><span>간이세액표 산식 재현</span><span>입력값은 브라우저 안에서만 계산</span></div>
-  <nav class="toc-sticky" aria-label="빠른 이동"><a href="#calc">계산기</a><a href="#deduct">공제 내역</a><a href="#compare">연봉별 표</a><a href="#raise">인상·역산</a><a href="#how">계산 순서</a><a href="#mistakes">자주 틀리는 점</a><a href="#faq">FAQ</a></nav><section class="tq-card" aria-label="월급 공제 시각화">
+  <nav class="toc-sticky" aria-label="빠른 이동"><a href="#calc">계산기</a><a href="#deduct">공제 내역</a><a href="#compare">연봉별 표</a><a href="#raise">인상·역산</a><a href="#how">계산 순서</a><a href="#mistakes">자주 틀리는 점</a><a href="#faq">FAQ</a></nav><style id="sj-css">
+.sj{margin:16px 0}.sj-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.sj-step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}.sj-step b{display:block;color:var(--brand);font-size:1.05rem}.sj-step span{color:var(--sub);font-size:.9rem}
+.sj-num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;font-weight:900;margin-bottom:8px}
+.sj-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.sj-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.sj-kpi div{background:var(--tint);border-radius:14px;padding:14px}.sj-kpi b{display:block;font-size:1.25rem;color:var(--brand)}.sj-kpi span{font-size:.85rem;color:var(--sub)}
+.sj input[type=range]{width:100%;accent-color:var(--brand);height:34px}
+.sj-bar{height:18px;background:#e8eef9;border-radius:999px;overflow:hidden;display:flex;margin:10px 0}.sj-bar i{display:block;height:100%}
+.sj-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.86rem;color:var(--sub)}
+.sj-out{background:#f8fbff;border:1px dashed var(--brand);border-radius:14px;padding:16px;white-space:pre-wrap}
+.sj-btn{border:0;background:var(--brand);color:#fff;border-radius:999px;padding:10px 16px;font-weight:800;cursor:pointer;margin:4px 4px 4px 0}
+.sj-btn.alt{background:#fff;color:var(--brand);border:1.5px solid var(--brand)}
+.sj-sticky{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:50;background:#17233bee;color:#fff;border-radius:999px;padding:10px 18px;box-shadow:0 10px 30px #0004;font-weight:800;max-width:94vw;text-align:center}
+.sj-sticky a{color:#7dd3fc}
+@media(max-width:700px){.sj-steps,.sj-grid{grid-template-columns:1fr}.sj-sticky{font-size:.9rem}}
+@media print{.sj-sticky,.sj-btn{display:none}}
+</style>
+<section class="sj card" aria-label="3단계 빠른 계산">
+<h2>숫자 하나 넣고, 통장 금액까지 3단계</h2>
+<div class="sj-steps">
+<div class="sj-step"><span class="sj-num">1</span><b>계약 금액 입력</b><span>연봉·월급 중 아는 쪽만 넣으세요. 퇴직금 포함 여부까지 여기서 갈립니다.</span></div>
+<div class="sj-step"><span class="sj-num">2</span><b>내 조건 맞추기</b><span>비과세 식대와 가족 수가 소득세를 바꿉니다. 기본값 그대로 두면 오차가 생겨요.</span></div>
+<div class="sj-step"><span class="sj-num">3</span><b>결정으로 연결</b><span>인상 비교·목표 역산·생활비 배분까지 이어서 보세요. 계산에서 끝나지 않게 만들었습니다.</span></div>
+</div>
+<label>연봉 슬라이더로 빠르게 훑기 <span class="hint" id="sjSliderLab">4,000만 원</span></label>
+<input type="range" id="sjSlider" min="20000000" max="120000000" step="1000000" value="40000000" aria-label="연봉 슬라이더">
+<div class="sj-kpi" aria-live="polite">
+<div><span>월 실수령액</span><b id="sjNet">-</b></div>
+<div><span>한 달 공제</span><b id="sjDeduct">-</b></div>
+<div><span>1년 실수령 합계</span><b id="sjYear">-</b></div>
+<div><span>하루로 나누면</span><b id="sjDay">-</b></div>
+</div>
+<div class="sj-bar" role="img" aria-label="월급 구성 막대"><i id="sjBarNet" style="background:#0ea5a4"></i><i id="sjBarIns" style="background:#1d4ed8"></i><i id="sjBarTax" style="background:#f59e0b"></i></div>
+<div class="sj-legend"><span>■ 실수령</span><span>■ 4대보험</span><span>■ 소득세·지방소득세</span><span id="sjRatio"></span></div>
+</section>
+<section class="tq-card" aria-label="월급 공제 시각화">
 <span class="tq-badge">월급 300만 원(비과세 제외) 예시</span>
 <h2>월급에서 빠지는 4대보험, 한눈에</h2>
 <p class="tq-sub">2026년 근로자 부담 합계는 약 9.72%입니다. 아래는 과세 월급 300만 원 기준 예시이며, 국민연금 상·하한과 비과세 항목에 따라 달라집니다. 소득세는 부양가족 수에 따라 별도로 빠집니다.</p>
@@ -464,5 +499,76 @@ ol,ul{padding-left:22px}li{margin:5px 0}
 <p>함께 보기: <a href="/guide-salary-table">연봉 구간표</a> · <a href="/weekly-holiday-pay">주휴수당</a> · <a href="/retirement">퇴직금·실업급여</a> · <a href="/yearend-tax">연말정산</a></p><div class="uk-share"><button onclick="navigator.share?navigator.share({title:document.title,url:location.href}):navigator.clipboard.writeText(location.href).then(()=>alert('링크가 복사됐어요'))">📤 이 페이지 공유하기</button><a href="/">🏠 다른 도구 206종 보기</a></div></section><script>
 function tqShare(t){var u=location.href;if(navigator.share){navigator.share({title:t,url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){alert('링크가 복사됐어요')})}}
 function tqCopy(id){var e=document.getElementById(id);if(e&&navigator.clipboard){navigator.clipboard.writeText(e.innerText+'\n'+location.href).then(function(){alert('결과가 복사됐어요')})}}
-</script></body>
+</script><section class="sj card" id="planner" aria-label="실수령액 배분 플래너">
+<h2>들어온 월급, 어디에 얼마나 둘까요?</h2>
+<p class="note">자산관리 앱처럼 실수령액을 생활·저축·여유로 나눠 봅니다. 비율은 출발점일 뿐, 월세와 대출이 크면 생활 비중을 먼저 올리세요.</p>
+<div class="sj-grid"><div>
+<label>필수 생활 <span class="hint" id="sjLifeLab">50%</span></label><input type="range" id="sjLife" min="20" max="80" value="50">
+<label>저축·투자 <span class="hint" id="sjSaveLab">30%</span></label><input type="range" id="sjSave" min="0" max="60" value="30">
+<p class="note" id="sjPlanNote"></p></div>
+<div class="sj-kpi" style="align-content:start">
+<div><span>필수 생활</span><b id="sjLifeAmt">-</b></div>
+<div><span>저축·투자</span><b id="sjSaveAmt">-</b></div>
+<div><span>여유·기타</span><b id="sjFreeAmt">-</b></div>
+<div><span>1년 저축 목표</span><b id="sjSaveYear">-</b></div>
+</div></div>
+<h3>연봉 협상 문장 만들기</h3>
+<p class="note">위 계산기의 “비교할 새 연봉”과 “목표 월 실수령액”을 넣은 뒤 누르면, 숫자를 근거로 한 짧은 문장이 만들어집니다.</p>
+<button class="sj-btn" id="sjScriptBtn" type="button">협상 문장 생성</button>
+<button class="sj-btn alt" id="sjShareBtn" type="button">내 조건 링크 복사</button>
+<button class="sj-btn alt" id="sjTtsBtn" type="button">결과 읽어주기</button>
+<div class="sj-out" id="sjScript" aria-live="polite">아직 생성하지 않았습니다.</div>
+<h3>2027년, 같은 연봉이면?</h3>
+<p>국민연금 근로자 요율이 2027년 4.75%에서 5.0%로 오를 예정이라, 기준소득월액이 상한 아래인 구간에서는 월 실수령액이 대략 과세 급여의 0.25%만큼 줄어듭니다. 과세 급여 313만 원이면 월 약 7,800원 수준입니다. 건강보험 등 다른 요율이 함께 바뀌면 실제 차이는 달라집니다.</p>
+<details><summary>성과급·상여금이 있는 달은 왜 더 많이 빠지나요?</summary><p>그달 과세 급여가 커지면 간이세액표 구간과 보험료 기준이 함께 올라 공제가 커 보입니다. 한 해 전체 세금은 연말정산에서 다시 맞춰지므로, 상여 달 명세서만으로 연간 실수령을 판단하지 마세요.</p></details>
+<details><summary>연봉 1억을 넘으면 공제율이 왜 완만해지나요?</summary><p>국민연금은 기준소득월액 상한(2026년 7월부터 659만 원)에서 멈추지만 소득세 누진은 계속됩니다. 그래서 항목마다 증가 속도가 다릅니다.</p></details>
+<details><summary>맞벌이 부부는 가족 수를 어떻게 넣나요?</summary><p>같은 부양가족을 두 사람이 동시에 넣으면 매달 세금이 실제보다 적게 빠지고 연말정산에서 정산됩니다. 회사 신고 기준과 같게 넣는 것이 가장 정확합니다.</p></details>
+<p class="note">구조 참고: 단계형 입력(핀테크 앱), 인사이트 카드(자산관리 앱), 즉시 답변·표(포털·채용 플랫폼)의 일반 패턴을 변형해 적용했습니다. 문장과 수치는 이 페이지 계산 엔진·공식 요율 기준으로 새로 작성했습니다.</p>
+</section>
+<div class="sj-sticky" id="sjSticky">월 실수령액 <span id="sjStickyNet">-</span> · <a href="#planner">배분해 보기</a></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},won=function(v){return Math.round(v).toLocaleString('ko-KR')+'원'};
+function num(t){return parseFloat((t||'').replace(/[^0-9.-]/g,''))||0}
+function sync(){
+ var net=num($('netPay').textContent), rows=document.querySelectorAll('#compBody tr'), ins=0,tax=0,gross=0;
+ rows.forEach(function(r){var c=r.querySelectorAll('td');if(c.length<2)return;var v=num(c[1].textContent);gross+=v;
+  if(/국민연금|건강|고용/.test(c[0].textContent))ins+=v; if(/세금/.test(c[0].textContent))tax+=v;});
+ var ded=Math.max(0,gross-net);
+ $('sjNet').textContent=won(net);$('sjDeduct').textContent=won(ded);$('sjYear').textContent=won(net*12);
+ $('sjDay').textContent=won(net/30.44);$('sjStickyNet').textContent=won(net);
+ if(gross>0){$('sjBarNet').style.width=(net/gross*100)+'%';$('sjBarIns').style.width=(ins/gross*100)+'%';$('sjBarTax').style.width=(tax/gross*100)+'%';
+ $('sjRatio').textContent='실수령 비율 '+(net/gross*100).toFixed(1)+'%';}
+ var life=+$('sjLife').value,save=+$('sjSave').value;
+ if(life+save>95){save=95-life;$('sjSave').value=save;}
+ var free=100-life-save;
+ $('sjLifeLab').textContent=life+'%';$('sjSaveLab').textContent=save+'%';
+ $('sjLifeAmt').textContent=won(net*life/100);$('sjSaveAmt').textContent=won(net*save/100);
+ $('sjFreeAmt').textContent=won(net*free/100);$('sjSaveYear').textContent=won(net*save/100*12);
+ $('sjPlanNote').textContent='생활 '+life+'% · 저축 '+save+'% · 여유 '+free+'% 배분입니다.';
+}
+$('sjSlider').addEventListener('input',function(){
+ $('sjSliderLab').textContent=(this.value/10000).toLocaleString('ko-KR')+'만 원';
+ var a=$('amount');a.value=this.value;a.dispatchEvent(new Event('input',{bubbles:true}));setTimeout(sync,30);});
+['amount','nontax','family','children','newAnnual','targetNet','sjLife','sjSave'].forEach(function(id){
+ var e=$(id);if(e)e.addEventListener('input',function(){setTimeout(sync,30)});});
+document.addEventListener('click',function(){setTimeout(sync,60)});
+$('sjScriptBtn').addEventListener('click',function(){
+ var net=$('netPay').textContent, raise=$('raiseResult').innerText;
+ $('sjScript').textContent='현재 조건 기준 월 실수령액은 '+net+'입니다. '+raise+' 따라서 세전 연봉 숫자만이 아니라 비과세 구성과 실수령 증가분을 함께 놓고 조건을 정하면 좋겠습니다.';});
+$('sjShareBtn').addEventListener('click',function(){
+ var u=location.origin+location.pathname+'?annual='+$('amount').value+'&nontax='+$('nontax').value+'&family='+$('family').value;
+ if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){$('sjScript').textContent='링크를 복사했어요: '+u;});});
+$('sjTtsBtn').addEventListener('click',function(){
+ if(!('speechSynthesis' in window))return;speechSynthesis.cancel();
+ var u=new SpeechSynthesisUtterance('월 실수령액은 '+$('netPay').textContent+'입니다.');u.lang='ko-KR';speechSynthesis.speak(u);});
+var q=new URLSearchParams(location.search);
+if(q.get('annual')){$('amount').value=q.get('annual');$('sjSlider').value=q.get('annual');$('sjSliderLab').textContent=(q.get('annual')/10000).toLocaleString('ko-KR')+'만 원';}
+if(q.get('nontax'))$('nontax').value=q.get('nontax');
+if(q.get('family'))$('family').value=q.get('family');
+if(q.toString())$('amount').dispatchEvent(new Event('input',{bubbles:true}));
+setTimeout(sync,120);
+})();
+</script>
+</body>
 </html>

@@ -93,15 +93,35 @@ footer{background:var(--ink);color:#dbe4ea;margin-top:44px;padding:30px 0}footer
 .bartrack{height:18px;background:var(--soft);border:1px solid var(--line);border-radius:999px;overflow:hidden}.bartrack i{display:block;height:100%;background:var(--accent)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.progress i{transition:none}}
 @media print{.topbar,.toc,.cta,footer{display:none}body{background:#fff}section{margin:18px 0}}
-</style></head>
-<body><a class="skip" href="#main">본문으로 건너뛰기</a><header class="topbar"><div class="wrap"><a class="logo" href="https://uk-margin-calc.pages.dev/">욱<span>컴퍼니</span></a><nav class="topnav" aria-label="김해 가이드"><a href="https://uk-margin-calc.pages.dev/gimhae-food" aria-current="page">김해 맛집</a><a href="https://uk-margin-calc.pages.dev/gimhae-cafe">김해 카페</a><a href="https://uk-margin-calc.pages.dev/gimhae-parking">김해 주차</a><a href="https://uk-margin-calc.pages.dev/vat">부가세 계산기</a><a href="https://uk-margin-calc.pages.dev/about">소개</a></nav></div></header>
+</style>
+<style>
+#readbar{position:fixed;top:0;left:0;height:4px;background:var(--accent2,#f59e0b);width:0;z-index:99}
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:60;display:flex;gap:6px;background:rgba(20,24,28,.92);padding:8px;border-radius:999px;box-shadow:0 12px 32px rgba(0,0,0,.28);max-width:96vw;flex-wrap:wrap;justify-content:center}
+.dock button{background:#fff;border:0;border-radius:999px;padding:9px 14px;font-weight:700;font-size:13.5px;cursor:pointer}
+.dock button:focus-visible{outline:3px solid var(--accent2,#f59e0b)}
+body{padding-bottom:76px}
+.scoregrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0}
+.scorecard{background:var(--surface,#fff);border:1px solid var(--line,#e5e7eb);border-radius:16px;padding:18px;box-shadow:var(--sh,0 10px 30px rgba(20,30,40,.08))}
+.scorecard label{display:block;font-size:14px;margin:10px 0 4px;font-weight:600}
+.scorecard input[type=text]{width:100%;padding:10px;border:1px solid var(--line,#ccc);border-radius:10px;font-size:15px}
+.scorecard select{width:100%;padding:9px;border:1px solid var(--line,#ccc);border-radius:10px;font-size:14.5px;background:#fff}
+.scoreout{font-size:17px;font-weight:800;margin-top:12px}
+.recipe{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.recipe button{background:var(--soft,#fff3e0);border:1px solid var(--line,#e5e7eb);border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:600;font-size:14px}
+.flowfig{background:var(--surface,#fff);border:1px solid var(--line,#e5e7eb);border-radius:16px;padding:16px;margin:16px 0;overflow-x:auto}
+.flowfig figcaption{color:var(--muted,#5b6570);font-size:13.5px;margin-top:8px}
+.factcard{background:var(--soft,#fff3e0);border:1px solid var(--line,#e5e7eb);border-left:6px solid var(--accent,#c2410c);border-radius:16px;padding:18px;margin:16px 0}
+@media print{.dock,#readbar,.toc,.topbar{display:none!important}body{padding-bottom:0}}
+</style>
+</head>
+<body data-summary="김해 맛집은 가게 이름부터 찾지 말고 권역과 카테고리부터 정하세요. 김해시가 공식으로 안내하는 9미와 맛 골목에서 방향을 잡고, 후보 세 곳을 영업 확인, 주차, 최근 후기, 가격 확인, 동선으로 점수 매긴 뒤 전화 한 통으로 확정하는 순서가 실패를 가장 줄입니다."><a class="skip" href="#main">본문으로 건너뛰기</a><header class="topbar"><div class="wrap"><a class="logo" href="https://uk-margin-calc.pages.dev/">욱<span>컴퍼니</span></a><nav class="topnav" aria-label="김해 가이드"><a href="https://uk-margin-calc.pages.dev/gimhae-food" aria-current="page">김해 맛집</a><a href="https://uk-margin-calc.pages.dev/gimhae-cafe">김해 카페</a><a href="https://uk-margin-calc.pages.dev/gimhae-parking">김해 주차</a><a href="https://uk-margin-calc.pages.dev/vat">부가세 계산기</a><a href="https://uk-margin-calc.pages.dev/about">소개</a></nav></div></header>
 <div class="hero"><div class="wrap"><span class="eyebrow">김해 로컬 가이드 · 최종 확인 2026-12-17</span>
 <h1>김해 맛집 추천, 광고글 말고<br><em>카테고리와 기준</em>으로 고르세요</h1>
 <p class="lead">검색하면 협찬·광고 글만 쏟아져서 오히려 고르기 어려운 김해 맛집. 이 페이지는 특정 업체를 순위 매기지 않습니다. 대신 공식 9미·맛 골목과 권역, 광고글을 거르는 체크리스트로 실패 확률을 줄입니다.</p>
 <div class="cta"><a class="btn btn-gold" href="#nine">공식 9미 한눈에</a><a class="btn btn-ghost" href="#checklist">방문 전 체크리스트</a></div>
 <div class="stats"><div class="stat"><b>9미</b><span>김해시 공식 먹을거리</span></div><div class="stat"><b>10곳</b><span>공식 맛 골목 목록</span></div><div class="stat"><b>0건</b><span>지어낸 업체 평점·가격</span></div><div class="stat"><b>30초</b><span>상황별 선택표</span></div></div>
 </div></div>
-<nav class="toc"><div class="wrap"><div class="row"><a href="#order">결정 순서</a><a href="#map">권역 개념도</a><a href="#quick">30초 선택표</a><a href="#nine">공식 9미</a><a href="#alleys">맛 골목 10곳</a><a href="#tool">3문항 도구</a><a href="#pick">상황별 카드</a><a href="#adcheck">광고글 판별</a><a href="#checklist">체크리스트</a><a href="#faq">FAQ</a><a href="#sources">출처</a></div></div></nav>
+<nav class="toc"><div class="wrap"><div class="row"><a href="#compare">후보 비교 도구</a><a href="#order">결정 순서</a><a href="#map">권역 개념도</a><a href="#quick">30초 선택표</a><a href="#nine">공식 9미</a><a href="#alleys">맛 골목 10곳</a><a href="#tool">3문항 도구</a><a href="#pick">상황별 카드</a><a href="#adcheck">광고글 판별</a><a href="#checklist">체크리스트</a><a href="#faq">FAQ</a><a href="#sources">출처</a></div></div></nav>
 <main id="main">
 <div class="notice"><b>먼저 밝혀둡니다.</b> 이 페이지에는 실제 업체명 순위나 평점이 없습니다. 직접 확인하지 못한 업체 정보는 <span class="un">미확인</span>으로 표시했고, 김해시가 공식 선정한 9미와 맛 골목처럼 출처가 있는 내용만 <span class="ok">공식 확인</span>으로 적었습니다. 영업시간·가격·휴무일은 수시로 바뀌니 방문 전 지도 앱이나 전화로 꼭 재확인하세요.</div>
 
@@ -188,6 +208,18 @@ footer{background:var(--ink);color:#dbe4ea;margin-top:44px;padding:30px 0}footer
 <article class="card"><h3>가족 모임 하루</h3><p>진영갈비·불암장어·진례 닭백숙 중 한 권역을 고정 → 예약 전화로 룸·주차 확정 → 식후 카페는 같은 권역에서.</p></article>
 <article class="card"><h3>저녁 모임</h3><p>내외동 먹자골목 또는 서상동 닭발골목 → 라스트오더·귀가 동선 먼저 확정 → 2차는 도보 거리 안에서.</p></article>
 </div></section>
+
+<section id="compare"><h2>후보 3곳, 지도 앱 필터처럼 점수 매기기</h2><p class="sub">네이버 지도·카카오맵·맛집 앱이 공통으로 쓰는 방식은 필터로 좁히고 정보로 검증하는 것입니다. 그 구조만 가져와, 업체명·평점 없이 독자가 직접 확인한 만큼만 점수가 오르게 만들었습니다.</p>
+<figure class="flowfig"><svg viewBox="0 0 990 130" width="100%" role="img" aria-label="결정 흐름도: 권역 확정, 카테고리 확정, 후보 3곳, 교차 검증, 전화·예약"><g><rect x="10" y="28" width="172" height="74" rx="14" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/><circle cx="36" cy="52" r="13" fill="#c2410c"/><text x="36" y="57" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">1</text><text x="96" y="72" text-anchor="middle" font-size="15" font-weight="bold" fill="#33241a">권역 확정</text></g><text x="194" y="72" font-size="20" fill="#c2410c">›</text><g><rect x="206" y="28" width="172" height="74" rx="14" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/><circle cx="232" cy="52" r="13" fill="#c2410c"/><text x="232" y="57" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">2</text><text x="292" y="72" text-anchor="middle" font-size="15" font-weight="bold" fill="#33241a">카테고리 확정</text></g><text x="390" y="72" font-size="20" fill="#c2410c">›</text><g><rect x="402" y="28" width="172" height="74" rx="14" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/><circle cx="428" cy="52" r="13" fill="#c2410c"/><text x="428" y="57" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">3</text><text x="488" y="72" text-anchor="middle" font-size="15" font-weight="bold" fill="#33241a">후보 3곳</text></g><text x="586" y="72" font-size="20" fill="#c2410c">›</text><g><rect x="598" y="28" width="172" height="74" rx="14" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/><circle cx="624" cy="52" r="13" fill="#c2410c"/><text x="624" y="57" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">4</text><text x="684" y="72" text-anchor="middle" font-size="15" font-weight="bold" fill="#33241a">교차 검증</text></g><text x="782" y="72" font-size="20" fill="#c2410c">›</text><g><rect x="794" y="28" width="172" height="74" rx="14" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/><circle cx="820" cy="52" r="13" fill="#c2410c"/><text x="820" y="57" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">5</text><text x="880" y="72" text-anchor="middle" font-size="15" font-weight="bold" fill="#33241a">전화·예약</text></g></svg><figcaption>결정 흐름도 — 왼쪽부터 하나씩 확정하면 마지막에 남는 후보가 오늘의 선택입니다. 순서를 건너뛰면 광고글에 끌려가기 쉽습니다.</figcaption></figure>
+<div class="scoregrid"><div class="scorecard"><h3>후보 1</h3><label>후보 이름 (직접 입력)<input type="text" class="scname" data-card="1" placeholder="예: 지도에서 찾은 후보 1"></label><label>영업시간·휴무 확인<select class="sc" data-card="1"><option value="0">미확인 (0점)</option><option value="1">보통·애매 (1점)</option><option value="2">확인 완료·좋음 (2점)</option></select></label><label>주차 방법 확인<select class="sc" data-card="1"><option value="0">미확인 (0점)</option><option value="1">보통·애매 (1점)</option><option value="2">확인 완료·좋음 (2점)</option></select></label><label>최근 후기 교차 확인<select class="sc" data-card="1"><option value="0">미확인 (0점)</option><option value="1">보통·애매 (1점)</option><option value="2">확인 완료·좋음 (2점)</option></select></label><label>메뉴·총액 확인<select class="sc" data-card="1"><option value="0">미확인 (0점)</option><option value="1">보통·애매 (1점)</option><option value="2">확인 완료·좋음 (2점)</option></select></label><label>동선·대기 감수 가능<select class="sc" data-card="1"><option value="0">미확인 (0점)</option><option value="1">보통·애매 (1점)</option><option value="2">확인 완료·좋음 (2점)</option></select></label><p class="scoreout" id="score-1">0 / 10점</p></div><div class="scorecard"><h3>후보 2</h3><label>후보 이름 (직접 입력)<input type="text" class="scname" data-card="2" placeholder="예: 지도에서 찾은 후보 2"></label><label>영업시간·휴무 확인<select class="sc" data-card="2"><option value="0">미확인 (0점)</option><option value="1">보통·애매 (1점)</option><option value="2">확인 완료·좋음 (2점)</option></select></label><label>주차 방법 확인<select class="sc" data-card="2"><option value="0">미확인 (0점)</option><option value="1">보통·애매 (1점)</option><option value="2">확인 완료·좋음 (2점)</option></select></label><label>최근 후기 교차 확인<select class="sc" data-card="2"><option value="0">미확인 (0점)</option><option value="1">보통·애매 (1점)</option><option value="2">확인 완료·좋음 (2점)</option></select></label><label>메뉴·총액 확인<select class="sc" data-card="2"><option value="0">미확인 (0점)</option><option value="1">보통·애매 (1점)</option><option value="2">확인 완료·좋음 (2점)</option></select></label><label>동선·대기 감수 가능<select class="sc" data-card="2"><option value="0">미확인 (0점)</option><option value="1">보통·애매 (1점)</option><option value="2">확인 완료·좋음 (2점)</option></select></label><p class="scoreout" id="score-2">0 / 10점</p></div><div class="scorecard"><h3>후보 3</h3><label>후보 이름 (직접 입력)<input type="text" class="scname" data-card="3" placeholder="예: 지도에서 찾은 후보 3"></label><label>영업시간·휴무 확인<select class="sc" data-card="3"><option value="0">미확인 (0점)</option><option value="1">보통·애매 (1점)</option><option value="2">확인 완료·좋음 (2점)</option></select></label><label>주차 방법 확인<select class="sc" data-card="3"><option value="0">미확인 (0점)</option><option value="1">보통·애매 (1점)</option><option value="2">확인 완료·좋음 (2점)</option></select></label><label>최근 후기 교차 확인<select class="sc" data-card="3"><option value="0">미확인 (0점)</option><option value="1">보통·애매 (1점)</option><option value="2">확인 완료·좋음 (2점)</option></select></label><label>메뉴·총액 확인<select class="sc" data-card="3"><option value="0">미확인 (0점)</option><option value="1">보통·애매 (1점)</option><option value="2">확인 완료·좋음 (2점)</option></select></label><label>동선·대기 감수 가능<select class="sc" data-card="3"><option value="0">미확인 (0점)</option><option value="1">보통·애매 (1점)</option><option value="2">확인 완료·좋음 (2점)</option></select></label><p class="scoreout" id="score-3">0 / 10점</p></div></div>
+<p><button type="button" class="btn btn-acc" id="sc-go">후보 비교 결과 보기</button>
+<button type="button" class="btn" id="sc-copy" style="border:1px solid var(--line,#ccc);background:#fff">결과 복사하기</button></p>
+<div class="notice" id="sc-out" aria-live="polite">각 항목을 지도 앱·최근 후기·전화로 확인한 만큼만 점수를 주세요. 확인 안 한 항목은 0점으로 두는 것이 이 도구의 핵심입니다. 평점 숫자를 옮겨 적는 칸은 일부러 만들지 않았습니다 — 평점은 플랫폼마다 기준이 달라 그대로 비교하면 왜곡되기 때문입니다.</div>
+<h3>지도 앱에 그대로 붙여넣는 검색어 레시피</h3>
+<p>버튼을 누르면 검색어가 복사됩니다. 네이버 지도·카카오맵 검색창에 붙여넣고, 영업 중·주차·예약 같은 필터를 켠 뒤 후보를 3곳만 남기세요.</p>
+<div class="recipe"><button type="button" class="copyq" data-q="김해 뒷고기 주차">복사: 김해 뒷고기 주차</button><button type="button" class="copyq" data-q="동상시장 칼국수 영업시간">복사: 동상시장 칼국수 영업시간</button><button type="button" class="copyq" data-q="김해 진영갈비 예약">복사: 김해 진영갈비 예약</button><button type="button" class="copyq" data-q="내외동 먹자골목 주차">복사: 내외동 먹자골목 주차</button><button type="button" class="copyq" data-q="김해 가족외식 룸 주차">복사: 김해 가족외식 룸 주차</button><button type="button" class="copyq" data-q="불암동 장어타운 예약">복사: 불암동 장어타운 예약</button></div>
+<div class="factcard"><h3>공식 위치만으로 짜는 반나절 동선</h3><p>김해관광포털 기준 2미 동상시장 칼국수는 동상전통시장 안, 7미 서상동 닭발골목은 가락로63번길 8-1, 6미 내외동 먹자골목은 외동 1293·내동 1162 일대입니다. 구도심에서는 시장 점심 뒤 봉황대길 카페로 잇고, 저녁은 서상동이나 내외동 중 한 권역만 고르는 편이 이동 낭비가 적습니다. 개별 업체의 영업·가격은 <span class="un">미확인</span>이므로 방문 전 확인이 필요합니다.</p></div>
+</section>
 <section id="faq"><h2>자주 묻는 질문</h2><details><summary>왜 특정 가게 이름과 평점이 없나요?</summary><p>직접 확인하지 못한 업체 정보와 평점을 지어내면 또 하나의 광고글이 되기 때문입니다. 이 페이지는 김해시가 공식 안내하는 9미와 맛 골목, 카테고리별 선택 기준까지만 적고, 개별 업체 판단은 최근 후기 교차 확인으로 독자가 직접 하도록 구성했습니다.</p></details><details><summary>김해에서 딱 하나만 먹어야 한다면요?</summary><p>김해시 공식 9미 기준으로 보면 김해뒷고기(4미)가 대표 명물로 꼽히고, 봉황동·부원동 일원에 뒷고기 거리가 조성돼 있습니다. 다만 부위 구성이 가게마다 다르므로 1인분 중량과 구성을 확인하고 고르는 것이 좋습니다.</p></details><details><summary>부모님 모시고 가기 좋은 카테고리는요?</summary><p>불암장어, 진례 닭백숙, 진영갈비 같은 가족외식 카테고리가 무난합니다. 룸·좌식 여부, 전용 주차장, 예약 가능 여부를 먼저 확인하고 주말에는 예약 전화를 권합니다.</p></details><details><summary>가격 정보는 왜 없나요?</summary><p>실제 메뉴 가격을 일일이 확인하지 못해 <span class='un'>미확인</span>으로 표시했습니다. 정확한 가격은 방문 전 지도 앱 메뉴판 사진의 날짜를 확인하거나 전화로 총액 기준으로 확인하세요.</p></details><details><summary>이 페이지는 광고인가요?</summary><p>아닙니다. 특정 업체로부터 대가를 받지 않았고, 업체명 순위도 싣지 않았습니다. 출처는 본문 하단에 공개했습니다.</p></details><details><summary>김해 맛집 추천 글은 어떻게 골라 읽나요?</summary><p>업체 순위 대신 공식 9미·맛 골목 10곳에서 권역과 카테고리를 먼저 정하고, 협찬 표기·단점 언급·주차 정보의 구체성으로 후기를 거르세요. 이 페이지의 3문항 도구와 체크리스트가 그 순서를 돕습니다.</p></details></section>
 <section id="related"><h2>함께 보면 좋은 가이드</h2><div class="linkgrid"><a href="https://uk-margin-calc.pages.dev/gimhae-cafe"><b>김해 카페 가이드</b>동네·목적별 선택 기준과 방문 전 체크</a><a href="https://uk-margin-calc.pages.dev/gimhae-parking"><b>김해 주차 가이드</b>목적지 유형별 주차 판단과 출발 전 체크</a><a href="https://uk-margin-calc.pages.dev/"><b>마진 계산기</b>셀러 수수료·배송비를 반영해 남는 돈 계산</a></div></section>
 <section id="sources"><h2>출처와 확인 범위</h2><div class="srcbox"><ul>
@@ -195,7 +227,7 @@ footer{background:var(--ink);color:#dbe4ea;margin-top:44px;padding:30px 0}footer
 <li><span class="ok">공식 확인</span> 김해관광포털 「김해의 맛 골목」 — 뒷고기 거리(봉황동·부원동), 진영갈비, 동상동칼국수타운 등: <a href="https://www.gimhae.go.kr/07097/07098/07099.web" rel="noopener">https://www.gimhae.go.kr/07097/07098/07099.web</a></li>
 <li>동네별·검색 경향 분석: 욱컴퍼니 조사 자료(2026-12-17). 업체명·가격·영업시간이 결손인 항목은 본문에 <span class="un">미확인</span>으로 표시했습니다.</li>
 <li>개별 업체의 영업시간·가격·평점·주차 대수는 작성 시점에 확인하지 못해 싣지 않았습니다.</li>
-</ul></div></section>
+<li><span class="ok">구조 참고</span> 네이버 플레이스·카카오맵·망고플레이트의 필터·정보 검증 구조를 참고해 후보 비교 도구로 변형했습니다. 문장과 업체 데이터는 가져오지 않았습니다.</li></ul></div></section>
 </main><footer><div class="wrap"><div class="cols">
 <div><b>김해 로컬 가이드</b><br><a href="https://uk-margin-calc.pages.dev/gimhae-food">김해 맛집 고르는 법</a><br><a href="https://uk-margin-calc.pages.dev/gimhae-cafe">김해 카페 고르는 법</a><br><a href="https://uk-margin-calc.pages.dev/gimhae-parking">김해 주차 체크리스트</a></div>
 <div><b>욱컴퍼니 도구</b><br><a href="https://uk-margin-calc.pages.dev/">마진 계산기</a><br><a href="https://uk-margin-calc.pages.dev/vat">부가세·간이과세 비교</a><br><a href="https://uk-margin-calc.pages.dev/guide-smartstore">스마트스토어 가이드</a><br><a href="https://uk-margin-calc.pages.dev/guide-coupang">쿠팡 가이드</a></div>
@@ -235,4 +267,40 @@ document.getElementById('f-go').addEventListener('click',function(){
  var tip=who==='family'?'룸·단체석과 전용 주차장을 예약 전화로 먼저 확정하세요.':who==='friend'?'라스트오더와 귀가 동선을 먼저 정하세요.':who==='solo'?'피크를 비켜 가면 대기가 줄어듭니다.':'식후 봉황대길·율하카페거리 카페와 같은 권역으로 묶으세요.';
  var mv=move==='car'?'자차면 주차장 이름으로 목적지를 찍고 2순위 주차장까지 정하세요.':'도보면 시장·유적·카페와 한 권역으로 묶는 동선이 유리합니다.';
  out.innerHTML='<b>먼저 볼 곳:</b> '+r[0]+'<br><b>확인할 것:</b> '+r[1]+'<br>'+tip+' '+mv;});
-</script></body></html>
+</script>
+<div id="readbar" aria-hidden="true"></div>
+<nav class="dock" aria-label="빠른 도구">
+<button type="button" id="dock-tts">음성으로 핵심 듣기</button>
+<button type="button" id="dock-check">체크리스트 복사</button>
+<button type="button" id="dock-compare">후보 비교로 이동</button>
+<button type="button" id="dock-print">인쇄·PDF</button>
+</nav>
+<script>
+(function(){
+var bar=document.getElementById('readbar');
+addEventListener('scroll',function(){var h=document.documentElement;var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);bar.style.width=(p*100)+'%';},{passive:true});
+function copyText(t,msg){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){alert(msg);},function(){prompt('아래 내용을 복사하세요',t);});}else{prompt('아래 내용을 복사하세요',t);}}
+document.querySelectorAll('.copyq').forEach(function(b){b.addEventListener('click',function(){copyText(b.dataset.q,'검색어가 복사됐습니다. 지도 앱에 붙여넣으세요.');});});
+function totals(){var t=[0,0,0];document.querySelectorAll('.sc').forEach(function(s){t[+s.dataset.card-1]+=+s.value;});t.forEach(function(v,i){var el=document.getElementById('score-'+(i+1));if(el)el.textContent=v+' / 10점';});return t;}
+document.querySelectorAll('.sc').forEach(function(s){s.addEventListener('change',totals);});
+function verdict(){var t=totals();var names=[1,2,3].map(function(n){var i=document.querySelector('.scname[data-card="'+n+'"]');return (i&&i.value.trim())||('후보 '+n);});
+var best=Math.max.apply(null,t);var win=names.filter(function(_,i){return t[i]===best;});
+var weak=t.map(function(v,i){return v<6?names[i]+'('+v+'점: 확인 부족)':null;}).filter(Boolean);
+var msg='가장 앞선 후보: '+win.join(', ')+' — '+best+'/10점. ';
+msg+= best>=8?'확인 항목이 충분합니다. 마지막으로 전화 한 통으로 영업·주차·대기를 확정하세요.':best>=6?'방향은 잡혔습니다. 0점 항목만 지도·전화로 채우면 결정할 수 있습니다.':'아직 결정 단계가 아닙니다. 미확인 항목을 먼저 채우세요. 점수가 낮은 게 아니라 정보가 부족한 상태입니다.';
+if(weak.length)msg+=' 확인 부족 후보: '+weak.join(', ')+'.';
+return {text:msg,names:names,t:t};}
+var go=document.getElementById('sc-go');if(go)go.addEventListener('click',function(){document.getElementById('sc-out').textContent=verdict().text;});
+var cp=document.getElementById('sc-copy');if(cp)cp.addEventListener('click',function(){var v=verdict();copyText(v.names.map(function(n,i){return n+': '+v.t[i]+'/10점';}).join('\n')+'\n'+v.text,'비교 결과가 복사됐습니다.');});
+var tts=document.getElementById('dock-tts');var speaking=false;
+tts.addEventListener('click',function(){if(!('speechSynthesis' in window)){alert('이 브라우저는 음성 읽기를 지원하지 않습니다.');return;}
+if(speaking){speechSynthesis.cancel();speaking=false;tts.textContent='음성으로 핵심 듣기';return;}
+var u=new SpeechSynthesisUtterance(document.body.dataset.summary||document.title);u.lang='ko-KR';u.rate=1;
+u.onend=function(){speaking=false;tts.textContent='음성으로 핵심 듣기';};
+speechSynthesis.speak(u);speaking=true;tts.textContent='음성 멈추기';});
+document.getElementById('dock-check').addEventListener('click',function(){var el=document.getElementById('checklist');copyText(el?el.innerText.replace(/\n{2,}/g,'\n'):'체크리스트를 찾지 못했습니다.','체크리스트가 복사됐습니다. 메모 앱에 붙여넣으세요.');});
+document.getElementById('dock-compare').addEventListener('click',function(){document.getElementById('compare').scrollIntoView({behavior:'smooth'});});
+document.getElementById('dock-print').addEventListener('click',function(){window.print();});
+})();
+</script>
+</body></html>
