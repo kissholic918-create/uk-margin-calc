@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://kissholic918-create.github.io/uk-margin-calc/sitemap.xml
+Sitemap: https://uk-margin-calc.pages.dev/sitemap-pages.xml
