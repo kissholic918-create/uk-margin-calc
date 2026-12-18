@@ -131,11 +131,30 @@ footer{background:var(--g2);color:#dce8e1;padding:30px 0;font-size:14px}footer a
 </table></div>
 
 <h2>2026년 → 2027년, 같은 월급이면 얼마나 더 빠지나</h2>
-<p class="sub">근로자 공제액만 비교합니다(산재·고용안정은 사업주 부담이라 제외). 국민연금 상한 659만원에 걸리면 월 보수가 더 높아도 국민연금은 늘지 않습니다.</p>
+<p class="sub">근로자 공제액만 비교합니다(산재·고용안정은 사업주 부담이라 제외). 국민연금 상한 659만원에 걸리면 월 보수가 더 높아도 국민연금은 늘지 않습니다. 2026년 값은 7월분 이후, 2027년 값은 6월분까지의 상·하한(41만~659만원) 기준입니다.</p>
 <div class="box" style="margin-top:0"><table>
-<tr><th>월 보수</th><th class="r">2026년 근로자</th><th class="r">2027년 근로자</th><th class="r">차이</th></tr>
+<tr><th>월 보수</th><th class="r">2026년 7~12월분 근로자</th><th class="r">2027년 1~6월분 근로자</th><th class="r">차이</th></tr>
 <tbody id="compareBody"></tbody>
 </table></div>
+
+<h2 id="nps-cap-period">국민연금 상·하한은 1월이 아니라 7월에 바뀝니다</h2>
+<p class="sub">국민연금 기준소득월액 상·하한은 매년 7월분부터 다음 해 6월분까지 적용됩니다. 그래서 같은 2026년이라도 상반기와 하반기의 상·하한이 다릅니다. 월 보수가 637만원을 넘거나 40만원에 못 미치는 분은 이 구간을 확인해야 명세서와 맞습니다.</p>
+<div class="box" style="margin-top:0"><table>
+<tr><th>적용 구간</th><th>하한액</th><th>상한액</th><th>근로자 요율</th><th>상한 기준 근로자 몫</th></tr>
+<tr><td>2026년 1~6월분</td><td>40만원</td><td>637만원</td><td>4.75%</td><td>302,575원</td></tr>
+<tr><td>2026년 7~12월분</td><td>41만원</td><td>659만원</td><td>4.75%</td><td>313,025원</td></tr>
+<tr><td>2027년 1~6월분</td><td>41만원</td><td>659만원</td><td>5.0%</td><td>329,500원</td></tr>
+<tr><td>2027년 7월분 이후</td><td colspan="4">차기 고시 전 — 아직 확정값이 없습니다</td></tr>
+</table>
+<h3>사례 1 — 월 보수 700만원, 왜 7월부터 10,450원이 더 빠지나요?</h3>
+<p>월 보수 700만원이면 국민연금은 상한까지만 붙습니다. 2026년 1~6월은 상한 637만원 기준 근로자 몫 302,575원, 7월부터는 상한 659만원 기준 313,025원으로 월 10,450원이 늘어납니다. 건강보험·고용보험은 상한과 무관하게 700만원 전체에 요율이 붙어 그대로입니다. 근로자 총공제액은 650,292원에서 660,742원이 됩니다.</p>
+<h3>사례 2 — 월 보수 38만원, 하한에 걸리면?</h3>
+<p>월 보수 38만원은 하한보다 낮아 하한액 기준으로 국민연금을 냅니다. 2026년 1~6월은 40만원 기준 19,000원, 7월부터는 41만원 기준 19,475원으로 월 475원이 늘어납니다. 근로자 총공제액은 37,876원에서 38,351원이 됩니다.</p>
+</div>
+<details><summary>2026년 상반기 급여명세서 국민연금이 계산기와 다릅니다.</summary><p>이 계산기의 2026년 값은 7월분 이후 상·하한(41만~659만원) 기준입니다. 1~6월분은 40만~637만원이 적용돼, 월 보수가 637만원을 넘으면 상반기 공제액이 월 10,450원 적게 나오는 것이 정상입니다.</p></details>
+<details><summary>2027년 7월 이후 국민연금 상한은 얼마인가요?</summary><p>아직 고시되지 않았습니다. 상·하한은 전체 가입자 평균소득 변동률을 반영해 매년 고시되며, 2027년 7월분부터 적용될 값은 차기 고시(보건복지부고시)를 확인해야 합니다. 이 계산기의 2027년 값은 1~6월분 기준입니다.</p></details>
+<p class="sub">함께 보면 좋은 계산기: <a href="/salary">연봉 실수령액 계산기</a> · <a href="/retirement">퇴직금 계산기</a> · <a href="/weekly-holiday-pay">주휴수당 계산기</a> · <a href="/yearend-tax">연말정산 계산기</a> · <a href="/freelancer">프리랜서 3.3% 계산기</a></p>
+<p class="note">상·하한 출처: 보건복지부고시 제2026-31호(2026-02-02 발령, 2026-07-01 시행, <a href="https://www.law.go.kr/LSW/admRulRvsInfoR.do?admRulSeq=2100000274228" target="_blank" rel="noopener">국가법령정보센터</a>), 보건복지부 2026-01-09 국민연금심의위원회 보도자료(<a href="https://www.mohw.go.kr/gallery.es?act=view&amp;bid=0003&amp;list_no=379797&amp;mid=a10606030000" target="_blank" rel="noopener">보건복지부</a>). 금액은 원 단위 반올림이라 공단 고지와 수십 원 차이가 날 수 있습니다.</p>
 
 <h2>회사 규모만 바꾸면 사업주 부담은?</h2>
 <p class="sub">위 월 보수 그대로, 고용안정·직업능력개발 요율만 바꿔 사업주 총부담을 비교합니다. 근로자 공제액은 회사 규모와 무관합니다.</p>
@@ -185,6 +204,7 @@ footer{background:var(--g2);color:#dce8e1;padding:30px 0;font-size:14px}footer a
 var year=2027;
 var RATES={2026:{pensionEach:0.0475,healthEach:0.03595,ltcOfHealth:0.1314},
  2027:{pensionEach:0.05,healthEach:0.03595,ltcOfHealth:0.1390}};
+/* 기준소득월액 상·하한 41만~659만원: 2026년 7월분~2027년 6월분 적용(보건복지부고시 제2026-31호). 2026년 1~6월분은 40만~637만원, 2027년 7월분 이후는 차기 고시 전 */
 var PENSION_FLOOR=410000,PENSION_CAP=6590000;
 function $(id){return document.getElementById(id)}
 function num(id){var v=parseFloat($(id).value);return isNaN(v)||v<0?0:v}
