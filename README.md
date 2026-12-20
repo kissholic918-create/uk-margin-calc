@@ -6,7 +6,7 @@
 - 서비스: https://uk-margin-calc.pages.dev/
 - 저장소: https://github.com/kissholic918-create/uk-margin-calc
 
-## 페이지 구성 (정예 23개)
+## 페이지 구성 (정예 27개)
 
 | 카테고리 | 경로 | 페이지 |
 |---|---|---|
@@ -19,12 +19,16 @@
 | | `/guide-roas` | 손익분기 ROAS 계산기 |
 | | `/guide-start` | 통신판매업 신고 판정 |
 | | `/guide-vat` | 부가세 확정신고 가이드 |
-| ② 직장인·급여 (5) | `/salary` | 연봉 실수령액 계산기 |
+| ② 직장인·급여 (8) | `/salary` | 연봉 실수령액 계산기 |
 | | `/four-insurance` | 4대보험료 계산기 |
 | | `/weekly-holiday-pay` | 주휴수당 계산기 |
 | | `/retirement` | 퇴직금·실업급여 계산기 |
+| | `/unemployment-benefit` | 실업급여 계산기 2026 (상한 68,100·하한 66,048원, 120~270일) |
+| | `/annual-leave-pay` | 연차수당 계산기 (통상시급 209시간·근속별 발생 연차) |
 | | `/freelancer` | 프리랜서 3.3% 환급 계산기 |
-| ③ 세금·금융·부동산 (7) | `/yearend-tax` | 연말정산 환급금 계산기 |
+| | `/tax-refund-33` | 프리랜서 3.3% 환급 시뮬레이터 (간편) |
+| ③ 세금·금융·부동산 (8) | `/yearend-tax` | 연말정산 환급금 계산기 |
+| | `/rent-tax-credit` | 월세 세액공제 계산기 (17%·15%, 연 1,000만 원 한도) |
 | | `/hometown-tax-2026` | 고향사랑기부 계산기 |
 | | `/car-tax` | 자동차세·연납 계산기 |
 | | `/dsr-loan-limit` | DSR·대출한도 계산기 |
@@ -36,7 +40,7 @@
 ## 정적 파일
 
 - `404.html` — 없는 주소(정리된 구 페이지 포함)는 이 페이지와 함께 HTTP 404로 응답
-- `sitemap.xml`, `sitemap-pages.xml` — 위 23개 URL (두 파일 내용 동일, `lastmod` 2026-12-18)
+- `sitemap.xml`, `sitemap-pages.xml` — 사이트맵 URL (2026-12-20 갱신, `lastmod` 2026-12-20)
 - `robots.txt`, `ads.txt`(AdSense `pub-1646680746582409`), `favicon.svg`, `logo.png`, `og-default.png`
 - 소유확인 파일(절대 삭제하지 말 것): `google57b3c60fb558070e.html`(Google Search Console), `naver9eaddd566e6916701781750a273fdf5c.html`(네이버 서치어드바이저)
 
