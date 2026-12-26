@@ -6,7 +6,7 @@
 - 서비스: https://uk-margin-calc.pages.dev/
 - 저장소: https://github.com/kissholic918-create/uk-margin-calc
 
-## 페이지 구성 (정예 27개)
+## 페이지 구성 (정예 30개)
 
 | 카테고리 | 경로 | 페이지 |
 |---|---|---|
@@ -35,12 +35,12 @@
 | | `/loan` | 대출 이자·전월세 전환 계산기 |
 | | `/brokerage-fee` | 부동산 중개수수료 계산기 |
 | | `/housing-score` | 청약 가점 계산기 |
-| 안내 | `/about`, `/privacy` | 사이트 소개·운영 원칙, 개인정보처리방침 |
+| 안내 | `/about`, `/privacy`, `/tools-recommend`, `/terms`, `/contact` | 사이트 소개·운영 원칙, 개인정보처리방침, 추천 도구, 이용약관, 문의 |
 
 ## 정적 파일
 
 - `404.html` — 없는 주소(정리된 구 페이지 포함)는 이 페이지와 함께 HTTP 404로 응답
-- `sitemap.xml`, `sitemap-pages.xml` — 사이트맵 URL (2026-12-20 갱신, `lastmod` 2026-12-20)
+- `sitemap.xml`, `sitemap-pages.xml` — 같은 30개 URL 목록으로 동기화 (2026-12-26 갱신, 수정 페이지 `lastmod` 2026-12-26)
 - `robots.txt`, `ads.txt`(AdSense `pub-1646680746582409`), `favicon.svg`, `logo.png`, `og-default.png`
 - 소유확인 파일(절대 삭제하지 말 것): `google57b3c60fb558070e.html`(Google Search Console), `naver9eaddd566e6916701781750a273fdf5c.html`(네이버 서치어드바이저)
 
